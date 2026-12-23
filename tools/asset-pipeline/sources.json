@@ -1,0 +1,286 @@
+{
+  "urban_alley_01_hdri.hdr": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/urban_alley_01_1k.hdr",
+    "sha256": "61aeab087aae22c1b4da31bc04e54987659d3bb0ee684d2b09df7a0bb81db476",
+    "author": "Andreas Mischok",
+    "source": "https://polyhaven.com/a/urban_alley_01",
+    "license": "CC0-1.0"
+  },
+  "asphalt_02_nor_gl.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+    "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+    "author": "Rob Tuytel",
+    "source": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0-1.0"
+  },
+  "asphalt_02_arm.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_arm_1k.jpg",
+    "sha256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf",
+    "author": "Rob Tuytel",
+    "source": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0-1.0"
+  },
+  "concrete_wall_007_nor_gl.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_nor_gl_1k.jpg",
+    "sha256": "cccb1841908ced8b89b65b5de97c1926f717dab63a14559264703a99639c291f",
+    "author": "Dario Barresi, Rico Cilliers, Charlotte Baglioni",
+    "source": "https://polyhaven.com/a/concrete_wall_007",
+    "license": "CC0-1.0"
+  },
+  "concrete_wall_007_arm.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_arm_1k.jpg",
+    "sha256": "b403affeb0eaac2386bd6d91d41acb99f7862e1b9101a14ab0af6da21fdf544f",
+    "author": "Dario Barresi, Rico Cilliers, Charlotte Baglioni",
+    "source": "https://polyhaven.com/a/concrete_wall_007",
+    "license": "CC0-1.0"
+  },
+  "rectangular_facade_tiles_Diffuse.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_facade_tiles/rectangular_facade_tiles_diff_1k.jpg",
+    "sha256": "583eafdfc03da4a74509ba545c5ea808c8bdc6e883763a804fcbe859c120afb9",
+    "author": "Charlotte Baglioni",
+    "source": "https://polyhaven.com/a/rectangular_facade_tiles",
+    "license": "CC0-1.0"
+  },
+  "rectangular_facade_tiles_nor_gl.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_facade_tiles/rectangular_facade_tiles_nor_gl_1k.jpg",
+    "sha256": "8a7d8db468fe5bd37a2fc14ff6012855b14bec03dd413e034a376902a723b44c",
+    "author": "Charlotte Baglioni",
+    "source": "https://polyhaven.com/a/rectangular_facade_tiles",
+    "license": "CC0-1.0"
+  },
+  "rectangular_facade_tiles_arm.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_facade_tiles/rectangular_facade_tiles_arm_1k.jpg",
+    "sha256": "6be9a4e34057fc90ab450624cf83d2f5bc67bf59d5c137617ea62d8206540011",
+    "author": "Charlotte Baglioni",
+    "source": "https://polyhaven.com/a/rectangular_facade_tiles",
+    "license": "CC0-1.0"
+  },
+  "interior_tiles_Diffuse.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interior_tiles/interior_tiles_diff_1k.jpg",
+    "sha256": "f267c4357e629f5ca2ab86f30da4fb0ae8c655a566cec6d81278df8d78dcca4a",
+    "author": "Charlotte Baglioni",
+    "source": "https://polyhaven.com/a/interior_tiles",
+    "license": "CC0-1.0"
+  },
+  "interior_tiles_nor_gl.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interior_tiles/interior_tiles_nor_gl_1k.jpg",
+    "sha256": "fdfb9fe192d438176508290fe873e181d88c5e6444a43bbab2ec156c9a78aa33",
+    "author": "Charlotte Baglioni",
+    "source": "https://polyhaven.com/a/interior_tiles",
+    "license": "CC0-1.0"
+  },
+  "interior_tiles_arm.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interior_tiles/interior_tiles_arm_1k.jpg",
+    "sha256": "e21a6758bb84ffce7baf0dd5937f77fa9e40c94d4d6b779097b1c5dd6189d81b",
+    "author": "Charlotte Baglioni",
+    "source": "https://polyhaven.com/a/interior_tiles",
+    "license": "CC0-1.0"
+  },
+  "white_plaster_02_Diffuse.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_diff_1k.jpg",
+    "sha256": "a1ebbe091bd1ae93d2abd5de8d69f9003a8d0ee6532bcf9a87c2492c97051f23",
+    "author": "Rob Tuytel",
+    "source": "https://polyhaven.com/a/white_plaster_02",
+    "license": "CC0-1.0"
+  },
+  "white_plaster_02_nor_gl.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_nor_gl_1k.jpg",
+    "sha256": "eb572ca3630d5bfde72e2601b1f02412da23ca005cd19384dced8690be4cb783",
+    "author": "Rob Tuytel",
+    "source": "https://polyhaven.com/a/white_plaster_02",
+    "license": "CC0-1.0"
+  },
+  "white_plaster_02_arm.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_arm_1k.jpg",
+    "sha256": "2bb1115821715dfd8bbd1c5a294a5bb43b97d5c46b1aa8aa8f744bcaf5eeeb10",
+    "author": "Rob Tuytel",
+    "source": "https://polyhaven.com/a/white_plaster_02",
+    "license": "CC0-1.0"
+  },
+  "wood_floor_Diffuse.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_diff_1k.jpg",
+    "sha256": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789",
+    "author": "Dimitrios Savva",
+    "source": "https://polyhaven.com/a/wood_floor",
+    "license": "CC0-1.0"
+  },
+  "wood_floor_nor_gl.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_nor_gl_1k.jpg",
+    "sha256": "452247f0d0d1b7fc7f8324ff3b6ed60bcc6de1405f4284eeb8d9bce90d4939c2",
+    "author": "Dimitrios Savva",
+    "source": "https://polyhaven.com/a/wood_floor",
+    "license": "CC0-1.0"
+  },
+  "wood_floor_arm.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_arm_1k.jpg",
+    "sha256": "a84d9457fa35a76cf8a41da8bcef55387230c6b236819de878799585eda76059",
+    "author": "Dimitrios Savva",
+    "source": "https://polyhaven.com/a/wood_floor",
+    "license": "CC0-1.0"
+  },
+  "dirty_carpet_Diffuse.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirty_carpet/dirty_carpet_diff_1k.jpg",
+    "sha256": "b0ef2b248cb7dfa1d33f1b2215fb3b83e815527d4091a2c3a423bdcd63bef60a",
+    "author": "Rohit Seervi",
+    "source": "https://polyhaven.com/a/dirty_carpet",
+    "license": "CC0-1.0"
+  },
+  "dirty_carpet_nor_gl.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirty_carpet/dirty_carpet_nor_gl_1k.jpg",
+    "sha256": "ba96f6f098ac64456f4cc310469200ff702596a9070d2553f990da8f7b86d29f",
+    "author": "Rohit Seervi",
+    "source": "https://polyhaven.com/a/dirty_carpet",
+    "license": "CC0-1.0"
+  },
+  "dirty_carpet_arm.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirty_carpet/dirty_carpet_arm_1k.jpg",
+    "sha256": "c7d89d591dcc3691d28cec7eddb3a75126a1e0a49e9808b521c7c33450f9e50e",
+    "author": "Rohit Seervi",
+    "source": "https://polyhaven.com/a/dirty_carpet",
+    "license": "CC0-1.0"
+  },
+  "9abf.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-088/9abfce885a834399b2c3ccaed51cd474.glb",
+    "sha256": "964e627aacc18b0fc7c6429e8ccc0f8bd90b8ded4f2f636803340c95b585953b",
+    "author": "quander (https://sketchfab.com/quander)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/animated-dog-shiba-inu-9abfce885a834399b2c3ccaed51cd474",
+    "title": "Animated Dog, Shiba Inu"
+  },
+  "0ab14.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-125/0ab14bf98e754f8d90fe1bf1c84ca66c.glb",
+    "sha256": "c2762ca867fbde5319d3856b79595de5975061efb13905ff8124cfdc0923fa3e",
+    "author": "guillaume bolis (https://sketchfab.com/guillaume.bolis.neko)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/3d-modelling-my-cat-fripouille-0ab14bf98e754f8d90fe1bf1c84ca66c",
+    "title": "3d modelling my cat: Fripouille"
+  },
+  "f465.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-070/f465652729944a66aed790cd88fa0b0f.glb",
+    "sha256": "98de0a867c4dfb1ced2e8e38e68bc73bbf2b734a3c97818bbc26df727f0a9f89",
+    "author": "ddd (https://sketchfab.com/endonoriko)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/free-018-kana-walk-f465652729944a66aed790cd88fa0b0f",
+    "title": "Free 018 Kana Walk"
+  },
+  "0cb49.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-141/0cb49eca498e4ce1b44d271a98d07148.glb",
+    "sha256": "167076ca48472a3f27a9b412f13d55c705bc01bd7cc5fcd865b854da0a0ff941",
+    "author": "ddd (https://sketchfab.com/endonoriko)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/free-018-kana-talk-0cb49eca498e4ce1b44d271a98d07148",
+    "title": "Free 018 Kana Talk"
+  },
+  "db5d.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-099/db5d6bbf7f34482ca1be89456fcc4070.glb",
+    "sha256": "0ef12b08762df6009d8319d262f6a2d74fde0f7621b6166bde011fc9da4b1ab7",
+    "author": "Filipe.Soares (https://sketchfab.com/Filipe.Soares)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/sofa-ikea-nockeby-db5d6bbf7f34482ca1be89456fcc4070",
+    "title": "Sofá - IKEA NOCKEBY"
+  },
+  "2205.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-094/2205f4e69bc64df3aab03c71ab9d7492.glb",
+    "sha256": "258cff4cb1b99823c775850ae507c8867ff3e0f3a880c0d92b781849ae0d6e4a",
+    "author": "minghauLoh (https://sketchfab.com/minghau)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/vino-2205f4e69bc64df3aab03c71ab9d7492",
+    "title": "Vino"
+  },
+  "8ec8f8.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-000/8ec8f8a2022d491fa0d74279c4f07304.glb",
+    "sha256": "6429598e27a774ebcf37685ffc8046a19786e798bf6c185ce30d8f95e0b25bec",
+    "author": "Jamie (https://sketchfab.com/jamie.piggott)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/old-man-idle-8ec8f8a2022d491fa0d74279c4f07304",
+    "title": "Old Man Idle"
+  },
+  "352f8.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-097/352f853f03194e9dac551e2c8afe7d1a.glb",
+    "sha256": "8d6bbaf78b766858a5ae61580afc50067a6547c60db01e2de473e4527297923d",
+    "author": "rerwandi (https://sketchfab.com/rerwandi)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/bed-352f853f03194e9dac551e2c8afe7d1a",
+    "title": "Bed"
+  },
+  "1ab9.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-049/1ab9bf841df04c07b1819be596327629.glb",
+    "sha256": "a5fdf79738a912557ef9029b8fc9a476a2d12955d17635203fc4155d21c5947c",
+    "author": "Pandurus (https://sketchfab.com/ChubbyPanda)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/potted-monstera-deliciosa-mid-century-free-1ab9bf841df04c07b1819be596327629",
+    "title": "Potted Monstera Deliciosa Mid-Century ( free )"
+  },
+  "9bca7.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-060/9bca78879f35438db7372814e62e924c.glb",
+    "sha256": "a5acf104d3285e09a8cdcc62b4145a9238a7fd93fd6cbcb8f82ddae8f1fe360d",
+    "author": "Loïc (https://sketchfab.com/loichuet1)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/old-desk-scene-9bca78879f35438db7372814e62e924c",
+    "title": "Old desk Scene"
+  },
+  "20f9a.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-102/20f9af9b8a404d5cb022ac6fe87f21f5.glb",
+    "sha256": "a2d5667f3a1d47fa0dbb84cf2cf76b8aeee6a69f7fff209af09973c625f9be6e",
+    "author": "Comrade1280 (https://sketchfab.com/comrade1280)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5",
+    "title": "Generic passenger car pack"
+  },
+  "6ff3.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-095/6ff3ec85501e444db8d0161c0dcfaedb.glb",
+    "sha256": "e0fa9e3d3d999493e1a8a08c34168977790ff071943010e2faded059a413dd7e",
+    "author": "FainoDS (https://sketchfab.com/doinspire)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/retriever-6ff3ec85501e444db8d0161c0dcfaedb",
+    "title": "Retriever"
+  },
+  "15db5.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-062/15db5f6f195c4995898af1b0ce431f80.glb",
+    "sha256": "929c825826627ec370e52ea3a218907f7996d642ae9c27367b396b31d8449d45",
+    "author": "ellieharrodine (https://sketchfab.com/ellieharrodine)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/convenience-store-shelves-15db5f6f195c4995898af1b0ce431f80",
+    "title": "Convenience Store Shelves"
+  },
+  "98624.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-099/98624c5ba3db4767b7eab3103959142e.glb",
+    "sha256": "5f3633fc8619c2956da723444ed4e3c4fa4c4664339ba0fc7bb422868ecfe01a",
+    "author": "heathermichno (https://sketchfab.com/heathermichno)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/pet-props-98624c5ba3db4767b7eab3103959142e",
+    "title": "Pet Props"
+  },
+  "54c589.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-005/54c589e52a8e4809866c8c97b7584e4d.glb",
+    "sha256": "dd3a49ec623192682ca927f11fc49ee61a628f2a1dd04202dc7e4ed45e398ade",
+    "author": "altncaglar (https://sketchfab.com/altncaglar)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/air-conditioner-54c589e52a8e4809866c8c97b7584e4d",
+    "title": "air conditioner"
+  },
+  "6e35f.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-144/6e35f6fdf1264db4880049b802f18ea2.glb",
+    "sha256": "b627e4040a0c9c5956e366f66b717dd6dfe39fa0442f736145a46574127e750a",
+    "author": "A18K (https://sketchfab.com/A18K)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/old-chair-6e35f6fdf1264db4880049b802f18ea2",
+    "title": "Old Chair"
+  },
+  "8df6a.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-031/8df6adc634bd4004894a5e70565dc52a.glb",
+    "sha256": "b83794710bae1106a64b11c178123e6c073f49cc713a32b64e40fd28acd73db9",
+    "author": "Idmental (https://sketchfab.com/idmental.id)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/bookshelf-8df6adc634bd4004894a5e70565dc52a",
+    "title": "Bookshelf"
+  },
+  "a6aa2.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-023/a6aa2be5b93249bd9b004a49ec012700.glb",
+    "sha256": "dc0e8f5d7487525accfe5b9662d53de95a3ceb9a180f83a78964a39851acaa9a",
+    "author": "jon u (https://sketchfab.com/jku08)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/cat-food-bag-a6aa2be5b93249bd9b004a49ec012700",
+    "title": "Cat Food Bag"
+  }
+}

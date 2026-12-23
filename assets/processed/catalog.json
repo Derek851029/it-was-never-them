@@ -1,0 +1,2892 @@
+{
+  "version": 1,
+  "entries": {
+    "pet0": {
+      "type": "animal",
+      "path": "/pet0.glb",
+      "origin": [
+        "6ff3.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 1230552,
+      "sha256": "95e6c8476421af05a495b7f6bfa17aab1e88623f838d3f0dc0a436003366ecf6",
+      "bounds": [
+        0.4247595965862274,
+        0.8457398442551494,
+        1.6334158182144165
+      ],
+      "triangles": 16182,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "iris",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "黃金獵犬",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "far0"
+    },
+    "far0": {
+      "type": "animal",
+      "path": "/far0.glb",
+      "origin": [
+        "6ff3.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 391804,
+      "sha256": "e9f4accde0b0c50714d9d91f3336253467865b97e3318dc163e78e989adc5cc9",
+      "bounds": [
+        0.4247595965862274,
+        0.8457398442551494,
+        1.6326074600219727
+      ],
+      "triangles": 4692,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "iris",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "黃金獵犬",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "pet0"
+    },
+    "pet1": {
+      "type": "animal",
+      "path": "/pet1.glb",
+      "origin": [
+        "9abf.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 2207424,
+      "sha256": "a8949960b07767d85e0da08d39b08c63d19113557b6ba5c13ecd395638255b5d",
+      "bounds": [
+        0.27372078597545624,
+        0.6604300814506132,
+        0.7549439668655396
+      ],
+      "triangles": 33384,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "柴犬",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "far1"
+    },
+    "far1": {
+      "type": "animal",
+      "path": "/far1.glb",
+      "origin": [
+        "9abf.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 683196,
+      "sha256": "64f17cc3988fb3f3c7a651c13b175ea2ddb12431f35ca1910edcb6c7ca30372f",
+      "bounds": [
+        0.27372078597545624,
+        0.6601993374497397,
+        0.7543556690216064
+      ],
+      "triangles": 9660,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "柴犬",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "pet1"
+    },
+    "pet2": {
+      "type": "animal",
+      "path": "/pet2.glb",
+      "origin": [
+        "9abf.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 2148904,
+      "sha256": "f711b1582ba3b13020013b257551be085b595301a35f4f1f575148962864dc32",
+      "bounds": [
+        0.2543115019798279,
+        0.7633256835106295,
+        0.9867587089538574
+      ],
+      "triangles": 33384,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "台灣米克斯",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "far2"
+    },
+    "far2": {
+      "type": "animal",
+      "path": "/far2.glb",
+      "origin": [
+        "9abf.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 682372,
+      "sha256": "7054e1f203ed8e0ec9c3e4a372b4bae51612dc1912e47f93e8af248f188c52f7",
+      "bounds": [
+        0.2543115019798279,
+        0.7630704666444217,
+        0.9864659905433655
+      ],
+      "triangles": 9661,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "台灣米克斯",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "pet2"
+    },
+    "pet3": {
+      "type": "animal",
+      "path": "/pet3.glb",
+      "origin": [
+        "9abf.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 2207380,
+      "sha256": "095a597a33ec69943174d6516614964e1d8f3771c7be564cb6661d9eff645c43",
+      "bounds": [
+        0.2656980901956558,
+        0.5206993333704304,
+        0.8349936008453369
+      ],
+      "triangles": 33384,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "柯基",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "far3"
+    },
+    "far3": {
+      "type": "animal",
+      "path": "/far3.glb",
+      "origin": [
+        "9abf.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 683644,
+      "sha256": "0ab341f121b2135cc3d2b9ee363cb019fa3953f396416516c47338fe476f4b87",
+      "bounds": [
+        0.2656980901956558,
+        0.5205228212871589,
+        0.8349592685699463
+      ],
+      "triangles": 9662,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "柯基",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "pet3"
+    },
+    "pet4": {
+      "type": "animal",
+      "path": "/pet4.glb",
+      "origin": [
+        "6ff3.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 1230472,
+      "sha256": "ef500ee7fc9287a6669a88323d7f5c0e5171b2ed1c7affa1efbb92cac02c87b0",
+      "bounds": [
+        0.2910626530647278,
+        0.5316322038706858,
+        0.7986726760864258
+      ],
+      "triangles": 16182,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "iris",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "貴賓犬",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "far4"
+    },
+    "far4": {
+      "type": "animal",
+      "path": "/far4.glb",
+      "origin": [
+        "6ff3.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 391324,
+      "sha256": "6e6dd5751ee9c4e38c596aa774b73dcc0bb548ec38e633b3df198a7061cc2398",
+      "bounds": [
+        0.2910626530647278,
+        0.5316322038706858,
+        0.7983883023262024
+      ],
+      "triangles": 4692,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "iris",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "貴賓犬",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "pet4"
+    },
+    "pet5": {
+      "type": "animal",
+      "path": "/pet5.glb",
+      "origin": [
+        "9abf.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 2148900,
+      "sha256": "67da1dfb66cbbfcfc2b5593a4ff4ef71fcc591a4146e78b61a2f7280d04ec344",
+      "bounds": [
+        0.3471790701150894,
+        0.7429493266972713,
+        1.2183916568756104
+      ],
+      "triangles": 33384,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "邊境牧羊犬",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "far5"
+    },
+    "far5": {
+      "type": "animal",
+      "path": "/far5.glb",
+      "origin": [
+        "9abf.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 679140,
+      "sha256": "c0724d9aa6571c1bd146ebf4454ef834df664a254933979da75c6dabd01b2ded",
+      "bounds": [
+        0.3471790701150894,
+        0.7425722699554171,
+        1.218128502368927
+      ],
+      "triangles": 9657,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "邊境牧羊犬",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "pet5"
+    },
+    "pet6": {
+      "type": "animal",
+      "path": "/pet6.glb",
+      "origin": [
+        "9abf.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 2148960,
+      "sha256": "78060cf2a4aa9268ba26ba3cd39d00bc062086ff11de51a85eb29d4da26bef1d",
+      "bounds": [
+        0.3773098587989807,
+        0.8305408997402992,
+        0.9907683432102203
+      ],
+      "triangles": 33384,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "哈士奇",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "far6"
+    },
+    "far6": {
+      "type": "animal",
+      "path": "/far6.glb",
+      "origin": [
+        "9abf.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 681188,
+      "sha256": "b075aee077bc3088385edc20ac73d1c548d3c6dc4a73ef99a805c1eb597c32fb",
+      "bounds": [
+        0.3773098587989807,
+        0.8304295905400068,
+        0.9903523027896881
+      ],
+      "triangles": 9670,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "哈士奇",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "pet6"
+    },
+    "pet7": {
+      "type": "animal",
+      "path": "/pet7.glb",
+      "origin": [
+        "6ff3.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 1230572,
+      "sha256": "1101c5e01ed70fb2daddd68c5cc2f73a091f7310521a93ad61f65291aef9589f",
+      "bounds": [
+        0.4267497658729553,
+        0.7915513211628422,
+        1.5148316621780396
+      ],
+      "triangles": 16182,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "iris",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "拉布拉多",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "far7"
+    },
+    "far7": {
+      "type": "animal",
+      "path": "/far7.glb",
+      "origin": [
+        "6ff3.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 390944,
+      "sha256": "1e08dd54d57d329503a6a9c24f80091c27f89bcf4f8cc127ebce3c2a8ea336af",
+      "bounds": [
+        0.4267497658729553,
+        0.7915513211628422,
+        1.5137994289398193
+      ],
+      "triangles": 4691,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "iris",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "拉布拉多",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.27
+      },
+      "alternate": "pet7"
+    },
+    "pet8": {
+      "type": "animal",
+      "path": "/pet8.glb",
+      "origin": [
+        "0ab14.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 883188,
+      "sha256": "dc193031f59597b078aca4cbeb1991041e4cc0b99ed8017d78b7989f87c7fda1",
+      "bounds": [
+        0.13778748363256454,
+        0.36015909853330186,
+        0.6836916208267212
+      ],
+      "triangles": 7416,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "iris",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "虎斑貓",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.19
+      },
+      "alternate": "far8"
+    },
+    "far8": {
+      "type": "animal",
+      "path": "/far8.glb",
+      "origin": [
+        "0ab14.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 271272,
+      "sha256": "2d1c28160dc9006cedd78011e5ed997cca1384fb4ebb4e188afb8676baf20f81",
+      "bounds": [
+        0.13764319568872452,
+        0.36015909567822746,
+        0.6834189295768738
+      ],
+      "triangles": 2148,
+      "materials": [
+        {
+          "name": "coat",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "iris",
+          "albedo": [
+            256,
+            256
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "thorax",
+          "neck",
+          "head",
+          "jaw",
+          "tail",
+          "tip",
+          "earL",
+          "earR",
+          "upper0",
+          "lower0",
+          "paw0",
+          "upper1",
+          "lower1",
+          "paw1",
+          "upper2",
+          "lower2",
+          "paw2",
+          "upper3",
+          "lower3",
+          "paw3"
+        ]
+      ],
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sit",
+        "Sleep",
+        "Eat",
+        "Drink",
+        "Look",
+        "Bark",
+        "Fear",
+        "Follow",
+        "Interact",
+        "Hurt"
+      ],
+      "breed": "虎斑貓",
+      "mapping": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Run": "Run",
+        "Sit": "Sit",
+        "Sleep": "Sleep",
+        "Eat": "Eat",
+        "Drink": "Drink",
+        "Look": "Look",
+        "Bark": "Bark",
+        "Fear": "Fear",
+        "Follow": "Follow",
+        "Interact": "Interact",
+        "Hurt": "Hurt"
+      },
+      "collider": {
+        "radius": 0.19
+      },
+      "alternate": "pet8"
+    },
+    "resident0": {
+      "type": "resident",
+      "path": "/resident0.glb",
+      "origin": [
+        "f465.glb",
+        "0cb49.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 1778128,
+      "sha256": "ef543ed2dee41d52db156b11015da83b9bfe13812aeed8c4e4ec0b87fad5470a",
+      "bounds": [
+        65.70886611938477,
+        161.7113629579544,
+        28.06689167022705
+      ],
+      "triangles": 19422,
+      "materials": [
+        {
+          "name": "018-01",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "_rootJoint",
+          "mixamorig:Hips_01",
+          "mixamorig:Spine_02",
+          "mixamorig:Spine1_03",
+          "mixamorig:Spine2_04",
+          "mixamorig:Neck_05",
+          "mixamorig:Head_06",
+          "mixamorig:HeadTop_End_07",
+          "mixamorig:LeftShoulder_08",
+          "mixamorig:LeftArm_09",
+          "mixamorig:LeftForeArm_010",
+          "mixamorig:LeftHand_011",
+          "mixamorig:LeftHandThumb1_012",
+          "mixamorig:LeftHandThumb2_013",
+          "mixamorig:LeftHandThumb3_014",
+          "mixamorig:LeftHandThumb4_015",
+          "mixamorig:LeftHandIndex1_016",
+          "mixamorig:LeftHandIndex2_017",
+          "mixamorig:LeftHandIndex3_018",
+          "mixamorig:LeftHandIndex4_019",
+          "mixamorig:LeftHandMiddle1_020",
+          "mixamorig:LeftHandMiddle2_021",
+          "mixamorig:LeftHandMiddle3_022",
+          "mixamorig:LeftHandMiddle4_023",
+          "mixamorig:LeftHandRing1_024",
+          "mixamorig:LeftHandRing2_025",
+          "mixamorig:LeftHandRing3_026",
+          "mixamorig:LeftHandRing4_027",
+          "mixamorig:LeftHandPinky1_028",
+          "mixamorig:LeftHandPinky2_029",
+          "mixamorig:LeftHandPinky3_030",
+          "mixamorig:LeftHandPinky4_031",
+          "mixamorig:RightShoulder_032",
+          "mixamorig:RightArm_033",
+          "mixamorig:RightForeArm_034",
+          "mixamorig:RightHand_035",
+          "mixamorig:RightHandThumb1_036",
+          "mixamorig:RightHandThumb2_037",
+          "mixamorig:RightHandThumb3_038",
+          "mixamorig:RightHandThumb4_039",
+          "mixamorig:RightHandIndex1_040",
+          "mixamorig:RightHandIndex2_041",
+          "mixamorig:RightHandIndex3_042",
+          "mixamorig:RightHandIndex4_043",
+          "mixamorig:RightHandMiddle1_044",
+          "mixamorig:RightHandMiddle2_045",
+          "mixamorig:RightHandMiddle3_046",
+          "mixamorig:RightHandMiddle4_047",
+          "mixamorig:RightHandRing1_048",
+          "mixamorig:RightHandRing2_049",
+          "mixamorig:RightHandRing3_050",
+          "mixamorig:RightHandRing4_051",
+          "mixamorig:RightHandPinky1_052",
+          "mixamorig:RightHandPinky2_053",
+          "mixamorig:RightHandPinky3_054",
+          "mixamorig:RightHandPinky4_055",
+          "mixamorig:LeftUpLeg_056",
+          "mixamorig:LeftLeg_057",
+          "mixamorig:LeftFoot_058",
+          "mixamorig:LeftToeBase_059",
+          "mixamorig:LeftToe_End_060",
+          "mixamorig:RightUpLeg_00",
+          "mixamorig:RightLeg_061",
+          "mixamorig:RightFoot_062",
+          "mixamorig:RightToeBase_063",
+          "mixamorig:RightToe_End_064"
+        ]
+      ],
+      "animations": [
+        "Walk",
+        "Idle",
+        "Talk"
+      ],
+      "unit": "cm",
+      "placement": "visiblePeople"
+    },
+    "resident1": {
+      "type": "resident",
+      "path": "/resident1.glb",
+      "origin": [
+        "f465.glb",
+        "8ec8f8.glb",
+        "0cb49.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 3228372,
+      "sha256": "f942c3bbfc363590ed40e722c040afe1034ccba66c30af556e1d4586aa9a9b54",
+      "bounds": [
+        136.0038604736328,
+        180.2065944671631,
+        36.93402290344238
+      ],
+      "triangles": 39220,
+      "materials": [
+        {
+          "name": "default",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "skeletons": [
+        [
+          "_rootJoint",
+          "mixamorig:Hips_02",
+          "mixamorig:Spine_062",
+          "mixamorig:Spine1_063",
+          "mixamorig:Spine2_064",
+          "mixamorig:Neck_032",
+          "mixamorig:Head_00",
+          "mixamorig:HeadTop_End_01",
+          "mixamorig:LeftShoulder_028",
+          "mixamorig:LeftArm_03",
+          "mixamorig:LeftForeArm_05",
+          "mixamorig:LeftHand_06",
+          "mixamorig:LeftHandThumb1_023",
+          "mixamorig:LeftHandThumb2_024",
+          "mixamorig:LeftHandThumb3_025",
+          "mixamorig:LeftHandThumb4_026",
+          "mixamorig:LeftHandIndex1_07",
+          "mixamorig:LeftHandIndex2_08",
+          "mixamorig:LeftHandIndex3_09",
+          "mixamorig:LeftHandIndex4_010",
+          "mixamorig:LeftHandMiddle1_011",
+          "mixamorig:LeftHandMiddle2_012",
+          "mixamorig:LeftHandMiddle3_013",
+          "mixamorig:LeftHandMiddle4_014",
+          "mixamorig:LeftHandRing1_019",
+          "mixamorig:LeftHandRing2_020",
+          "mixamorig:LeftHandRing3_021",
+          "mixamorig:LeftHandRing4_022",
+          "mixamorig:LeftHandPinky1_015",
+          "mixamorig:LeftHandPinky2_016",
+          "mixamorig:LeftHandPinky3_017",
+          "mixamorig:LeftHandPinky4_018",
+          "mixamorig:RightShoulder_058",
+          "mixamorig:RightArm_033",
+          "mixamorig:RightForeArm_035",
+          "mixamorig:RightHand_036",
+          "mixamorig:RightHandThumb1_053",
+          "mixamorig:RightHandThumb2_054",
+          "mixamorig:RightHandThumb3_055",
+          "mixamorig:RightHandThumb4_056",
+          "mixamorig:RightHandIndex1_037",
+          "mixamorig:RightHandIndex2_038",
+          "mixamorig:RightHandIndex3_039",
+          "mixamorig:RightHandIndex4_040",
+          "mixamorig:RightHandMiddle1_041",
+          "mixamorig:RightHandMiddle2_042",
+          "mixamorig:RightHandMiddle3_043",
+          "mixamorig:RightHandMiddle4_044",
+          "mixamorig:RightHandRing1_049",
+          "mixamorig:RightHandRing2_050",
+          "mixamorig:RightHandRing3_051",
+          "mixamorig:RightHandRing4_052",
+          "mixamorig:RightHandPinky1_045",
+          "mixamorig:RightHandPinky2_046",
+          "mixamorig:RightHandPinky3_047",
+          "mixamorig:RightHandPinky4_048",
+          "mixamorig:LeftUpLeg_031",
+          "mixamorig:LeftLeg_027",
+          "mixamorig:LeftFoot_04",
+          "mixamorig:LeftToeBase_029",
+          "mixamorig:LeftToe_End_030",
+          "mixamorig:RightUpLeg_061",
+          "mixamorig:RightLeg_057",
+          "mixamorig:RightFoot_034",
+          "mixamorig:RightToeBase_059",
+          "mixamorig:RightToe_End_060"
+        ]
+      ],
+      "animations": [
+        "Walk",
+        "Idle",
+        "Talk"
+      ],
+      "unit": "cm",
+      "placement": "visiblePeople"
+    },
+    "resident2": {
+      "type": "resident",
+      "path": "/resident2.glb",
+      "origin": [
+        "f465.glb",
+        "0cb49.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 1778128,
+      "sha256": "62f733ea7f5cafd03bc6bbe678d2ceb2f855f9b981f182abb17c1db762910b6f",
+      "bounds": [
+        65.70886611938477,
+        161.7113629579544,
+        28.06689167022705
+      ],
+      "triangles": 19422,
+      "materials": [
+        {
+          "name": "018-01",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "_rootJoint",
+          "mixamorig:Hips_01",
+          "mixamorig:Spine_02",
+          "mixamorig:Spine1_03",
+          "mixamorig:Spine2_04",
+          "mixamorig:Neck_05",
+          "mixamorig:Head_06",
+          "mixamorig:HeadTop_End_07",
+          "mixamorig:LeftShoulder_08",
+          "mixamorig:LeftArm_09",
+          "mixamorig:LeftForeArm_010",
+          "mixamorig:LeftHand_011",
+          "mixamorig:LeftHandThumb1_012",
+          "mixamorig:LeftHandThumb2_013",
+          "mixamorig:LeftHandThumb3_014",
+          "mixamorig:LeftHandThumb4_015",
+          "mixamorig:LeftHandIndex1_016",
+          "mixamorig:LeftHandIndex2_017",
+          "mixamorig:LeftHandIndex3_018",
+          "mixamorig:LeftHandIndex4_019",
+          "mixamorig:LeftHandMiddle1_020",
+          "mixamorig:LeftHandMiddle2_021",
+          "mixamorig:LeftHandMiddle3_022",
+          "mixamorig:LeftHandMiddle4_023",
+          "mixamorig:LeftHandRing1_024",
+          "mixamorig:LeftHandRing2_025",
+          "mixamorig:LeftHandRing3_026",
+          "mixamorig:LeftHandRing4_027",
+          "mixamorig:LeftHandPinky1_028",
+          "mixamorig:LeftHandPinky2_029",
+          "mixamorig:LeftHandPinky3_030",
+          "mixamorig:LeftHandPinky4_031",
+          "mixamorig:RightShoulder_032",
+          "mixamorig:RightArm_033",
+          "mixamorig:RightForeArm_034",
+          "mixamorig:RightHand_035",
+          "mixamorig:RightHandThumb1_036",
+          "mixamorig:RightHandThumb2_037",
+          "mixamorig:RightHandThumb3_038",
+          "mixamorig:RightHandThumb4_039",
+          "mixamorig:RightHandIndex1_040",
+          "mixamorig:RightHandIndex2_041",
+          "mixamorig:RightHandIndex3_042",
+          "mixamorig:RightHandIndex4_043",
+          "mixamorig:RightHandMiddle1_044",
+          "mixamorig:RightHandMiddle2_045",
+          "mixamorig:RightHandMiddle3_046",
+          "mixamorig:RightHandMiddle4_047",
+          "mixamorig:RightHandRing1_048",
+          "mixamorig:RightHandRing2_049",
+          "mixamorig:RightHandRing3_050",
+          "mixamorig:RightHandRing4_051",
+          "mixamorig:RightHandPinky1_052",
+          "mixamorig:RightHandPinky2_053",
+          "mixamorig:RightHandPinky3_054",
+          "mixamorig:RightHandPinky4_055",
+          "mixamorig:LeftUpLeg_056",
+          "mixamorig:LeftLeg_057",
+          "mixamorig:LeftFoot_058",
+          "mixamorig:LeftToeBase_059",
+          "mixamorig:LeftToe_End_060",
+          "mixamorig:RightUpLeg_00",
+          "mixamorig:RightLeg_061",
+          "mixamorig:RightFoot_062",
+          "mixamorig:RightToeBase_063",
+          "mixamorig:RightToe_End_064"
+        ]
+      ],
+      "animations": [
+        "Walk",
+        "Idle",
+        "Talk"
+      ],
+      "unit": "cm",
+      "placement": "visiblePeople"
+    },
+    "resident3": {
+      "type": "resident",
+      "path": "/resident3.glb",
+      "origin": [
+        "f465.glb",
+        "8ec8f8.glb",
+        "0cb49.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 3228372,
+      "sha256": "bb0b5cb4f8e17bd507a68cb7030e08ccd3567b6f915fa038cc5ca5b4416c6587",
+      "bounds": [
+        136.0038604736328,
+        180.2065944671631,
+        36.93402290344238
+      ],
+      "triangles": 39220,
+      "materials": [
+        {
+          "name": "default",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "skeletons": [
+        [
+          "_rootJoint",
+          "mixamorig:Hips_02",
+          "mixamorig:Spine_062",
+          "mixamorig:Spine1_063",
+          "mixamorig:Spine2_064",
+          "mixamorig:Neck_032",
+          "mixamorig:Head_00",
+          "mixamorig:HeadTop_End_01",
+          "mixamorig:LeftShoulder_028",
+          "mixamorig:LeftArm_03",
+          "mixamorig:LeftForeArm_05",
+          "mixamorig:LeftHand_06",
+          "mixamorig:LeftHandThumb1_023",
+          "mixamorig:LeftHandThumb2_024",
+          "mixamorig:LeftHandThumb3_025",
+          "mixamorig:LeftHandThumb4_026",
+          "mixamorig:LeftHandIndex1_07",
+          "mixamorig:LeftHandIndex2_08",
+          "mixamorig:LeftHandIndex3_09",
+          "mixamorig:LeftHandIndex4_010",
+          "mixamorig:LeftHandMiddle1_011",
+          "mixamorig:LeftHandMiddle2_012",
+          "mixamorig:LeftHandMiddle3_013",
+          "mixamorig:LeftHandMiddle4_014",
+          "mixamorig:LeftHandRing1_019",
+          "mixamorig:LeftHandRing2_020",
+          "mixamorig:LeftHandRing3_021",
+          "mixamorig:LeftHandRing4_022",
+          "mixamorig:LeftHandPinky1_015",
+          "mixamorig:LeftHandPinky2_016",
+          "mixamorig:LeftHandPinky3_017",
+          "mixamorig:LeftHandPinky4_018",
+          "mixamorig:RightShoulder_058",
+          "mixamorig:RightArm_033",
+          "mixamorig:RightForeArm_035",
+          "mixamorig:RightHand_036",
+          "mixamorig:RightHandThumb1_053",
+          "mixamorig:RightHandThumb2_054",
+          "mixamorig:RightHandThumb3_055",
+          "mixamorig:RightHandThumb4_056",
+          "mixamorig:RightHandIndex1_037",
+          "mixamorig:RightHandIndex2_038",
+          "mixamorig:RightHandIndex3_039",
+          "mixamorig:RightHandIndex4_040",
+          "mixamorig:RightHandMiddle1_041",
+          "mixamorig:RightHandMiddle2_042",
+          "mixamorig:RightHandMiddle3_043",
+          "mixamorig:RightHandMiddle4_044",
+          "mixamorig:RightHandRing1_049",
+          "mixamorig:RightHandRing2_050",
+          "mixamorig:RightHandRing3_051",
+          "mixamorig:RightHandRing4_052",
+          "mixamorig:RightHandPinky1_045",
+          "mixamorig:RightHandPinky2_046",
+          "mixamorig:RightHandPinky3_047",
+          "mixamorig:RightHandPinky4_048",
+          "mixamorig:LeftUpLeg_031",
+          "mixamorig:LeftLeg_027",
+          "mixamorig:LeftFoot_04",
+          "mixamorig:LeftToeBase_029",
+          "mixamorig:LeftToe_End_030",
+          "mixamorig:RightUpLeg_061",
+          "mixamorig:RightLeg_057",
+          "mixamorig:RightFoot_034",
+          "mixamorig:RightToeBase_059",
+          "mixamorig:RightToe_End_060"
+        ]
+      ],
+      "animations": [
+        "Walk",
+        "Idle",
+        "Talk"
+      ],
+      "unit": "cm",
+      "placement": "visiblePeople"
+    },
+    "sofa": {
+      "type": "prop",
+      "path": "/sofa.glb",
+      "origin": [
+        "db5d.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 647064,
+      "sha256": "88757a8072b7be35be281465510a8b47c346e9f7363cecd5f29822d4a2f6ea45",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 10104,
+      "materials": [
+        {
+          "name": "Scene_-_Root",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "bed": {
+      "type": "prop",
+      "path": "/bed.glb",
+      "origin": [
+        "352f8.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 555208,
+      "sha256": "86e59889a77fd8bcb10e39c1555a7fa5748487bfa8526e1fd4a12b876bf71b72",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 5739,
+      "materials": [
+        {
+          "name": "Pillow",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Brown_Wood",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Blue_Wood",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Blanket",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Matress",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "chair": {
+      "type": "prop",
+      "path": "/chair.glb",
+      "origin": [
+        "6e35f.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 194808,
+      "sha256": "816840dccb191d4bc6437a6c9a9e89475a00df0e732a4aa8c4aa7e4910e8f034",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 1560,
+      "materials": [
+        {
+          "name": "Material.1257565",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "shelves": {
+      "type": "prop",
+      "path": "/shelves.glb",
+      "origin": [
+        "8df6a.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 1313040,
+      "sha256": "34e259b4219ee05d691f7c766f24f7222af8650c21b88773062567ce37e525a3",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 16373,
+      "materials": [
+        {
+          "name": "BOOKS_1__0",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "SHKAFF_MAT",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "SHKAF_ALBEDO",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "BOOKS",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "material",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "material_5",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "material_6",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "material_7",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "material_8",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "material_9",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "material_10",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "material_11",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "material_12",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "desk": {
+      "type": "prop",
+      "path": "/desk.glb",
+      "origin": [
+        "9bca7.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 1614836,
+      "sha256": "cead3b4b62cc98891201314679913f27dbb1428cc2abb6b5d8afd31788e31701",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 18204,
+      "materials": [
+        {
+          "name": "bureau",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "name": "props",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "plant": {
+      "type": "prop",
+      "path": "/plant.glb",
+      "origin": [
+        "1ab9.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 822328,
+      "sha256": "947e9f250f637b0f6033d5f3d34de652e7fff3da6221192e249a10e0b7d4c1fa",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 9310,
+      "materials": [
+        {
+          "name": "Mat.2",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Mat.1",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "material",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "cooler": {
+      "type": "prop",
+      "path": "/cooler.glb",
+      "origin": [
+        "54c589.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 324456,
+      "sha256": "027596458705bd7f9b2819c6dd48f7e36ec4b6c5961612cb89b596e321ccf686",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 2150,
+      "materials": [
+        {
+          "name": "edge_color000255",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "Lisanne_Boot_Sole_02",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "Lisanne_Bandana",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "Lisanne_Boots",
+          "albedo": [
+            256,
+            512
+          ],
+          "normal": null
+        },
+        {
+          "name": "Lisanne_Boot_Sole_01",
+          "albedo": [
+            256,
+            512
+          ],
+          "normal": null
+        },
+        {
+          "name": "Lisanne_Brush",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "Lisanne_Bracelet",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "Lisanne_Brush_Handle",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": null
+        },
+        {
+          "name": "Lisanne_Metal",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "edge_color195195195255",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "Lisanne_Caulk",
+          "albedo": [
+            512,
+            256
+          ],
+          "normal": null
+        },
+        {
+          "name": "Lisanne_Hammer",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "Lisanne_Necklace",
+          "albedo": null,
+          "normal": null
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "scooter": {
+      "type": "prop",
+      "path": "/scooter.glb",
+      "origin": [
+        "2205.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 1526528,
+      "sha256": "803aaab90219c3fc3b86219969c746076331e95b9fa952704e8cc7c8e4e24091",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 22396,
+      "materials": [
+        {
+          "name": "Main_Body",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "SmallParts",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Lamp__Glass",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Glass",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Tire",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Sticker",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "sedan": {
+      "type": "prop",
+      "path": "/sedan.glb",
+      "origin": [
+        "20f9a.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 458540,
+      "sha256": "e57702633644e2a3ce5f842ae15354e4825711ec60539bead3ce3f34d9e4def0",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 7122,
+      "materials": [
+        {
+          "name": "Body_5",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": null
+        },
+        {
+          "name": "Glass_5",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "Optics_5",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": null
+        },
+        {
+          "name": "Wheel_4",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "market": {
+      "type": "prop",
+      "path": "/market.glb",
+      "origin": [
+        "15db5.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 2420676,
+      "sha256": "7568606c4a934719f36f1de181bd21afc01a2a371b10b016de4c494d8719c115",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 29550,
+      "materials": [
+        {
+          "name": "Shelves",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "name": "PeanutLabel",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "PeanutLid",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "PeanutJar",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "ChocLabel",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "ChocLid",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "ChocJar",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "JamLid",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "JamLabel",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "JamJar8",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "MarmaladeJar",
+          "albedo": null,
+          "normal": null
+        },
+        {
+          "name": "SoupLabel",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "material",
+          "albedo": null,
+          "normal": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "name": "BeansLabel",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "SpagetLabel",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "peasLabel",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "name": "FlourLabel",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "SugarLabel",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "bowl": {
+      "type": "prop",
+      "path": "/bowl.glb",
+      "origin": [
+        "98624.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 241316,
+      "sha256": "89887a318c199cbbb8891b760c202ba380bcece4baffce54e9dc4230c484b7b9",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 2316,
+      "materials": [
+        {
+          "name": "M_FoodBowl",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "treehouse": {
+      "type": "prop",
+      "path": "/treehouse.glb",
+      "origin": [
+        "98624.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 233724,
+      "sha256": "95e9b55c7da1eed8001e6a6306ee505f204eeef309ce9a89dd9942c7cbbfaa39",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 2314,
+      "materials": [
+        {
+          "name": "M_CatTree",
+          "albedo": [
+            512,
+            512
+          ],
+          "normal": [
+            512,
+            512
+          ]
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city"
+    },
+    "kibble": {
+      "type": "prop",
+      "path": "/kibble.glb",
+      "origin": [
+        "a6aa2.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 11988,
+      "sha256": "065e5565fd415bc84ab061fd0a4a768474af3a28b8f47f373cbb833ecf05334c",
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 172,
+      "materials": [
+        {
+          "name": "petfood",
+          "albedo": null,
+          "normal": null
+        }
+      ],
+      "skeletons": [],
+      "animations": [],
+      "unit": "normalized",
+      "placement": "city",
+      "surface": "packaging"
+    }
+  }
+}

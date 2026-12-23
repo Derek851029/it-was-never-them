@@ -1,1 +1,452 @@
-[{"id":0,"type":"skinned","breed":"黃金獵犬","model":"/pet0.glb","lod":"/far0.glb","texture":"COLOR_0","embeddedTexture":"undercoat","joints":["body","head","tail","left","right","frontL","frontR","backL","backR","wristL","wristR","hockL","hockR"],"clips":{"Idle":[1,0.08],"Walk":[5,0.52],"Run":[5,0.84],"Sit":[0,0.24],"Sleep":[1,0.45],"Eat":[1,0.99],"Drink":[1,0.78],"Look":[1,0.32],"Bark":[1,-0.45],"Fear":[2,1],"Follow":[5,0.62],"Interact":[2,-0.8],"Hurt":[0,-0.3]},"license":"original","fallback":"procedural","collider":{"radius":0.27},"bounds":[0.6,1.25,1.6]},{"id":1,"type":"skinned","breed":"柴犬","model":"/pet1.glb","lod":"/far1.glb","texture":"COLOR_0","embeddedTexture":"undercoat","joints":["body","head","tail","left","right","frontL","frontR","backL","backR","wristL","wristR","hockL","hockR"],"clips":{"Idle":[1,0.08],"Walk":[5,0.52],"Run":[5,0.84],"Sit":[0,0.24],"Sleep":[1,0.45],"Eat":[1,0.99],"Drink":[1,0.78],"Look":[1,0.32],"Bark":[1,-0.45],"Fear":[2,1],"Follow":[5,0.62],"Interact":[2,-0.8],"Hurt":[0,-0.3]},"license":"original","fallback":"procedural","collider":{"radius":0.27},"bounds":[0.6,1.25,1.6]},{"id":2,"type":"skinned","breed":"台灣米克斯","model":"/pet2.glb","lod":"/far2.glb","texture":"COLOR_0","embeddedTexture":"undercoat","joints":["body","head","tail","left","right","frontL","frontR","backL","backR","wristL","wristR","hockL","hockR"],"clips":{"Idle":[1,0.08],"Walk":[5,0.52],"Run":[5,0.84],"Sit":[0,0.24],"Sleep":[1,0.45],"Eat":[1,0.99],"Drink":[1,0.78],"Look":[1,0.32],"Bark":[1,-0.45],"Fear":[2,1],"Follow":[5,0.62],"Interact":[2,-0.8],"Hurt":[0,-0.3]},"license":"original","fallback":"procedural","collider":{"radius":0.27},"bounds":[0.6,1.25,1.6]},{"id":3,"type":"skinned","breed":"柯基","model":"/pet3.glb","lod":"/far3.glb","texture":"COLOR_0","embeddedTexture":"undercoat","joints":["body","head","tail","left","right","frontL","frontR","backL","backR","wristL","wristR","hockL","hockR"],"clips":{"Idle":[1,0.08],"Walk":[5,0.52],"Run":[5,0.84],"Sit":[0,0.24],"Sleep":[1,0.45],"Eat":[1,0.99],"Drink":[1,0.78],"Look":[1,0.32],"Bark":[1,-0.45],"Fear":[2,1],"Follow":[5,0.62],"Interact":[2,-0.8],"Hurt":[0,-0.3]},"license":"original","fallback":"procedural","collider":{"radius":0.27},"bounds":[0.6,1.25,1.6]},{"id":4,"type":"skinned","breed":"貴賓犬","model":"/pet4.glb","lod":"/far4.glb","texture":"COLOR_0","embeddedTexture":"undercoat","joints":["body","head","tail","left","right","frontL","frontR","backL","backR","wristL","wristR","hockL","hockR"],"clips":{"Idle":[1,0.08],"Walk":[5,0.52],"Run":[5,0.84],"Sit":[0,0.24],"Sleep":[1,0.45],"Eat":[1,0.99],"Drink":[1,0.78],"Look":[1,0.32],"Bark":[1,-0.45],"Fear":[2,1],"Follow":[5,0.62],"Interact":[2,-0.8],"Hurt":[0,-0.3]},"license":"original","fallback":"procedural","collider":{"radius":0.27},"bounds":[0.6,1.25,1.6]},{"id":5,"type":"skinned","breed":"邊境牧羊犬","model":"/pet5.glb","lod":"/far5.glb","texture":"COLOR_0","embeddedTexture":"undercoat","joints":["body","head","tail","left","right","frontL","frontR","backL","backR","wristL","wristR","hockL","hockR"],"clips":{"Idle":[1,0.08],"Walk":[5,0.52],"Run":[5,0.84],"Sit":[0,0.24],"Sleep":[1,0.45],"Eat":[1,0.99],"Drink":[1,0.78],"Look":[1,0.32],"Bark":[1,-0.45],"Fear":[2,1],"Follow":[5,0.62],"Interact":[2,-0.8],"Hurt":[0,-0.3]},"license":"original","fallback":"procedural","collider":{"radius":0.27},"bounds":[0.6,1.25,1.6]},{"id":6,"type":"skinned","breed":"哈士奇","model":"/pet6.glb","lod":"/far6.glb","texture":"COLOR_0","embeddedTexture":"undercoat","joints":["body","head","tail","left","right","frontL","frontR","backL","backR","wristL","wristR","hockL","hockR"],"clips":{"Idle":[1,0.08],"Walk":[5,0.52],"Run":[5,0.84],"Sit":[0,0.24],"Sleep":[1,0.45],"Eat":[1,0.99],"Drink":[1,0.78],"Look":[1,0.32],"Bark":[1,-0.45],"Fear":[2,1],"Follow":[5,0.62],"Interact":[2,-0.8],"Hurt":[0,-0.3]},"license":"original","fallback":"procedural","collider":{"radius":0.27},"bounds":[0.6,1.25,1.6]},{"id":7,"type":"skinned","breed":"拉布拉多","model":"/pet7.glb","lod":"/far7.glb","texture":"COLOR_0","embeddedTexture":"undercoat","joints":["body","head","tail","left","right","frontL","frontR","backL","backR","wristL","wristR","hockL","hockR"],"clips":{"Idle":[1,0.08],"Walk":[5,0.52],"Run":[5,0.84],"Sit":[0,0.24],"Sleep":[1,0.45],"Eat":[1,0.99],"Drink":[1,0.78],"Look":[1,0.32],"Bark":[1,-0.45],"Fear":[2,1],"Follow":[5,0.62],"Interact":[2,-0.8],"Hurt":[0,-0.3]},"license":"original","fallback":"procedural","collider":{"radius":0.27},"bounds":[0.6,1.25,1.6]},{"id":8,"type":"skinned","breed":"虎斑貓","model":"/pet8.glb","lod":"/far8.glb","texture":"COLOR_0","embeddedTexture":"undercoat","joints":["body","head","tail","left","right","frontL","frontR","backL","backR","wristL","wristR","hockL","hockR"],"clips":{"Idle":[1,0.08],"Walk":[5,0.52],"Run":[5,0.84],"Sit":[0,0.24],"Sleep":[1,0.45],"Eat":[1,0.99],"Drink":[1,0.78],"Look":[1,0.32],"Bark":[1,-0.45],"Fear":[2,1],"Follow":[5,0.62],"Interact":[2,-0.8],"Hurt":[0,-0.3]},"license":"original","fallback":"procedural","collider":{"radius":0.19},"bounds":[0.6,1.25,1.6]}]
+[
+  {
+    "id": 0,
+    "breed": "黃金獵犬",
+    "type": "skinned",
+    "source": "6ff3.glb",
+    "model": "/pet0.glb",
+    "lod": "/far0.glb",
+    "license": "CC-BY-4.0",
+    "texture": "embedded",
+    "joints": {
+      "body": "thorax",
+      "head": "head",
+      "tail": "tail",
+      "mouth": "jaw"
+    },
+    "clips": {
+      "Idle": "Idle",
+      "Walk": "Walk",
+      "Run": "Run",
+      "Sit": "Sit",
+      "Sleep": "Sleep",
+      "Eat": "Eat",
+      "Drink": "Drink",
+      "Look": "Look",
+      "Bark": "Bark",
+      "Fear": "Fear",
+      "Follow": "Follow",
+      "Interact": "Interact",
+      "Hurt": "Hurt"
+    },
+    "collider": {
+      "radius": 0.27
+    },
+    "near": {
+      "bounds": [
+        0.4247595965862274,
+        0.8457398442551494,
+        1.6334158182144165
+      ],
+      "triangles": 16182
+    },
+    "far": {
+      "bounds": [
+        0.4247595965862274,
+        0.8457398442551494,
+        1.6326074600219727
+      ],
+      "triangles": 4692
+    }
+  },
+  {
+    "id": 1,
+    "breed": "柴犬",
+    "type": "skinned",
+    "source": "9abf.glb",
+    "model": "/pet1.glb",
+    "lod": "/far1.glb",
+    "license": "CC-BY-4.0",
+    "texture": "embedded",
+    "joints": {
+      "body": "thorax",
+      "head": "head",
+      "tail": "tail",
+      "mouth": "jaw"
+    },
+    "clips": {
+      "Idle": "Idle",
+      "Walk": "Walk",
+      "Run": "Run",
+      "Sit": "Sit",
+      "Sleep": "Sleep",
+      "Eat": "Eat",
+      "Drink": "Drink",
+      "Look": "Look",
+      "Bark": "Bark",
+      "Fear": "Fear",
+      "Follow": "Follow",
+      "Interact": "Interact",
+      "Hurt": "Hurt"
+    },
+    "collider": {
+      "radius": 0.27
+    },
+    "near": {
+      "bounds": [
+        0.27372078597545624,
+        0.6604300814506132,
+        0.7549439668655396
+      ],
+      "triangles": 33384
+    },
+    "far": {
+      "bounds": [
+        0.27372078597545624,
+        0.6601993374497397,
+        0.7543556690216064
+      ],
+      "triangles": 9660
+    }
+  },
+  {
+    "id": 2,
+    "breed": "台灣米克斯",
+    "type": "skinned",
+    "source": "9abf.glb",
+    "model": "/pet2.glb",
+    "lod": "/far2.glb",
+    "license": "CC-BY-4.0",
+    "texture": "embedded",
+    "joints": {
+      "body": "thorax",
+      "head": "head",
+      "tail": "tail",
+      "mouth": "jaw"
+    },
+    "clips": {
+      "Idle": "Idle",
+      "Walk": "Walk",
+      "Run": "Run",
+      "Sit": "Sit",
+      "Sleep": "Sleep",
+      "Eat": "Eat",
+      "Drink": "Drink",
+      "Look": "Look",
+      "Bark": "Bark",
+      "Fear": "Fear",
+      "Follow": "Follow",
+      "Interact": "Interact",
+      "Hurt": "Hurt"
+    },
+    "collider": {
+      "radius": 0.27
+    },
+    "near": {
+      "bounds": [
+        0.2543115019798279,
+        0.7633256835106295,
+        0.9867587089538574
+      ],
+      "triangles": 33384
+    },
+    "far": {
+      "bounds": [
+        0.2543115019798279,
+        0.7630704666444217,
+        0.9864659905433655
+      ],
+      "triangles": 9661
+    }
+  },
+  {
+    "id": 3,
+    "breed": "柯基",
+    "type": "skinned",
+    "source": "9abf.glb",
+    "model": "/pet3.glb",
+    "lod": "/far3.glb",
+    "license": "CC-BY-4.0",
+    "texture": "embedded",
+    "joints": {
+      "body": "thorax",
+      "head": "head",
+      "tail": "tail",
+      "mouth": "jaw"
+    },
+    "clips": {
+      "Idle": "Idle",
+      "Walk": "Walk",
+      "Run": "Run",
+      "Sit": "Sit",
+      "Sleep": "Sleep",
+      "Eat": "Eat",
+      "Drink": "Drink",
+      "Look": "Look",
+      "Bark": "Bark",
+      "Fear": "Fear",
+      "Follow": "Follow",
+      "Interact": "Interact",
+      "Hurt": "Hurt"
+    },
+    "collider": {
+      "radius": 0.27
+    },
+    "near": {
+      "bounds": [
+        0.2656980901956558,
+        0.5206993333704304,
+        0.8349936008453369
+      ],
+      "triangles": 33384
+    },
+    "far": {
+      "bounds": [
+        0.2656980901956558,
+        0.5205228212871589,
+        0.8349592685699463
+      ],
+      "triangles": 9662
+    }
+  },
+  {
+    "id": 4,
+    "breed": "貴賓犬",
+    "type": "skinned",
+    "source": "6ff3.glb",
+    "model": "/pet4.glb",
+    "lod": "/far4.glb",
+    "license": "CC-BY-4.0",
+    "texture": "embedded",
+    "joints": {
+      "body": "thorax",
+      "head": "head",
+      "tail": "tail",
+      "mouth": "jaw"
+    },
+    "clips": {
+      "Idle": "Idle",
+      "Walk": "Walk",
+      "Run": "Run",
+      "Sit": "Sit",
+      "Sleep": "Sleep",
+      "Eat": "Eat",
+      "Drink": "Drink",
+      "Look": "Look",
+      "Bark": "Bark",
+      "Fear": "Fear",
+      "Follow": "Follow",
+      "Interact": "Interact",
+      "Hurt": "Hurt"
+    },
+    "collider": {
+      "radius": 0.27
+    },
+    "near": {
+      "bounds": [
+        0.2910626530647278,
+        0.5316322038706858,
+        0.7986726760864258
+      ],
+      "triangles": 16182
+    },
+    "far": {
+      "bounds": [
+        0.2910626530647278,
+        0.5316322038706858,
+        0.7983883023262024
+      ],
+      "triangles": 4692
+    }
+  },
+  {
+    "id": 5,
+    "breed": "邊境牧羊犬",
+    "type": "skinned",
+    "source": "9abf.glb",
+    "model": "/pet5.glb",
+    "lod": "/far5.glb",
+    "license": "CC-BY-4.0",
+    "texture": "embedded",
+    "joints": {
+      "body": "thorax",
+      "head": "head",
+      "tail": "tail",
+      "mouth": "jaw"
+    },
+    "clips": {
+      "Idle": "Idle",
+      "Walk": "Walk",
+      "Run": "Run",
+      "Sit": "Sit",
+      "Sleep": "Sleep",
+      "Eat": "Eat",
+      "Drink": "Drink",
+      "Look": "Look",
+      "Bark": "Bark",
+      "Fear": "Fear",
+      "Follow": "Follow",
+      "Interact": "Interact",
+      "Hurt": "Hurt"
+    },
+    "collider": {
+      "radius": 0.27
+    },
+    "near": {
+      "bounds": [
+        0.3471790701150894,
+        0.7429493266972713,
+        1.2183916568756104
+      ],
+      "triangles": 33384
+    },
+    "far": {
+      "bounds": [
+        0.3471790701150894,
+        0.7425722699554171,
+        1.218128502368927
+      ],
+      "triangles": 9657
+    }
+  },
+  {
+    "id": 6,
+    "breed": "哈士奇",
+    "type": "skinned",
+    "source": "9abf.glb",
+    "model": "/pet6.glb",
+    "lod": "/far6.glb",
+    "license": "CC-BY-4.0",
+    "texture": "embedded",
+    "joints": {
+      "body": "thorax",
+      "head": "head",
+      "tail": "tail",
+      "mouth": "jaw"
+    },
+    "clips": {
+      "Idle": "Idle",
+      "Walk": "Walk",
+      "Run": "Run",
+      "Sit": "Sit",
+      "Sleep": "Sleep",
+      "Eat": "Eat",
+      "Drink": "Drink",
+      "Look": "Look",
+      "Bark": "Bark",
+      "Fear": "Fear",
+      "Follow": "Follow",
+      "Interact": "Interact",
+      "Hurt": "Hurt"
+    },
+    "collider": {
+      "radius": 0.27
+    },
+    "near": {
+      "bounds": [
+        0.3773098587989807,
+        0.8305408997402992,
+        0.9907683432102203
+      ],
+      "triangles": 33384
+    },
+    "far": {
+      "bounds": [
+        0.3773098587989807,
+        0.8304295905400068,
+        0.9903523027896881
+      ],
+      "triangles": 9670
+    }
+  },
+  {
+    "id": 7,
+    "breed": "拉布拉多",
+    "type": "skinned",
+    "source": "6ff3.glb",
+    "model": "/pet7.glb",
+    "lod": "/far7.glb",
+    "license": "CC-BY-4.0",
+    "texture": "embedded",
+    "joints": {
+      "body": "thorax",
+      "head": "head",
+      "tail": "tail",
+      "mouth": "jaw"
+    },
+    "clips": {
+      "Idle": "Idle",
+      "Walk": "Walk",
+      "Run": "Run",
+      "Sit": "Sit",
+      "Sleep": "Sleep",
+      "Eat": "Eat",
+      "Drink": "Drink",
+      "Look": "Look",
+      "Bark": "Bark",
+      "Fear": "Fear",
+      "Follow": "Follow",
+      "Interact": "Interact",
+      "Hurt": "Hurt"
+    },
+    "collider": {
+      "radius": 0.27
+    },
+    "near": {
+      "bounds": [
+        0.4267497658729553,
+        0.7915513211628422,
+        1.5148316621780396
+      ],
+      "triangles": 16182
+    },
+    "far": {
+      "bounds": [
+        0.4267497658729553,
+        0.7915513211628422,
+        1.5137994289398193
+      ],
+      "triangles": 4691
+    }
+  },
+  {
+    "id": 8,
+    "breed": "虎斑貓",
+    "type": "skinned",
+    "source": "0ab14.glb",
+    "model": "/pet8.glb",
+    "lod": "/far8.glb",
+    "license": "CC-BY-4.0",
+    "texture": "embedded",
+    "joints": {
+      "body": "thorax",
+      "head": "head",
+      "tail": "tail",
+      "mouth": "jaw"
+    },
+    "clips": {
+      "Idle": "Idle",
+      "Walk": "Walk",
+      "Run": "Run",
+      "Sit": "Sit",
+      "Sleep": "Sleep",
+      "Eat": "Eat",
+      "Drink": "Drink",
+      "Look": "Look",
+      "Bark": "Bark",
+      "Fear": "Fear",
+      "Follow": "Follow",
+      "Interact": "Interact",
+      "Hurt": "Hurt"
+    },
+    "collider": {
+      "radius": 0.19
+    },
+    "near": {
+      "bounds": [
+        0.13778748363256454,
+        0.36015909853330186,
+        0.6836916208267212
+      ],
+      "triangles": 7416
+    },
+    "far": {
+      "bounds": [
+        0.13764319568872452,
+        0.36015909567822746,
+        0.6834189295768738
+      ],
+      "triangles": 2148
+    }
+  }
+]

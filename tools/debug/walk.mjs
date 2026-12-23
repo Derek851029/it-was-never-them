@@ -3,6 +3,7 @@ import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 const browser = await chromium.launch({
+  ...(process.env.TEST_CHROME === "1" ? { channel: "chrome" } : {}),
   args: ["--enable-unsafe-swiftshader"],
 });
 const page = await browser.newPage({ viewport: { width: 1120, height: 720 } });
@@ -10,7 +11,11 @@ mkdirSync("test-results", { recursive: true });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => {
-  if (m.type() === "error") errors.push(m.text());
+  if (
+    m.type() === "error" ||
+    /GPUValidationError|INVALID_OPERATION|uncaptured error/i.test(m.text())
+  )
+    errors.push(m.text());
 });
 const key = (k) => page.keyboard.press(k);
 const button = (name) =>
@@ -72,7 +77,9 @@ async function walk(x, z, delta = 0.34) {
   );
 }
 try {
-  await page.goto("http://127.0.0.1:5173/?seed=77");
+  await page.goto(
+    (process.env.GAME_URL ?? "http://127.0.0.1:5173") + "/?seed=77",
+  );
   await page.locator("nav button").first().click();
   await page.locator(".hud").waitFor({ timeout: 45000 });
   const blocks = await page.evaluate(() => window.fog.g.blocks);

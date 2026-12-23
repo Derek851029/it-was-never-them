@@ -1,3 +1,4 @@
+import { mixer, playback } from "./mixer";
 import {
   AssetContainer,
   MeshBuilder,
@@ -8,47 +9,31 @@ import {
   PBRMaterial,
   DynamicTexture,
 } from "./babylon";
-import { clamp } from "../shared";
-export function puppet(scene: Scene, asset?: AssetContainer) {
+
+export function puppet(
+  scene: Scene,
+  asset: AssetContainer,
+  descriptor: {
+    near: { bounds: number[] };
+    joints: Record<string, string>;
+    clips: Record<string, string>;
+  },
+  clock = playback(),
+) {
+  const height = descriptor.near.bounds[1];
   const root = new TransformNode("animal", scene),
-    entries = asset?.instantiateModelsToScene((n) => n, true);
-  if (entries) for (const n of entries.rootNodes) n.parent = root;
-  else
-    for (const z of [0, 0.32]) {
-      const m = MeshBuilder.CreateSphere("fallback", { diameter: 0.4 }, scene);
-      m.scaling.z = z ? 1 : 2;
-      m.position.set(0, z ? 0.66 : 0.43, z);
-      m.parent = root;
-    }
-  const nodes = Object.fromEntries(
+    entries = asset.instantiateModelsToScene((n) => n, true);
+  for (const n of entries.rootNodes) n.parent = root;
+  const meshes = root.getChildMeshes();
+  const bones = Object.fromEntries(
     root.getChildTransformNodes().map((n) => [n.name, n]),
   );
-  const coat = root.getChildMeshes().find((m) => m.morphTargetManager);
-  const spines = new TransformNode("spines", scene);
-  spines.parent = root;
-  const bone = new PBRMaterial("ivory", scene);
-  bone.albedoColor = new Color3(0.6, 0.49, 0.36);
-  bone.metallic = 0.06;
-  bone.roughness = 0.7;
-  for (let i = 0; i < 12; i++) {
-    const thorn = MeshBuilder.CreateCylinder(
-      "barb",
-      {
-        diameterTop: 0,
-        diameterBottom: 0.11,
-        height: 0.53 + (i % 3) * 0.14,
-        tessellation: 6,
-      },
-      scene,
-    );
-    thorn.position.set(
-      i % 2 ? 0.17 : -0.17,
-      0.92,
-      Math.floor(i / 2) * 0.15 - 0.4,
-    );
-    thorn.rotation.z = i % 2 ? -0.55 : 0.55;
-    thorn.parent = spines;
-    thorn.material = bone;
+  const animation = mixer(entries, clock, descriptor.clips);
+  const binding = (role: string, fallback = role) =>
+    bones[descriptor.joints[role] ?? fallback];
+  for (const mesh of meshes) {
+    mesh.receiveShadows = true;
+    mesh.layerMask |= 0x10000000;
   }
   const shadow = MeshBuilder.CreateDisc("contact", { radius: 0.37 }, scene);
   shadow.parent = root;
@@ -63,7 +48,7 @@ export function puppet(scene: Scene, asset?: AssetContainer) {
   texture.hasAlpha = true;
   texture.update();
   shadow.isPickable = false;
-  shadow.scaling.y = 1.6;
+  shadow.scaling.set(height * 1.28, height * 2.24, 1);
   const mat = new PBRMaterial("shade", scene);
   mat.albedoColor = Color3.Black();
   mat.albedoTexture = texture;
@@ -72,129 +57,97 @@ export function puppet(scene: Scene, asset?: AssetContainer) {
   mat.unlit = true;
   mat.backFaceCulling = false;
   shadow.material = mat;
-  function rotate(name: string, x: number, y = 0, z = 0) {
-    const n = nodes[name];
-    if (n)
-      n.rotationQuaternion = Quaternion.Slerp(
-        n.rotationQuaternion ?? Quaternion.Identity(),
-        Quaternion.FromEulerAngles(x, y, z),
-        0.27,
-      );
-  }
-  let phase = 0,
-    last = 0;
-  const height = nodes.body?.position.y ?? 0.45;
+
   return {
     root,
-    entries,
+    clock,
     dispose() {
-      // InstantiatedEntries owns nodes, skeletons and clips. Babylon clones the
-      // morph manager separately, including a GPU texture per visible animal.
-      const morph = coat?.morphTargetManager;
-      if (coat && morph) {
-        coat.morphTargetManager = null;
-        morph.dispose();
+      for (const mesh of meshes) {
+        const morph = mesh.morphTargetManager;
+        if (morph) {
+          mesh.morphTargetManager = null;
+          morph.dispose();
+        }
+        mesh.material?.dispose(false, true);
       }
-      // The instantiated PBR material owns a cloned coat texture.
-      coat?.material?.dispose(false, true);
-      entries?.dispose();
-      bone.dispose();
-      mat.dispose();
-      texture.dispose();
+      entries.dispose();
+      mat.dispose(false, true);
       root.dispose();
     },
     pose(
       t: number,
       state: string,
       speed: number,
-      look = 0,
-      change = 0,
-      odd = 0,
-      tint = 1,
-      ground = 0,
+      look: number,
+      change: number,
+      odd: number,
+      tint: number,
+      ground: number,
     ) {
-      spines.setEnabled(change > 0);
-      spines.scaling.setAll(change);
-      spines.rotation.x = Math.sin(t * 7) * 0.15;
-      phase += clamp(t - last, 0, 0.15) * clamp(speed * 4.8, 5, 22);
-      last = t;
-      const stride = Math.sin(phase) * Math.min(0.57, speed * 0.26);
-      const rest = state === "Sleep" || state === "Sit",
-        eat = state === "Eat" || state === "Drink";
-      const wave = odd === 2 ? 0 : Math.sin(t * 3);
-      rotate(
-        "body",
-        state === "撲擊"
-          ? -0.46
-          : state === "Sit"
-            ? -0.38
-            : change * wave * 0.13,
-        0,
-        state === "Hurt" ? 0.32 : 0,
+      const fast = speed > 2,
+        locomotion = ["Walk", "Run", "Follow", "追獵", "搜索"].includes(state);
+      const clip =
+        speed > 0.1
+          ? fast
+            ? "Run"
+            : state === "Follow"
+              ? "Follow"
+              : "Walk"
+          : locomotion
+            ? "Idle"
+            : state === "撲擊"
+              ? "Bark"
+              : state;
+      animation.sample(
+        clip,
+        t,
+        speed / (height * root.scaling.x * (fast ? 2.05 : 1.12)),
+        odd === 2,
       );
-      rotate(
+      const twist = change * change;
+      const offset = (name: string, x: number, y: number, z: number) => {
+        const q = binding(
+          name,
+          name === "mouth" ? "jaw" : name,
+        )?.rotationQuaternion;
+        if (q) q.multiplyInPlace(Quaternion.FromEulerAngles(x, y, z));
+      };
+      offset(
         "head",
-        odd === 1
-          ? -0.7
-          : eat
-            ? 1.12 + wave * 0.13
-            : state === "Bark"
-              ? -0.58
-              : rest
-                ? 0.38
-                : 0.07 * wave,
-        clamp(look, -0.7, 0.7),
-        odd === 1 ? 1.2 : state === "Look" ? 0.2 : 0,
+        odd === 1 ? -0.65 : -0.44 * change,
+        look * 0.4 + twist * Math.sin(t * 4) * 0.48,
+        odd === 1 ? 1.42 : twist * 1.17,
       );
-      rotate(
-        "tail",
-        state === "Fear" ? -1 : 0,
-        Math.sin(t * (state === "Interact" ? 13 : 5)) * 0.54,
+      offset(
+        "neck",
+        state === "撲擊" ? -0.6 : -0.23 * change,
+        0,
+        -0.42 * twist,
       );
-      rotate("left", odd === 3 ? 1.75 : wave * 0.14);
-      rotate("right", -wave * 0.16);
-      ["frontL", "frontR", "backL", "backR"].forEach((n, i) => {
-        const sign = i === 1 || i === 2 ? 1 : -1;
-        const bend =
-          Math.max(0, sign * Math.cos(phase)) *
-          Math.min(0.59, speed * 0.25) *
-          (i < 2 ? 1 : -1);
-        const folded = rest && (i > 1 || state === "Sleep");
-        rotate(
-          n,
-          folded
-            ? i > 1
-              ? -0.89
-              : -1.4
-            : state === "Sit"
-              ? 0.38
-              : sign * stride - bend * 0.42,
-        );
-        rotate(
-          ["wristL", "wristR", "hockL", "hockR"][i],
-          folded ? (i > 1 ? 2.24 : 0.36) : bend,
-        );
-      });
-      if (nodes.body) nodes.body.scaling.y = 1 + wave * 0.017 + change * 0.31;
-      if (coat?.morphTargetManager) {
-        coat.morphTargetManager.getTarget(0).influence = change;
-        if (coat.material instanceof PBRMaterial) {
-          coat.material.albedoColor.set(
-            tint - change * 0.6,
-            tint * (1 - change * 0.92),
-            tint * (1 - change * 0.84),
+      offset("mouth", change * 0.64, 0, 0);
+      offset("lower0", odd === 3 ? 0.86 : twist * 0.51, 0, -twist * 0.31);
+      offset("upper1", -0.29 * twist, 0, 0.21 * change);
+      binding("body", "thorax")?.scaling.set(
+        1 + change * 0.07 * Math.sin(t * 8),
+        odd === 2 ? 1 : 1 + 0.012 * Math.sin(t * 3),
+        1,
+      );
+      for (const m of meshes) {
+        if (m.morphTargetManager)
+          m.morphTargetManager.getTarget(0).influence = change;
+        if (m.material instanceof PBRMaterial) {
+          const iris = m.material.emissiveTexture || m.name === "iris";
+          const glow = odd === 3 ? 1.2 : twist * 1.7;
+          m.material.emissiveColor.set(
+            iris ? glow : 0,
+            iris ? glow * 0.32 : 0,
+            iris ? glow * 0.09 : 0,
           );
-          coat.material.emissiveColor.set(odd === 3 ? 0.48 : 0, 0.01, 0.01);
+          m.material.albedoColor.setAll(tint);
         }
       }
-      const offset =
-        state === "Sleep"
-          ? Math.max(0, height - 0.19)
-          : state === "Sit"
-            ? 0.092
-            : 0;
-      root.position.y = ground - offset * root.scaling.y;
-      shadow.position.y = offset + 0.025 / root.scaling.y;
+      root.position.y = ground;
+      shadow.position.y = 0.012;
     },
   };
 }

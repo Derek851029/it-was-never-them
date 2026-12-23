@@ -2,7 +2,9 @@
 
 在霧港找一隻願意跟你回家的動物。先去青田里買飼料，留意門前的風鈴和屋裡的聲音。每次出發都會重建世界，重新整理會失去這一局。單機繁中網頁遊戲，支援桌面鍵鼠及手機橫直向觸控。
 
-![霧港主選單](docs/screens/menu.jpg)
+![青田里街道](docs/screens/after/day.jpg)
+
+[視覺改造實拍與已知限制](docs/ASSET_QUALITY_REPORT.md) · [第三方素材及署名](docs/ASSET_LICENSES.md) · [實測效能](docs/PERFORMANCE_REPORT.md)
 
 ## 啟動
 
@@ -17,7 +19,7 @@ pnpm dev
 
 ## 手機遊玩
 
-![橫向觸控介面](docs/screens/touch-landscape.jpg)
+![橫向觸控介面](docs/screens/flow/landscape.jpg)
 
 手機與電腦在同一個可信任的區域網路時，可以在電腦執行 `pnpm build`，再用 `pnpm exec vite preview --host 0.0.0.0`。手機瀏覽器開啟終端顯示的 **Network** 網址，測完按 Ctrl+C 關閉預覽。若使用已部署的版本，直接開啟遊戲網址即可。需要 WebGL 2 或 WebGPU。
 
@@ -60,18 +62,19 @@ E2E 佔用 5191，正式版測試用 5199。截圖在 test-results，重跑會�
 
 ## 資源與開發
 
-`pnpm assets:build` 依序執行下表。既有圖檔會先核對 SHA-256，缺少貼圖才會下載。建模不依賴 Blender。封面是獨立的既有插畫，請保留 assets/processed/title.jpg。
+`pnpm assets:build` 依序執行下表。重建會讀取 assets/source 的原始 GLB 快取，缺檔時從鎖定網址下載。封面是獨立的既有插畫，保留 assets/processed/title.jpg。一般啟動、測試和正式建置直接使用已處理的檔案，不連線第三方服務。
 
 |命令|用途|
 |---|---|
-|pnpm assets:fetch|檢查本機貼圖或從指定 Poly Haven 網址取得|
-|pnpm assets:generate|在 assets/source 建立 9 種外觀的近景與遠景 glTF 和二進位資料|
-|pnpm assets:convert|封裝為 GLB|
-|pnpm assets:optimize|合併重複資料、移除無用節點、建立 registry.json|
-|pnpm assets:validate|重讀 18 份模型並驗證骨架、動作、變形、頂點與資產清單|
+|pnpm assets:fetch|核對來源、授權聲明與 SHA-256，產生 credits.txt|
+|pnpm assets:generate|讀取四足網格，製作九種外觀、權重、關節、動作和局部形變|
+|pnpm assets:convert|簡化遠景，轉換人物動作、家具與街道物件，標準化尺寸與貼圖|
+|pnpm assets:optimize|去重與清除未用項目，輸出動物 registry.json 及所有 GLB 的 catalog.json|
+|pnpm assets:validate|重讀模型與清單，比對骨架、動作、權重、索引、變形、貼圖和尺寸。舊模型僅在 assets/source/legacy 內做回歸|
 
-從 [架構](docs/ARCHITECTURE.md)、[遊戲規則](docs/GAMEPLAY_RULES.md) 和 [測試紀錄](docs/VALIDATION_REPORT.md) 開始。完整目標在 [原始規格](docs/SPECIFICATION.md)，[驗收矩陣](docs/ACCEPTANCE.md) 列出證據與限制。修改品種時同步更新 packages/content/breeds.json、tools/asset-pipeline/model.mjs、canine.mjs 以及物種判定。修改數值時先跑規則測試，再跑瀏覽器測試。詳見 [美術](docs/ASSET_QUALITY_REPORT.md)、[授權](docs/ASSET_LICENSES.md) 和 [效能](docs/PERFORMANCE_REPORT.md)。
+修改品種時檢查 packages/content/breeds.json、tools/asset-pipeline/animals.mjs 的來源與骨架地標、motion.mjs 的步距、sources.json 的鎖定版本及署名。新增物件時以 packages/world 的碰撞資料為準，在 props.mjs 與 engine/city.ts 對齊其單位外框與地面。修改遊戲數值時先跑規則測試，再做瀏覽器回歸。
 
+參閱[架構](docs/ARCHITECTURE.md)、[遊戲規則](docs/GAMEPLAY_RULES.md)、[測試紀錄](docs/VALIDATION_REPORT.md)、[原始規格](docs/SPECIFICATION.md)、[視覺計畫](docs/VISUAL_OVERHAUL.md)及[驗收矩陣](docs/ACCEPTANCE.md)。
 
 ### 不使用定位的整局測試
 
@@ -79,4 +82,17 @@ E2E 佔用 5191，正式版測試用 5199。截圖在 test-results，重跑會�
 
 ### 資源與效能測量
 
-本機 Chrome 可在遊戲啟動後執行 `node tools/debug/benchmark.mjs` 與 `node tools/debug/benchmark.mjs --webgl`。兩次使用相同種子和視窗，第二個命令在測試分頁停用 WebGPU。效能數字請連同解析度和測試環境閱讀。
+在另一個終端執行 `pnpm dev --port 5185 --strictPort`。下列工具需要已安裝 Chrome。若使用其他連接埠，設定 GAME_URL 為開發伺服器網址。拍攝時保留原始基線資料夾。畫質可在設定切換低、中、高。
+
+```sh
+node tools/debug/visual.mjs review-local
+node tools/debug/visual.mjs review-local WebGL 'day|night|rain|住宅|超市|寵物店|pet1-body|resident-front|change100'
+node tools/debug/visual.mjs posture-local WebGPU '^pet[0-8](Sit|Sleep|Eat)$' --postures
+node tools/debug/grounding.mjs
+node tools/debug/benchmark.mjs
+node tools/debug/benchmark.mjs --webgl
+TEST_CHROME=1 pnpm test:e2e
+GAME_URL=http://127.0.0.1:5185 TEST_CHROME=1 node tools/debug/walk.mjs
+```
+
+第一、二個命令在 docs/screens/review-local 以固定鏡位拍攝。效能工具依序取樣三種畫質、晴雨各 300 幀，WebGL 命令只在該分頁隱藏 WebGPU。預設 pnpm test:e2e 仍使用 Playwright 附帶的 Chromium。

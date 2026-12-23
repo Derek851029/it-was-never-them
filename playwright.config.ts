@@ -6,6 +6,7 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:5191",
     viewport: { width: 1280, height: 800 },
+    ...(process.env.TEST_CHROME === "1" ? { channel: "chrome" } : {}),
     launchOptions: { args: ["--enable-unsafe-swiftshader"] },
   },
   webServer: {

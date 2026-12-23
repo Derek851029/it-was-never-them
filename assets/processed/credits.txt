@@ -1,0 +1,45 @@
+It Was Never Them • 3D assets / 素材署名
+Retrieved 2026-12-23. Adapted for this game (scale, materials, texture compression, rigging, animation, LOD, mesh edits).
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+urban_alley_01_hdri.hdr • Andreas Mischok • https://polyhaven.com/a/urban_alley_01 • CC0-1.0
+asphalt_02_nor_gl.jpg • Rob Tuytel • https://polyhaven.com/a/asphalt_02 • CC0-1.0
+asphalt_02_arm.jpg • Rob Tuytel • https://polyhaven.com/a/asphalt_02 • CC0-1.0
+concrete_wall_007_nor_gl.jpg • Dario Barresi, Rico Cilliers, Charlotte Baglioni • https://polyhaven.com/a/concrete_wall_007 • CC0-1.0
+concrete_wall_007_arm.jpg • Dario Barresi, Rico Cilliers, Charlotte Baglioni • https://polyhaven.com/a/concrete_wall_007 • CC0-1.0
+rectangular_facade_tiles_Diffuse.jpg • Charlotte Baglioni • https://polyhaven.com/a/rectangular_facade_tiles • CC0-1.0
+rectangular_facade_tiles_nor_gl.jpg • Charlotte Baglioni • https://polyhaven.com/a/rectangular_facade_tiles • CC0-1.0
+rectangular_facade_tiles_arm.jpg • Charlotte Baglioni • https://polyhaven.com/a/rectangular_facade_tiles • CC0-1.0
+interior_tiles_Diffuse.jpg • Charlotte Baglioni • https://polyhaven.com/a/interior_tiles • CC0-1.0
+interior_tiles_nor_gl.jpg • Charlotte Baglioni • https://polyhaven.com/a/interior_tiles • CC0-1.0
+interior_tiles_arm.jpg • Charlotte Baglioni • https://polyhaven.com/a/interior_tiles • CC0-1.0
+white_plaster_02_Diffuse.jpg • Rob Tuytel • https://polyhaven.com/a/white_plaster_02 • CC0-1.0
+white_plaster_02_nor_gl.jpg • Rob Tuytel • https://polyhaven.com/a/white_plaster_02 • CC0-1.0
+white_plaster_02_arm.jpg • Rob Tuytel • https://polyhaven.com/a/white_plaster_02 • CC0-1.0
+wood_floor_Diffuse.jpg • Dimitrios Savva • https://polyhaven.com/a/wood_floor • CC0-1.0
+wood_floor_nor_gl.jpg • Dimitrios Savva • https://polyhaven.com/a/wood_floor • CC0-1.0
+wood_floor_arm.jpg • Dimitrios Savva • https://polyhaven.com/a/wood_floor • CC0-1.0
+dirty_carpet_Diffuse.jpg • Rohit Seervi • https://polyhaven.com/a/dirty_carpet • CC0-1.0
+dirty_carpet_nor_gl.jpg • Rohit Seervi • https://polyhaven.com/a/dirty_carpet • CC0-1.0
+dirty_carpet_arm.jpg • Rohit Seervi • https://polyhaven.com/a/dirty_carpet • CC0-1.0
+Animated Dog, Shiba Inu • quander (https://sketchfab.com/quander) • https://sketchfab.com/3d-models/animated-dog-shiba-inu-9abfce885a834399b2c3ccaed51cd474 • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+3d modelling my cat: Fripouille • guillaume bolis (https://sketchfab.com/guillaume.bolis.neko) • https://sketchfab.com/3d-models/3d-modelling-my-cat-fripouille-0ab14bf98e754f8d90fe1bf1c84ca66c • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Free 018 Kana Walk • ddd (https://sketchfab.com/endonoriko) • https://sketchfab.com/3d-models/free-018-kana-walk-f465652729944a66aed790cd88fa0b0f • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Free 018 Kana Talk • ddd (https://sketchfab.com/endonoriko) • https://sketchfab.com/3d-models/free-018-kana-talk-0cb49eca498e4ce1b44d271a98d07148 • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Sofá - IKEA NOCKEBY • Filipe.Soares (https://sketchfab.com/Filipe.Soares) • https://sketchfab.com/3d-models/sofa-ikea-nockeby-db5d6bbf7f34482ca1be89456fcc4070 • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Vino • minghauLoh (https://sketchfab.com/minghau) • https://sketchfab.com/3d-models/vino-2205f4e69bc64df3aab03c71ab9d7492 • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Old Man Idle • Jamie (https://sketchfab.com/jamie.piggott) • https://sketchfab.com/3d-models/old-man-idle-8ec8f8a2022d491fa0d74279c4f07304 • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Bed • rerwandi (https://sketchfab.com/rerwandi) • https://sketchfab.com/3d-models/bed-352f853f03194e9dac551e2c8afe7d1a • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Potted Monstera Deliciosa Mid-Century ( free ) • Pandurus (https://sketchfab.com/ChubbyPanda) • https://sketchfab.com/3d-models/potted-monstera-deliciosa-mid-century-free-1ab9bf841df04c07b1819be596327629 • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Old desk Scene • Loïc (https://sketchfab.com/loichuet1) • https://sketchfab.com/3d-models/old-desk-scene-9bca78879f35438db7372814e62e924c • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Generic passenger car pack • Comrade1280 (https://sketchfab.com/comrade1280) • https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5 • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Retriever • FainoDS (https://sketchfab.com/doinspire) • https://sketchfab.com/3d-models/retriever-6ff3ec85501e444db8d0161c0dcfaedb • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Convenience Store Shelves • ellieharrodine (https://sketchfab.com/ellieharrodine) • https://sketchfab.com/3d-models/convenience-store-shelves-15db5f6f195c4995898af1b0ce431f80 • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Pet Props • heathermichno (https://sketchfab.com/heathermichno) • https://sketchfab.com/3d-models/pet-props-98624c5ba3db4767b7eab3103959142e • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+air conditioner • altncaglar (https://sketchfab.com/altncaglar) • https://sketchfab.com/3d-models/air-conditioner-54c589e52a8e4809866c8c97b7584e4d • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Old Chair • A18K (https://sketchfab.com/A18K) • https://sketchfab.com/3d-models/old-chair-6e35f6fdf1264db4880049b802f18ea2 • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Bookshelf • Idmental (https://sketchfab.com/idmental.id) • https://sketchfab.com/3d-models/bookshelf-8df6adc634bd4004894a5e70565dc52a • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Cat Food Bag • jon u (https://sketchfab.com/jku08) • https://sketchfab.com/3d-models/cat-food-bag-a6aa2be5b93249bd9b004a49ec012700 • CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Bookshelf based on Chocolate Beech Bookshelf (FREE) by Brandon Westlake, https://sketchfab.com/3d-models/chocolate-beech-bookshelf-free-77f811c4953d4d9295c85ce8aa3fee7a (CC BY 4.0).
+Cat Food Bag • jku.itch.io • original plastic texture by Julio Sillet 3D Art (https://juliovii.itch.io/plasticpk01, CC BY). Original textures replaced.

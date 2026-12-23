@@ -1,3 +1,4 @@
+import { environment, finish } from "./materials";
 import { atmosphere } from "./surfaces";
 import {
   AbstractEngine,
@@ -11,12 +12,11 @@ import {
   HemisphericLight,
   DirectionalLight,
   SpotLight,
+  PointLight,
   MeshBuilder,
   HavokPlugin,
   PhysicsAggregate,
   PhysicsShapeType,
-  StandardMaterial,
-  Texture,
 } from "./babylon";
 import "@babylonjs/loaders/glTF";
 import Havok from "@babylonjs/havok";
@@ -83,6 +83,13 @@ export async function start(
       scene,
     );
     sun.diffuse = new Color3(1, 0.85, 0.66);
+    const local = new PointLight(
+      "interior",
+      new Vector3(-1.2, 2.82, -1),
+      scene,
+    );
+    local.range = 8;
+    local.includeOnlyWithLayerMask = 0x10000000;
     const lamp = new SpotLight(
       "torch",
       Vector3.Zero(),
@@ -97,23 +104,25 @@ export async function start(
       { width: 168, height: 168 },
       scene,
     );
-    const road = new StandardMaterial("asphalt", scene),
-      tex = new Texture("/road.jpg", scene);
-    tex.uScale = tex.vScale = 33.6;
-    road.diffuseTexture = tex;
-    road.specularColor = Color3.Black();
+    environment(scene);
+    const road = finish(scene, "asphalt_02", 33.6, 33.6, "road");
     floor.material = road;
     floor.receiveShadows = true;
     new PhysicsAggregate(floor, PhysicsShapeType.BOX, { mass: 0 }, scene);
     const skybox = atmosphere(scene);
-    const sync = city(scene, g),
-      animate = await actors(scene, g);
+    const [sync, animate] = await Promise.all([
+      city(scene, g),
+      actors(scene, g),
+    ]);
     if (signal.aborted) {
       clean();
       return;
     }
     signal.addEventListener("abort", clean, { once: true });
     if (import.meta.env.DEV) {
+      scene.onBeforeAnimationsObservable.add(() =>
+        engine._drawCalls.fetchNewFrame(),
+      );
       Object.assign(window, { fog: { g, scene, engine, refresh } });
       signal.addEventListener(
         "abort",
@@ -246,18 +255,40 @@ export async function start(
           180 /
           Math.min(1, Math.sqrt(engine.getAspectRatio(camera))),
       );
+      lamp.setEnabled(p.lamp);
       lamp.intensity = p.lamp ? 18 : 0;
+      local.setEnabled(!!g.room);
+      local.position.set(
+        g.room?.store ? 0 : -3,
+        2.79,
+        g.room?.store ? 0 : -2.5,
+      );
+      local.intensity = g.evacuated ? 2 : g.room?.store ? 8 : 6;
+      local.diffuse.set(
+        1,
+        g.room?.store ? 0.96 : 0.83,
+        g.room?.store ? 0.93 : 0.66,
+      );
+      floor.setEnabled(!g.room);
       sync();
       animate();
       const light =
         clamp(0.53 + 0.56 * Math.sin(((g.hour - 6) * Math.PI) / 12), 0.13, 1) *
         (g.weather === "晴" ? 1 : 0.78);
-      sky.intensity = g.room ? 0.84 : 0.32 + light * 0.51;
-      sun.intensity = g.room ? 0.45 : light;
+      scene.environmentIntensity = g.room ? 0.24 : 0.12 + light * 0.54;
+      sky.intensity = g.room ? 0.48 : 0.22 + light * 0.48;
+      sun.intensity = g.room
+        ? 0.24 + 0.58 * light
+        : light * (g.weather === "晴" ? 1.14 : 0.77);
+      const warmth = 1 - light;
+      sun.diffuse.set(1, 0.94 - 0.19 * warmth, 0.84 - 0.33 * warmth);
+      scene.imageProcessingConfiguration.exposure = g.room
+        ? 1.32
+        : 1.24 + 0.18 * warmth;
       sun.direction.set(
         Math.cos((g.hour * Math.PI) / 12),
         -0.2 - light,
-        g.room ? 0.38 : -0.86,
+        g.room ? 0.54 : -0.86,
       );
       scene.clearColor.set(
         0.1 + 0.54 * light,

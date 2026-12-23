@@ -1,7 +1,8 @@
+import { finish } from "./materials";
 import {
   Scene,
   StandardMaterial,
-  Texture,
+  PBRMaterial,
   DynamicTexture,
   MeshBuilder,
   Color3,
@@ -14,19 +15,50 @@ export function surface(scene: Scene, key: string) {
   const name = "district/" + key;
   const cached = scene.getMaterialByName(name);
   if (cached) return cached;
-  const mat = new StandardMaterial(name, scene);
-  mat.specularColor = Color3.Black();
-  if (["concrete", "timber", "paving", "bark"].includes(key)) {
-    const tex = new Texture(
-      key === "timber" ? "/wood_floor_deck.jpg" : "/concrete_wall_007.jpg",
-      scene,
+  if (
+    [
+      "concrete",
+      "timber",
+      "tile",
+      "ceramic",
+      "paving",
+      "plaster",
+      "rug",
+    ].includes(key)
+  ) {
+    const mat =
+      key === "timber"
+        ? finish(scene, "wood_floor", 4, 4)
+        : key === "rug"
+          ? finish(scene, "dirty_carpet", 1, 1)
+          : key === "ceramic"
+            ? finish(scene, "interior_tiles", 5, 5)
+            : key === "tile"
+              ? finish(scene, "rectangular_facade_tiles", 4, 4)
+              : key === "plaster"
+                ? finish(scene, "white_plaster_02", 4, 1.12)
+                : finish(
+                    scene,
+                    "concrete_wall_007",
+                    key === "paving" ? 12 : 3,
+                    key === "paving" ? 5 : 3,
+                    "concrete_wall_007",
+                  );
+    mat.name = name;
+    mat.albedoColor.setAll(
+      key === "timber" ? 1.16 : key === "plaster" ? 1 : 1.32,
     );
-    tex.uScale = key === "paving" ? 12 : 3;
-    tex.vScale = key === "paving" ? 5 : 3;
-    mat.diffuseTexture = tex;
-    mat.diffuseColor.setAll(key === "timber" ? 1.47 : 1.78);
     return mat;
   }
+  if (key === "alloy" || key === "light") {
+    const mat = new PBRMaterial(name, scene);
+    mat.metallic = key === "alloy" ? 0.78 : 0;
+    mat.roughness = 0.36;
+    if (key === "light") mat.emissiveColor.set(2, 1.93, 1.82);
+    return mat;
+  }
+  const mat = new StandardMaterial(name, scene);
+  mat.specularColor = Color3.Black();
   if (
     ![
       "canopy",
@@ -170,35 +202,14 @@ export function surface(scene: Scene, key: string) {
       }
     }
   }
-  if (key === "panel" || key === "tile") {
-    const wood = key === "panel";
-    rect(0, 0, n, n, wood ? "#ce976e" : "#f5f4ef");
-    if (wood) {
-      for (let j = 0; j < 270; j++)
-        rect(rng() * n, 0, 1, rng() * n, "#54261828");
-      for (const y of [20, 122, 167, 212]) {
-        rect(14, y, 228, 4, "#653c29");
-        rect(14, y + 4, 228, 2, "#ecc092");
-      }
-      for (const x of [13, 233]) rect(x, 20, 5, 196, "#734c30");
-    } else {
-      for (let j = 0; j < n; j += 32) {
-        rect(j, 0, 2, n, "#9a958c");
-        rect(0, j, n, 2, "#9a958c");
-        for (let i = 0; i < n; i += 32)
-          rect(j + 2, i + 2, 30, 30, `rgba(98,79,69,${rng() * 0.2})`);
-      }
-      for (let j = 0; j < 220; j++)
-        rect(
-          rng() * n,
-          rng() * n,
-          1 + rng() * 5,
-          20 + rng() * 140,
-          "#4c3f2c0b",
-        );
-      tx.uScale = 2;
-      tx.vScale = 2;
+  if (key === "panel") {
+    rect(0, 0, n, n, "#ce976e");
+    for (let j = 0; j < 270; j++) rect(rng() * n, 0, 1, rng() * n, "#54261828");
+    for (const y of [20, 122, 167, 212]) {
+      rect(14, y, 228, 4, "#653c29");
+      rect(14, y + 4, 228, 2, "#ecc092");
     }
+    for (const x of [13, 233]) rect(x, 20, 5, 196, "#734c30");
     rect(
       0,
       0,
@@ -290,6 +301,16 @@ export function surface(scene: Scene, key: string) {
     mat.emissiveColor = Color3.White();
   }
   tx.update(key !== "sky");
+  if (key === "pane" || key === "shop") {
+    mat.dispose();
+    const window = new PBRMaterial(name, scene);
+    window.albedoTexture = tx;
+    window.metallic = 0.12;
+    window.roughness = 0.19;
+    window.emissiveTexture = tx;
+    window.emissiveColor.setAll(key === "shop" ? 0.44 : 0.18);
+    return window;
+  }
   mat.diffuseTexture = tx;
   return mat;
 }

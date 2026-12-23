@@ -54,3 +54,18 @@ Phase 6 · 首版遊戲循環已實測，16 項邏輯與 9 項瀏覽器測試及
 |§34 美術|[街景](screens/avenue.jpg)、[近景與品種對照](ASSET_QUALITY_REPORT.md)、[橫向觸控](screens/touch-landscape.jpg)、[直向觸控](screens/touch-portrait.jpg) 實際渲染。18 份 GLB 含毛流、UV、13 關節、動畫與變形資料。|
 
 未以手機模擬結果認證所有實機效能。低速軟體繪圖、長時間遊玩及自然探索時長仍保留在品質追蹤中。
+
+## 2026-12-23 · 寫實化獨立驗收
+
+已重新對照 SPECIFICATION §6–9、15–19、23、31–37 和此次改造的額外要求。以下狀態只適用於本次視覺工作。前版 Phase 0–6 的通關結果不會讓這些項目自動通過。
+
+|階段|狀態|證據與尚缺項目|
+|---|---|---|
+|A 資產與基礎渲染|工程檢查通過|[授權及修改](ASSET_LICENSES.md)、[產物清單](../assets/processed/catalog.json)、兩份獨立目錄產物相同，雙後端拍攝。已取得的素材可直接用 GLB 處理。|
+|B 動物與異變|部分達成|[九種正側與全身、13 個狀態及五段異變](ASSET_QUALITY_REPORT.md)。延遲 LOD、隱藏狀態一致與 7,722 個關鍵幀取樣通過。專用品種網格、毛髮、坐臥、口鼻及動作混合中足部滑動仍未驗收。|
+|C 居民|部分達成|[人物](screens/after/resident-front.jpg)、[步行](screens/after/resident-walk.jpg)。兩個基礎人物、四種衣著，跨戶往返測得同 ID 外觀相同。缺人物多樣性及臉部細節。|
+|D 街區與室內|部分達成|[日間](screens/after/day.jpg)、[住宅](screens/after/住宅.jpg)、[超市](screens/after/超市.jpg)、[寵物店](screens/after/寵物店.jpg)。進出與交易通過。仍有相似立面、簡化植栽、重複貨架及生活用品不足。|
+|E 光照與效能|部分達成|[三檔、兩後端晴雨資料](PERFORMANCE_REPORT.md)。已處理 PCF 切換回歸及室內投影。實體中低階裝置、長時間 GPU 記憶體與散熱未驗。|
+|F 回歸及覆核|自動化通過，視覺驗收保持開放|[測試與通關](VALIDATION_REPORT.md)、[對照 70 組](VISUAL_COMPARE.html)、[限制與恢復方式](BLOCKERS.md)。尚無商業發行核可。|
+
+本輪未發現阻斷核心遊戲流程的 P0/P1。主選單、交易、餵食、異常與感染、夥伴、據點、故事結局、死亡及新局均沿用實際遊戲系統。仍須以美術與硬體缺口為後續驗收條件。

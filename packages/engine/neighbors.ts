@@ -1,115 +1,97 @@
-import {
-  MeshBuilder,
-  Scene,
-  Color3,
-  StandardMaterial,
-  Quaternion,
-  Matrix,
-  Vector3,
-} from "./babylon";
+import { groundHeight } from "./ground";
+import { surface } from "./surfaces";
+import { MeshBuilder, Scene, TransformNode, AssetContainer } from "./babylon";
 import { Game } from "../simulation";
-// One articulated instance buffer for each visible neighbor. Joint positions
-// are local to the hips and shoulders, so hands and shoes swing in arcs.
-function figure(scene: Scene, index: number) {
-  const mesh = MeshBuilder.CreateSphere("resident", { segments: 6 }, scene);
-  mesh.isPickable = false;
-  mesh.receiveShadows = true;
-  const material = new StandardMaterial("neighbor", scene);
-  material.specularColor = Color3.Black();
-  mesh.material = material;
-  const skin = ["#d39a76", "#d6a17e", "#c5886a"][index % 3],
-    shirt = ["#526b78", "#ca8652", "#547665", "#875069", "#b35e40"][index % 5],
-    hair = "#342a2c",
-    pants = "#303e50";
-  const parts: {
-      x: number;
-      y: number;
-      z: number;
-      pivot: number;
-      swing: number;
-      scale: Vector3;
-    }[] = [],
-    colors: number[] = [];
-  function part(
-    c: string,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    pivot = 0,
-    swing = 0,
-  ) {
-    parts.push({ x, y, z, pivot, swing, scale: new Vector3(w, h, d) });
-    colors.push(...Color3.FromHexString(c).asArray(), 1);
+import { mixer } from "./mixer";
+import type { Library } from "./library";
+import { random } from "../shared";
+
+export function appearance(seed: number, id: number) {
+  const r = random(seed ^ Math.imul(id + 11, 0x45d9f3b));
+  const style = Math.floor(r() * 4);
+  return { style, height: 0.962 + r() * 0.08, width: 0.94 + r() * 0.17 };
+}
+function figure(scene: Scene, asset: AssetContainer, g: Game, id: number) {
+  const anchor = new TransformNode("neighbor", scene);
+  const { style, width, height } = appearance(g.seed, id);
+  anchor.metadata = { residentId: id, style };
+  const entries = asset.instantiateModelsToScene((n) => n, false, {
+    doNotInstantiate: true,
+  });
+  for (const root of entries.rootNodes) root.parent = anchor;
+  for (const mesh of anchor.getChildMeshes()) {
+    mesh.receiveShadows = true;
+    mesh.layerMask |= 0x10000000;
+    mesh.isPickable = false;
   }
-  part(pants, 0, 0.89, 0, 0.4, 0.23, 0.28);
-  part(shirt, 0, 1.16, 0, 0.455, 0.68, 0.315);
-  part(shirt, 0, 1.34, 0, 0.5, 0.26, 0.31);
-  part(skin, 0, 1.49, 0, 0.156, 0.19, 0.15);
-  part(skin, 0, 1.654, 0.018, 0.278, 0.349, 0.28);
-  part(hair, 0, 1.764, -0.007, 0.31, 0.189, 0.3);
-  part(hair, 0, 1.66, -0.077, 0.303, 0.267, 0.166);
-  part(skin, 0, 1.63, 0.153, 0.045, 0.063, 0.043);
-  part("#91554b", 0, 1.571, 0.138, 0.074, 0.014, 0.013);
-  for (const s of [-1, 1]) {
-    part(skin, 0.135 * s, 1.638, 0, 0.043, 0.086, 0.081);
-    part(hair, 0.056 * s, 1.674, 0.147, 0.023, 0.021, 0.016);
-    part(hair, 0.056 * s, 1.707, 0.143, 0.057, 0.012, 0.015);
-    part(pants, s * 0.105, 0.617, 0, 0.185, 0.592, 0.22, 0.876, s);
-    part(pants, s * 0.112, 0.29, 0, 0.155, 0.512, 0.18, 0.876, s);
-    part("#393432", s * 0.115, 0.102, 0.055, 0.184, 0.14, 0.31, 0.876, s);
-    part("#ebe3ce", s * 0.115, 0.063, 0.057, 0.186, 0.039, 0.32, 0.876, s);
-    part(shirt, s * 0.232, 1.258, 0, 0.156, 0.354, 0.194, 1.36, -s);
-    part(skin, s * 0.251, 1.004, 0.022, 0.112, 0.34, 0.115, 1.36, -s);
-    part(skin, s * 0.252, 0.834, 0.065, 0.103, 0.14, 0.128, 1.36, -s);
-  }
-  const matrices = new Float32Array(parts.length * 16),
-    q = new Quaternion(),
-    offset = new Vector3(),
-    out = new Matrix();
-  mesh.thinInstanceSetBuffer("matrix", matrices, 16, false);
-  mesh.thinInstanceSetBuffer("color", new Float32Array(colors), 4, true);
-  mesh.alwaysSelectAsActiveMesh = true;
-  mesh.setEnabled(false);
-  return (x: number, z: number, yaw: number, t: number, moving: boolean) => {
-    mesh.setEnabled(true);
-    mesh.position.set(x, moving ? Math.abs(Math.sin(t * 5)) * 0.023 : 0, z);
-    mesh.rotation.y = yaw;
-    parts.forEach(({ x, y, z, swing, pivot, scale }, i) => {
-      const angle = moving ? swing * Math.sin(t * 5) * 0.29 : 0;
-      offset.set(
-        x,
-        pivot + (y - pivot) * Math.cos(angle) - z * Math.sin(angle),
-        z * Math.cos(angle) + (y - pivot) * Math.sin(angle),
+  anchor.scaling.set(width * 0.01, height * 0.01, width * 0.01);
+  const shade = MeshBuilder.CreatePlane(
+    "contact",
+    { width: 92, height: 66 },
+    scene,
+  );
+  shade.material = surface(scene, "shade");
+  shade.parent = anchor;
+  shade.rotation.x = Math.PI / 2;
+  shade.position.y = 0.7;
+  shade.isPickable = false;
+  const player = mixer(entries);
+  let relation = g.people.find((n) => n.id === id)!.relation,
+    talking = -1;
+  return {
+    dispose() {
+      entries.dispose();
+      anchor.dispose();
+    },
+    draw({ n, x, z, yaw, moving }: Game["visiblePeople"][number]) {
+      if (n.relation !== relation) {
+        relation = n.relation;
+        talking = g.time + 3.6;
+      }
+      const talk = g.time < talking || n.alert > 60;
+      const dir = talk ? Math.atan2(g.p.x - x, g.p.z - z) : yaw;
+      const delta = dir - anchor.rotation.y;
+      anchor.rotation.y +=
+        Math.atan2(Math.sin(delta), Math.cos(delta)) *
+        (player.clock.last < 0
+          ? 1
+          : 1 - Math.exp(-scene.getEngine().getDeltaTime() / 105));
+      anchor.position.set(x, groundHeight(x, z, g.room), z);
+      const speed = g.room
+        ? 0.72
+        : Math.abs(Math.cos(g.time * 0.24 + n.id)) * 1.02;
+      player.sample(
+        talk ? "Talk" : moving ? "Walk" : "Idle",
+        g.time + id * 0.27,
+        speed / 1.62,
       );
-      Quaternion.RotationYawPitchRollToRef(0, angle, 0, q);
-      Matrix.ComposeToRef(scale, q, offset, out);
-      out.copyToArray(matrices, i * 16);
-    });
-    mesh.thinInstanceBufferUpdated("matrix");
-    return mesh;
+    },
   };
 }
-export function neighbors(scene: Scene, g: Game) {
-  const pool = new Map<
-    number,
-    {
-      draw: ReturnType<typeof figure>;
-      last: ReturnType<ReturnType<typeof figure>>;
-    }
-  >();
-  return () => {
-    for (const { last } of pool.values()) last.setEnabled(false);
-    const slots = new Set<number>();
-    for (const { n, x, z, yaw, moving } of g.visiblePeople) {
-      let slot = n.id % 5;
-      while (slots.has(slot)) slot = (slot + 1) % 5;
-      slots.add(slot);
-      const draw = pool.get(slot)?.draw ?? figure(scene, slot);
-      const last = draw(x, z, yaw, g.time + n.id, moving);
-      pool.set(slot, { draw, last });
-    }
+export function neighbors(scene: Scene, g: Game, library: Library) {
+  const live = new Map<number, ReturnType<typeof figure>>();
+  const model = (id: number) =>
+    "/resident" + appearance(g.seed, id).style + ".glb";
+  return {
+    ready: Promise.all(
+      g.visiblePeople.map(({ n }) => library.request(model(n.id))),
+    ),
+    render() {
+      const all = g.visiblePeople;
+      for (const [id, actor] of live)
+        if (!all.some(({ n }) => n.id === id)) {
+          actor.dispose();
+          live.delete(id);
+        }
+      for (const person of all) {
+        const id = person.n.id;
+        if (!live.has(id)) {
+          const asset = library.get(model(id));
+          if (!asset) continue;
+          live.set(id, figure(scene, asset, g, id));
+        }
+        live.get(id)!.draw(person);
+      }
+    },
   };
 }

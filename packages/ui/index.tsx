@@ -104,7 +104,17 @@ export function App() {
               操作說明
             </button>
           </nav>
-          <footer>每次出發都是新的旅程　·　本局不會存檔</footer>
+          <footer>
+            每次出發都是新的旅程　·　本局不會存檔　
+            <a
+              href="/credits.txt"
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "inherit" }}
+            >
+              素材署名
+            </a>
+          </footer>
         </section>
       ) : (
         <>
@@ -209,6 +219,23 @@ export function App() {
               <>
                 {Object.entries(labels).map(([k, v]) => {
                   const key = k as keyof typeof labels;
+                  if (k === "quality")
+                    return (
+                      <label key={k}>
+                        {v}
+                        <select
+                          value={config.quality}
+                          onChange={(e) => {
+                            config.quality = Number(e.target.value);
+                            repaint();
+                          }}
+                        >
+                          <option value={0.55}>低</option>
+                          <option value={0.8}>中</option>
+                          <option value={1}>高</option>
+                        </select>
+                      </label>
+                    );
                   return (
                     <label key={k}>
                       {v}{" "}
@@ -219,7 +246,7 @@ export function App() {
                             ? 52
                             : k === "day"
                               ? 8
-                              : k === "difficulty" || k === "quality"
+                              : k === "difficulty"
                                 ? 0.5
                                 : 0
                         }

@@ -3,6 +3,7 @@ import {
   DirectionalLight,
   ShadowGenerator,
   MeshBuilder,
+  PBRMaterial,
   StandardMaterial,
   Matrix,
   Color3,
@@ -17,13 +18,15 @@ export function effects(
   scene: Scene,
   g: Game,
   sun: DirectionalLight,
-  road: StandardMaterial,
+  road: PBRMaterial,
 ) {
   const engine = scene.getEngine(),
     rng = random(981);
   const shadows = new ShadowGenerator(1024, sun);
   shadows.usePercentageCloserFiltering = true;
-  shadows.setDarkness(0.33);
+  shadows.setDarkness(0.19);
+  shadows.bias = 0.0003;
+  shadows.normalBias = 0.018;
   sun.shadowMinZ = 0.01;
   sun.shadowMaxZ = 94;
   const drops = MeshBuilder.CreateBox(
@@ -47,8 +50,22 @@ export function effects(
   const light = new PointLight("pulse", Vector3.Zero(), scene);
   light.range = 6;
   light.diffuse = new Color3(0.44, 0.86, 1);
+  const husk = new PBRMaterial("shed coat", scene);
+  husk.albedoColor = new Color3(0.095, 0.036, 0.021);
+  husk.roughness = 0.47;
+  husk.metallic = 0;
   const shards = Array.from({ length: 14 }, () => {
-    const m = MeshBuilder.CreateBox("fragment", { size: 0.058 }, scene);
+    const m = MeshBuilder.CreatePolyhedron(
+      "fragment",
+      {
+        type: 0,
+        sizeX: 0.006 + rng() * 0.012,
+        sizeY: 0.006,
+        sizeZ: 0.013 + rng() * 0.026,
+      },
+      scene,
+    );
+    m.material = husk;
     m.position.set(rng() * 8, 0.14, rng() * 8);
     m.isPickable = false;
     const body = new PhysicsAggregate(
@@ -70,8 +87,11 @@ export function effects(
           Math.min(1, Math.sqrt((innerWidth * innerHeight) / 960000)),
         )
       : 1;
-  let last = -1,
+  let casting = true,
+    priorRoom = -2,
+    last = -1,
     flash = -2,
+    previous = "",
     scale = 1,
     frames = 0,
     elapsed = 0,
@@ -109,20 +129,51 @@ export function effects(
         rain[i] = (rain[i] + 15 - Math.min(dt, 100) * 0.012) % 15;
       drops.thinInstanceBufferUpdated("matrix");
     }
-    road.specularColor.setAll(wet ? 0.41 : 0.03);
-    scene.shadowsEnabled = !g.room && config.quality >= 0.7 && scale < 1.15;
-    sun.shadowFrustumSize = 20 + config.quality * 32;
-    sun.position.copyFrom(sun.direction).normalize().scaleInPlace(-42);
-    sun.position.x += p.x;
-    sun.position.z += p.z;
-    if (scene.shadowsEnabled && g.tick - last >= 12) {
+    road.roughness = wet ? 0.32 : 1;
+    road.albedoColor.setAll(wet ? 0.69 : 1);
+    // Keep the depth sampler bound while Babylon swaps material variants.
+    // Toggling scene.shadowsEnabled while PCF shaders are still live makes
+    // WebGL sample a regular colour texture through a sampler2DShadow.
+    const useShadows = config.quality >= 0.7 && (scale < 1.2 || !!g.room);
+    if (casting !== useShadows) {
+      casting = useShadows;
+      shadows.setDarkness(casting ? 0.19 : 1);
+      last = -100;
       const map = shadows.getShadowMap();
-      if (map) map.refreshRate = scale > 1 ? 4 : 2;
+      if (map && !casting) {
+        map.renderList = [];
+        map.refreshRate = 0;
+      }
+    }
+    if (priorRoom !== g.local) {
+      last = -100;
+      flash = -2;
+      previous = "";
+      priorRoom = g.local;
+    }
+    sun.shadowFrustumSize = g.room ? 16 : 14 + config.quality * 21;
+    sun.position.copyFrom(sun.direction).normalize().scaleInPlace(-42);
+    sun.position.x += g.room ? 0 : p.x;
+    sun.position.z += g.room ? 0 : p.z;
+    if (casting && g.tick - last >= (g.room ? 3 : 12)) {
+      const map = shadows.getShadowMap();
+      if (map) map.refreshRate = config.quality < 1 ? 4 : g.room ? 1 : 2;
       if (map)
         map.renderList = scene.meshes.filter(
           (m) =>
             m.isEnabled() &&
             m.name !== "street" &&
+            (!g.room ||
+              ![
+                "plaster",
+                "ceiling",
+                "cube",
+                "pane",
+                "light",
+                "ceramic",
+                "timber",
+                "rug",
+              ].includes(m.name)) &&
             m.name !== "rain" &&
             m.name !== "shade" &&
             m.name !== "sky dome" &&
@@ -137,18 +188,25 @@ export function effects(
       last = g.tick;
     }
     const point = g.near.find((a) => a.goal === "蛻變" || a.goal === "Hurt");
-    if (point && flash < g.time - 1) {
+    const event = point ? point.id + "/" + point.goal : "";
+    if (flash > g.time) flash = -2;
+    if (point && event !== previous) {
       flash = g.time;
-      light.position.set(point.x, 1, point.z);
+      light.position.set(point.x, 0.48 * point.scale, point.z);
       for (const { m, body } of shards) {
         m.setEnabled(true);
         m.position.copyFrom(light.position);
+        body.body.setAngularVelocity(
+          new Vector3(rng() * 11, rng() * 8, rng() * 14),
+        );
         body.body.setLinearVelocity(
-          new Vector3(rng() * 4 - 2, 2 + rng() * 2, rng() * 4 - 2),
+          new Vector3(rng() * 1.8 - 0.9, rng() * 1.35, rng() * 1.8 - 0.9),
         );
       }
     }
+    previous = event;
     if (g.time - flash > 1) for (const { m } of shards) m.setEnabled(false);
-    light.intensity = Math.max(0, 1 - (g.time - flash) * 2) * 8;
+    light.setEnabled(point?.goal === "Hurt" && g.time - flash < 0.26);
+    light.intensity = Math.max(0, 1 - (g.time - flash) * 4) * 2.4;
   };
 }

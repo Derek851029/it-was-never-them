@@ -1,4 +1,6 @@
-import { Scene, LoadAssetContainerAsync } from "./babylon";
+import { groundHeight } from "./ground";
+import { library } from "./library";
+import { Scene } from "./babylon";
 import { puppet } from "./pet";
 import { Game } from "../simulation";
 import { distance } from "../shared";
@@ -6,11 +8,15 @@ import { z } from "zod";
 import { breeds } from "../content";
 import { neighbors } from "./neighbors";
 export async function actors(scene: Scene, g: Game) {
-  const people = neighbors(scene, g);
+  const assets = library(scene),
+    people = neighbors(scene, g, assets);
   const schema = z
     .array(
       z.object({
+        joints: z.record(z.string(), z.string()),
+        clips: z.record(z.string(), z.string()),
         model: z.string().regex(/^\/pet\d\.glb$/),
+        near: z.object({ bounds: z.array(z.number()) }),
         lod: z.string().regex(/^\/far\d\.glb$/),
       }),
     )
@@ -21,30 +27,36 @@ export async function actors(scene: Scene, g: Game) {
     .catch((error) => {
       console.warn(error);
       return breeds.map((_, i) => ({
+        joints: {},
+        clips: {},
         model: "/pet" + i + ".glb",
+        near: { bounds: [1, 0.7, 1] },
         lod: "/far" + i + ".glb",
       }));
     });
-  const assets = await Promise.all(
-    registry
-      .flatMap((a) => [a.model, a.lod])
-      .map((path) =>
-        LoadAssetContainerAsync(path, scene).catch((e) => {
-          console.warn(e);
-          return undefined;
-        }),
-      ),
+  await people.ready;
+  const paths = registry.flatMap((a) => [a.model, a.lod]);
+  // Use the same distance bands for first visibility, spawning and quality changes.
+  const select = (d: number, previous?: number) =>
+    Number(
+      d >
+        13 * g.config.quality +
+          (previous === undefined ? 0 : previous % 2 ? -1 : 1),
+    );
+  await Promise.all(
+    g.near.map((a) =>
+      assets.request(paths[a.breed * 2 + select(distance(a, g.p))]),
+    ),
   );
   const live = new Map<
     number,
     { pet: ReturnType<typeof puppet>; key: number }
   >();
   scene.onDisposeObservable.addOnce(() => {
-    for (const asset of assets) asset?.dispose();
     live.clear();
   });
   return () => {
-    people();
+    people.render();
     const near = g.near;
     for (const [id, v] of live)
       if (!near.some((a) => a.id === id)) {
@@ -52,13 +64,32 @@ export async function actors(scene: Scene, g: Game) {
         live.delete(id);
       }
     for (const a of near) {
-      const key = a.breed * 2 + Number(distance(a, g.p) > 13);
       let actor = live.get(a.id);
+      const key = a.breed * 2 + select(distance(a, g.p), actor?.key);
       if (actor?.key !== key) {
-        actor?.pet.dispose();
-        actor = { pet: puppet(scene, assets[key]), key };
-        live.set(a.id, actor);
+        const desired = assets.get(paths[key]);
+        const chosen =
+          !desired && assets.failed.has(paths[key]) ? key ^ 1 : key;
+        const asset =
+          desired ?? (chosen !== key ? assets.get(paths[chosen]) : undefined);
+        if (asset && chosen !== actor?.key) {
+          const next = puppet(
+            scene,
+            asset,
+            registry[a.breed],
+            actor?.pet.clock,
+          );
+          if (actor) {
+            next.root.position.copyFrom(actor.pet.root.position);
+            next.root.rotation.copyFrom(actor.pet.root.rotation);
+          } else next.root.rotation.y = a.yaw;
+          actor?.pet.dispose();
+          actor = { pet: next, key: chosen };
+          live.set(a.id, actor);
+        }
       }
+      // The old LOD keeps moving and blending while its replacement streams in.
+      if (!actor) continue;
       const { pet } = actor;
       pet.root.metadata ??= { animalId: a.id };
       const pos = pet.root.position;
@@ -72,7 +103,8 @@ export async function actors(scene: Scene, g: Game) {
         Math.atan2(
           Math.sin(a.yaw - pet.root.rotation.y),
           Math.cos(a.yaw - pet.root.rotation.y),
-        ) * Math.min(1, alpha * 2);
+        ) *
+        (1 - Math.exp(-scene.getEngine().getDeltaTime() / 90));
       pet.root.scaling.setAll(a.scale);
       pet.pose(
         g.time,
@@ -82,15 +114,7 @@ export async function actors(scene: Scene, g: Game) {
         g.change(a),
         g.clue(a) ? a.level || 2 : 0,
         a.tint,
-        g.room?.store
-          ? 0.063
-          : g.room
-            ? 0.075
-            : Math.abs(pos.x) >= 5 &&
-                Math.abs(pos.x) <= 45 &&
-                [11, 31].some((z) => Math.abs(Math.abs(pos.z) - z) < 7.5)
-              ? 0.067
-              : 0,
+        groundHeight(pos.x, pos.z, g.room),
       );
     }
   };

@@ -1,6 +1,9 @@
+import { library, type Library } from "./library";
+import { kit } from "./kit";
 import { surface } from "./surfaces";
 import {
   Scene,
+  PBRMaterial,
   MeshBuilder,
   StandardMaterial,
   DynamicTexture,
@@ -24,10 +27,10 @@ const paint = [
 const wall = ["#e3cead", "#ceb996", "#9fa9a1", "#d1a887", "#e5dbc5"];
 const ink = "#314446",
   wood = "#9b603c",
-  glass = "#54777d",
   white = "#f9e7be";
 function construct(
   scene: Scene,
+  assets: Library,
   b?: Building,
   inside = false,
   near = true,
@@ -36,6 +39,7 @@ function construct(
 ) {
   const base = new TransformNode("block", scene),
     batch = new Map<string, Matrix[]>();
+  const { place, mount } = kit(scene, assets, base);
   const colors = new Map<string, number[]>();
   function box(
     x: number,
@@ -169,30 +173,6 @@ function construct(
     crown(x, h + 0.69, z, 1.8 + rng() * 0.52, 19);
     shade(x, z, 3.9, 3.5, b?.out ? 0.05 : 0.005);
   }
-  function car(x: number, z: number) {
-    box(x, 0.56, z, 1.87, 0.63, 4, paint[Math.floor(Math.abs(x)) % 6]);
-    box(x, 1.08, z - 0.1, 1.63, 0.6, 2.45, glass);
-    box(x, 1.42, z - 0.1, 1.72, 0.1, 2.5, white);
-    for (const s of [-1, 1]) {
-      box(x + s * 0.59, 0.67, z - 2, 0.47, 0.19, 0.09, white);
-      for (const t of [-1, 1])
-        box(x + s * 0.85, 0.34, z + t * 1.3, 0.32, 0.69, 0.69, ink, "leaf");
-    }
-  }
-  function scooter(x: number, z: number, c: string) {
-    for (const s of [-1, 1]) {
-      box(x + s * 0.58, 0.23, z, 0.46, 0.46, 0.17, "#282d30", "leaf");
-      box(x + s * 0.58, 0.23, z, 0.24, 0.24, 0.19, "#aab5af", "leaf");
-      box(x + 0.52, 1.15, z + s * 0.2, 0.035, 0.31, 0.03, ink);
-      box(x + 0.52, 1.32, z + s * 0.2, 0.17, 0.1, 0.07, ink, "leaf");
-    }
-    box(x, 0.31, z, 1.25, 0.12, 0.38, ink);
-    box(x - 0.35, 0.49, z, 0.81, 0.44, 0.46, c, "leaf");
-    box(x - 0.3, 0.68, z, 0.88, 0.19, 0.44, ink, "leaf");
-    box(x + 0.53, 0.66, z, 0.26, 0.64, 0.43, c, "leaf");
-    box(x + 0.53, 0.99, z, 0.21, 0.15, 0.72, ink);
-    box(x + 0.61, 0.95, z, 0.16, 0.18, 0.28, white, "leaf");
-  }
   if (!b) {
     for (let j = -44; j <= 44; j += 4) {
       for (const z of [-21, 0, 21])
@@ -310,20 +290,56 @@ function construct(
       0.05,
       12,
       b.store ? "#e7dac3" : "#f0dece",
-      b.store ? "cube" : "timber",
+      b.store ? "ceramic" : "timber",
     );
-    for (let j = -6; j < 6; j++) box(0, 0.061, j, 12, 0.01, 0.018, wood);
+
     for (const s of [-1, 1]) {
-      box(s * 6, 1.65, 0, 0.16, 3.3, 12, "#e2dbc2");
-      box(0, 1.65, s * 6, 12, 3.3, 0.16, "#f3e5ce");
-      box(0, 1.7, s * 5.88, 3.7, 1.72, 0.06, glass);
+      box(s * 6, 1.65, 0, 0.16, 3.3, 12, "#f0ece5", "plaster");
+      box(0, 1.65, s * 6, 12, 3.3, 0.16, "#f4f0e8", "plaster");
+      box(0, 1.7, s * 5.88, 3.7, 1.72, 0.06, "#f6f5ec", "pane");
       box(0, 1.7, s * 5.83, 0.12, 1.72, 0.07, white);
     }
-    box(0, 3.36, 0, 12, 0.15, 12, white);
-    box(0, 3.23, 0, 2, 0.1, 1, white);
+    box(0, 3.36, 0, 12, 0.15, 12, "#f9f7f3", "ceiling");
+    for (const x of b.store ? [-3.8, 0, 3.8] : [-3, 2.8])
+      for (const z of b.store ? [-3, 0, 3] : [-2.5, 2.5]) {
+        box(x, 3.24, z, 1.93, 0.06, 0.37, ink);
+        for (const t of [-0.09, 0.09])
+          box(x, 3.19, z + t, 1.87, 0.055, 0.094, "#fff9e3", "light");
+      }
+    for (const side of [-1, 1]) {
+      for (const z of [-5.87, 5.87]) {
+        for (const y of [0.82, 2.59]) box(0, y, z, 3.86, 0.07, 0.15, ink);
+        box(side * 1.86, 1.7, z, 0.065, 1.8, 0.15, ink);
+      }
+      for (const z of [-4, 0, 4]) {
+        box(side * 5.89, 1.88, z, 0.07, 1.62, 2.94, "#f8efe3", "pane");
+        for (const y of [1.04, 2.72])
+          box(side * 5.86, y, z, 0.12, 0.07, 3.13, ink);
+        for (const t of [-1.5, 0, 1.5])
+          box(side * 5.83, 1.88, z + t, 0.065, 1.68, 0.063, ink);
+      }
+    }
     box(0, 1.22, -5.78, 1.6, 2.46, 0.2, wood);
     box(0.54, 1, -5.61, 0.12, 0.12, 0.13, white);
     sign(b.store ? b.kind : b.name, 0, 2.75, 5.75, 3, 0.7, ink);
+    if (b.store)
+      for (const side of [-1, 1]) {
+        sign(
+          b.kind === "寵物店"
+            ? side < 0
+              ? "新客試吃"
+              : "每月洗護"
+            : side < 0
+              ? "新鮮直送"
+              : "本週特價",
+          side * 3.86,
+          1.96,
+          5.8,
+          2.51,
+          0.82,
+          side < 0 ? "#964632" : "#266762",
+        );
+      }
     b.objects.forEach(({ x, z, w, d }, i) => {
       if (b.store) {
         sign(
@@ -339,54 +355,125 @@ function construct(
           0.4,
           paint[i],
         );
-        for (let a = 0; a < 4; a++) {
-          box(x, 0.19 + a * 0.5, z, w, 0.08, d, white);
-          for (let j = 0; j < 9; j++)
-            for (const s of [-1, 1])
-              box(
-                x + s * 0.36,
-                0.42 + a * 0.5,
-                z + j * 0.32 - 1.26,
-                0.28,
-                0.38,
-                0.25,
-                paint[(a + j + i) % 6],
-                a % 2 ? "cube" : "pole",
-              );
+        box(x, 2.22, z - 1.44, 1.24, 0.44, 0.08, ink);
+        for (const t of [-0.46, 0.46])
+          box(x + t, 2.08, z - 1.44, 0.033, 0.51, 0.033, ink);
+        shade(x, z, w * 1.8, d * 1.37, 0.066);
+        const pet = b.kind === "寵物店";
+        if (!pet) {
+          for (const side of [-1, 1])
+            place(
+              "market",
+              x + side * 0.29,
+              0.058,
+              z,
+              2.97,
+              1.94,
+              0.58,
+              (side * Math.PI) / 2,
+            );
+        } else if (i === 3) {
+          for (let j = -1; j <= 1; j++)
+            place(
+              "treehouse",
+              x,
+              0.06,
+              z + j * 0.93,
+              0.9,
+              1.77 - j * 0.19,
+              0.86,
+              j * 0.27,
+            );
+        } else {
+          box(x, 1, z, 0.09, 1.9, d, ink);
+          for (let j = 0; j < 4; j++) {
+            const y = 0.15 + j * 0.46;
+            box(x, y, z, w, 0.055, d, "#d9d5be");
+            for (const side of [-1, 1]) {
+              box(x + side * 0.57, y, z, 0.05, 0.082, d, "#a05334");
+              for (let t = 0; t < 10; t++) {
+                const q = z - 1.34 + t * 0.297;
+                if (i === 1 && j < 2)
+                  place("bowl", x + side * 0.34, y + 0.03, q, 0.27, 0.16, 0.28);
+                else
+                  place(
+                    "kibble:" + ((j + i + Math.floor(t / 5)) % 4),
+                    x + side * 0.34,
+                    y + 0.03,
+                    q,
+                    0.28,
+                    0.39,
+                    0.31,
+                    (side * Math.PI) / 2,
+                  );
+              }
+            }
+          }
         }
-        box(x, 1, z, 0.08, 2, d, ink);
       } else if (["倉庫", "工廠", "廢屋"].includes(b.kind)) {
         for (let j = 0; j < 3; j++) {
           box(x, 0.55 + j, z, w, 0.96, d, j === 1 ? wood : ink);
           box(x, 0.65 + j, z - d / 2, 0.35, 0.15, 0.03, white);
         }
       } else {
-        box(
-          x,
-          i ? 0.36 : 1.54,
-          z,
-          w,
-          i ? 0.72 : 3.1,
-          d,
-          [wall[0], paint[b.id % 6], wood, ink][i],
-        );
-        if (i === 1)
-          for (const s of [-1, 1]) {
-            box(x + s * 1.32, 0.8, z, 0.32, 0.53, d, paint[b.id % 6]);
-            box(x + s * 0.64, 0.88, z + 0.05, 0.71, 0.27, 0.62, white, "leaf");
-          }
-        if (i === 1) box(x, 0.88, z + 0.52, w, 0.78, 0.45, paint[b.id % 6]);
-        if (i === 2) {
-          box(x, 0.79, z, w, 0.19, d, white);
-          box(x, 0.95, z + 0.91, w * 0.8, 0.16, 0.62, glass);
+        const dir = Math.sign(x);
+        shade(x, z, w + 1, d + 1, 0.066);
+        if (i === 0) {
+          box(x, 1.61, z, w, 3.12, d, "#eee5d8", "plaster");
+          for (const side of [-1, 1])
+            box(x + side * 0.1, 0.115, z, 0.06, 0.105, d, wood);
         }
-        if (i === 3) box(x, 1.1, z, 0.46, 0.78, 0.46, white, "pole");
+        if (i === 1) {
+          place("sofa", x, 0.057, z - 0.19, 2.84, 0.96, 1.21, Math.PI);
+          place("shelves", x, 0.057, z + 0.65, 2.65, 2.14, 0.34, 0);
+        }
+        if (i === 2) place("bed", x, 0.058, z, w, 1.13, 2.46, Math.PI);
+        if (i === 3) {
+          place(
+            "desk",
+            x + dir * 0.3,
+            0.058,
+            z,
+            1.92,
+            1.13,
+            0.73,
+            (-dir * Math.PI) / 2,
+          );
+          place(
+            "chair",
+            x - dir * 0.38,
+            0.058,
+            z,
+            0.69,
+            0.92,
+            0.6,
+            (dir * Math.PI) / 2,
+          );
+        }
       }
     });
     if (!b.store) {
-      box(-1, 0.13, -1, 0.42, 0.15, 0.42, "#a74528", "pole");
-      box(-1, 0.212, -1, 0.34, 0.02, 0.34, glass, "pole");
-      box(0, 0.072, -1, 3.52, 0.02, 3.62, paint[(b.id + 3) % 6]);
+      place("bowl", -1, 0.09, -1, 0.36, 0.124, 0.36);
+      place(
+        "plant",
+        Math.sign(b.objects[0].x) * 3.91,
+        0.06,
+        3.37,
+        0.63,
+        1.25,
+        0.24,
+      );
+
+      box(
+        0,
+        0.072,
+        -1,
+        3.52,
+        0.02,
+        3.62,
+        ["#d9c6b6", "#92a5a1", "#bda892"][b.id % 3],
+        "rug",
+      );
       for (const x of [-2.28, 2.28]) {
         box(x, 1.72, 5.74, 0.93, 2.41, 0.17, white);
         for (let j = 0; j < 6; j++)
@@ -422,7 +509,11 @@ function construct(
           tree(x, -3);
           box(x, 0.41, 0, 2, 0.15, 0.58, wood);
         }
-      } else for (const x of [-3, 0, 3]) car(x, 1);
+      } else
+        for (const x of [-3, 0, 3]) {
+          place("sedan", x, 0, 1, 1.86, 1.47, 4, x === 0 ? Math.PI : 0);
+          shade(x, 1, 2.8, 5, 0.015);
+        }
     } else {
       box(
         0,
@@ -454,7 +545,30 @@ function construct(
           if (near) {
             box(x, y, -6.16, 0.085, 1.76, 0.07, white);
             box(x, y - 0.95, -6.22, 2.65, 0.115, 0.43, white);
-            if (y > 4) {
+            if (y > 4 && (b.id + Math.floor(y)) % 3 === 1) {
+              for (let j = -4; j <= 4; j++)
+                box(
+                  x + j * 0.25,
+                  y,
+                  -6.29,
+                  0.032,
+                  1.81,
+                  0.046,
+                  "#bfc2bc",
+                  "alloy",
+                );
+              for (let j = -2; j <= 2; j++)
+                box(
+                  x,
+                  y + j * 0.34,
+                  -6.31,
+                  2.24,
+                  0.037,
+                  0.03,
+                  "#bfc2bc",
+                  "alloy",
+                );
+            } else if (y > 4) {
               box(x, y - 1, -6.44, 3, 0.19, 1, ink);
               box(x, y - 0.24, -6.92, 3, 0.08, 0.08, ink);
               for (let j = -3; j <= 3; j++)
@@ -464,9 +578,80 @@ function construct(
         }
         if (near) {
           if (y > 4) box(0, y, -6.1, 1.38, 1.53, 0.17, "#dae2e4", "pane");
-          for (const s of [-1, 1])
-            for (const z of [-3, 0, 3])
-              box((s * w) / 2, y, z, 0.12, 1.58, 1.71, "#cedce4", "pane");
+          // Service elevation. Keep ground-level details within the pavement clearance.
+          for (const s of [-1, 1]) {
+            const edge = (s * w) / 2;
+            for (const z of [-3, 0, 3]) {
+              const utility = !z && b.id % 2 === 0;
+              const rise = utility ? 0.87 : 1.58;
+              const center = y + (utility ? 0.35 : 0);
+              box(edge, center, z, 0.12, rise + 0.12, 1.83, ink);
+              box(
+                edge + s * 0.065,
+                center,
+                z,
+                0.036,
+                rise,
+                1.71,
+                utility ? "#abbfc0" : "#cedce4",
+                "pane",
+              );
+              box(edge + s * 0.093, center, z, 0.038, rise, 0.049, ink);
+              box(
+                edge + s * 0.079,
+                center - rise / 2 - 0.05,
+                z,
+                0.18,
+                0.094,
+                1.96,
+                "#a8a397",
+              );
+              if (utility) {
+                for (let l = -1; l <= 1; l++)
+                  box(
+                    edge + s * 0.1,
+                    center + l * 0.22,
+                    z,
+                    0.04,
+                    0.028,
+                    1.75,
+                    ink,
+                  );
+              } else if (y > 4 && (z === 3 || b.id % 3 === 0)) {
+                box(
+                  edge + s * 0.21,
+                  center + 0.95,
+                  z,
+                  0.52,
+                  0.065,
+                  2.03,
+                  "#667678",
+                  "cube",
+                  0,
+                  0,
+                  -s * 0.14,
+                );
+              }
+            }
+            box(edge, y + 1.32, 0, 0.15, 0.115, 12, "#b8ad97");
+            if (y < 4) {
+              box(edge, 0.34, 0, 0.11, 0.68, 12, "#84796c");
+              for (const z of [-5.36, 4.92]) {
+                box(
+                  edge + s * 0.08,
+                  b.h / 2,
+                  z,
+                  0.105,
+                  b.h,
+                  0.105,
+                  "#878d88",
+                  "pole",
+                );
+                for (let j = 0.64; j < b.h; j += 2.21)
+                  box(edge + s * 0.08, j, z, 0.143, 0.065, 0.143, ink);
+              }
+            }
+          }
         }
       }
       if (closed && b.store)
@@ -589,12 +774,25 @@ function construct(
                 0.04,
                 j === 1 ? white : c,
               );
-        } else if (b.id % 2) scooter(-2, -7.36, c);
+        } else if (b.id % 2) {
+          place("scooter", -2, 0, -7.36, 0.48, 1.11, 1.55, Math.PI / 2);
+          shade(-2, -7.36, 2.12, 0.79);
+        }
         for (const s of [-1, 1]) {
           box(s * (w / 2 - 0.14), 1.42, -6.09, 0.29, 2.83, 0.39, wall[0]);
-          box(s * 3.19, 4.71, -6.29, 0.96, 0.54, 0.51, white);
-          for (let j = 0; j < 5; j++)
-            box(s * 3.19, 4.53 + j * 0.089, -6.56, 0.81, 0.035, 0.06, ink);
+          if (b.h > 5.5) {
+            place(
+              "cooler",
+              s * 3.16,
+              3.93,
+              -6.56,
+              0.43,
+              0.61,
+              0.91,
+              Math.PI / 2,
+            );
+            box(s * 3.67, 4.64, -6.18, 0.054, 1.52, 0.05, "#978571", "pole");
+          }
         }
         if (b.sign) {
           box(1.23, 2.42, -6.33, 0.027, 0.84, 0.03, wood);
@@ -665,6 +863,7 @@ function construct(
     m.receiveShadows = true;
     m.isPickable = false;
     m.material = surface(scene, key);
+    if (inside && m.material instanceof PBRMaterial) m.layerMask |= 0x10000000;
     const array = new Float32Array(list.length * 16);
     list.forEach((v, i) => v.copyToArray(array, i * 16));
     m.thinInstanceSetBuffer("matrix", array, 16, true);
@@ -676,16 +875,34 @@ function construct(
     );
     m.freezeWorldMatrix();
   }
+  mount();
   return base;
 }
-export function city(scene: Scene, g: Game) {
+export async function city(scene: Scene, g: Game) {
   const chunks = new Map<string, TransformNode>(),
-    street = construct(scene);
+    assets = library(scene),
+    street = construct(scene, assets);
+  await Promise.all(
+    [
+      "cooler",
+      "scooter",
+      ...(g.blocks.some((b) => b.kind === "停車場" && distance(g.p, b) < 55)
+        ? ["sedan"]
+        : []),
+    ].map((key) => assets.request("/" + key + ".glb")),
+  );
   let prior = "",
     lastX = -100,
     lastZ = -100;
   return () => {
-    const state = g.story.level + ":" + g.local + ":" + g.evacuated;
+    const state =
+      g.config.quality +
+      ":" +
+      g.story.level +
+      ":" +
+      g.local +
+      ":" +
+      g.evacuated;
     if (
       prior === state &&
       Math.abs(lastX - g.p.x) + Math.abs(lastZ - g.p.z) < 0.18
@@ -697,7 +914,7 @@ export function city(scene: Scene, g: Game) {
     street.setEnabled(!g.room);
     const wanted = new Set<string>();
     for (const b of visible(g.p, g.blocks, g.room)) {
-      const close = distance(g.p, b) < 26,
+      const close = distance(g.p, b) < 10 + 16 * g.config.quality,
         key =
           g.story.level +
           ":" +
@@ -710,7 +927,15 @@ export function city(scene: Scene, g: Game) {
       if (!chunks.has(key))
         chunks.set(
           key,
-          construct(scene, b, !!g.room, close, g.evacuated, g.story.level),
+          construct(
+            scene,
+            assets,
+            b,
+            !!g.room,
+            close,
+            g.evacuated,
+            g.story.level,
+          ),
         );
     }
     for (const [id, m] of chunks)

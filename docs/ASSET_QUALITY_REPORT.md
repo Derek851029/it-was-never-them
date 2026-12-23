@@ -1,4 +1,98 @@
-# 美術檢查 · 霧港
+# 霧港視覺品質檢查
+
+**結論　目前可以遊玩，仍未達商業發行美術驗收。** 最大落差在成犬品種的解剖與毛髮、坐臥動作、居民重複率、整體街廓與室內生活細節。以下為實際 Babylon 畫面。第三方內容、衍生處理及署名請見[授權清冊](ASSET_LICENSES.md)。
+
+[開啟 70 組滑動對照](VISUAL_COMPARE.html)　·　[改造前](screens/before/)　·　[改造後](screens/after/)　·　[驗證紀錄](VALIDATION_REPORT.md)
+
+|改造前|改造後|
+|---|---|
+|![原街道](screens/before/day.jpg)|![現街道](screens/after/day.jpg)|
+|![原柴犬](screens/before/pet1-front.jpg)|![現柴犬](screens/after/pet1-front.jpg)|
+|![原住戶](screens/before/resident-front.jpg)|![現住戶](screens/after/resident-front.jpg)|
+|![原超市](screens/before/超市.jpg)|![現超市](screens/after/超市.jpg)|
+
+## 取樣方式
+
+2026-12-23，以原版 b3449887 和工作區版本，使用 [Playwright 腳本](../tools/debug/visual.mjs) 進入實際遊戲、固定種子 77 與 960 × 600 繪圖尺寸。每版 61 張 WebGPU、9 張 WebGL。WebGL 在測試分頁隱藏 WebGPU，兩者都檢查 Babylon 的後端名稱。程式保留遊戲渲染迴圈，停住自然模擬，指定狀態、動物位置及鏡位，採 1/60 秒間隔推進動作取樣至 0.3 秒。室外日間 09:00、夜間 22:00，固定時間與天候輸入。光照計算是改造的一部分。雨滴和物理碎片依實際渲染間隔而異。
+
+街景使用 (3.5, 1.63, -1)，室內使用 (0, 1.63, -5)。動物與居民位在 (6, 1) 的地面，人物距離 2.2 m。犬正面、側面、全身距離為 1.16、1.70、1.95 m，貓為 0.74、1.08、1.23 m。依品種設定相機高度，每組前後保持一致。動作圖用來比對姿態，不能由單幀認定整段動畫不滑步。另見未凍結的[實際餵食](screens/flow/eat.jpg)、[追逐](screens/flow/hunt.jpg)與[對話](screens/flow/neighbor.jpg)。
+
+## 八犬一貓
+
+每格依序為原版與改造版。近遠同拓撲來源，LOD 為簡化後的獨立 GLB。毛皮底色使用來源 UV，局部色差與品種地標由管線調整。眼、下顎與頸部並非所有來源都能獨立精確控制。
+
+|品種|正面|側面|全身|近／遠三角面|實拍評語|
+|---|---|---|---|---:|---|
+|黃金獵犬|[前](screens/before/pet0-front.jpg) · [後](screens/after/pet0-front.jpg)|[前](screens/before/pet0-side.jpg) · [後](screens/after/pet0-side.jpg)|[前](screens/before/pet0-body.jpg) · [後](screens/after/pet0-body.jpg)|16,182 ／ 4,692|耳朵與口鼻輪廓可見，頭身仍偏幼，缺長毛層次。|
+|柴犬|[前](screens/before/pet1-front.jpg) · [後](screens/after/pet1-front.jpg)|[前](screens/before/pet1-side.jpg) · [後](screens/after/pet1-side.jpg)|[前](screens/before/pet1-body.jpg) · [後](screens/after/pet1-body.jpg)|33,384 ／ 9,660|臉部花紋和身形自然度提升。耳尖、尾部和嘴角仍有稜角。|
+|台灣米克斯|[前](screens/before/pet2-front.jpg) · [後](screens/after/pet2-front.jpg)|[前](screens/before/pet2-side.jpg) · [後](screens/after/pet2-side.jpg)|[前](screens/before/pet2-body.jpg) · [後](screens/after/pet2-body.jpg)|33,384 ／ 9,661|耳形及身材有差異，眼睛與嘴形和柴犬過近。|
+|柯基|[前](screens/before/pet3-front.jpg) · [後](screens/after/pet3-front.jpg)|[前](screens/before/pet3-side.jpg) · [後](screens/after/pet3-side.jpg)|[前](screens/before/pet3-body.jpg) · [後](screens/after/pet3-body.jpg)|33,384 ／ 9,662|身長與腿長已調整。前胸、肘部與尾根仍較僵硬。|
+|貴賓犬|[前](screens/before/pet4-front.jpg) · [後](screens/after/pet4-front.jpg)|[前](screens/before/pet4-side.jpg) · [後](screens/after/pet4-side.jpg)|[前](screens/before/pet4-body.jpg) · [後](screens/after/pet4-body.jpg)|16,182 ／ 4,692|身體較細，耳朵下垂。缺少捲毛與相符的頭頂輪廓。|
+|邊境牧羊犬|[前](screens/before/pet5-front.jpg) · [後](screens/after/pet5-front.jpg)|[前](screens/before/pet5-side.jpg) · [後](screens/after/pet5-side.jpg)|[前](screens/before/pet5-body.jpg) · [後](screens/after/pet5-body.jpg)|33,384 ／ 9,657|白色頸圈和面部色帶可辨。頭型與耳緣毛仍像底模。|
+|哈士奇|[前](screens/before/pet6-front.jpg) · [後](screens/after/pet6-front.jpg)|[前](screens/before/pet6-side.jpg) · [後](screens/after/pet6-side.jpg)|[前](screens/before/pet6-body.jpg) · [後](screens/after/pet6-body.jpg)|33,384 ／ 9,670|面罩、背毛和尾型有差異。缺足夠厚的雙層毛。|
+|拉布拉多|[前](screens/before/pet7-front.jpg) · [後](screens/after/pet7-front.jpg)|[前](screens/before/pet7-side.jpg) · [後](screens/after/pet7-side.jpg)|[前](screens/before/pet7-body.jpg) · [後](screens/after/pet7-body.jpg)|16,182 ／ 4,691|棕色短毛、寬頭與垂耳，但和黃金獵犬過於相似。|
+|虎斑貓|[前](screens/before/pet8-front.jpg) · [後](screens/after/pet8-front.jpg)|[前](screens/before/pet8-side.jpg) · [後](screens/after/pet8-side.jpg)|[前](screens/before/pet8-body.jpg) · [後](screens/after/pet8-body.jpg)|7,416 ／ 2,148|臉、耳及花紋清楚。缺鬍鬚細節及貓科專用步態。|
+
+兩份犬類網格和一份貓類網格由外部素材改作。修改四肢、頭頸、肩背、口鼻、耳尾地標後重新綁定，未把舊版球體或截面模型帶入遊戲。八個犬種仍共用兩個底模。正式發行需補齊不同成犬體態與被毛。
+
+## 運動、異變與人物
+
+|取樣|實拍對照|
+|---|---|
+|待機、步行、跑步、跟隨|[前](screens/before/pet1-body.jpg) · [後](screens/after/pet1-body.jpg)　／　[前](screens/before/Walk.jpg) · [後](screens/after/Walk.jpg)　／　[前](screens/before/Run.jpg) · [後](screens/after/Run.jpg)　／　[前](screens/before/Follow.jpg) · [後](screens/after/Follow.jpg)|
+|坐下、睡眠、吃、喝|[前](screens/before/Sit.jpg) · [後](screens/after/Sit.jpg)　／　[前](screens/before/Sleep.jpg) · [後](screens/after/Sleep.jpg)　／　[前](screens/before/Eat.jpg) · [後](screens/after/Eat.jpg)　／　[前](screens/before/Drink.jpg) · [後](screens/after/Drink.jpg)|
+|張望、吠叫、畏懼、互動、受傷|[前](screens/before/Look.jpg) · [後](screens/after/Look.jpg)　／　[前](screens/before/Bark.jpg) · [後](screens/after/Bark.jpg)　／　[前](screens/before/Fear.jpg) · [後](screens/after/Fear.jpg)　／　[前](screens/before/Interact.jpg) · [後](screens/after/Interact.jpg)　／　[前](screens/before/Hurt.jpg) · [後](screens/after/Hurt.jpg)|
+|蛻變 0%、25%、50%、75%、100%|[前](screens/before/change0.jpg) · [後](screens/after/change0.jpg)　／　[前](screens/before/change25.jpg) · [後](screens/after/change25.jpg)　／　[前](screens/before/change50.jpg) · [後](screens/after/change50.jpg)　／　[前](screens/before/change75.jpg) · [後](screens/after/change75.jpg)　／　[前](screens/before/change100.jpg) · [後](screens/after/change100.jpg)|
+|距離 5 m、15 m|[前](screens/before/lod5.jpg) · [後](screens/after/lod5.jpg)　／　[前](screens/before/lod15.jpg) · [後](screens/after/lod15.jpg)|
+|居民正面、側面、走路|[前](screens/before/resident-front.jpg) · [後](screens/after/resident-front.jpg)　／　[前](screens/before/resident-side.jpg) · [後](screens/after/resident-side.jpg)　／　[前](screens/before/resident-walk.jpg) · [後](screens/after/resident-walk.jpg)|
+|住戶樣本 1 至 6|[前](screens/before/variant1.jpg) · [後](screens/after/variant1.jpg)　／　[前](screens/before/variant2.jpg) · [後](screens/after/variant2.jpg)　／　[前](screens/before/variant3.jpg) · [後](screens/after/variant3.jpg)　／　[前](screens/before/variant4.jpg) · [後](screens/after/variant4.jpg)　／　[前](screens/before/variant5.jpg) · [後](screens/after/variant5.jpg)　／　[前](screens/before/variant6.jpg) · [後](screens/after/variant6.jpg)|
+
+- 每個動物模型含 20 關節和 13 段多關節動作。離線求解步幅與著地，執行時依速度取樣、以 230 ms 混合，跨遠近模型保留相位。除骨架外另核對蒙皮頂點。尚未證實每個趾尖和每種速率都能無滑動著地。實拍的睡眠偏向伏低，後腿折疊與頭部高度還需調整。跑步收腿時仍可見形變生硬。
+- 異變沿用同一實體。依 change 連續改變胸廓、口鼻、頭頸與肢體，異常線索才會增加額外姿勢或眼部亮度。五張圖可見形變進度，後半段下顎拉伸明顯，頸部及毛紋會扭曲。部分角度看不清眼部反應。未核對所有品種在所有進度的口腔和眼瞼。
+- 居民以兩個外部人物、四個衣著版本及身形比例組合，依種子和 ID 固定。已接入 Idle、Walk、Talk。可見年長居民站姿偏側傾，年輕人的待機手臂仍僵，臉、服裝與髮型重複。尚無臉部表情、口型與豐富年齡分布。
+
+### 蒙皮與地面
+
+第一次以完整蒙皮矩陣檢查發現，腳掌關節正確時，邊境牧羊犬坐下的尾端仍會穿地 179.2 mm，貓坐下時為 176.5 mm。原因包含下垂的尾巴被當成後腿、中央腹部跟著膝蓋旋轉，及不同身長共用相同下沉幅度。調整尾根、腿腹和短腿腳掌權重，重新校準坐臥、頭頸、尾部與跑步支撐期。
+
+[量測腳本](../tools/debug/grounding.mjs) 讀取 18 份 GLB，各 13 個動作、33 個時間點。將世界關節矩陣乘以逆綁定矩陣後，以頂點權重計算身體網格的最低高度。[共 7,722 個樣本的各段極值](grounding.json) 以毫米表示。修正後整體範圍 −0.8 至 +1.4 mm，Walk 為 −0.4 至 +0.4 mm。此檢查在未異變、標準尺寸、無額外扭動的平地上進行，未量測混合幀、橫向滑動、每一腳掌、坡面或全身自碰撞。設有 2 mm 穿地回歸門檻。
+
+另以同一場景取樣[各品種姿勢](screens/posture/)。側視鏡頭距離 0.98 至 1.60 公尺，按體型調整。可見坐姿的後腳仍偏直，睡眠後臀偏高。貓坐下較像半蹲，部分犬種進食口鼻與前肢重疊。這些項目仍未通過最終動作品質驗收。
+
+|品種|坐下|睡眠|進食|
+|---|---|---|---|
+|黃金獵犬|[坐下](screens/posture/pet0Sit.jpg)|[睡眠](screens/posture/pet0Sleep.jpg)|[進食](screens/posture/pet0Eat.jpg)|
+|柴犬|[坐下](screens/posture/pet1Sit.jpg)|[睡眠](screens/posture/pet1Sleep.jpg)|[進食](screens/posture/pet1Eat.jpg)|
+|台灣米克斯|[坐下](screens/posture/pet2Sit.jpg)|[睡眠](screens/posture/pet2Sleep.jpg)|[進食](screens/posture/pet2Eat.jpg)|
+|柯基|[坐下](screens/posture/pet3Sit.jpg)|[睡眠](screens/posture/pet3Sleep.jpg)|[進食](screens/posture/pet3Eat.jpg)|
+|貴賓犬|[坐下](screens/posture/pet4Sit.jpg)|[睡眠](screens/posture/pet4Sleep.jpg)|[進食](screens/posture/pet4Eat.jpg)|
+|邊境牧羊犬|[坐下](screens/posture/pet5Sit.jpg)|[睡眠](screens/posture/pet5Sleep.jpg)|[進食](screens/posture/pet5Eat.jpg)|
+|哈士奇|[坐下](screens/posture/pet6Sit.jpg)|[睡眠](screens/posture/pet6Sleep.jpg)|[進食](screens/posture/pet6Eat.jpg)|
+|拉布拉多|[坐下](screens/posture/pet7Sit.jpg)|[睡眠](screens/posture/pet7Sleep.jpg)|[進食](screens/posture/pet7Eat.jpg)|
+|虎斑貓|[坐下](screens/posture/pet8Sit.jpg)|[睡眠](screens/posture/pet8Sleep.jpg)|[進食](screens/posture/pet8Eat.jpg)|
+
+## 城市與室內
+
+|樣本|WebGPU|WebGL|
+|---|---|---|
+|日間|[前](screens/before/day.jpg) · [後](screens/after/day.jpg)|[前](screens/before/day-gl.jpg) · [後](screens/after/day-gl.jpg)|
+|夜間|[前](screens/before/night.jpg) · [後](screens/after/night.jpg)|[前](screens/before/night-gl.jpg) · [後](screens/after/night-gl.jpg)|
+|雨天|[前](screens/before/rain.jpg) · [後](screens/after/rain.jpg)|[前](screens/before/rain-gl.jpg) · [後](screens/after/rain-gl.jpg)|
+|住宅|[前](screens/before/住宅.jpg) · [後](screens/after/住宅.jpg)|[前](screens/before/住宅-gl.jpg) · [後](screens/after/住宅-gl.jpg)|
+|超市|[前](screens/before/超市.jpg) · [後](screens/after/超市.jpg)|[前](screens/before/超市-gl.jpg) · [後](screens/after/超市-gl.jpg)|
+|寵物店|[前](screens/before/寵物店.jpg) · [後](screens/after/寵物店.jpg)|[前](screens/before/寵物店-gl.jpg) · [後](screens/after/寵物店-gl.jpg)|
+|近景柴犬|[前](screens/before/pet1-body.jpg) · [後](screens/after/pet1-body.jpg)|[前](screens/before/pet1-body-gl.jpg) · [後](screens/after/pet1-body-gl.jpg)|
+|居民|[前](screens/before/resident-front.jpg) · [後](screens/after/resident-front.jpg)|[前](screens/before/resident-front-gl.jpg) · [後](screens/after/resident-front-gl.jpg)|
+|完整蛻變|[前](screens/before/change100.jpg) · [後](screens/after/change100.jpg)|[前](screens/before/change100-gl.jpg) · [後](screens/after/change100-gl.jpg)|
+
+街道、商店和住宅繼續沿用既有地塊、門牌與碰撞框。新增車輛、冷氣、家具、貨架及用品等 13 個外部物件。窗框、側牆立管、欄杆、遮雨板、捲門、路緣、排水溝及室內分隔由建築資料組裝。新增 HDR、法線與 ARM 貼圖、天候材質、室內投影、地面接觸陰影及局部燈。店面文字與商品包裝由遊戲繪製。
+
+仍可看到重複的窗面與建物外殼，部分遠樓只有立面。公園草地、樹木、路燈與倉庫道具仍偏幾何。玻璃反射、雨天地面及窗後商品深度有限。住宅缺少廚衛和日用雜物，超市的重複罐頭及寵物店側面包裝需要細化。既有出入口和世界測試通過，未逐網格檢查所有種子邊緣穿插。
+
+階段記錄可分別查看 [A](screens/phase-a/)、[B](screens/phase-b/)、[C](screens/phase-c/)、[D](screens/phase-d/) 和 [E](screens/phase-e/)。這些是迭代過程畫面。最終工作區請用上方的對照頁。
+
+<details>
+<summary>歷史紀錄，僅適用於改造前版本</summary>
 
 ## 街景與犬隻更新
 
@@ -40,3 +134,5 @@
 前版另以安裝的 Chrome 啟用 WebGPU 拍攝 [青田里](screens/chrome.jpg)，以及以 WebGL 走完整局取得 [通關統計](screens/walk.jpg)。兩種後端都能渲染街道和角色。未以 WebGPU 重跑全部流程。
 
 [居民對話](screens/neighbor.jpg) 畫面可見街坊、機車、盆景與門前貓牌。下雨時居民會回家，關係隨住戶保留。
+
+</details>
