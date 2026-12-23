@@ -1,0 +1,24 @@
+import { expect, test } from "vitest";
+import { Game } from "../packages/simulation";
+test("stick controls noise, running and jumping without accelerating keyboard input", () => {
+  const g = new Game(42);
+  const dt = 1 / 60;
+  g.stick.z = 0.5;
+  g.step(dt);
+  expect(g.p.noise).toBeCloseTo(1.8);
+  Object.assign(g.stick, { z: 1, run: true, jump: true });
+  g.keys.add("w");
+  const { x, z } = g.p;
+  g.step(dt);
+  expect(Math.hypot(g.p.x - x, g.p.z - z)).toBeCloseTo(6 * dt);
+  expect(g.p.y).toBeGreaterThan(0);
+  expect(g.stick.jump).toBe(false);
+  g.stick.low = true;
+  g.step(dt);
+  expect(g.p.noise).toBeCloseTo(1.65);
+  g.travel(g.blocks[8]);
+  g.step(dt);
+  expect(g.p.noise).toBe(0);
+  expect(g.p.low).toBe(false);
+  expect(g.keys.size).toBe(0);
+});

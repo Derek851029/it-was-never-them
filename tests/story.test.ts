@@ -1,0 +1,85 @@
+import { test, expect } from "vitest";
+import { Game } from "../packages/simulation";
+test("complete loop without seed-specific inventory or quest flags", () => {
+  for (const seed of [1, 2, 42, 77, 800]) {
+    const g = new Game(seed),
+      a = g.pets[0],
+      m = g.pets[1];
+    const wait = (s: number) => {
+      for (let i = 0; i < 60 * s; i++) g.step(1 / 60);
+    };
+    g.travel(g.blocks[8]);
+    g.key("e");
+    for (let i = 0; i < 4; i++) g.purchase(0);
+    g.key("escape");
+    g.key("q");
+    Object.assign(g.p, { x: a.x, z: a.z - 1 });
+    g.key("r");
+    for (let i = 0; i < 3; i++) {
+      g.key("g");
+      wait(2.3);
+    }
+    g.key("t");
+    expect(a.command).toBe("follow");
+    g.p.x += 3;
+    const x = a.x;
+    wait(0.45);
+    expect(a.x).toBeGreaterThan(x);
+    g.story.command(g, a, "wait");
+    g.travel(g.blocks[m.room]);
+    g.p.x = -1;
+    g.key("r");
+    g.key("r");
+    g.key("g");
+    g.key("q");
+    expect(g.discovered.size).toBe(1);
+    g.travel(g.blocks[0]);
+    g.story.base(g, "建立");
+    g.story.command(g, a, "home");
+    expect(a.room).toBe(0);
+    g.travel(g.blocks.find((b) => b.kind === "五金行"));
+    g.key("l");
+    g.travel(g.blocks[0]);
+    g.story.store(g, 10, true);
+    expect(g.story.storage[10]).toBe(1);
+    g.story.store(g, 10, false);
+    g.story.base(g, "升級");
+    g.story.base(g, "製作");
+    expect(g.pack.bag[11]).toBe(2);
+    for (const k of ["公園", "廢屋", "工廠"]) {
+      g.travel();
+      Object.assign(g.p, g.blocks.find((b) => b.kind === k)!.door);
+      g.key("r");
+    }
+    expect(g.story.records.size).toBe(3);
+    wait(5);
+    g.travel(g.blocks[m.room]);
+    g.key("x");
+    wait(0.7);
+    g.key("x");
+    expect(m.hp).toBe(0);
+    g.travel(g.blocks.find((b) => b.kind === "倉庫"));
+    g.key("e");
+    expect(g.end).toBe("天亮以前");
+  }
+});
+test("second pulse stays on the stunned target when a faster monster overtakes it", () => {
+  const g = new Game(77);
+  const [first, rival] = g.pets.slice(1, 3);
+  g.travel(g.blocks[first.room]);
+  for (const m of [first, rival]) {
+    m.stage = "Transformed";
+    m.x = 0;
+  }
+  first.z = -1.5;
+  rival.z = -1.3;
+  g.pack.bag[11] = 2;
+  g.key("x");
+  expect(first.hp).toBe(45);
+  for (let i = 0; i < 40; i++) g.step(1 / 60);
+  expect(rival.z).toBeLessThan(first.z);
+  g.key("x");
+  expect(first.hp).toBe(0);
+  expect(rival.hp).toBe(100);
+  expect(g.story.kills).toBe(1);
+});

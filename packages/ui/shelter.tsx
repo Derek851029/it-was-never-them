@@ -1,0 +1,150 @@
+import { touch, instructions } from "./touch";
+import { Game } from "../simulation";
+import { items } from "../content";
+import { names } from "../simulation/story";
+export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
+  const s = g.story,
+    crew = s.getAllies(g);
+  const run = (fn: () => void) => () => {
+    fn();
+    paint();
+  };
+  const info = (
+    <>
+      <p>{instructions(s.goal(g))}</p>
+      <p>{instructions(g.message)}</p>
+    </>
+  );
+  if (g.panel === "夥伴")
+    return (
+      <>
+        {info}
+        {crew.map((a) => (
+          <section key={a.id}>
+            <h3>
+              {a.name}　
+              {a.command === "home"
+                ? "已安置"
+                : a.goal === "Follow"
+                  ? "跟隨中"
+                  : a.room === g.local
+                    ? "附近"
+                    : (g.blocks[a.room]?.name ?? "街上")}
+            </h3>
+            <p>
+              生命 {a.hp}　精力 {Math.round(a.energy)}　飢餓{" "}
+              {Math.round(a.hunger)}　信任 {a.trust}
+            </p>
+            <div className="goods">
+              {["跟隨", "等待", "休息", "返回據點"].map((m, i) => (
+                <button
+                  key={m}
+                  onClick={run(() =>
+                    s.command(g, a, ["follow", "wait", "rest", "home"][i]),
+                  )}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+      </>
+    );
+  if (g.panel === "旅程")
+    return (
+      <>
+        <h3>{names[s.phase(g)]}　／　霧港</h3>
+        {info}
+        {touch ? (
+          <p>
+            點背包選食物，蹲下靠近動物。先觀察再餵食、撫摸，信任達 55
+            後可邀請。點暫停查看夥伴與筆記。
+          </p>
+        ) : (
+          <>
+            <p>Tab 背包　M 地圖　J 筆記　K 夥伴</p>
+            <p>
+              1–5 選擇食物，蹲下靠近動物。R 觀察，G 餵食，H 撫摸，T 邀請。Q
+              離開室內。
+            </p>
+          </>
+        )}
+        {g.discovered.size > 0 && (
+          <>
+            <p>
+              {touch ? "搜集　脈衝" : "L 搜集　X 脈衝"}　共振彈 ×{" "}
+              {g.pack.bag[11]}
+            </p>
+            {Array.from(g.discovered).map((id) => (
+              <p key={id}>
+                異常目擊 • {g.blocks[g.pets[id].home]?.name ?? "街上"}
+              </p>
+            ))}
+          </>
+        )}
+        {g.broadcast.map((m, i) => (
+          <p key={i}>{m}</p>
+        ))}
+        {Array.from(s.records).map((k) => (
+          <p key={k}>
+            {k} •{" "}
+            {
+              {
+                公園: "樹上的廣播器在學狗叫。",
+                廢屋: "居民留下的錄音中，同一句話反覆失真。",
+                工廠: "試驗報告寫著，聲波能讓擬態組織生長。",
+              }[k]
+            }
+          </p>
+        ))}
+      </>
+    );
+  if (g.panel === "住所")
+    return (
+      <>
+        {info}
+        {!s.level ? (
+          <button onClick={run(() => s.base(g, "建立"))}>建立安全據點</button>
+        ) : (
+          <>
+            <p>
+              據點 Lv.{s.level}　安置{" "}
+              {crew.filter((a) => a.command === "home").length} 隻　工具耐久{" "}
+              {g.pack.durability} / 6
+            </p>
+            <div className="goods">
+              {["休息", "製作", "維修", "升級"].map((v, i) =>
+                i === 3 && s.level === 2 ? null : (
+                  <button key={v} onClick={run(() => s.base(g, v))}>
+                    {["包紮與休息", "製作共振彈", "維修工具", "升級接收器"][i]}
+                  </button>
+                ),
+              )}
+            </div>
+            <p>製作、升級各需工具與鋁材一份。維修消耗一份鋁材。</p>
+            <h3>物資櫃</h3>
+            <div className="goods">
+              {items.map(([name], i) =>
+                i === 12 ? null : (
+                  <section key={i}>
+                    {g.pack.bag[i] > 0 && (
+                      <button onClick={run(() => s.store(g, i, true))}>
+                        存 {name} × {g.pack.bag[i]}
+                      </button>
+                    )}
+                    {s.storage[i] > 0 && (
+                      <button onClick={run(() => s.store(g, i, false))}>
+                        取 {name} × {s.storage[i]}
+                      </button>
+                    )}
+                  </section>
+                ),
+              )}
+            </div>
+          </>
+        )}
+      </>
+    );
+  return null;
+}

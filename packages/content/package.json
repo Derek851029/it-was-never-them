@@ -1,0 +1,6 @@
+{
+  "name": "@fog/content",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts"
+}

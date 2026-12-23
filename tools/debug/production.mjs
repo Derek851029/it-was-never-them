@@ -1,0 +1,60 @@
+import { chromium } from "@playwright/test";
+import { preview } from "vite";
+import assert from "node:assert/strict";
+import { mkdirSync } from "node:fs";
+const app = await preview({
+  preview: { host: "127.0.0.1", port: 5199, strictPort: true },
+});
+const browser = await chromium.launch({
+  args: ["--enable-unsafe-swiftshader"],
+});
+try {
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 800 },
+  });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  page.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  const key = (s) => page.keyboard.press(s);
+  await page.goto("http://127.0.0.1:5199/?seed=77");
+  await page.locator("nav button").first().click();
+  await page.locator(".hud").waitFor();
+  assert.equal(await page.evaluate(() => Reflect.has(window, "fog")), false);
+  await key("F3");
+  assert.equal(await page.locator("article").count(), 0);
+  mkdirSync("test-results", { recursive: true });
+  await page.waitForTimeout(1300);
+  await page.screenshot({ path: "test-results/production.jpg" });
+  await page.keyboard.down("w");
+  await page
+    .locator(".tip")
+    .filter({ hasText: "E 青田里超市" })
+    .waitFor({ timeout: 8000 });
+  await page.keyboard.up("w");
+  await key("e");
+  await key("e");
+  await page.getByRole("button", { name: /狗飼料/ }).click();
+  assert.match(await page.locator("article").innerText(), /408/);
+  await key("Escape");
+  await key("q");
+  await key("Tab");
+  assert.match(await page.locator("article").innerText(), /狗飼料\s*×\s*1/);
+  await page.getByText("重新開始").click();
+  await page.locator(".hud").waitFor();
+  await key("Tab");
+  assert.match(await page.locator("article").innerText(), /420/);
+  assert.equal(
+    await page.evaluate(() => localStorage.length + sessionStorage.length),
+    0,
+  );
+  assert.deepEqual(errors, []);
+  console.log("Production controls, store, reset and debug isolation OK");
+} finally {
+  await browser.close();
+  await app.close();
+}

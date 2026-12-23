@@ -1,0 +1,222 @@
+import { useEffect, useRef, type PointerEvent } from "react";
+import { Pause, Backpack, Map as MapIcon, Flashlight } from "lucide-react";
+import { items } from "../content";
+import { clamp } from "../shared";
+import type { Game } from "../simulation";
+
+export const touch =
+  navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches;
+export function instructions(text: string) {
+  if (!touch) return text;
+  return text
+    .replace(
+      "按住 W 走向超市　滑鼠轉向　E 進門",
+      "左搖桿走向超市，滑動畫面轉向",
+    )
+    .replace(/WASD 移動.*/, "左搖桿移動，滑動畫面轉向")
+    .replace(
+      "青田里超市買狗飼料 → 找街狗按 R 觀察、G 餵食",
+      "到青田里超市買飼料，再觀察和餵食街狗",
+    )
+    .replace("按 1 選飼料", "在背包選飼料")
+    .replace("按 L 搜集", "搜集")
+    .replace("按 R 採樣", "採樣")
+    .replace("按 X 釋放兩次脈衝", "點兩次脈衝")
+    .replace("再按 R 仔細看看牠的反應", "再點觀察，仔細看看牠的反應")
+    .replace("按 E，", "點「管理」，")
+    .replace("按 E 切斷", "點「訊號」切斷")
+    .replace("用 G 試探", "餵食試探")
+    .replace("K 管理", "暫停 → 夥伴")
+    .replace(/按 L /g, "點「搜集」")
+    .replace("按 V ", "點目標列")
+    .replace("V 查看", "點目標列查看")
+    .replace("K 夥伴", "暫停 → 夥伴")
+    .replace(/Shift 跑步?/g, "推到底奔跑")
+    .replace(/\b[RGEQXZTHLC] /g, "")
+    .replace(/按 /g, "點");
+}
+export function Controls({ g, paint }: { g: Game; paint: () => void }) {
+  const stick = useRef<number | null>(null),
+    knob = useRef<HTMLSpanElement>(null);
+  const look = useRef<{ id: number; x: number; y: number } | null>(null);
+  useEffect(() => {
+    function reset() {
+      g.resetInput();
+      stick.current = null;
+      look.current = null;
+      if (knob.current) knob.current.style.transform = "";
+    }
+    window.addEventListener("resize", reset);
+    return () => {
+      window.removeEventListener("resize", reset);
+      reset();
+    };
+  }, [g, g.local]);
+  function steer(e: PointerEvent<HTMLDivElement>) {
+    if (stick.current !== e.pointerId) return;
+    const r = e.currentTarget.getBoundingClientRect(),
+      x = e.clientX - r.left - r.width / 2,
+      z = r.top + r.height / 2 - e.clientY;
+    const len = Math.hypot(x, z),
+      radius = r.width * 0.39,
+      scale = Math.min(1, radius / (len || 1));
+    knob.current!.style.transform = `translate(${x * scale}px,${-z * scale}px)`;
+    const strength = clamp((len / radius - 0.14) / 0.68, 0, 1) / (len || 1);
+    Object.assign(g.stick, {
+      x: x * strength,
+      z: z * strength,
+      run: len >= radius * 1.1,
+    });
+  }
+  function act(k: string) {
+    if (g.panel || g.end) return;
+    if (k === "c") g.stick.low = !g.stick.low;
+    else if (k === " ") g.stick.jump = true;
+    else g.key(k);
+    paint();
+  }
+  function button(k: string, label: string, primary = false) {
+    return (
+      <button
+        key={k}
+        className={primary ? "primary" : ""}
+        onPointerDown={(e) => {
+          // Secondary fingers do not generate click events while steering.
+          if (!e.isPrimary) {
+            e.preventDefault();
+            act(k);
+          }
+        }}
+        onClick={() => act(k)}
+      >
+        {label}
+      </button>
+    );
+  }
+  const a = g.target,
+    b = g.room ?? g.door,
+    s = g.stick,
+    threat = g.near.some(
+      (p) => p.stage === "Transformed" || p.stage === "Changing",
+    );
+  const interact = g.room
+    ? b?.store
+      ? "購物"
+      : b?.kind === "住所"
+        ? "管理"
+        : b?.kind === "倉庫"
+          ? "訊號"
+          : "交談"
+    : b
+      ? b.out
+        ? "拜訪"
+        : "進門"
+      : "交談";
+  const sample =
+    g.story.level >= 2 && b && ["公園", "廢屋", "工廠"].includes(b.kind);
+  const hint =
+    g.time < g.notice
+      ? instructions(g.message)
+      : threat
+        ? "危險！推到底奔跑"
+        : g.time < 7 &&
+            !g.room &&
+            !g.door &&
+            !g.fed.size &&
+            !g.pack.bag[0] &&
+            !g.target?.visits
+          ? "左搖桿走向超市，滑動畫面轉向"
+          : a
+            ? [a.name, "信任 " + a.trust].join(" · ")
+            : b
+              ? b.name + " " + b.sign
+              : g.neighbor
+                ? "附近有街坊"
+                : g.time < 10
+                  ? "左搖桿走向超市，滑動畫面轉向"
+                  : "";
+  return (
+    <>
+      <div
+        className="swipe"
+        onPointerDown={(e) => {
+          if (look.current) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          look.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        }}
+        onPointerMove={(e) => {
+          const l = look.current;
+          if (l?.id !== e.pointerId) return;
+          const scale =
+            (2.8 * g.config.sensitivity) / Math.min(innerWidth, innerHeight);
+          g.p.yaw += (e.clientX - l.x) * scale;
+          g.p.pitch = clamp(g.p.pitch + (e.clientY - l.y) * scale, -1.45, 1.45);
+          l.x = e.clientX;
+          l.y = e.clientY;
+        }}
+        onLostPointerCapture={(e) => {
+          if (e.pointerId === look.current?.id) look.current = null;
+        }}
+      />
+      <div
+        className="stick"
+        aria-label="移動搖桿"
+        data-running={s.run && !s.low}
+        onPointerDown={(e) => {
+          if (stick.current !== null) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          stick.current = e.pointerId;
+          steer(e);
+        }}
+        onPointerMove={steer}
+        onLostPointerCapture={(e) => {
+          if (e.pointerId !== stick.current) return;
+          stick.current = null;
+          knob.current!.style.transform = "";
+          Object.assign(s, { x: 0, z: 0, run: false });
+        }}
+      >
+        <span ref={knob} />
+      </div>
+      <div className="toolbar">
+        <button aria-label="地圖" onClick={() => act("m")}>
+          <MapIcon />
+        </button>
+        <button aria-label="暫停" onClick={() => act("escape")}>
+          <Pause />
+        </button>
+      </div>
+      <div className="gear">
+        <button
+          aria-label="手電筒"
+          aria-pressed={g.p.lamp}
+          onClick={() => act("f")}
+        >
+          <Flashlight />
+        </button>
+        {button("c", s.low ? "站起" : "蹲下", s.low)}
+        {button(" ", "跳躍")}
+      </div>
+      <button className="quick" onClick={() => act("tab")}>
+        <Backpack />
+        {items[g.pack.selected][0]} × {g.pack.bag[g.pack.selected]}
+      </button>
+      <div className="actions">
+        {g.choices.length > 1 && button("z", "切換")}
+        {a && a.trust >= 55 && !a.command && button("t", "邀請")}
+        {a && button("h", "撫摸")}
+        {a && button("g", "餵食")}
+        {b &&
+          !b.house &&
+          b.kind !== "住所" &&
+          (g.discovered.size > 0 || b.kind === "公園") &&
+          button("l", "搜集")}
+        {(threat || g.pack.bag[11] > 0) && button("x", "脈衝", true)}
+        {g.room && button("q", "離開")}
+        {button("r", sample ? "採樣" : "觀察", !!a && !a.visits)}
+        {(b || g.neighbor) && button("e", interact, true)}
+      </div>
+      {hint && <div className="tip">{hint}</div>}
+    </>
+  );
+}

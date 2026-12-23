@@ -1,0 +1,176 @@
+// Exercise normal controls with simulation readback only. Requires pnpm dev.
+import { chromium } from "@playwright/test";
+import assert from "node:assert/strict";
+import { mkdirSync } from "node:fs";
+const browser = await chromium.launch({
+  args: ["--enable-unsafe-swiftshader"],
+});
+const page = await browser.newPage({ viewport: { width: 1120, height: 720 } });
+mkdirSync("test-results", { recursive: true });
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+page.on("console", (m) => {
+  if (m.type() === "error") errors.push(m.text());
+});
+const key = (k) => page.keyboard.press(k);
+const button = (name) =>
+  page.getByRole("button", { name, exact: true }).click({ timeout: 4000 });
+async function info() {
+  return page.evaluate(() => {
+    const g = window.fog.g;
+    return {
+      p: g.p,
+      time: g.time,
+      room: g.local,
+      goal: g.story.goal(g),
+      hint: g.prompt,
+      door: g.door?.name,
+      panel: g.panel,
+      health: g.p.hp,
+      end: g.end,
+    };
+  });
+}
+async function walk(x, z, delta = 0.34) {
+  await page.evaluate(
+    async ({ x, z, delta }) => {
+      const g = window.fog.g,
+        p = g.p;
+      const start = performance.now(),
+        held = new Set();
+      const set = (key, down) => {
+        if (down === held.has(key)) return;
+        window.dispatchEvent(
+          new KeyboardEvent(down ? "keydown" : "keyup", { key }),
+        );
+        if (down) held.add(key);
+        else held.delete(key);
+      };
+      try {
+        while (Math.hypot(x - p.x, z - p.z) > delta) {
+          if (g.panel || g.end || performance.now() - start > 31000)
+            throw Error("unreachable " + x + " / " + z);
+          const dx = x - p.x,
+            dz = z - p.z,
+            c = Math.cos(p.yaw),
+            s = Math.sin(p.yaw);
+          const h = dx * c - dz * s,
+            v = dz * c + dx * s,
+            eps = Math.max(0.09, Math.hypot(h, v) * 0.35);
+          set("shift", Math.hypot(h, v) > 3.5 && p.stamina > 12);
+          set("d", h > eps);
+          set("a", h < -eps);
+          set("w", v > eps);
+          set("s", v < -eps);
+          await new Promise(requestAnimationFrame);
+        }
+      } finally {
+        for (const k of held) set(k, false);
+      }
+    },
+    { x, z, delta },
+  );
+}
+try {
+  await page.goto("http://127.0.0.1:5173/?seed=77");
+  await page.locator("nav button").first().click();
+  await page.locator(".hud").waitFor({ timeout: 45000 });
+  const blocks = await page.evaluate(() => window.fog.g.blocks);
+  const haunt = await page.evaluate(() => window.fog.g.pets[1].room);
+  const visit = async (dest) => {
+    const b =
+      typeof dest === "number"
+        ? blocks[dest]
+        : blocks.find((v) => v.kind === dest);
+    const pos = await info();
+    if (pos.room >= 0) await key("q");
+    const { p } = await info();
+    const lane = (z) => (Math.abs(z) > 15 ? Math.sign(z) * 21 : 0);
+    await walk(p.x, lane(p.z));
+    if (lane(p.z) !== lane(b.z)) {
+      await walk(0, lane(p.z));
+      await walk(0, lane(b.z));
+    }
+    await walk(b.x, lane(b.z));
+    await walk(b.x, b.door.z - b.dir * 0.7);
+    await key("e");
+    console.log(b.name, Math.round((await info()).time));
+    if (!b.out) assert.equal((await info()).room, b.id);
+  };
+  await visit("超市");
+  await key("e");
+  for (let i = 0; i < 5; i++)
+    await page.getByRole("button", { name: /狗飼料/ }).click();
+  await key("Escape");
+  await key("q");
+  await walk(10, 1.6);
+  const dog = await page.evaluate(() => {
+    const { x, z } = window.fog.g.pets[0];
+    return { x, z };
+  });
+  await walk(dog.x, dog.z - 0.95);
+  await page.waitForTimeout(250);
+  await key("r");
+  for (let i = 0; i < 3; i++) {
+    await key("g");
+    await page.waitForFunction(
+      () => window.fog.g.pets[0].until < window.fog.g.time,
+      null,
+      { timeout: 7000 },
+    );
+  }
+  await key("t");
+  await key("k");
+  await button("等待");
+  await key("k");
+  await visit(haunt);
+  await page.keyboard.down("c");
+  await walk(-1, -3.6);
+  if (await page.evaluate(() => window.fog.g.target?.id !== 1)) await key("z");
+  await key("r");
+  await key("r");
+  await key("g");
+  await page.keyboard.up("c");
+  assert.equal(await page.evaluate(() => window.fog.g.discovered.size), 1);
+  await key("q");
+  await visit("住所");
+  await key("e");
+  await button("建立安全據點");
+  await key("Escape");
+  await key("k");
+  await button("返回據點");
+  await key("k");
+  await visit("五金行");
+  await key("l");
+  await visit("住所");
+  await key("e");
+  await button("升級接收器");
+  await button("製作共振彈");
+  await key("Escape");
+  for (const k of ["公園", "廢屋", "工廠"]) {
+    await visit(k);
+    await key("r");
+    await key("l");
+  }
+  await visit(haunt);
+  await key("x");
+  await page.waitForFunction(
+    () => window.fog.g.story.cool <= window.fog.g.time,
+  );
+  await key("x");
+  assert(await page.evaluate(() => window.fog.g.story.kills > 0));
+  await visit("倉庫");
+  await key("e");
+  await page
+    .getByRole("heading", { name: "天亮以前" })
+    .waitFor({ timeout: 5000 });
+  console.log(await page.locator("article").innerText());
+  await page.screenshot({ path: "test-results/walk.jpg" });
+  assert.deepEqual(errors, []);
+} catch (e) {
+  console.log(await info().catch(() => null), errors);
+  await page.screenshot({ path: "test-results/stuck.jpg" });
+  throw e;
+} finally {
+  await browser.close();
+}

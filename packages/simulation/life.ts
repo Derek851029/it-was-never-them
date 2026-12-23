@@ -1,0 +1,163 @@
+import type { Game } from "./index";
+import { Animal, calm, approach, line } from "../ai";
+import { distance, clamp } from "../shared";
+import { behavior, breeds, dialogue } from "../content";
+export const bond = (a: Animal) =>
+  a.trust >= 80
+    ? "親密"
+    : a.trust >= 55
+      ? "信任"
+      : a.trust >= 20
+        ? "熟悉"
+        : "陌生";
+export function life(g: Game) {
+  const { room, p, time: t, resident: n } = g;
+  const night = g.hour < 6 || g.hour >= 21;
+  if (n) {
+    n.away =
+      g.evacuated ||
+      g.near.some((a) => a.stage === "Changing" || a.stage === "Transformed") ||
+      (g.isOut(n.id) && n.alert === 0);
+    if (!n.away) {
+      n.state = night ? "休息" : n.alert > 36 ? "查看聲音" : "整理房間";
+      const d = distance(p, n),
+        see =
+          d < 5 &&
+          line(n, p, (v) => g.walkable(v.x, v.z)) &&
+          Math.cos(Math.atan2(p.x - n.x, p.z - n.z) - n.eyes) > 0.05;
+      const heard = p.noise > d;
+      n.alert = clamp(
+        n.alert +
+          (see || heard
+            ? (Number(see) * p.visibility * 1.3 + Number(heard) * 1.3) *
+              n.temper *
+              (night ? 0.65 : 1)
+            : -0.45),
+      );
+      if (!night || heard || n.alert > 28)
+        n.eyes = approach(
+          n,
+          n.alert > 36
+            ? p
+            : { x: Math.sin(t * 0.32), z: 1.8 + Math.cos(t * 0.43) * 1.5 },
+          0.072,
+          g.blocks,
+          room,
+        );
+      if (n.alert >= 100) {
+        n.alert = 0;
+        n.relation--;
+        g.travel();
+        g.say("住戶發現了你，這次拜訪已中止。");
+        return;
+      }
+    }
+  }
+  for (const a of g.near) {
+    if (g.special(a)) continue;
+    calm(
+      a,
+      n,
+      p,
+      t,
+      night,
+      g.blocks,
+      room,
+      g.near.find((b) => a !== b),
+    );
+  }
+}
+export function note(g: Game, a?: Animal) {
+  const b = g.room ?? g.door;
+  if (!a && !b) return g.say("靠近動物或門牌再觀察");
+  const id = a ? "A" + a.id : "B" + b!.id;
+  const where =
+    b?.name ?? "街道 " + Math.round(g.p.x) + " / " + Math.round(g.p.z);
+  const entry = (g.notes[id] ??= {
+    name: a
+      ? a.name + " · " + breeds[a.breed] + " · " + a.personality
+      : b!.name,
+    mark: "未調查",
+    history: [],
+  });
+  const clue = a
+    ? g.clue(a) || behavior[a.goal] || a.goal
+    : (b!.sign || "門前沒有吊飾") +
+      (g.pets.some((v) => v.room === b!.id) ? "，屋內有動靜" : "，四周安靜");
+  entry.history.unshift(g.clock + " " + where + "　" + clue);
+  if (a) {
+    if (g.clue(a)) a.oddSeen = true;
+    a.visits++;
+    a.memory.push("被觀察");
+  }
+  g.say("已記錄　" + clue);
+}
+export function interact(g: Game, key: string) {
+  const a = g.target,
+    p = g.p,
+    n = g.resident;
+  if (key === "e" && !g.room && !g.door && g.neighbor) {
+    const person = g.neighbor;
+    person.relation++;
+    const house = g.blocks[person.id];
+    const quote =
+      person.relation % 2
+        ? dialogue[person.id % dialogue.length]
+        : house.name +
+          "，" +
+          (person.animals.length ? "晚上常聽見抓門聲。" : "以前的吊飾還掛著。");
+    return g.say(quote);
+  }
+  if (key === "r") return note(g, !g.room && g.door?.house ? undefined : a);
+  if (key === "e" && g.room) {
+    if (g.room.store) {
+      if (g.open) g.panel = "商店";
+      else g.say("鐵門深鎖，找找剩下的物資");
+    } else if (n && !n.away && distance(n, p) < 3) {
+      n.relation++;
+      n.alert = clamp(n.alert - 20);
+      g.say(dialogue[Math.abs(n.id + n.relation) % dialogue.length]);
+    } else g.say("R 觀察周圍　Q 回到街道");
+  }
+  if (!a || !["g", "h"].includes(key)) return;
+  if (a.stage === "Changing" || a.stage === "Transformed")
+    return g.say("快逃！");
+  if (a.level && !a.oddSeen)
+    return g.say(
+      g.fed.size
+        ? "再按 R 仔細看看牠的反應"
+        : "牠還不願靠近，先和超市附近的狗熟悉一下",
+    );
+  if (!a.visits) return g.say("先按 R 觀察牠的反應");
+  if (a.until > g.time) return g.say("等牠完成動作");
+  if (key === "h") {
+    if (!a.trust) return g.say("先餵一點食物吧");
+    a.trust = clamp(a.trust + 7);
+    a.memory.push("撫摸");
+    a.goal = "Interact";
+    a.until = g.time + 2;
+    return g.say("牠蹭了蹭你的手");
+  }
+  const bag = g.pack,
+    id = bag.selected;
+  if (id > 4 || id >= 3 !== (a.breed === 8)) {
+    a.goal = "Look";
+    return g.say("食物不合適，牠退開了");
+  }
+  if (a.hunger < 8 || (a.personality === "膽小" && p.noise > 2))
+    return g.say("牠現在不想吃");
+  if (!bag.take(id)) return g.say("食物不足，商店可購買，公園按 L 可取飼料");
+  a.hunger = clamp(a.hunger - 21);
+  a.trust = clamp(
+    a.trust +
+      23 +
+      Number(a.prefer === id) * 11 +
+      Number(a.personality === "親人") * 6,
+  );
+  a.memory.push("餵食");
+  a.goal = "Eat";
+  a.until = g.time + 2.1;
+  g.fed.add(a.id);
+  g.say(a.name + " 低下頭吃了起來　" + bond(a) + " " + a.trust);
+  g.afterMeal(a);
+}

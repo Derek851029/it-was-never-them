@@ -1,0 +1,46 @@
+{
+  "name": "it-was-never-them",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint apps packages tests e2e tools",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/",
+    "test:e2e": "playwright test",
+    "format": "prettier --write apps/game/src packages tools tests e2e",
+    "assets:fetch": "node tools/asset-pipeline/main.mjs fetch",
+    "assets:generate": "node tools/asset-pipeline/main.mjs generate",
+    "assets:convert": "node tools/asset-pipeline/main.mjs convert",
+    "assets:optimize": "node tools/asset-pipeline/main.mjs optimize",
+    "assets:validate": "node tools/asset-pipeline/main.mjs validate",
+    "assets:build": "node tools/asset-pipeline/main.mjs build",
+    "test:production": "node tools/debug/production.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "@babylonjs/havok": "^1.3.14",
+    "@babylonjs/loaders": "^9.40.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "fflate": "^0.8.4",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}
