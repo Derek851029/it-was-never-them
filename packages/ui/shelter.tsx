@@ -16,7 +16,10 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
   const info = (
     <>
       <p>{instructions(s.goal(g))}</p>
-      <p>{instructions(g.message)}</p>
+      {g.message &&
+        !(g.panel === "旅程" && g.trip.book.log.at(-1)?.text === g.message) && (
+          <p>{instructions(g.message)}</p>
+        )}
     </>
   );
   if (g.panel === "最後的選擇") return <Ending g={g} paint={paint} />;
@@ -59,10 +62,18 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
           </p>
         )}
         {!crew.length && <p>觀察、餵食和撫摸，信任達 55 可邀請。</p>}
+        {!!crew.length && (
+          <details>
+            <summary>同行與照護</summary>
+            <p>
+              到門牌附近請牠搜尋，留意警戒時的示警。拾回能多帶一件，鑽探擅找電池，追蹤行動快，聽風能察覺遠處動靜，護衛能擋下更多傷害。靠近後能給水、包紮，休息能平復恐懼。
+            </p>
+          </details>
+        )}
         {crew.map((a) => (
           <section key={a.id}>
             <h3>
-              {a.name}　{breeds[a.breed]}　
+              {a.name} · {breeds[a.breed]} ·
               {a.command === "returning"
                 ? "返家途中 · " + (g.blocks[a.room]?.name ?? "街上")
                 : a.command === "home"

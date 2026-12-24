@@ -174,10 +174,11 @@ export function App() {
               </button>
             )}
             <button onClick={() => begin(false)}>
-              開始新遊戲 <span>⟶</span>
+              開始新遊戲 <span>五章旅程　⟶</span>
             </button>
             <button
               onClick={() => {
+                classic.current = false;
                 update();
                 set("存檔管理");
               }}
@@ -251,7 +252,12 @@ export function App() {
                 ) : (
                   game.config.hints > 0 && (
                     <div className="mission">
-                      V　
+                      <span className="chapter">
+                        {game.trip.chapter
+                          ? "第 " + game.trip.chapter + " 章 · "
+                          : ""}
+                        V　
+                      </span>
                       {game.config.hints === 2 ? game.story.goal(game) : "旅程"}
                     </div>
                   )
@@ -261,12 +267,26 @@ export function App() {
                   {game.trip.book.below
                     ? "地下泵房"
                     : (game.room?.name ?? "霧港")}
-                  {game.trip.reading(game)}
+                  {game.trip.reading(game) && "　" + game.trip.reading(game)}
                   {p.noise > 4 ? "　奔跑" : p.low ? "　低姿" : ""}
                   {touch && game.resident && !game.resident.away
                     ? "　警戒 " + Math.floor(game.resident.alert)
                     : ""}
                 </div>
+                {archive && !panel && archive.status && (
+                  <span
+                    className={
+                      "ink-save " +
+                      (archive.status.includes("存檔完成") ? "done" : "failed")
+                    }
+                    key={archive.entry.file?.savedAt}
+                    aria-live="polite"
+                  >
+                    {archive.status.includes("存檔完成")
+                      ? "✓ 欄位 " + archive.entry.slot + " 已存檔"
+                      : archive.status}
+                  </span>
+                )}
                 <div className="hud">
                   <Heart />
                   {Math.ceil(p.hp)} <Footprints />
@@ -319,6 +339,13 @@ export function App() {
               </button>
             )}
             {game?.end && !!game.trip.chapter && <Recap g={game} />}
+            {game?.end && game.end !== "迷失霧港" && !!game.trip.chapter && (
+              <p className="saved-result">
+                {archive?.status.includes("存檔完成")
+                  ? "已收進手記。繼續遊戲可從發射機前再做選擇。"
+                  : archive?.status}
+              </p>
+            )}
             {game?.end === "天亮以前" && <p>{game.story.epilogue(game)}</p>}
             {game?.end && (
               <p>
@@ -445,7 +472,7 @@ export function App() {
                 <br />
                 到超市門口點「進門」，再點「購物」。點背包選食物，靠近動物先觀察再餵食。
                 <br />
-                點上方目標查看旅程。從暫停選單開啟筆記、夥伴和設定。
+                點「調查」取得主線線索，「委託」處理街坊的請求。點上方目標查看旅程。從暫停選單開啟筆記、夥伴和設定。
               </p>
             )}
             {panel === "操作" && !touch && (
@@ -459,6 +486,7 @@ export function App() {
                 1–5 選食物　G 餵食　H 撫摸
                 <br />J 筆記　P 拍照　M 地圖　Tab 背包
                 <br />V 旅程　T 邀請　K 夥伴　L 搜集　X 脈衝
+                <br />B 調查主線　N 街坊委託。先在超市找輪值表。
               </p>
             )}
             {game && archive && panel === "暫停" && (

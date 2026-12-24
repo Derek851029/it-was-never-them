@@ -745,3 +745,138 @@ button:disabled {
     margin-top: 12px;
   }
 }
+
+/* The street stays visible. Progress is printed on the map and journal. */
+.ink-save {
+  position: fixed;
+  top: calc(4vh + 40px);
+  right: 3vw;
+  padding: 5px 10px;
+  background: #0c1a20ce;
+  border-radius: 3px;
+  color: #d6e6d9;
+  font-size: 12px;
+  pointer-events: none;
+  max-width: 58vw;
+}
+.ink-save.done {
+  animation: filed 2.6s both;
+}
+.ink-save.failed {
+  color: #ffdb96;
+  border-left: 2px solid #e39052;
+}
+@keyframes filed {
+  0%,
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.chapter,
+.saved-result {
+  color: #f3cb96;
+}
+.saved-result {
+  font-size: 14px;
+}
+article summary {
+  cursor: pointer;
+  list-style-position: inside;
+  padding: 12px 6px;
+  color: #f4cf9f;
+  min-height: 44px;
+  border-block: 1px solid #b2b99e42;
+  background: #203b3d66;
+}
+article details {
+  margin: 10px 0;
+}
+article details[open] {
+  border-left: 2px solid #bd985c;
+  padding-left: 10px;
+}
+article small {
+  color: #d6ae79;
+  font-variant-numeric: tabular-nums;
+}
+.map-legend,
+.districts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 14px;
+  margin: 8px 0;
+}
+.map-legend button {
+  margin: 0;
+  font-size: 14px;
+  padding: 8px;
+}
+.districts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  color: #ccddcb;
+}
+.map [data-pin] {
+  box-shadow: inset 0 0 0 2px #f1bf76;
+  color: #ffebc2;
+}
+.map b {
+  text-shadow: 0 1px 4px #071818;
+}
+[data-touch="true"] .ink-save {
+  right: var(--right);
+  top: calc(var(--top) + 88px);
+}
+[data-touch="true"] .ink-save.failed {
+  max-width: min(310px, 70vw);
+}
+[data-touch="true"] .map-legend button {
+  min-height: 42px;
+}
+[data-touch="true"] .mission {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  padding: 6px 9px;
+}
+@media (orientation: portrait) {
+  [data-touch="true"] .ink-save {
+    top: calc(var(--top) + 54px);
+    max-width: 44vw;
+  }
+  [data-touch="true"] .ink-save.failed {
+    top: calc(var(--top) + 160px);
+    max-width: 80vw;
+  }
+  [data-touch="true"] .clock {
+    max-width: 90vw;
+  }
+  [data-touch="true"] .districts {
+    grid-template-columns: 1fr;
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  [data-touch="true"] .actions {
+    max-width: 235px;
+  }
+  [data-touch="true"] .ink-save {
+    font-size: 11px;
+    top: calc(var(--top) + 78px);
+  }
+  [data-touch="true"] .clock {
+    max-width: 51vw;
+  }
+  [data-touch="true"] .tip {
+    max-width: calc(100vw - 405px);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+}

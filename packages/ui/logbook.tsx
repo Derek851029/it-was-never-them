@@ -105,6 +105,9 @@ export function Logbook({ g, paint }: Props) {
         </section>
       )}
       <Requests g={g} paint={paint} />
+      {g.trip.endings.length > 0 && (
+        <p>走過的結局　{g.trip.endings.map((d) => d.name).join(" · ")}</p>
+      )}
       <Entries g={g} />
     </>
   );
@@ -138,10 +141,10 @@ export function Ending({ g, paint }: Props) {
 }
 export function Recap({ g }: { g: Game }) {
   const saved = g.story.sheltered(g);
-  const last = g.trip.book.log.at(-1);
+  const last = departures.find((d) => d.name === g.end);
   return (
     <>
-      {last?.id === "end" && (
+      {last && (
         <>
           <p>{last.text}</p>
           <p>
@@ -174,6 +177,12 @@ export function Recap({ g }: { g: Game }) {
           {g.people.filter((n) => n.relation > 0).length} 人　筆記{" "}
           {Object.keys(g.notes).length} 則　照片 {g.photos.length} 張　倖存者{" "}
           {g.trip.has("ferry") ? 2 : 0} 人
+          <br />
+          街坊委託 {
+            errands.filter((q) => g.streets.complete(g, q)).length
+          } / {errands.length}　搜尋 {g.trails.length} 處　設施{" "}
+          {g.refuge.state.installed.length} / 7　結局 {g.trip.endings.length} /
+          3
         </p>
         <Entries g={g} />
       </details>

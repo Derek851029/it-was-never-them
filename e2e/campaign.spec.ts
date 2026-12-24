@@ -145,3 +145,24 @@ test("built stations remain usable in the live room after a browser restart", as
   expect(await page.evaluate(() => window.fog.g.story.storage[6])).toBe(1);
   expect(errors).toEqual([]);
 });
+test("portrait map separates known case addresses and district coverage without spoiling other homes", async ({
+  page,
+}) => {
+  await page.goto("/?seed=77");
+  await page.getByText("開始新遊戲").tap();
+  await page.locator(".hud").waitFor();
+  await page.getByRole("button", { name: "地圖" }).tap();
+  await expect(page.locator(".map [data-pin]")).toHaveCount(3);
+  await page.getByText("主線地點 · 切換").tap();
+  await expect(page.locator(".map [data-pin]")).toHaveCount(3);
+  await expect(
+    page.locator(".map [data-pin]").filter({ hasText: "寵物店" }),
+  ).toHaveCount(1);
+  await expect(page.locator(".districts span")).toHaveCount(4);
+  await page.screenshot({ path: "test-results/footprints.jpg" });
+  await page.getByRole("button", { name: "關閉", exact: true }).tap();
+  await page.locator(".mission").tap();
+  await page.locator("summary").filter({ hasText: "街坊委託" }).tap();
+  await expect(page.locator("article")).toContainText("躲在樹下的孩子");
+  await page.screenshot({ path: "test-results/cases.jpg" });
+});

@@ -387,6 +387,32 @@ try {
     trace ? /安置 1\s+擊退 0\s+回音 3 \/ 3/ : /安置 1\s+擊退 1\s+回音 3 \/ 3/,
   );
   await page.screenshot({ path: prefix + "walk.jpg" });
+  if (campaign && process.argv.includes("--replay")) {
+    await page.reload();
+    await page.getByText("繼續遊戲").click();
+    await page.locator(".hud").waitFor();
+    assert.equal(
+      await page.evaluate(() => window.fog.g.trip.endings.length),
+      1,
+    );
+    await key("e");
+    await button("切斷訊號");
+    await button("留下來守住住所");
+    await page.getByRole("heading", { name: "燈還亮著" }).waitFor();
+    await page.getByText(/旅程手記/).click();
+    assert.match(await page.locator("article").innerText(), /結局 2 \/ 3/);
+    await page.screenshot({ path: prefix + "stay.jpg" });
+    await page.reload();
+    await page.getByText("繼續遊戲").click();
+    await page.locator(".hud").waitFor();
+    assert.equal(
+      await page.evaluate(() => window.fog.g.trip.endings.length),
+      2,
+    );
+    console.log(
+      "Reloaded at transmitter, chose to stay and reloaded both entries",
+    );
+  }
   assert.deepEqual(errors, []);
 } catch (e) {
   console.log(

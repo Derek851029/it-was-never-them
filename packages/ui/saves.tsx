@@ -24,6 +24,7 @@ export function preview(entry: Entry) {
   const g = restore(f.state);
   return (
     (g.trip.chapter ? g.trip.title : "短篇 · " + names[g.story.phase(g)]) +
+    (g.trip.endings.length ? " · 結局 " + g.trip.endings.length + "/3" : "") +
     "　日 " +
     g.date +
     " · " +

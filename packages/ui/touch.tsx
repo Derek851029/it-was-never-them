@@ -20,6 +20,8 @@ export function instructions(text: string) {
       "按住 W 走向超市　滑鼠轉向　E 進門",
       "左搖桿走向超市，滑動畫面轉向",
     )
+    .replace(/Q 回到地面/g, "點離開回到地面")
+    .replace(/K 查看/g, "夥伴查看")
     .replace(/按 P /g, "點相機")
     .replace(/B /g, "調查 · ")
     .replace(/V 旅程/g, "點目標列")
@@ -140,25 +142,27 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
         ? g.director.active.text
         : threat
           ? "危險！推到底奔跑"
-          : g.tutor
-            ? instructions(g.tutor)
-            : g.config.hints === 2 &&
-                g.time < 7 &&
-                !g.room &&
-                !g.door &&
-                !g.fed.size &&
-                !g.pack.bag[0] &&
-                !g.target?.visits
-              ? "左搖桿走向超市，滑動畫面轉向"
-              : a
-                ? g.observation || a.name
-                : b
-                  ? b.name + " " + b.sign
-                  : g.neighbor
-                    ? "附近有街坊"
-                    : g.config.hints === 2 && g.time < 10
-                      ? "左搖桿走向超市，滑動畫面轉向"
-                      : "";
+          : g.field && g.config.hints === 2
+            ? g.field
+            : g.tutor
+              ? instructions(g.tutor)
+              : g.config.hints === 2 &&
+                  g.time < 7 &&
+                  !g.room &&
+                  !g.door &&
+                  !g.fed.size &&
+                  !g.pack.bag[0] &&
+                  !g.target?.visits
+                ? "左搖桿走向超市，滑動畫面轉向"
+                : a
+                  ? g.observation || a.name
+                  : b
+                    ? b.name + " " + b.sign
+                    : g.neighbor
+                      ? "附近有街坊"
+                      : g.config.hints === 2 && g.time < 10
+                        ? "左搖桿走向超市，滑動畫面轉向"
+                        : "";
   return (
     <>
       <div
@@ -234,8 +238,11 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
         {g.streets.field(g) && button("n", "委託")}
         {g.choices.length > 1 && button("z", "切換")}
         {a && a.trust >= 55 && !a.command && button("t", "邀請")}
-        {a && button("h", "撫摸")}
-        {a && button("g", "餵食")}
+        {a && !threat && button("h", "撫摸")}
+        {a &&
+          a.stage !== "Transformed" &&
+          a.stage !== "Changing" &&
+          button("g", "餵食")}
         {b &&
           (!b.house ||
             !!(

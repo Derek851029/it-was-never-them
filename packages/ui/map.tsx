@@ -1,9 +1,19 @@
 import { useState, useRef } from "react";
+import { zones } from "../world";
 import { Game } from "../simulation";
 import { clamp } from "../shared";
 export function MapView({ g }: { g: Game }) {
   const p = g.room?.door ?? g.p;
   const [zoom, set] = useState(1);
+  const [side, toggle] = useState(false);
+  const pins = new Set(
+    side
+      ? g.streets.next(g).map((t) => t.b.id)
+      : g.trip.pending(g).map((t) => t.building.id),
+  );
+  if (!side && g.trip.chapter === 2 && g.trip.book.decision)
+    pins.add(g.pets[1].home);
+  if (!side && g.trip.chapter === 5) pins.add(g.trip.address(g, "倉庫").id);
   const view = useRef<HTMLDivElement>(null);
   const recenter = () => {
     const el = view.current;
@@ -37,6 +47,16 @@ export function MapView({ g }: { g: Game }) {
         </button>
         <button onClick={recenter}>我的位置</button>
       </div>
+      <div className="map-legend">
+        <span>
+          足跡　{g.blocks.filter((b) => b.visited).length} / {g.blocks.length}
+        </span>
+        {!!g.trip.chapter && (
+          <button aria-pressed={side} onClick={() => toggle(!side)}>
+            {side ? "街坊委託" : "主線地點"} · 切換
+          </button>
+        )}
+      </div>
       <div
         className="chart"
         ref={view}
@@ -58,12 +78,21 @@ export function MapView({ g }: { g: Game }) {
           {g.blocks.map((b) => (
             <div
               key={b.id}
+              data-pin={pins.has(b.id) ? "yes" : undefined}
               className={b.visited ? "visited" : b.seen ? "seen" : ""}
-              title={b.seen || b.visited || !b.house ? b.name : "未探查"}
+              title={
+                pins.has(b.id) || b.seen || b.visited || !b.house
+                  ? b.name
+                  : "未探查"
+              }
               style={{ left: 50 + b.x + "%", top: 50 - b.z + "%" }}
             >
               {b.visited ? "●" : ""}
-              {b.house ? (b.visited || b.seen ? (b.id % 8) + 1 : "·") : b.kind}
+              {b.house
+                ? pins.has(b.id) || b.visited || b.seen
+                  ? (b.id % 8) + 1
+                  : "·"
+                : b.kind}
             </div>
           ))}
           <b
@@ -79,12 +108,20 @@ export function MapView({ g }: { g: Game }) {
         </div>
       </div>
       <p>
-        北 ↑　▲ 所在位置　● 已拜訪　· 未探查
+        北 ↑　▲ 所在位置　● 已拜訪　· 未探查　金框為調查地點
         <br />
         西北 海棠里　東北 青田里
         <br />
         西南 松川里　東南 南港里
       </p>
+      <div className="districts">
+        {zones.map((zone, q) => (
+          <span key={zone}>
+            {zone}　{g.blocks.filter((b) => b.q === q && b.visited).length}/8　
+            {g.streets.danger(g, q)}
+          </span>
+        ))}
+      </div>
     </>
   );
 }

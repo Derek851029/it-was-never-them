@@ -139,3 +139,21 @@ test("observation pins an individual when two pets cross, Z still cycles", () =>
   g.travel();
   expect(g.focus).toBe(-1);
 });
+test("an ending is recorded before teardown and the playable warehouse choice can be restored", () => {
+  const g = trip(77, true);
+  let final: ReturnType<typeof snapshot> | undefined;
+  g.onCheckpoint = () => {
+    expect(g.end).toBe("");
+    final = snapshot(g);
+  };
+  g.trip.final(g, "stay");
+  expect(final).toBeDefined();
+  const loaded = restore(final);
+  expect(loaded.end).toBe("");
+  expect(loaded.trip.endings.map((d) => d.id)).toEqual(["stay"]);
+  loaded.key("e");
+  loaded.story.relay.cut(loaded);
+  loaded.trip.final(loaded, "leave");
+  expect(loaded.trip.endings).toHaveLength(2);
+  expect(loaded.end).toBe("最後一班渡輪");
+});

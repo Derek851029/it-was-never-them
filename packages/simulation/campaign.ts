@@ -38,6 +38,9 @@ export class Campaign {
   get chapter() {
     return this.book.chapter;
   }
+  get endings() {
+    return departures.filter((d) => this.has("ending-" + d.id));
+  }
   get title() {
     return chapters[this.chapter];
   }
@@ -336,7 +339,13 @@ export class Campaign {
       return;
     if (choice === "reply" && !this.resonance(g))
       return g.say("需要阿禾的原聲和未中斷的錄音");
-    this.record(g, "end", route.text);
+    this.record(
+      g,
+      "ending-" + route.id,
+      "結局 · " + route.name + "　" + route.text,
+    );
+    // Keep a living, playable point at the transmitter. This hook never runs on death.
+    g.onCheckpoint?.();
     g.panel = "";
     g.end = route.name;
   }
