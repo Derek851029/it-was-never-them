@@ -136,6 +136,9 @@ try {
   if (await page.evaluate(() => window.fog.g.target?.id !== 1)) await key("z");
   await key("r");
   await key("r");
+  await key("f");
+  await key("r");
+  await key("f");
   await key("g");
   await page.keyboard.up("c");
   assert.equal(await page.evaluate(() => window.fog.g.discovered.size), 1);
@@ -168,6 +171,15 @@ try {
   assert(await page.evaluate(() => window.fog.g.story.kills > 0));
   await visit("倉庫");
   await key("e");
+  await page
+    .getByRole("heading", { name: "發射機" })
+    .waitFor({ timeout: 5000 });
+  const evidence = await page.locator("article").innerText();
+  await button(evidence.includes("日出") ? "清晨" : "深夜");
+  await button(evidence.includes("頂樓") ? "屋頂" : "地下");
+  await button(evidence.includes("紅色") ? "白線" : "紅線");
+  await page.screenshot({ path: "test-results/relay.jpg" });
+  await button("切斷訊號");
   await page
     .getByRole("heading", { name: "天亮以前" })
     .waitFor({ timeout: 5000 });

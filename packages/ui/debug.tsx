@@ -74,7 +74,7 @@ export default function Debug({
           max="23"
           value={Math.floor(g.hour)}
           onChange={(e) => {
-            g.time = (((+e.target.value + 15) % 24) * g.config.day) / 0.4;
+            g.time = (((+e.target.value + 10) % 24) * g.config.day) / 0.4;
             paint();
           }}
         />

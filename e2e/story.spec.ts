@@ -39,6 +39,7 @@ for (const mobile of [false, true])
             .filter({ hasText: /觀察|採樣/ })
             .tap();
         const control: Record<string, string> = {
+          f: "手電筒",
           t: "邀請",
           q: "離開",
           x: "脈衝",
@@ -103,6 +104,9 @@ for (const mobile of [false, true])
       });
       await key("r");
       await key("r");
+      await key("f");
+      await key("r");
+      await key("f");
       await key("g");
       await key("q");
       await visit("住所");
@@ -137,6 +141,12 @@ for (const mobile of [false, true])
       await key("x");
       await visit("倉庫");
       await key("e");
+      await expect(page.locator("h2")).toHaveText("發射機");
+      const evidence = await page.locator("article").innerText();
+      await click(evidence.includes("日出") ? "清晨" : "深夜");
+      await click(evidence.includes("頂樓") ? "屋頂" : "地下");
+      await click(evidence.includes("紅色") ? "白線" : "紅線");
+      await click("切斷訊號");
       await expect(page.locator("h2")).toHaveText("天亮以前");
       await page.screenshot({
         path: mobile

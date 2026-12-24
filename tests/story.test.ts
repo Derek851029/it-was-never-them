@@ -30,6 +30,9 @@ test("complete loop without seed-specific inventory or quest flags", () => {
     g.p.x = -1;
     g.key("r");
     g.key("r");
+    g.key("f");
+    g.key("r");
+    g.key("f");
     g.key("g");
     g.key("q");
     expect(g.discovered.size).toBe(1);
@@ -60,6 +63,9 @@ test("complete loop without seed-specific inventory or quest flags", () => {
     expect(m.hp).toBe(0);
     g.travel(g.blocks.find((b) => b.kind === "倉庫"));
     g.key("e");
+    expect(g.panel).toBe("發射機");
+    g.story.relay.code.forEach((n, i) => g.story.relay.choose(g, i, n));
+    g.story.relay.cut(g);
     expect(g.end).toBe("天亮以前");
   }
 });

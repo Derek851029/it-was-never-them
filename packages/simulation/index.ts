@@ -1,3 +1,4 @@
+import { Director } from "./director";
 import { Story } from "./story";
 import { hunt, spread, anomaly, rate, reveal } from "./outbreak";
 import { Point } from "../shared";
@@ -33,6 +34,8 @@ export class Game {
     public config = { ...defaults },
   ) {
     this.blocks = generate(seed);
+    this.director = new Director(seed);
+    this.story = new Story(seed);
     this.r = random(seed ^ 1234);
     this.shops = this.blocks.map((b) => stock(b.kind, this.r));
     const { pets, residents } = populate(this.blocks, this.r);
@@ -40,7 +43,8 @@ export class Game {
     this.people = residents;
   }
   metrics = { fps: 0, meshes: 0, frameMs: 0, aiMs: 0 };
-  story = new Story();
+  story: Story;
+  director: Director;
   rain = random(23);
   wound = 0;
   events: { at: number; id: number; source: number; stage: string }[] = [];
@@ -214,7 +218,7 @@ export class Game {
     return "WASD 移動　E 進門　M 地圖　J 筆記　Esc 暫停";
   }
   get hour() {
-    return (9 + (this.time * 0.4) / this.config.day) % 24;
+    return (14 + (this.time * 0.4) / this.config.day) % 24;
   }
   get clock() {
     return (
@@ -231,7 +235,13 @@ export class Game {
     this.notice = this.time + 3;
   }
   get prompt() {
-    return this.notice > this.time ? this.message : this.hint;
+    return this.notice > this.time
+      ? this.message
+      : this.director.active &&
+          this.time - this.director.active.at < 2.8 &&
+          !this.near.some((a) => a.hit)
+        ? this.director.active.text
+        : this.hint;
   }
   travel(b?: Building) {
     if (!b && !this.room) return;
@@ -251,6 +261,7 @@ export class Game {
         a.anchor = { x: a.x, z: a.z };
       }
     this.focus = -1;
+    this.director.active = undefined;
     this.room = b;
     if (b) b.visited = true;
     this.resetInput();
@@ -339,6 +350,7 @@ export class Game {
     if (this.tick % 60 === 0) spread(this);
     if (this.tick % 6 === 0) {
       const before = performance.now();
+      this.director.update(this);
       life(this);
       this.metrics.aiMs = +(performance.now() - before).toFixed(3);
     }
@@ -348,7 +360,10 @@ export class Game {
         if (a.command && a.hunger === 100 && !a.immune)
           a.hp = clamp(a.hp - 1, 1);
       }
-    if (this.tick % Math.round((this.config.day * 60 * 60) / 4) === 0)
+    if (
+      !this.evacuated &&
+      this.tick % Math.round((this.config.day * 60 * 60) / 4) === 0
+    )
       this.shops.forEach((s, j) =>
         stock(this.blocks[j].kind, this.r).forEach((v, i) => {
           if (v && s[i] < 8) s[i]++;

@@ -12,7 +12,8 @@ test("morph and death", async ({ page }) => {
     g.p.x = -1;
     g.p.pitch = 0.3;
   });
-  for (const key of ["r", "r", "g"]) await page.keyboard.press(key);
+  for (const key of ["r", "r", "f", "r", "f", "g"])
+    await page.keyboard.press(key);
   await expect
     .poll(() => page.evaluate(() => window.fog.g.pets[1].stage))
     .toBe("Changing");
@@ -43,6 +44,9 @@ test("morph and death", async ({ page }) => {
     g.p.x = -1;
     g.key("r");
     g.key("r");
+    g.key("f");
+    g.key("r");
+    g.key("f");
     g.key("g");
     g.key("q");
     const a = g.pets[1];

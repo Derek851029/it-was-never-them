@@ -518,3 +518,8 @@ main[data-touch="true"] {
     padding-inline: 16px;
   }
 }
+
+.goods button[aria-pressed="true"] {
+  background: #efd59f;
+  color: #182526;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type PointerEvent } from "react";
 import { Pause, Backpack, Map as MapIcon, Flashlight } from "lucide-react";
+import { leadFor } from "../simulation/relay";
 import { items } from "../content";
 import { clamp } from "../shared";
 import type { Game } from "../simulation";
@@ -112,29 +113,30 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
         ? "拜訪"
         : "進門"
       : "交談";
-  const sample =
-    g.story.level >= 2 && b && ["公園", "廢屋", "工廠"].includes(b.kind);
+  const sample = g.story.level >= 2 && b && leadFor(b.kind) >= 0;
   const hint =
     g.time < g.notice
       ? instructions(g.message)
-      : threat
-        ? "危險！推到底奔跑"
-        : g.time < 7 &&
-            !g.room &&
-            !g.door &&
-            !g.fed.size &&
-            !g.pack.bag[0] &&
-            !g.target?.visits
-          ? "左搖桿走向超市，滑動畫面轉向"
-          : a
-            ? [a.name, "信任 " + a.trust].join(" · ")
-            : b
-              ? b.name + " " + b.sign
-              : g.neighbor
-                ? "附近有街坊"
-                : g.time < 10
-                  ? "左搖桿走向超市，滑動畫面轉向"
-                  : "";
+      : g.director.active && !threat
+        ? g.director.active.text
+        : threat
+          ? "危險！推到底奔跑"
+          : g.time < 7 &&
+              !g.room &&
+              !g.door &&
+              !g.fed.size &&
+              !g.pack.bag[0] &&
+              !g.target?.visits
+            ? "左搖桿走向超市，滑動畫面轉向"
+            : a
+              ? [a.name, "信任 " + a.trust].join(" · ")
+              : b
+                ? b.name + " " + b.sign
+                : g.neighbor
+                  ? "附近有街坊"
+                  : g.time < 10
+                    ? "左搖桿走向超市，滑動畫面轉向"
+                    : "";
   return (
     <>
       <div

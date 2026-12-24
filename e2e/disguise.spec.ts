@@ -64,6 +64,8 @@ test("disguise leaves pose, eyes and shape identical until a clue, then deforms 
     const disguised = await snapshot();
     a.visits = 2;
     g.fed.add(a.id);
+    const repeat = await snapshot();
+    a.clueUntil = g.time + 2;
     const clue = await snapshot();
     a.stage = "Changing";
     const progress = [];
@@ -71,9 +73,10 @@ test("disguise leaves pose, eyes and shape identical until a clue, then deforms 
       a.next = g.time + (1 - amount) * 3.8;
       progress.push((await snapshot()).morph);
     }
-    return { healthy, disguised, clue, progress };
+    return { healthy, disguised, repeat, clue, progress };
   });
   expect(samples.disguised).toEqual(samples.healthy);
+  expect(samples.repeat).toEqual(samples.healthy);
   expect(samples.clue.glow[0]).toBeGreaterThan(samples.healthy.glow[0]);
   expect(samples.clue.pose).not.toEqual(samples.healthy.pose);
   samples.progress.forEach((value, i) => expect(value).toBeCloseTo(i / 4));

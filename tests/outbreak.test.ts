@@ -14,6 +14,9 @@ test("observation, reveal, timed hit and death", () => {
   g.p.x = -1;
   g.key("r");
   g.key("r");
+  g.key("f");
+  g.key("r");
+  g.key("f");
   g.key("g");
   expect(g.discovered.has(a.id)).toBe(true);
   expect(a.stage).toBe("Changing");

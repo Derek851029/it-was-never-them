@@ -14,15 +14,12 @@ export const rate = {
 };
 export function anomaly(g: Game, a: Animal) {
   if (a.stage === "Symptomatic") return "叫聲拖著低沉的回音";
-  if (changing(a) || !a.level || !g.fed.size) return "";
-  const period = 4 + a.level * 2;
-  if (
-    (a.level > 1 &&
-      a.visits < Math.min(2, a.level - 1) &&
-      (g.time + a.id) % period > Math.max(2, 5 - g.config.difficulty)) ||
-    (a.level === 1 && a.visits === 0 && (g.time + a.id) % period > 4)
-  )
-    return "";
+  if (changing(a) || !a.level || !g.fed.size || a.room !== g.local) return "";
+  const natural =
+    a.visits > 0 &&
+    a.level <= 2 &&
+    (g.time + a.id) % (10 + a.level * 3) < 2.8 - g.config.difficulty * 0.4;
+  if (!natural && a.clueUntil <= g.time) return "";
   return [
     "",
     "頭轉到了不可能的角度",
@@ -47,6 +44,7 @@ export function reveal(g: Game, a: Animal) {
   if (!a.level || changing(a)) return;
   a.source = a.id;
   g.discovered.add(a.id);
+  g.director.danger(g.time);
   transition(g, a, "Changing", rate.reveal);
   g.say("牠的背脊裂開了！　Q 離開　Shift 跑");
 }

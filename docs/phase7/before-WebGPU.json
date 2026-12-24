@@ -1,0 +1,136 @@
+{
+  "chrome": "159.0.8154.113",
+  "startupBytes": 26823305,
+  "results": [
+    {
+      "quality": 1,
+      "weather": "晴",
+      "api": "WebGPU",
+      "meanDraws": 244,
+      "meanTriangles": 186729,
+      "jsMB": 108.70572280883789,
+      "mean": 16.645666666701437,
+      "fps": 60.075695376048486,
+      "p95": 18.799999997019768,
+      "meshes": 334,
+      "visible": 156,
+      "textures": 54,
+      "materials": 67,
+      "width": 1280,
+      "height": 800,
+      "chunks": 32
+    },
+    {
+      "quality": 1,
+      "weather": "雨",
+      "api": "WebGPU",
+      "meanDraws": 245,
+      "meanTriangles": 191769,
+      "jsMB": 119.24120807647705,
+      "mean": 16.654333333348234,
+      "fps": 60.044432880277725,
+      "p95": 18.100000001490116,
+      "meshes": 334,
+      "visible": 157,
+      "textures": 54,
+      "materials": 67,
+      "width": 1280,
+      "height": 800,
+      "chunks": 32
+    },
+    {
+      "quality": 0.8,
+      "weather": "晴",
+      "api": "WebGPU",
+      "meanDraws": 191.75,
+      "meanTriangles": 154290,
+      "jsMB": 114.9163293838501,
+      "mean": 16.652999999995032,
+      "fps": 60.04924037712714,
+      "p95": 17.799999997019768,
+      "meshes": 334,
+      "visible": 156,
+      "textures": 54,
+      "materials": 67,
+      "width": 1024,
+      "height": 640,
+      "chunks": 32
+    },
+    {
+      "quality": 0.8,
+      "weather": "雨",
+      "api": "WebGPU",
+      "meanDraws": 192.75,
+      "meanTriangles": 159330,
+      "jsMB": 111.35854816436768,
+      "mean": 16.65,
+      "fps": 60.06006006006007,
+      "p95": 17.899999998509884,
+      "meshes": 334,
+      "visible": 157,
+      "textures": 54,
+      "materials": 67,
+      "width": 1024,
+      "height": 640,
+      "chunks": 32
+    },
+    {
+      "quality": 0.55,
+      "weather": "晴",
+      "api": "WebGPU",
+      "meanDraws": 108,
+      "meanTriangles": 85928,
+      "jsMB": 126.78588962554932,
+      "mean": 16.649999999975165,
+      "fps": 60.060060060149645,
+      "p95": 17.5,
+      "meshes": 280,
+      "visible": 110,
+      "textures": 46,
+      "materials": 59,
+      "width": 704,
+      "height": 440,
+      "chunks": 32
+    },
+    {
+      "quality": 0.55,
+      "weather": "雨",
+      "api": "WebGPU",
+      "meanDraws": 109,
+      "meanTriangles": 90968,
+      "jsMB": 121.12546253204346,
+      "mean": 16.65199999998013,
+      "fps": 60.05284650499599,
+      "p95": 17.5,
+      "meshes": 280,
+      "visible": 111,
+      "textures": 46,
+      "materials": 59,
+      "width": 704,
+      "height": 440,
+      "chunks": 32
+    }
+  ],
+  "transfers": [
+    {
+      "kind": "住宅",
+      "ms": 879.0999999940395,
+      "bytes": 45227445
+    },
+    {
+      "kind": "超市",
+      "ms": 266.80000000447035,
+      "bytes": 47648481
+    },
+    {
+      "kind": "寵物店",
+      "ms": 215.89999999850988,
+      "bytes": 47894921
+    },
+    {
+      "kind": "街道",
+      "ms": 401.29999999701977,
+      "bytes": 47894921
+    }
+  ]
+}

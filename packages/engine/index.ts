@@ -263,7 +263,18 @@ export async function start(
         2.79,
         g.room?.store ? 0 : -2.5,
       );
-      local.intensity = g.evacuated ? 2 : g.room?.store ? 8 : 6;
+      const event = g.director.active;
+      const dim =
+        event && g.director.dim
+          ? 1 -
+            0.65 *
+              event.intensity *
+              Math.sin(
+                (Math.PI * (g.time - event.at)) / (event.end - event.at),
+              ) **
+                2
+          : 1;
+      local.intensity = (g.evacuated ? 2 : g.room?.store ? 8 : 6) * dim;
       local.diffuse.set(
         1,
         g.room?.store ? 0.96 : 0.83,
@@ -282,9 +293,8 @@ export async function start(
         : light * (g.weather === "晴" ? 1.14 : 0.77);
       const warmth = 1 - light;
       sun.diffuse.set(1, 0.94 - 0.19 * warmth, 0.84 - 0.33 * warmth);
-      scene.imageProcessingConfiguration.exposure = g.room
-        ? 1.32
-        : 1.24 + 0.18 * warmth;
+      scene.imageProcessingConfiguration.exposure =
+        (g.room ? 1.32 : 1.24 + 0.18 * warmth) * dim;
       sun.direction.set(
         Math.cos((g.hour * Math.PI) / 12),
         -0.2 - light,

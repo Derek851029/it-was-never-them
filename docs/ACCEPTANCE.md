@@ -80,3 +80,8 @@ Phase 6 · 首版遊戲循環已實測，16 項邏輯與 9 項瀏覽器測試及
 |4 環境 P1|[雙種子](PASS2.html#view-6)、32 種子配置及走道測試、交易與探索|部分。六種立面未等同六個建築原型|
 |5 效能|[兩後端、三檔、晴雨及資源](PERFORMANCE_REPORT.md)|桌機短測，無行動實機結論|
 |6 回歸|[本輪圖庫](PASS2.html)、[驗證紀錄](VALIDATION_REPORT.md)|保留未過的美術項目，整案未簽核|
+
+
+### 7A · 故事與心理恐怖
+
+48 種子非擊殺路線與五種子脈衝路線通過。Chrome 驗證同一視角重按不會觸發、燈光比對後可餵食，見[凝視](phase7/Aevent.jpg)、[線索](phase7/Aclue.jpg)、[變形](phase7/Areveal.jpg)。近期事件淘汰方向錯誤曾讓停電重複，修正後重跑。lint、typecheck、28 項 Vitest、assets:validate、build（37.46s）、17 項 Chrome E2E、test:production 通過。仍保留自然時長和事件音效，夥伴返家仍為舊行為。

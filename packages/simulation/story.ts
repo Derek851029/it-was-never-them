@@ -1,3 +1,4 @@
+import { Relay } from "./relay";
 import type { Game } from "./index";
 import { Animal, approach, line } from "../ai";
 import { clamp, distance } from "../shared";
@@ -8,7 +9,21 @@ export const names = ["午後", "回音", "裂變", "封城", "歸巢", "斷訊"
 export class Story {
   storage = empty();
   level = 0;
-  records = new Set<string>();
+  relay: Relay;
+  constructor(seed: number) {
+    this.relay = new Relay(seed);
+  }
+  get records() {
+    return this.relay.records;
+  }
+  ready(g: Game) {
+    return (
+      this.phase(g) === 5 &&
+      !!(this.kills || this.relay.traced) &&
+      this.getAllies(g).some((a) => a.command === "home" && a.room === 0)
+    );
+  }
+
   collected = new Map<number, number>();
   kills = 0;
   cool = 0;
@@ -22,7 +37,7 @@ export class Story {
     if (this.level && g.evacuated) return 4;
     if (
       g.events.some((e) => e.stage === "Incubating") ||
-      (g.discovered.size && g.time > g.events[0].at + 30)
+      (g.discovered.size && g.time > (g.events[0]?.at ?? g.time) + 30)
     )
       return 3;
     return g.discovered.size ? 2 : g.fed.size ? 1 : 0;
@@ -36,24 +51,24 @@ export class Story {
         ? "靠近街狗按 R 觀察，再按 1 選飼料、G 餵食"
         : "青田里超市買狗飼料 → 找街狗按 R 觀察、G 餵食";
     if (!g.discovered.size)
-      return "搜尋海棠里住宅。蹲下靠近，反覆 R 比對動作，再用 G 試探";
+      return "海棠里傳來回音。觀察後改變光線或腳步，再比對反應";
     if (!crew.length) return "找超市旁的狗。餵食與撫摸至信任 55，按 T 邀請";
     if (!this.level) return "到海棠里住所按 E，將住所改建成據點";
     if (!crew.some((a) => a.command === "home"))
       return "K 夥伴 → 返回據點，讓牠留在安全區";
     if (this.level < 2) return "到五金行按 L 搜集工具和鋁材，回住所升級接收器";
-    const next = ["公園", "廢屋", "工廠"].find((k) => !this.records.has(k));
+    const next = this.relay.missing;
     if (next)
       return (
-        "在" +
-        next +
-        "按 R 採樣　" +
+        next.label +
+        " · " +
+        next.places.join(" 或 ") +
+        " 按 R 採樣　" +
         this.records.size +
-        " / 3　·　據點可製作共振彈"
+        " / 3"
       );
-    if (!this.kills && !g.pack.bag[11])
-      return "回住所製作共振彈，或前往工廠按 L 搜集";
-    if (!this.kills) return "V 查看目擊地點，面向怪物按 X 釋放兩次脈衝";
+    if (!this.kills && !this.relay.traced)
+      return "面向已變形的生物，按 R 錄音或用 X 脈衝反擊";
     return "前往南港里倉庫按 E 切斷訊號";
   }
   command(g: Game, a: Animal, order: string) {
@@ -103,18 +118,47 @@ export class Story {
     const b = g.room ?? g.door;
     if (!b || b.house || b.kind === "住所")
       return g.say("在店面、公園或工業區搜尋");
-    const ready = this.collected.get(b.id) ?? 0;
-    if (ready > g.time)
+    const firstAid = !g.discovered.size;
+    const key = firstAid ? -1 : b.id;
+    const ready = this.collected.get(key) ?? 0;
+    if (ready === Infinity)
+      return g.say("這裡已搜過。五金行拆料，超市與公園有救急物資");
+    const stranded = firstAid && !g.pack.bag[0] && g.pack.cash < 12;
+    const lostTools =
+      b.kind === "五金行" &&
+      !firstAid &&
+      this.level === 1 &&
+      ((!g.pack.bag[9] && !this.storage[9]) ||
+        (!g.pack.bag[10] && !this.storage[10]));
+    if (ready > g.time && !stranded && !lostTools)
       return g.say("暫時沒有新物資　" + Math.ceil(ready - g.time) + " 秒");
-    const goods = !g.discovered.size
+    const goods = firstAid
       ? [0, 0, 3]
       : b.kind === "五金行"
         ? [9, 10, 10, 7]
-        : b.kind === "超市" || b.kind === "寵物店"
+        : b.kind === "超市" || b.kind === "寵物店" || b.kind === "公園"
           ? [0, 0, 0, 3, 6, 5]
-          : [10, 8, 6, 11, 11];
-    const added = goods.filter((i) => g.pack.add(i));
-    if (added.length) this.collected.set(b.id, g.time + 55);
+          : b.kind === "工廠"
+            ? [10, 8, 11, 11]
+            : b.kind === "廢屋"
+              ? [10, 8, 6]
+              : [10, 6, 5];
+    const repeat = ready > 0;
+    // Public feeding stations and salvage keep a stranded run recoverable.
+    const supply =
+      firstAid || ["公園", "超市", "寵物店", "五金行"].includes(b.kind);
+    const stock =
+      repeat && b.kind === "五金行"
+        ? [...(!g.pack.bag[9] && !this.storage[9] ? [9] : []), 10]
+        : repeat && !firstAid
+          ? [0, 0, 3, 5]
+          : goods;
+    const added = stock.filter((i) => g.pack.add(i));
+    if (added.length)
+      this.collected.set(
+        key,
+        supply ? g.time + (firstAid ? 90 : 180) : Infinity,
+      );
     g.say(
       added.length
         ? "找到 " + added.map((i) => items[i][0]).join("、")
@@ -131,6 +175,7 @@ export class Story {
     if (g.local !== 0) return;
     const b = g.pack;
     if (!this.level) {
+      if (action !== "建立") return;
       if (!g.discovered.size || !this.getAllies(g).length)
         return g.say("先調查異常，帶一位夥伴回來");
       this.level = 1;
@@ -138,6 +183,15 @@ export class Story {
       return g.say("床鋪和物資櫃已清理完畢");
     }
     if (action === "休息") {
+      if (
+        g.p.hp >= 100 &&
+        g.p.stamina >= 99 &&
+        !this.getAllies(g).some(
+          (a) => a.room === 0 && (a.fear || a.hp < 100 || a.energy < 90),
+        )
+      )
+        return g.say("現在不需要包紮");
+      if (!b.take(5)) return g.say("需要一瓶飲用水，公園有救急物資");
       g.p.hp = clamp(g.p.hp + 35);
       g.p.stamina = 100;
       g.p.hunger = clamp(g.p.hunger + 5);
@@ -150,6 +204,7 @@ export class Story {
       return g.say("包紮好了，夥伴也平靜下來");
     }
     if (action === "維修") {
+      if (!b.bag[9]) return g.say("先找工具箱");
       if (!b.take(10)) return g.say("需要一份鋁材");
       b.durability = 6;
       b.charge = 100;
@@ -159,7 +214,7 @@ export class Story {
       return g.say("需要可用的工具箱和一份鋁材");
     if (action === "升級" && this.level === 1) {
       this.level++;
-      g.say("接收器鎖定三段回音，按 V 查看位置");
+      g.say("接收器已啟動。三組回音都能從不同地點比對，按 V 查看");
     } else if (action === "製作") {
       const original = b.bag[11];
       if (!b.add(11) || !b.add(11)) {
@@ -223,31 +278,16 @@ export class Story {
       else g.say("店家營業中，請到店內購買");
       return true;
     }
-    if (
-      key === "r" &&
-      this.level >= 2 &&
-      b &&
-      ["公園", "廢屋", "工廠"].includes(b.kind)
-    ) {
-      this.records.add(b.kind);
-      g.say(
-        this.records.size === 3
-          ? "是港口的仿聲實驗！訊號來自倉庫。"
-          : "記錄到一段回音　" + this.records.size + " / 3",
-      );
-      return true;
+    if (key === "r") {
+      if (this.relay.trace(g)) return true;
+      if (this.level >= 2 && b && this.relay.sample(g, b.kind)) return true;
     }
     if (key === "e" && g.local === 0) {
       g.panel = "住所";
       return true;
     }
     if (key === "e" && g.room?.kind === "倉庫") {
-      if (
-        this.phase(g) === 5 &&
-        this.kills &&
-        this.getAllies(g).some((a) => a.command === "home")
-      )
-        g.end = "天亮以前";
+      if (this.ready(g)) g.panel = "發射機";
       else g.say(this.goal(g));
       return true;
     }

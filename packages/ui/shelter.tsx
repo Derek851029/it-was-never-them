@@ -1,6 +1,7 @@
 import { touch, instructions } from "./touch";
 import { Game } from "../simulation";
 import { items } from "../content";
+import { leads } from "../simulation/relay";
 import { names } from "../simulation/story";
 export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
   const s = g.story,
@@ -15,6 +16,33 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
       <p>{instructions(g.message)}</p>
     </>
   );
+  if (g.panel === "發射機") {
+    const relay = s.relay;
+    return (
+      <>
+        <p>港口仿聲實驗 · 依三份紀錄接通反相信號。</p>
+        {leads.map(({ label, options, places }, i) => (
+          <section key={label}>
+            <h3>{label}</h3>
+            <p>{relay.detail(places.find((k) => s.records.has(k))!)}</p>
+            <div className="goods">
+              {options.map((name, n) => (
+                <button
+                  key={name}
+                  aria-pressed={relay.selection[i] === n}
+                  onClick={run(() => relay.choose(g, i, n))}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+        <p role="status">{relay.feedback}</p>
+        <button onClick={run(() => relay.cut(g))}>切斷訊號</button>
+      </>
+    );
+  }
   if (g.panel === "夥伴")
     return (
       <>
@@ -86,17 +114,19 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
         {g.broadcast.map((m, i) => (
           <p key={i}>{m}</p>
         ))}
+        {s.level >= 2 &&
+          leads.map((l) => (
+            <p key={l.label}>
+              {l.label}　{l.places.join(" ／ ")}
+            </p>
+          ))}
         {Array.from(s.records).map((k) => (
           <p key={k}>
-            {k} •{" "}
-            {
-              {
-                公園: "樹上的廣播器在學狗叫。",
-                廢屋: "居民留下的錄音中，同一句話反覆失真。",
-                工廠: "試驗報告寫著，聲波能讓擬態組織生長。",
-              }[k]
-            }
+            {k} • {s.relay.detail(k)}
           </p>
+        ))}
+        {g.director.history.slice(0, 6).map((e) => (
+          <p key={e.at}>耳聞　{e.text}</p>
         ))}
       </>
     );
@@ -122,7 +152,9 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
                 ),
               )}
             </div>
-            <p>製作、升級各需工具與鋁材一份。維修消耗一份鋁材。</p>
+            <p>
+              包紮消耗飲用水。製作、升級各需工具與鋁材一份。維修消耗一份鋁材。
+            </p>
             <h3>物資櫃</h3>
             <div className="goods">
               {items.map(([name], i) =>

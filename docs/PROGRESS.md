@@ -58,3 +58,10 @@ Phase 5 · 5 種子規則整合測試走到正常結局，含倉儲與夥伴位�
 **本輪最後驗證**　`pnpm assets:build`、lint、typecheck、24 項 Vitest、17 項 Chrome E2E、production build、正式版操作及圖庫檢查通過。一般按鍵實走在第 140 秒取得[天亮以前](pass2/gameplay/walk.jpg)。正式包 65.07 MiB。完整雙後端三檔晴雨測試為 60.02–60.13 FPS、P95 17.8–21.6 ms。此為桌機固定街景，WebGPU 低檔雨天尾端幀時間高於基準。效能限制和重測結果見[效能報告](PERFORMANCE_REPORT.md)。
 
 追加低畫質交錯取樣後，本輪 WebGPU 雨天 P95 為 18.1、18.2 ms。原測 21.6 ms 沒有穩定重現，已保留全部原始值。目前沒有仍在執行的建置、測試或轉檔。美術驗收維持開放。
+
+
+## Phase 7A · 故事與心理恐怖
+
+已整合六處交叉線索、錄音或反擊、發射機判斷與補救、限量物資、消耗飲水的休息、情境觀察與事件導演。48 種子非擊殺路線與五種子脈衝路線通過。Chrome 驗證同一視角重按不會觸發、燈光比對後可餵食，見[凝視](phase7/Aevent.jpg)、[線索](phase7/Aclue.jpg)、[變形](phase7/Areveal.jpg)。近期事件淘汰方向錯誤曾讓停電重複，修正後重跑。
+
+本次驗證為 lint、typecheck、28 項 Vitest、assets:validate、build（37.46s）、17 項 Chrome E2E、test:production 通過。未驗項目與問題包含自然時長和事件音效，夥伴返家仍為舊行為。接續工作為7B 改為實走返家、感知與記憶。
