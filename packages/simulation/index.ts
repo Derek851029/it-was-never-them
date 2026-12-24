@@ -1,4 +1,5 @@
 import { active, relationship } from "./team";
+import { Refuge } from "./refuge";
 import { Campaign } from "./campaign";
 import { Director } from "./director";
 import { Story } from "./story";
@@ -77,6 +78,7 @@ export class Game {
     nav: undefined as
       { searches: number; ms: number; hits: number } | undefined,
   };
+  refuge = new Refuge();
   trip = new Campaign();
   story: Story;
   director: Director;
@@ -410,7 +412,10 @@ export class Game {
     if (b) b.visited = true;
     this.resetInput();
     this.notice = 0;
-    if (b?.id === 0 && this.story.level) this.onCheckpoint?.();
+    if (b?.id === 0 && this.story.level) {
+      this.refuge.arrive(this);
+      this.onCheckpoint?.();
+    }
   }
   p = {
     x: 4,
@@ -525,6 +530,7 @@ export class Game {
       if (this.tick % 60 === 0) this.trip.update(this);
       this.metrics.aiMs = +(performance.now() - before).toFixed(3);
     }
+    if (this.tick % 600 === 0) this.refuge.tend(this);
     if (this.tick % 600 === 0)
       // Feed the hungriest first without reordering the persistent entity IDs.
       for (const a of [...this.pets].sort((a, b) => b.hunger - a.hunger)) {

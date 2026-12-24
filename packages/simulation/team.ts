@@ -6,7 +6,8 @@ export const active = (a: Animal) =>
   ["follow", "guard", "search"].includes(a.command);
 export const assigned = (a: Animal) =>
   !!a.command && !["home", "returning"].includes(a.command);
-export const beds = (g: Game) => (g.story.level ? g.story.level + 1 : 0);
+export const beds = (g: Game) =>
+  g.story.level ? g.story.level + 1 + (g.refuge.has("beds") ? 2 : 0) : 0;
 export const role = (a: Animal) =>
   ["拾回", "聽風", "護衛", "鑽探", "聽風", "護衛", "追蹤", "拾回", "鑽探"][
     a.breed

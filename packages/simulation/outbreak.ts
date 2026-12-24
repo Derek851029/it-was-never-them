@@ -155,6 +155,11 @@ export function spread(g: Game) {
       }
       continue;
     }
+    // Isolation blocks new close contacts. An existing infection still runs.
+    if (a.room === 0 && g.refuge.has("scanner")) {
+      a.exposure = Math.max(0, a.exposure - 1);
+      continue;
+    }
     const source = local?.find(
       (b) =>
         a.room === b.room &&

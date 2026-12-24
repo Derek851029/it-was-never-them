@@ -219,6 +219,9 @@ export class Archive {
     return [
       s.phase(g),
       g.trip.book.log.length,
+      g.refuge.state.delivery,
+      g.refuge.signature,
+      g.refuge.state.crisis,
       g.trails.length,
       s.level,
       s.records.size,

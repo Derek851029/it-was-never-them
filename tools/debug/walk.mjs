@@ -281,6 +281,21 @@ try {
       await key("l");
     }
   await visit(haunt);
+  if (await page.evaluate(() => window.fog.g.pets[1].z > 0.7))
+    await walk(0, -1.5);
+  await page.waitForFunction(
+    () => {
+      const g = window.fog.g,
+        a = g.pets[1];
+      return (
+        Math.hypot(a.x - g.p.x, a.z - g.p.z) < 5.5 &&
+        g.clear(g.p, a) &&
+        Math.cos(Math.atan2(a.x - g.p.x, a.z - g.p.z) - g.p.yaw) > 0.62
+      );
+    },
+    null,
+    { timeout: 4000 },
+  );
   if (trace) {
     await key("r");
     assert(

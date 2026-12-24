@@ -321,7 +321,16 @@ export async function start(
               ) **
                 2
           : 1;
-      local.intensity = (g.evacuated ? 2 : g.room?.store ? 8 : 6) * dim;
+      local.intensity =
+        (g.local === 0 && g.refuge.has("lamp")
+          ? 9
+          : g.local === 0 && g.refuge.state.crisis === "斷電"
+            ? 0.3
+            : g.evacuated
+              ? 2
+              : g.room?.store
+                ? 8
+                : 6) * dim;
       local.diffuse.set(
         1,
         g.room?.store ? 0.96 : 0.83,

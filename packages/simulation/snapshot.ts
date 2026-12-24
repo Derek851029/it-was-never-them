@@ -1,3 +1,4 @@
+import { refugeSchema } from "./refuge";
 import { bookSchema } from "./campaign";
 import { z } from "zod";
 import { Game, marks } from "./index";
@@ -181,6 +182,7 @@ const route = z.object({
   path: z.array(point).max(400),
 });
 const data = z.object({
+  refuge: refugeSchema.default(() => refugeSchema.parse({})),
   book: bookSchema.default(() => bookSchema.parse({})),
   seed: uint,
   config: settings,
@@ -257,6 +259,7 @@ export function snapshot(g: Game): Snapshot {
   const s = g.story,
     relay = s.relay;
   return data.parse({
+    refuge: g.refuge.state,
     book: g.trip.book,
     seed: g.seed,
     config: g.config,
@@ -336,6 +339,8 @@ export function restore(input: unknown) {
         pets[1]?.home !== people[0]?.id ||
         !pets[0]?.immune)) ||
     d.book.log.some((e) => e.at > d.time) ||
+    (d.refuge.installed.length > 0 && !s.level) ||
+    (d.refuge.installed.includes("scanner") && d.book.receiver !== 2) ||
     records.includes(-1) ||
     new Set(records).size !== records.length ||
     s.relay.code.some((v, i) => v !== g.story.relay.code[i] || !leads[i]) ||
@@ -383,6 +388,7 @@ export function restore(input: unknown) {
     events,
     contacts,
   } = d;
+  g.refuge.state = d.refuge;
   g.trip.book = d.book;
   Object.assign(g, {
     time,

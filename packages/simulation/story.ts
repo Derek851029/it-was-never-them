@@ -163,9 +163,9 @@ export class Story {
       firstAid || ["公園", "超市", "寵物店", "五金行"].includes(b.kind);
     const stock =
       repeat && b.kind === "五金行"
-        ? [...(!g.pack.bag[9] && !this.storage[9] ? [9] : []), 10]
+        ? [...(!g.pack.bag[9] && !this.storage[9] ? [9] : []), 10, 7]
         : repeat && !firstAid
-          ? [0, 0, 3, 5]
+          ? [0, 0, 3, 5, 6]
           : goods;
     const added = stock.filter((i) => g.pack.add(i));
     if (added.length)
@@ -206,13 +206,13 @@ export class Story {
       )
         return g.say("現在不需要包紮");
       if (!b.take(5)) return g.say("需要一瓶飲用水，公園有救急物資");
-      g.p.hp = clamp(g.p.hp + 35);
+      g.p.hp = clamp(g.p.hp + (g.refuge.has("clinic") ? 65 : 35));
       g.p.stamina = 100;
       g.p.hunger = clamp(g.p.hunger + 5);
       for (const a of this.getAllies(g))
         if (a.room === 0) {
           a.energy = 100;
-          a.hp = clamp(a.hp + 25);
+          a.hp = clamp(a.hp + (g.refuge.has("clinic") ? 55 : 25));
           a.fear = 0;
         }
       return g.say("包紮好了，夥伴也平靜下來");
@@ -231,7 +231,7 @@ export class Story {
       g.say("接收器已啟動。三組回音都能從不同地點比對，按 V 查看");
     } else if (action === "製作") {
       const original = b.bag[11];
-      if (!b.add(11) || !b.add(11)) {
+      if (!b.add(11, g.refuge.has("bench") ? 3 : 2)) {
         b.bag[11] = original;
         return g.say("背包空間不足");
       }

@@ -7,7 +7,7 @@ import {
   departures,
   transmissions,
 } from "../content/campaign";
-import { clamp } from "../shared";
+import { distance, clamp } from "../shared";
 export const bookSchema = z
   .object({
     chapter: z.int().min(0).max(5).default(0),
@@ -270,6 +270,8 @@ export class Campaign {
     if (!this.chapter) return "";
     const s = g.story;
     if (this.chapter === 1 && !g.fed.size) return "";
+    if (!g.discovered.size && !g.pack.bag[0] && g.pack.cash < 12)
+      return "到公園按 L 取飼料，背包滿時先整理";
     if (!s.getAllies(g).length) return "餵食與撫摸街狗至信任 55，按 T 邀請";
     if (this.chapter === 3 && !s.level) return "到海棠里住所按 E 建立據點";
     if (
@@ -296,12 +298,28 @@ export class Campaign {
     if (this.chapter === 4) {
       if (this.book.receiver < 2) return "回住所按 E 製作並校準偵測器";
       if (!this.has("origin")) return "進入松川里廢屋，按 B 打開磁鎖";
-      if (s.records.size === 3 && !s.kills && !s.relay.traced)
-        return (
-          "回到 " +
-          this.address(g, "寄養戶").name +
-          "，面向異變者按 R 錄音或用 X 反擊"
-        );
+      if (!s.kills && !s.relay.traced) {
+        const threat = g.near.find((a) => a.stage === "Transformed");
+        if (threat) {
+          const d = distance(g.p, threat);
+          return (
+            d.toFixed(1) +
+            " 公尺　" +
+            (d >= 5.6
+              ? "靠近到 5.6 公尺內錄音"
+              : !g.clear(g.p, threat)
+                ? "繞開遮蔽物"
+                : "面向異變者按 R 錄音或用 X 反擊")
+          );
+        }
+        const source = g.pets.find((a) => g.discovered.has(a.id) && a.hp);
+        if (s.records.size === 3 && source)
+          return (
+            "回到 " +
+            (g.blocks[source.room]?.name ?? "街上") +
+            "，面向異變者按 R 錄音或用 X 反擊"
+          );
+      }
     }
     return "";
   }

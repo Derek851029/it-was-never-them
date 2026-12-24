@@ -108,6 +108,7 @@ export function Recap({ g }: { g: Game }) {
               : "阿禾始終沒有回來，街坊為她留了一個位置。"}
           </p>
           <p>
+            {g.refuge.state.alerted && "收到暗號的兩戶街坊也都平安。"}
             {saved.map((a) => a.name).join("、")}
             {g.end === "最後一班渡輪"
               ? " 跟你一起登船了。"

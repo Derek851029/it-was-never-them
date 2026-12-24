@@ -37,6 +37,7 @@ function construct(
   closed = false,
   level = 0,
   below = false,
+  fixtures = 0,
 ) {
   const base = new TransformNode("block", scene),
     batch = new Map<string, Matrix[]>();
@@ -836,6 +837,43 @@ function construct(
         }
         for (const s of [-1, 1]) box(s * 5.84, 0.21, 0, 0.14, 0.29, 12, wood);
         if (b.kind === "住所" && level) {
+          if (fixtures & 1) {
+            box(3.65, 1.1, 5.5, 2.55, 0.14, 0.78, wood);
+            for (let j = 0; j < 9; j++)
+              box(2.77 + j * 0.17, 1.59, 5.62, 0.09, 0.44, 0.17, ink, "alloy");
+          }
+          if (fixtures & 2)
+            for (const x of [-1, 1]) {
+              box(x, 0.105, 3, 1.32, 0.14, 1, "#597c75");
+              box(x, 0.18, 3.43, 1.3, 0.16, 0.19, "#9fb79a");
+            }
+          if (fixtures & 4) {
+            box(-1, 1.36, 5.56, 0.84, 0.74, 0.21, white);
+            for (const side of [-1, 1])
+              box(
+                -1,
+                1.36,
+                5.4,
+                side > 0 ? 0.52 : 0.14,
+                side < 0 ? 0.52 : 0.14,
+                0.11,
+                "#b04631",
+              );
+          }
+          if (fixtures & 8)
+            for (const x of [-1, 1])
+              box(x * 1.4, 1.52, -5.7, 0.19, 3, 0.27, ink, "alloy");
+          if (fixtures & 16)
+            for (const x of [-1, 1])
+              box(x * 1.84, 2.93, 0.6, 0.39, 0.24, 3.6, white);
+          if (fixtures & 32) {
+            box(1.14, 1.3, 5.55, 0.74, 0.54, 0.36, ink);
+            box(1.29, 1.88, 5.51, 0.05, 0.91, 0.09, white);
+            box(1.17, 1.3, 5.35, 0.37, 0.05, 0.1, "#ffa833");
+          }
+          if (fixtures & 64)
+            for (let i = 0; i < 7; i++)
+              box(i * 0.24 - 0.72, 2.88, -4, 0.13, 0.19, 0.12, "#439d9a");
           sign("安 置 站　0" + level, 0, 2.02, 5.7, 2.8, 0.61, paint[1]);
           box(0, 0.11, 0.84, 2, 0.13, 1.2, "#628a77");
           box(0, 0.24, 1.4, 2, 0.24, 0.17, "#618172");
@@ -1540,13 +1578,15 @@ export async function city(scene: Scene, g: Game) {
     const state =
       g.detail +
       ":" +
-      g.story.level +
+      g.refuge.grade(g) +
       ":" +
       g.local +
       ":" +
       g.evacuated +
       "/" +
-      g.trip.book.below;
+      g.trip.book.below +
+      "/" +
+      g.refuge.signature;
     if (g.room && prior === state) return;
     if (
       prior === state &&
@@ -1566,11 +1606,13 @@ export async function city(scene: Scene, g: Game) {
       const key =
         b.id +
         "/" +
-        g.story.level +
+        g.refuge.grade(g) +
         "/" +
         g.evacuated +
         "/" +
-        g.trip.book.below;
+        g.trip.book.below +
+        "/" +
+        g.refuge.signature;
       if (indoor?.key !== key) {
         indoor?.node.dispose(false, false);
         indoor = {
@@ -1583,8 +1625,9 @@ export async function city(scene: Scene, g: Game) {
             true,
             true,
             g.evacuated,
-            g.story.level,
+            g.refuge.grade(g),
             g.trip.book.below,
+            g.refuge.signature,
           ),
         };
       }
@@ -1611,7 +1654,15 @@ export async function city(scene: Scene, g: Game) {
       if (!old)
         chunks.set(
           key,
-          construct(scene, assets, b, false, close, g.evacuated, g.story.level),
+          construct(
+            scene,
+            assets,
+            b,
+            false,
+            close,
+            g.evacuated,
+            g.refuge.grade(g),
+          ),
         );
       else if (!old.isEnabled()) old.setEnabled(true);
     }

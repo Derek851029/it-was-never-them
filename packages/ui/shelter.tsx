@@ -1,3 +1,4 @@
+import { Workshop } from "./workshop";
 import { Logbook, Ending } from "./logbook";
 import { touch, instructions } from "./touch";
 import { Game } from "../simulation";
@@ -183,8 +184,8 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
         ) : (
           <>
             <p>
-              據點 Lv.{s.level}　安置 {s.sheltered(g).length} 隻　工具耐久{" "}
-              {g.pack.durability} / 6
+              據點 Lv.{g.refuge.grade(g)}　安置 {s.sheltered(g).length}{" "}
+              隻　工具耐久 {g.pack.durability} / 6
             </p>
             <div className="goods">
               {["休息", "製作", "維修", "升級"].map((v, i) =>
@@ -215,6 +216,7 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
                 )}
               </section>
             )}
+            <Workshop g={g} paint={paint} />
             <h3>物資櫃</h3>
             <div className="goods">
               {items.map(([name], i) =>

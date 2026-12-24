@@ -101,3 +101,47 @@ test("touch sends a companion to search, then post-load guard and care are usabl
   ).toEqual([100, 0, [8]]);
   await page.screenshot({ path: "test-results/guard.jpg" });
 });
+test("built stations remain usable in the live room after a browser restart", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  await page.goto("/?seed=77");
+  await page.getByText("開始新遊戲").tap();
+  await page.locator(".hud").waitFor();
+  const tap = (name: string) =>
+    page.getByRole("button", { name, exact: true }).tap();
+  await page.evaluate(() => {
+    const { g, refresh } = window.fog;
+    g.story.level = 2;
+    g.pack.add(9);
+    g.pack.add(7, 2);
+    g.pack.add(10, 3);
+    g.travel(g.blocks[0]);
+    refresh();
+  });
+  await tap("管理");
+  await page.getByText(/據點設施/).tap();
+  for (const name of ["工作台", "軟墊床位", "防風閘", "蓄電照明", "雙向電台"])
+    await tap("建造 " + name);
+  await tap("領取今日補給");
+  await tap("關閉");
+  await tap("暫停");
+  await tap("手動存檔");
+  await expect(page.getByRole("status")).toContainText("手動存檔完成");
+  await page.reload();
+  await page.getByText("繼續遊戲").tap();
+  await page.locator(".hud").waitFor();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: "test-results/settlement.jpg" });
+  await tap("管理");
+  await expect(page.locator("article")).toContainText("第 3 階");
+  await expect(
+    page.getByRole("button", { name: "領取今日補給" }),
+  ).toBeDisabled();
+  expect(await page.evaluate(() => window.fog.g.story.storage[6])).toBe(1);
+  expect(errors).toEqual([]);
+});
