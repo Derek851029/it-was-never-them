@@ -274,3 +274,121 @@ export async function surveyCases({
     "All 12 cases, 7 installations and 31 sites before the warehouse",
   );
 }
+
+// An optional extra leg for the full survey. A player who keeps this dog
+// does not have to hand it over to finish the story.
+export async function reunion({
+  page,
+  prefix,
+  button,
+  visit,
+  key,
+  info,
+  walk,
+  blocks,
+}) {
+  const log = (id) => page.evaluate((id) => window.fog.g.trip.has(id), id);
+  if (await log("family-22")) return;
+  const radio = async () => {
+    await key("v");
+    await page.locator(".families summary").click({ timeout: 4000 });
+  };
+  if ((await info()).health <= 55) {
+    await key("Tab");
+    const med = page.locator(".supplies button").filter({ hasText: "醫藥箱" });
+    for (
+      let i = 0;
+      i < 2 && (await med.count()) && (await info()).health < 90;
+      i++
+    )
+      await med.click({ timeout: 4000 });
+    await key("Tab");
+  }
+  if (!(await log("voice-22"))) {
+    await visit(6);
+    await page.waitForFunction(
+      () => window.fog.g.target?.name === "琥珀",
+      null,
+      { timeout: 4500 },
+    );
+    await key("r");
+    await page.keyboard.down("c");
+    await page.waitForFunction(() => window.fog.g.p.low);
+    await key("r");
+    await page.keyboard.up("c");
+    await key("f");
+    await key("r");
+    await key("f");
+    await radio();
+    await page
+      .getByRole("button", { name: "接通家人的聲音 · 琥珀" })
+      .scrollIntoViewIfNeeded({ timeout: 4000 });
+    await page.screenshot({ path: prefix + "family-call.jpg" });
+    await button("接通家人的聲音 · 琥珀");
+    assert(await log("voice-22"));
+    await key("v");
+    await key("1");
+    await key("g");
+    await page.waitForFunction(() => window.fog.g.pets[22].trust >= 55, null, {
+      timeout: 4000,
+    });
+    await key("t");
+    assert.equal(
+      await page.evaluate(() => window.fog.g.pets[22].command),
+      "follow",
+    );
+  }
+  // Let the animal finish eating before opening the door. Sprint the
+  // exposed section together rather than leaving it behind with the pack.
+  await page.waitForFunction(
+    () => {
+      const g = window.fog.g;
+      return g.p.stamina >= 90 && g.pets[22].until <= g.time;
+    },
+    null,
+    { timeout: 16000 },
+  );
+  // Approach from the back alley, out of sight of the pursuers on the main road.
+  const alley = -35 + (blocks[7].w - blocks[6].w) / 4;
+  await key("q");
+  await walk(alley, blocks[6].door.z, 0.11);
+  await walk(alley, 40);
+  await walk(-10, 40);
+  await walk(-10, 35.5);
+  console.log("從後巷進入停車場", Math.round((await info()).time));
+  await page.waitForFunction(
+    () => window.fog.g.choices.includes(window.fog.g.pets[22]),
+    null,
+    { timeout: 25000 },
+  );
+  await radio();
+  await button("交給家人 · 琥珀");
+  await button("再陪我一會");
+  assert(!(await log("family-22")));
+  await button("交給家人 · 琥珀");
+  await button("確定讓琥珀留下");
+  assert(await log("family-22"));
+  await page
+    .locator(".dispatch")
+    .filter({ hasText: "琥珀" })
+    .scrollIntoViewIfNeeded();
+  await page.screenshot({ path: prefix + "family-camp.jpg" });
+  await key("v");
+  await key("Escape");
+  await page.reload();
+  await page.getByText("繼續遊戲").click();
+  await page.locator(".hud").waitFor();
+  assert(await log("family-22"));
+  assert(
+    await page.evaluate(() => {
+      const g = window.fog.g,
+        a = g.pets[22];
+      return (
+        g.blocks[a.room].kind === "停車場" && !g.near.includes(a) && !a.command
+      );
+    }),
+  );
+  console.log("琥珀交給家人。重載後仍在營地。");
+  await walk(-4, 35.5);
+  await walk(-4, 21);
+}

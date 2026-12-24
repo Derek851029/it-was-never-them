@@ -1,3 +1,4 @@
+import { inTent } from "./families";
 import { active, relationship } from "./team";
 import { Streets } from "./streets";
 import { Refuge } from "./refuge";
@@ -558,6 +559,13 @@ export class Game {
     if (this.tick % 600 === 0)
       // Feed the hungriest first without reordering the persistent entity IDs.
       for (const a of [...this.pets].sort((a, b) => b.hunger - a.hunger)) {
+        if (inTent(this, a)) {
+          a.hunger = clamp(a.hunger - 4);
+          a.thirst = clamp(a.thirst - 5);
+          a.lonely = clamp(a.lonely - 8);
+          a.energy = clamp(a.energy + 4);
+          continue;
+        }
         if (a.command) {
           relationship(this, a);
           if (a.command === "home" || a.command === "rest")

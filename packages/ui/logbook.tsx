@@ -1,3 +1,5 @@
+import { Families } from "./families";
+import { familyCount } from "../simulation/families";
 import { InvestigationPage } from "./investigations";
 import { errands, homes } from "../content/streets";
 import { touch } from "./touch";
@@ -129,6 +131,7 @@ export function Logbook({ g, paint }: Props) {
         </section>
       )}
       <Requests g={g} paint={paint} />
+      <Families g={g} paint={paint} />
       <JourneyTimes g={g} />
       {g.trip.endings.length > 0 && (
         <p>走過的結局　{g.trip.endings.map((d) => d.name).join(" · ")}</p>
@@ -166,12 +169,24 @@ export function Ending({ g, paint }: Props) {
 }
 export function Recap({ g }: { g: Game }) {
   const saved = g.story.sheltered(g);
+  const family = familyCount(g);
   const last = departures.find((d) => d.name === g.end);
   return (
     <>
       {last && (
         <>
           <p>{last.text}</p>
+          {family.reunited > 0 && (
+            <p>
+              營地帳篷裡，{family.reunited} 隻動物和家人一起
+              {last.id === "leave" ? "登上了船" : "等到了天亮"}。
+            </p>
+          )}
+          {family.warned > 0 && (
+            <p>
+              有人把 {family.warned} 張尋寵啟事翻了過去，在紙背寫下「別去找」。
+            </p>
+          )}
           {g.trip.book.log
             .filter((e) => e.id.startsWith("plan-5-"))
             .map((e) => (
@@ -214,6 +229,12 @@ export function Recap({ g }: { g: Game }) {
           {g.refuge.state.installed.length} / 7　結局 {g.trip.endings.length} /
           3
         </p>
+        {family.reunited + family.heard + family.warned > 0 && (
+          <p>
+            尋親台　重逢 {family.reunited}　已聯絡 {family.heard}　已示警{" "}
+            {family.warned}
+          </p>
+        )}
         {!!g.trip.chapter && <JourneyTimes g={g} />}
         <Entries g={g} />
       </details>

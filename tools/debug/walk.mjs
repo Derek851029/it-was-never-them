@@ -475,8 +475,10 @@ try {
   }
   if (survey) {
     assert.equal(await page.evaluate(() => window.fog.g.trip.chapter), 5);
-    const { surveyCases } = await import("./survey-cases.mjs");
-    await surveyCases({ page, prefix, button, visit, key, walk, blocks, info });
+    const { surveyCases, reunion } = await import("./survey-cases.mjs");
+    const tour = { page, prefix, button, visit, key, walk, blocks, info };
+    await surveyCases(tour);
+    if (process.argv.includes("--reunion")) await reunion(tour);
   }
   await visit("倉庫");
   if (survey)

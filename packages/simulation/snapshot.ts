@@ -1,3 +1,4 @@
+import { inTent, canEnterTent, onAir } from "./families";
 import { refugeSchema } from "./refuge";
 import { validDraft } from "./investigations";
 import { bookSchema } from "./campaign";
@@ -391,6 +392,29 @@ export function restore(input: unknown) {
   } = d;
   g.refuge.state = d.refuge;
   g.trip.book = d.book;
+  const signals = new Set(d.book.log.map((e) => e.id));
+  if (
+    d.book.log.some(({ id }) => {
+      const key = /^(voice|farewell|family)-(.+)$/.exec(id);
+      if (!key) return false;
+      const a = pets[Number(key[2])];
+      return !a || String(a.id) !== key[2] || a.home < 0 || !onAir(g);
+    }) ||
+    g.pets.some((a) => {
+      const reunited = signals.has("family-" + a.id);
+      return (
+        reunited !== inTent(g, a) ||
+        (reunited &&
+          (!signals.has("voice-" + a.id) ||
+            signals.has("farewell-" + a.id) ||
+            !canEnterTent(a) ||
+            a.command !== "" ||
+            a.scout !== -1 ||
+            a.berth !== undefined))
+      );
+    })
+  )
+    throw Error("尋親紀錄不一致");
   if (
     d.book.draft.length &&
     (!validDraft(g.trip.investigation.sheet(g), d.book.draft) ||
