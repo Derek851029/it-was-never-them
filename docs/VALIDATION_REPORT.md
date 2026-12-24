@@ -152,3 +152,8 @@ lint、typecheck、28 項 Vitest、assets:validate、build（37.46s）、17 項 
 ### 7B · 行為、感染與返家
 
 lint、typecheck、33 項 Vitest、assets:validate、build（31.82s）、18 項 Chrome E2E、test:production 通過。原始 5 項行為案例均失敗，修正後全過。[瀏覽器返家](phase7/Breturn.jpg)驗證仍在街上的同一實體到達據點，[80 種子全門口導航](phase7/nav-all.json)無卡住。未核可非平面地勢、居民進門過場與複數夥伴擁擠動線。
+
+
+### 7C · 街景、角色及聲音
+
+lint、typecheck、33 項 Vitest、assets:validate、build（23.92s）、19 項 Chrome E2E、test:production 通過。[角色及場景](screens/phase7-after)、[接地](phase7/contacts.json)及 Chrome 音訊生命週期已檢查。測試發現尾尖穿地後修正，未調整門檻。未核可獨立犬種原模、居民髮型與年齡跨度、實體裝置聽感及不平地形。

@@ -39,7 +39,7 @@ export function generate(seed: number) {
       // population, and story RNG consumption unchanged.
       const facade =
         (Math.abs(seed % 6) + q * 2 + j * 5 + Math.floor(j / 4)) % 6;
-      const plan = house ? (Math.abs(seed % 3) + q + j) % 3 : 0;
+      const plan = house ? (Math.abs(seed % 4) + q + j) % 4 : 0;
       const objects = store
         ? [-1, 1].flatMap((s) =>
             [-2, 2].map((z) => ({ x: s * 3, z, w: 1.2, d: 3 })),
@@ -60,6 +60,12 @@ export function generate(seed: number) {
           objects[1] = { x: -flip * 2.56, z: 1.37, w: 3, d: 1.65 };
           objects[2] = { x: flip * 4.2, z: 3.31, w: 1.6, d: 3 };
           objects[3] = { x: flip * 4.65, z: -2.85, w: 1.4, d: 2 };
+        }
+        if (plan === 3) {
+          objects[0] = { x: flip * 2.14, z: -1.84, w: 0.22, d: 5.1 };
+          objects[1] = { x: -flip * 3.32, z: 0.16, w: 3, d: 1.65 };
+          objects[2] = { x: flip * 4, z: -2.51, w: 1.6, d: 3 };
+          objects[3] = { x: flip * 3.72, z: 3.35, w: 1.4, d: 2 };
         }
         objects.push({ x: -flip * 3.72, z: 5.38, w: 3.87, d: 0.9 });
       }

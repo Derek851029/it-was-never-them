@@ -111,6 +111,6 @@ test("facades vary within a row and floor plans keep the entrance and spawn clea
           throw Error("blocked passage " + b.id);
     }
   }
-  expect(layouts.size).toBeGreaterThanOrEqual(3);
+  expect(layouts.size).toBeGreaterThanOrEqual(4);
   expect(types.size).toBe(6);
 });

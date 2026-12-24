@@ -287,12 +287,18 @@ export async function start(
         clamp(0.53 + 0.56 * Math.sin(((g.hour - 6) * Math.PI) / 12), 0.13, 1) *
         (g.weather === "晴" ? 1 : 0.78);
       scene.environmentIntensity = g.room ? 0.24 : 0.12 + light * 0.54;
+      sky.diffuse.set(0.76 + 0.24 * light, 0.85 + 0.15 * light, 1);
       sky.intensity = g.room ? 0.48 : 0.22 + light * 0.48;
       sun.intensity = g.room
         ? 0.24 + 0.58 * light
         : light * (g.weather === "晴" ? 1.14 : 0.77);
       const warmth = 1 - light;
-      sun.diffuse.set(1, 0.94 - 0.19 * warmth, 0.84 - 0.33 * warmth);
+      const dusk = Math.max(0, 1 - Math.abs(g.hour - 17.9) / 2.4);
+      sun.diffuse.set(
+        0.76 + 0.24 * light + 0.14 * dusk,
+        0.94 - 0.13 * warmth - 0.19 * dusk,
+        0.84 + 0.16 * warmth - 0.41 * dusk,
+      );
       scene.imageProcessingConfiguration.exposure =
         (g.room ? 1.32 : 1.24 + 0.18 * warmth) * dim;
       sun.direction.set(
@@ -320,7 +326,7 @@ export async function start(
         scene.clearColor.b,
       );
 
-      skybox(light, !!g.room);
+      skybox(light, !!g.room, g.evacuated, dim, g.weather === "雨");
       fx();
       scene.render();
       if (g.time - last > 0.1 || g.time < last || g.end) {

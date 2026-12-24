@@ -7,6 +7,34 @@ import { rig } from "./motion.mjs";
 const io = new NodeIO();
 import { anatomy, smooth, sculpt } from "./anatomy.mjs";
 import { groom } from "./groom.mjs";
+// Orbital centres in each sculpt's normalized bind space. Both the iris
+// and the eyelid must close on the same crease in either level of detail.
+const orbits = [
+  [0.066, 0.858, 0.804],
+  [0.064, 0.85, 0.64],
+  [0.053, 0.906, 0.715],
+  [0.08, 0.841, 0.856],
+  [0.062, 0.883, 0.708],
+  [0.061, 0.884, 0.729],
+  [0.07, 0.86, 0.716],
+  [0.094, 0.839, 0.737],
+  [0.063, 0.815, 0.781],
+];
+function blink(i, P, h, eyes) {
+  const [dx, dy, dz] = orbits[i],
+    result = new Float32Array(P.length);
+  for (let j = 0; j < P.length; j += 3) {
+    const ax = Math.abs(P[j] / h) - dx,
+      ay = P[j + 1] / h - dy,
+      az = P[j + 2] / h - dz;
+    const influence = eyes
+      ? 1
+      : smooth(Math.hypot(ax / 0.06, ay / 0.058, az / 0.078), 1, 0.38);
+    result[j + 1] = h * (-ay + ax * 0.09 - 0.003) * influence * 0.98;
+    result[j + 2] = -h * influence * (eyes ? 0.014 : 0.003);
+  }
+  return result;
+}
 export const source = (i) => anatomy[i].source;
 function pigment(i, x, y, z, sourcePoint) {
   if (i === 5 || i === 6) {
@@ -180,14 +208,51 @@ export async function buildPet(i) {
                 )
             : 0;
         const raw = pos.getElement(k, []);
-        const [x, y, z] = sculpt[i](i, part, ...raw, tailWeight);
+        let [x, y, z] = sculpt[i](i, part, ...raw, tailWeight);
+        // Muzzle taper, stop, cheek width and ribcage profiles. Preserve eye
+        // sockets, the paw landmarks and the joins between retriever patches.
+        const [dx, dy, dz] = orbits[i],
+          cheek =
+            smooth(z, dz - 0.26, dz - 0.12) * smooth(y, dy - 0.23, dy - 0.09);
+        const bridge = smooth(z, dz + 0.024, dz + 0.14);
+        const temple = smooth(Math.abs(x), dx + 0.027, dx + 0.086);
+        x *=
+          1 +
+          cheek *
+            ([0.067, 0.12, -0.062, 0.083, -0.112, -0.08, 0.081, 0.146, 0.052][
+              i
+            ] *
+              temple +
+              [-0.018, -0.11, -0.076, -0.03, -0.174, -0.126, -0.058, 0.109, 0][
+                i
+              ] *
+                bridge);
+        x *=
+          1 +
+          smooth(Math.abs(z - 0.07), 0.36, 0.1) *
+            smooth(y, 0.33, 0.56) *
+            [0.038, 0.046, 0.011, 0.068, -0.083, -0.06, 0.064, 0.103, 0][i];
+        y +=
+          bridge *
+          cheek *
+          [0.004, 0.006, -0.01, 0, -0.016, 0.005, -0.01, 0.013, 0][i];
         P.push(x * h, y * h, z * h);
+        const irisUV =
+          id === "9abf" &&
+          Math.hypot(
+            uv[uv.length - 2] * 256 - 52,
+            uv[uv.length - 1] * 256 - 22,
+          ) < 6;
         C.push(
-          ...(eyes
-            ? retriever
-              ? [0.089, 0.067, 0.055]
-              : [1, 1, 1]
-            : pigment(i, x, y, z, raw)),
+          ...(irisUV
+            ? i === 6
+              ? [0.65, 1.4, 2.1]
+              : [1.22, 0.8, 0.54]
+            : eyes
+              ? retriever
+                ? [0.089, 0.067, 0.055]
+                : [1, 1, 1]
+              : pigment(i, x, y, z, raw)),
         );
         const back = z < 0,
           side = x < 0 ? 0 : 1,
@@ -217,10 +282,12 @@ export async function buildPet(i) {
           eyes || (cat && z > 0.705 && y > 0.694)
             ? 1
             : smooth(z, neck - 0.05, head + 0.06) * smooth(y, 0.45, 0.65);
-        const chin =
-          !retriever && !cat
-            ? smooth(z, 0.54 * f, 0.65 * f) * smooth(y, 0.777, 0.733)
-            : 0;
+        const chin = eyes
+          ? 0
+          : retriever || cat
+            ? smooth(z, dz - 0.04, dz + 0.066) *
+              smooth(y, dy - 0.048, dy - 0.106)
+            : smooth(z, 0.54 * f, 0.65 * f) * smooth(y, 0.777, 0.733);
         const ear = eyes
           ? 0
           : retriever
@@ -276,7 +343,7 @@ export async function buildPet(i) {
     if (!eyes) groom(i, h, { P, N, I, C, J, W, D, uv });
     const mesh = doc
       .createMesh()
-      .setWeights([0])
+      .setWeights([0, 0])
       .addPrimitive(
         doc
           .createPrimitive()
@@ -297,6 +364,11 @@ export async function buildPet(i) {
             doc
               .createPrimitiveTarget()
               .setAttribute("POSITION", acc("VEC3", D)),
+          )
+          .addTarget(
+            doc
+              .createPrimitiveTarget()
+              .setAttribute("POSITION", acc("VEC3", blink(i, P, h, eyes))),
           ),
       );
     scene.addChild(

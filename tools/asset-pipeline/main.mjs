@@ -1,3 +1,4 @@
+import { checkFoley } from "./foley.mjs";
 import { furnishings, validateProps, props } from "./props.mjs";
 import { people, validatePeople, residents } from "./residents.mjs";
 import fs from "node:fs";
@@ -164,6 +165,7 @@ const stages = {
     );
   },
   async validate() {
+    checkFoley();
     await validatePeople();
     await validateProps();
     const actual = JSON.parse(fs.readFileSync(out + "registry.json"));
@@ -186,6 +188,11 @@ const stages = {
                 .getAttribute("POSITION")
                 .getArray()
                 .every(Number.isFinite),
+          );
+          const lid = p.listTargets()[1].getAttribute("POSITION").getArray();
+          assert(
+            lid.every(Number.isFinite) && lid.some((v) => Math.abs(v) > 0.001),
+            path + " eyelids",
           );
           assert.equal(p.getMaterial().getMetallicFactor(), 0);
           assert(p.getAttribute("COLOR_0").getArray().every(Number.isFinite));

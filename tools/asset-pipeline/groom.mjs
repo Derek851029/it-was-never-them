@@ -132,7 +132,7 @@ export function groom(i, h, { P, N, I, C, J, W, D, uv }) {
       const u = rnd(),
         v = rnd() * (1 - u),
         root = p.map((a, l) => a + (b[l] - a) * u + (c[l] - a) * v);
-      const L = h * len * (0.36 + 0.54 * rnd()),
+      const L = h * len * (0.31 + 0.44 * rnd()),
         tangent = vec3.normalize([], vec3.cross([], n, [0, -1, -0.36]));
       // Sink the base into the undercoat. Thin the exposed ends of the
       // guard hairs where a long triangular silhouette reads as a spike.
@@ -151,8 +151,13 @@ export function groom(i, h, { P, N, I, C, J, W, D, uv }) {
         );
       const a = lock(-width, -0.109, 0, 0.978),
         b0 = lock(width, -0.109, 0, 0.978),
-        tip = lock(wind, 0.31, 1, 1.058);
-      I.push(a, b0, tip);
+        tip = lock(wind, 0.19, 1, 1.028);
+      if (len > 0.039) {
+        const mid = wind * 0.29,
+          l = lock(mid - width * 0.6, 0.22, 0.45, 1),
+          r = lock(mid + width * 0.6, 0.22, 0.45, 1);
+        I.push(a, b0, l, b0, r, l, l, r, tip);
+      } else I.push(a, b0, tip);
     }
   }
   if (i === 8) {

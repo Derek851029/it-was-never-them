@@ -72,3 +72,10 @@ Phase 5 · 5 種子規則整合測試走到正常結局，含倉儲與夥伴位�
 已整合需求與互動記憶、室外作息與撤離、感知追獵、接觸紀錄和跨門返家。原始 5 項行為案例均失敗，修正後全過。[瀏覽器返家](phase7/Breturn.jpg)驗證仍在街上的同一實體到達據點，[80 種子全門口導航](phase7/nav-all.json)無卡住。
 
 本次驗證為 lint、typecheck、33 項 Vitest、assets:validate、build（31.82s）、18 項 Chrome E2E、test:production 通過。未驗項目與問題包含非平面地勢、居民進門過場與複數夥伴擁擠動線。接續工作為7C 細修動物、角色、街景及音效。
+
+
+## Phase 7C · 街景、角色及聲音
+
+已整合第四類住宅、區域路牌、工廠管線、五金陳列、夜間窗光、潮濕路面、角色表情與視線、九種動物眼瞼和姿態、原創聲音庫與遮蔽反射。[角色及場景](screens/phase7-after)、[接地](phase7/contacts.json)及 Chrome 音訊生命週期已檢查。測試發現尾尖穿地後修正，未調整門檻。
+
+本次驗證為 lint、typecheck、33 項 Vitest、assets:validate、build（23.92s）、19 項 Chrome E2E、test:production 通過。未驗項目與問題包含獨立犬種原模、居民髮型與年齡跨度、實體裝置聽感及不平地形。接續工作為7D 介面與觸控。

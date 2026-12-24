@@ -387,7 +387,30 @@ export function atmosphere(scene: Scene) {
   dome.applyFog = false;
   dome.isPickable = false;
   dome.material = mat;
-  return (light: number, indoor: boolean) => {
+  return (
+    light: number,
+    indoor: boolean,
+    shutdown: boolean,
+    dim: number,
+    rain: boolean,
+  ) => {
+    for (const key of ["pane", "shop", "light"]) {
+      const m = scene.getMaterialByName("district/" + key);
+      if (!(m instanceof PBRMaterial)) continue;
+      const night = 1 - light;
+      if (key === "light") {
+        const lamp =
+          (indoor ? 1.9 : 0.19 + night * 2.7) * dim * (shutdown ? 0.28 : 1);
+        m.emissiveColor.set(lamp, lamp * 0.925, lamp * 0.76);
+      } else {
+        const lamp =
+          (key === "shop" ? 0.43 + 0.66 * night : 0.16 + 0.32 * night) *
+          dim *
+          (shutdown ? 0.13 : 1);
+        m.emissiveColor.set(lamp, lamp * 0.92, lamp * (indoor ? 1.13 : 0.77));
+        m.roughness = rain && !indoor ? 0.109 : 0.22;
+      }
+    }
     dome.setEnabled(!indoor);
     mat.emissiveColor.set(light, light * 0.96 + 0.04, light * 0.87 + 0.13);
   };

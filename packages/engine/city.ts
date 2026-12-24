@@ -295,6 +295,46 @@ function construct(
         }
       }
   } else if (inside) {
+    const industrial = ["倉庫", "工廠", "廢屋"].includes(b.kind);
+    if (industrial) {
+      for (const side of [-1, 1]) {
+        box(side * 1.74, 0.068, 0, 0.089, 0.013, 11.7, "#d3a03a");
+        for (let i = 0; i < 12; i++)
+          box(
+            side * 1.51,
+            0.068,
+            i - 5.5,
+            0.41,
+            0.012,
+            0.103,
+            "#d3a03a",
+            "cube",
+            side * 0.64,
+          );
+        for (let i = 0; i < 4; i++) {
+          const z = -4.3 + 2.8 * i;
+          box(side * 5.75, 1.68, z, 0.28, 3.3, 0.21, "#6c786f", "alloy");
+          for (let j = 0; j < 4; j++)
+            box(side * 5.74, 0.25 + j * 0.24, z, 0.32, 0.12, 0.255, "#efa830");
+          box(side * 2.9, 3.11, z, 5.77, 0.23, 0.21, "#654a38");
+        }
+        for (let j = 0; j < 3; j++) {
+          const x = side * (4.45 + j * 0.25);
+          box(x, 2.91, 0, 0.128, 0.135, 11.8, paint[j]);
+          for (let i = 0; i < 5; i++)
+            box(x, 2.91, i * 2.42 - 4.84, 0.158, 0.16, 0.097, ink);
+        }
+        sign(
+          side < 0 ? "高壓危險" : "非職員禁入",
+          side * 3.44,
+          1.98,
+          5.77,
+          1.66,
+          0.49,
+          "#944933",
+        );
+      }
+    }
     box(
       0,
       0.03,
@@ -303,7 +343,7 @@ function construct(
       0.05,
       12,
       b.store ? "#e7dac3" : "#f0dece",
-      b.store ? "ceramic" : "timber",
+      industrial ? "concrete" : b.store ? "ceramic" : "timber",
     );
 
     for (const s of [-1, 1]) {
@@ -373,6 +413,30 @@ function construct(
           box(x + t, 2.08, z - 1.44, 0.033, 0.51, 0.033, ink);
         shade(x, z, w * 1.8, d * 1.37, 0.066);
         const pet = b.kind === "寵物店";
+        if (b.kind === "五金行") {
+          for (const s of [-1, 1]) {
+            box(x + s * 0.53, 1, z, 0.07, 1.92, d, ink);
+            for (let j = 0; j < 9; j++)
+              for (let k = 0; k < 4; k++) {
+                const X = x + s * 0.576,
+                  Z = z - 1.28 + j * 0.31,
+                  Y = 0.32 + 0.44 * k;
+                box(X, Y, Z, 0.054, 0.337, 0.216, paint[(j + k) % 6]);
+                box(
+                  X + s * 0.034,
+                  Y - 0.046,
+                  Z,
+                  0.055,
+                  0.142,
+                  0.082,
+                  "#d9ddd4",
+                  "alloy",
+                );
+                box(X + s * 0.033, Y + 0.1, Z, 0.037, 0.045, 0.18, white);
+              }
+          }
+          return;
+        }
         if (!pet && (i === 0 || i === 2)) {
           // Slanted produce trays and double-sided chilled drinks.
           const chilled = i === 2;
@@ -557,7 +621,35 @@ function construct(
         }
         if (i === 2) place("bed", x, 0.058, z, w, 1.13, 2.46, Math.PI);
         if (i === 4) {
-          const cabinet = ["#ab8050", "#667e74", "#906557"][b.plan];
+          // Tin tea caddies, handles and a tiled backsplash.
+          for (let c = -2; c <= 2; c++) {
+            box(
+              x + c * 0.766,
+              1.425,
+              z + 0.46,
+              0.752,
+              0.748,
+              0.033,
+              "#8dafa8",
+              "tile",
+            );
+            if (!c || Math.abs(c) === 1) continue;
+            for (let k = 0; k <= 2; k++) {
+              const cx = x + c * 0.766 + k * 0.185 - 0.19;
+              box(
+                cx,
+                1.134,
+                z - 0.16,
+                0.158,
+                0.226,
+                0.158,
+                paint[(k + b.id) % 6],
+                "pole",
+              );
+              box(cx, 1.26, z - 0.16, 0.167, 0.035, 0.167, ink, "pole");
+            }
+          }
+          const cabinet = ["#ab8050", "#667e74", "#906557", "#53697d"][b.plan];
           box(x, 0.49, z, w, 0.873, 0.81, cabinet);
           box(x, 0.965, z, w + 0.038, 0.092, 0.89, "#d1cdc2", "ceramic");
           for (let k = -2; k <= 2; k++) {
@@ -649,7 +741,7 @@ function construct(
                   0.077,
                   1.91,
                   0.092,
-                  ["#ceb799", "#adbbb8", "#b08670"][b.plan],
+                  ["#ceb799", "#adbbb8", "#b08670", "#98a5b8"][b.plan],
                   "cube",
                   k % 2 ? 0.36 : -0.36,
                 );
@@ -685,38 +777,38 @@ function construct(
               paint[(k + 4) % 6],
             );
         }
-      }
-      place("bowl", -1, 0.09, -1, 0.36, 0.124, 0.36);
-      place(
-        "plant",
-        b.objects[2].x,
-        0.06,
-        b.objects[2].z + 1.338,
-        0.63,
-        1.25,
-        0.42,
-      );
+        place("bowl", -1, 0.09, -1, 0.36, 0.124, 0.36);
+        place(
+          "plant",
+          b.objects[2].x,
+          0.06,
+          b.objects[2].z + 1.338,
+          0.63,
+          1.25,
+          0.42,
+        );
 
-      box(
-        0,
-        0.072,
-        -1,
-        3.52,
-        0.02,
-        3.62,
-        ["#d9c6b6", "#92a5a1", "#bda892"][b.id % 3],
-        "rug",
-      );
-      for (const x of [-2.28, 2.28]) {
-        box(x, 1.72, 5.74, 0.93, 2.41, 0.17, white);
-        for (let j = 0; j < 6; j++)
-          box(x - 0.38 + j * 0.15, 1.72, 5.64, 0.04, 2.41, 0.055, "#d6c2a0");
-      }
-      for (const s of [-1, 1]) box(s * 5.84, 0.21, 0, 0.14, 0.29, 12, wood);
-      if (b.kind === "住所" && level) {
-        sign("安 置 站　0" + level, 0, 2.02, 5.7, 2.8, 0.61, paint[1]);
-        box(0, 0.11, 0.84, 2, 0.13, 1.2, "#628a77");
-        box(0, 0.24, 1.4, 2, 0.24, 0.17, "#618172");
+        box(
+          0,
+          0.072,
+          -1,
+          3.52,
+          0.02,
+          3.62,
+          ["#d9c6b6", "#92a5a1", "#bda892"][b.id % 3],
+          "rug",
+        );
+        for (const x of [-2.28, 2.28]) {
+          box(x, 1.72, 5.74, 0.93, 2.41, 0.17, white);
+          for (let j = 0; j < 6; j++)
+            box(x - 0.38 + j * 0.15, 1.72, 5.64, 0.04, 2.41, 0.055, "#d6c2a0");
+        }
+        for (const s of [-1, 1]) box(s * 5.84, 0.21, 0, 0.14, 0.29, 12, wood);
+        if (b.kind === "住所" && level) {
+          sign("安 置 站　0" + level, 0, 2.02, 5.7, 2.8, 0.61, paint[1]);
+          box(0, 0.11, 0.84, 2, 0.13, 1.2, "#628a77");
+          box(0, 0.24, 1.4, 2, 0.24, 0.17, "#618172");
+        }
       }
       if (b.kind === "倉庫") {
         box(0, 1.25, 5.46, 2.1, 2.45, 0.66, ink);
@@ -770,6 +862,32 @@ function construct(
         for (const x of [-3, 3]) {
           tree(x, 2);
           tree(x, -3);
+          for (let k = 0; k < 24; k++) {
+            const angle = (k * Math.PI) / 12;
+            const px = x + Math.cos(angle) * 0.61,
+              pz = 2 + Math.sin(angle) * 0.61;
+            box(px, 0.086, pz, 0.183, 0.168, 0.119, "#af8b70", "cube", -angle);
+            box(
+              px,
+              0.275,
+              pz,
+              0.14,
+              0.124,
+              0.119,
+              k % 3 ? "#eebc69" : "#dc6d6c",
+              "leaf",
+              angle,
+            );
+          }
+          sign(
+            closed ? "尋犬　請聯絡里辦" : "遛狗請繫牽繩",
+            x,
+            1.42,
+            -3.18,
+            1.25,
+            0.36,
+            "#30534a",
+          );
           for (const side of [-1, 1])
             box(x + side * 0.776, 0.22, 0, 0.1, 0.377, 0.487, ink);
           for (let k = -2; k <= 2; k++)
@@ -1306,7 +1424,34 @@ function construct(
         box(3.8, 3.26, -7, 0.15, 6.52, 0.15, ink, "pole");
         box(3.8, 6.22, -7.32, 0.09, 0.086, 0.93, ink);
         box(3.8, 5.76, -7.52, 0.25, 0.15, 1.24, ink);
-        box(3.8, 5.64, -8, 0.39, 0.13, 0.68, white);
+        box(
+          3.8,
+          5.64,
+          -8,
+          0.39,
+          0.13,
+          0.68,
+          white,
+          closed && b.id % 2 ? "cube" : "light",
+        );
+        if (!(b.id % 4)) {
+          const address = [
+            "海棠路　河堤",
+            "青田街　市場",
+            "松川巷　老街",
+            "南港路　廠區",
+          ][b.q];
+          box(3.09, 3.48, -7, 1.81, 0.39, 0.08, ink);
+          sign(
+            closed ? "疏散中　禁止通行" : address,
+            3.09,
+            3.48,
+            -7.06,
+            1.74,
+            0.346,
+            closed ? "#963e2d" : "#246657",
+          );
+        }
         if (b.id % 3 === 0) tree(b.store ? 2.64 : -4, -6.9);
       }
     }

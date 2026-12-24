@@ -20,13 +20,15 @@ export function appearance(seed: number, id: number) {
   return {
     style,
     base: style % 6,
-    height: 0.962 + r() * 0.08,
-    width: 0.94 + r() * 0.17,
+    height: 0.927 + r() * 0.14,
+    width: 0.901 + r() * 0.207,
+    maturity: r(),
+    face: r(),
   };
 }
 function figure(scene: Scene, asset: AssetContainer, g: Game, id: number) {
   const anchor = new TransformNode("neighbor", scene);
-  const { style, base, width, height } = appearance(g.seed, id);
+  const { style, base, width, height, maturity, face } = appearance(g.seed, id);
   anchor.metadata = { residentId: id, style };
   const entries = asset.instantiateModelsToScene((n) => n, false, {
     doNotInstantiate: true,
@@ -59,6 +61,12 @@ function figure(scene: Scene, asset: AssetContainer, g: Game, id: number) {
     jaw = select("Jaw"),
     brow = select("Eyebrow_L"),
     arm = select("Lower_Arm_R");
+  // Bone-local variation keeps hair, teeth and jaw in the same frame.
+  if (head) {
+    head.scaling.x *= 0.954 + 0.1 * face;
+    head.scaling.y *= 1.04 - 0.08 * face;
+    head.scaling.z *= 0.98 + 0.052 * maturity;
+  }
   const rest = new Map(
     [head, jaw, brow, arm].map((n) => [n, n?.rotationQuaternion?.clone()]),
   );
@@ -95,7 +103,8 @@ function figure(scene: Scene, asset: AssetContainer, g: Game, id: number) {
         relation = n.relation;
         talking = g.time + 3.6;
       }
-      const talk = g.time < talking || n.talkingUntil > g.time || n.alert > 60;
+      const alarm = Math.min(1, n.alert / 65);
+      const talk = !moving && (g.time < talking || n.talkingUntil > g.time);
       const dir = talk ? Math.atan2(g.p.x - x, g.p.z - z) : yaw;
       const delta = dir - anchor.rotation.y;
       anchor.rotation.y +=
@@ -118,13 +127,20 @@ function figure(scene: Scene, asset: AssetContainer, g: Game, id: number) {
       const voice = talk ? player.clock.fade : 0;
       gesture(
         head,
-        Math.sin(time * 4.8) * 0.044 * voice,
-        look ? -0.39 * focus : 0.048 * Math.sin(time * 1.6),
+        maturity * 0.092 +
+          Math.sin(time * (4.1 + face)) * 0.056 * voice -
+          alarm * 0.104,
+        look ? -0.39 * focus : (0.048 + 0.23 * alarm) * Math.sin(time * 1.6),
         -0.035 * voice,
       );
       gesture(jaw, voice * (0.074 + 0.065 * Math.sin(time * 18)), 0, 0);
-      gesture(brow, 0.092 * voice, 0, 0);
-      gesture(arm, voice * (0.25 + Math.sin(time * 4) * 0.14), 0, voice * 0.17);
+      gesture(brow, 0.092 * voice + 0.12 * alarm, 0, 0);
+      gesture(
+        arm,
+        alarm * 0.21 + voice * (0.25 + Math.sin(time * 4) * 0.14),
+        0,
+        voice * 0.17,
+      );
     },
   };
 }

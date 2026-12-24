@@ -73,8 +73,18 @@ test("disguise leaves pose, eyes and shape identical until a clue, then deforms 
       a.next = g.time + (1 - amount) * 3.8;
       progress.push((await snapshot()).morph);
     }
-    return { healthy, disguised, repeat, clue, progress };
+    a.stage = "Healthy";
+    a.level = 0;
+    a.clueUntil = 0;
+    a.goal = "Sleep";
+    for (let i = 0; i < 7; i++) {
+      g.time += 0.1;
+      await frame();
+    }
+    const asleep = coat.morphTargetManager!.getTarget(1).influence;
+    return { healthy, disguised, repeat, clue, progress, asleep };
   });
+  expect(samples.asleep).toBeCloseTo(1);
   expect(samples.disguised).toEqual(samples.healthy);
   expect(samples.repeat).toEqual(samples.healthy);
   expect(samples.clue.glow[0]).toBeGreaterThan(samples.healthy.glow[0]);

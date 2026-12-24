@@ -108,6 +108,9 @@ export function puppet(
       surface: (x: number, z: number) => number,
       travel: number,
       turn: number,
+      sniff = false,
+      attack = 0,
+      ill = 0,
     ) {
       const dt = t - clock.last;
       const mobile = travel < 0.98 && dt > 0 && dt <= 0.17;
@@ -136,6 +139,34 @@ export function puppet(
         odd === 2,
       );
       const twist = change * change;
+      const cat = descriptor.anatomy?.coat === "tabby",
+        sleep = state === "Sleep",
+        phase = t + 37 * tint;
+      const breath =
+        odd === 2
+          ? 0
+          : Math.sin(
+              phase * (fast ? 7.4 : sleep ? 1.29 : 2.8) +
+                ill * Math.sin(phase * 9),
+            );
+      const blink = sleep
+        ? clock.fade
+        : odd || change
+          ? 0
+          : Math.max(0, 1 - Math.abs((phase % (3.1 + tint)) - 0.144) / 0.115);
+      const lunge = attack ? Math.sin(Math.PI * attack) ** 2 : 0;
+      const track =
+        state === "搜索"
+          ? 0.44 * Math.sin(t * 3)
+          : state === "撤退"
+            ? 0.48 * Math.sin(t * 2)
+            : 0;
+      const ear = Math.pow(Math.max(0, Math.cos(phase * 2.13)), 16);
+      const dip = sniff
+        ? 0.38 + 0.065 * Math.sin(t * 9)
+        : state === "追獵"
+          ? 0.13
+          : 0;
       const offset = (name: string, x: number, y: number, z: number) => {
         const q = binding(
           name,
@@ -145,17 +176,38 @@ export function puppet(
       };
       offset(
         "head",
-        odd === 1 ? -0.65 : -0.44 * change,
-        look * 0.4 + twist * Math.sin(t * 4) * 0.48,
+        odd === 1
+          ? -0.65
+          : -0.44 * change + dip + 0.045 * ill * Math.sin(t * 14),
+        track + look * 0.4 + twist * Math.sin(t * 4) * 0.48,
         odd === 1 ? 1.42 : twist * 1.17,
       );
       offset(
         "neck",
-        state === "撲擊" ? -0.6 : -0.23 * change,
+        state === "撲擊" ? -0.5 + 0.91 * lunge : -0.23 * change + dip * 0.5,
         0,
         -0.42 * twist,
       );
-      offset("mouth", change * 0.64, 0, 0);
+      offset(
+        "mouth",
+        change * (0.41 + 0.27 * lunge) +
+          (fast && !cat ? 0.09 + 0.04 * breath : 0),
+        0,
+        0,
+      );
+      if (!sleep && odd !== 2) {
+        offset("earL", -0.12 * ear, cat ? 0.17 * look : 0, 0.16 * ear);
+        offset("earR", -0.045 * ear, -0.11 * look, -0.075 * ear);
+        if (cat) {
+          offset(
+            "tip",
+            0.19 * Math.sin(phase * 4.7),
+            0.37 * Math.sin(phase * 2.2),
+            0,
+          );
+          offset("tail", fast ? 0.105 : 0.167, 0, 0.11 * look);
+        }
+      }
       // Preserve the crooked limb clue. Once transformed, flex a limb
       // only while it is unloaded, leaving the contact side weight bearing.
       const airborne = (i: number) => {
@@ -188,13 +240,15 @@ export function puppet(
         0.14 * change * airborne(1),
       );
       binding("body", "thorax")?.scaling.set(
-        1 + change * 0.07 * Math.sin(t * 8),
+        1 + 0.013 * breath + change * 0.07 * Math.sin(t * 8),
         1,
         1,
       );
       for (const m of meshes) {
         if (m.morphTargetManager)
           m.morphTargetManager.getTarget(0).influence = change;
+        if (m.morphTargetManager && m.morphTargetManager.numTargets > 1)
+          m.morphTargetManager.getTarget(1).influence = blink;
         if (m.material instanceof PBRMaterial) {
           const iris = m.material.emissiveTexture || m.name === "iris";
           const glow = odd === 3 ? 1.2 : twist * 1.7;

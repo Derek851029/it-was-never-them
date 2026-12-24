@@ -56,3 +56,9 @@
 另有 [Wood Floor Deck](https://polyhaven.com/a/wood_floor_deck) 由 Dimitrios Savva 製作，CC0。road.jpg、concrete_wall_007.jpg 來自上表同名資產的漫射圖。title.jpg 沿用原有 Codex 封面插畫。街景字樣、天空、植栽裁切圖、窗景與地標記號沿用本專案繪製內容。
 
 原版的 model.mjs、canine.mjs、coat.mjs 僅用於離線回歸測試。舊版遊戲截圖所示的自製模型沒有包含在第二輪的 37 個 GLB 中。
+
+## 7C · 2026-12-24
+
+本輪沿用上表標記的可改作來源，網格修訂包括頭骨和胸廓比例、頜部蒙皮、眼瞼變形、護毛曲線及材質。角色沿用原有六套授權資產。出貨 GLB 版本見 catalog.json。無新增第三方模型。
+
+[foley.wav](../assets/processed/foley.wav) 為本專案使用 Sound 生成的原創非音樂音效。八份來源的完整 SHA-256、25 個片段起點與長度（秒）、單聲道 24 kHz 成品雜湊均在 [foley.json](../packages/content/foley.json)。[剪輯腳本](../tools/asset-pipeline/foley.mjs) 使用實錄式生成片段，裁切、降採樣、調整峰值及交叉淡化循環，不含外部錄音或樂曲。私有來源檔不進公開目錄。持有原始 WAV 時可執行 `node tools/asset-pipeline/foley.mjs edit-foley`，日常建置和驗證只需要已提交的音效庫。

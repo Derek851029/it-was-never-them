@@ -122,7 +122,9 @@ export async function actors(scene: Scene, g: Game) {
         g.time,
         a.goal,
         a.speed,
-        Math.sin(g.time) * 0.3,
+        a.goal === "Look" || a.goal === "Interact"
+          ? Math.sin(Math.atan2(g.p.x - a.x, g.p.z - a.z) - a.yaw)
+          : Math.sin(g.time) * 0.3,
         g.change(a),
         g.clue(a) ? a.level || 2 : 0,
         a.tint,
@@ -130,6 +132,9 @@ export async function actors(scene: Scene, g: Game) {
         (x, z) => groundHeight(x, z, g.room),
         Math.hypot(pos.x - oldX, pos.z - oldZ),
         pet.root.rotation.y - oldYaw,
+        a.intent === "嗅聞" && a.goal === "Look",
+        a.hit ? Math.max(0, 1 - (a.hit - g.time) / 0.66) : 0,
+        a.stage === "Symptomatic" ? 1 : a.stage === "Incubating" ? 0.26 : 0,
       );
     }
   };

@@ -96,6 +96,7 @@ export function effects(
     frames = 0,
     elapsed = 0,
     angle = g.p.yaw;
+  let moisture = 0;
   return () => {
     const { p, config } = g;
     const dt = Math.min(100, engine.getDeltaTime());
@@ -129,8 +130,11 @@ export function effects(
         rain[i] = (rain[i] + 15 - Math.min(dt, 100) * 0.012) % 15;
       drops.thinInstanceBufferUpdated("matrix");
     }
-    road.roughness = wet ? 0.32 : 1;
-    road.albedoColor.setAll(wet ? 0.69 : 1);
+    moisture +=
+      (Number(g.weather === "雨") - moisture) *
+      (1 - Math.exp(-dt / (wet ? 1200 : 7200)));
+    road.roughness = 1 - 0.77 * moisture;
+    road.albedoColor.setAll(1 - 0.37 * moisture);
     // Keep the depth sampler bound while Babylon swaps material variants.
     // Toggling scene.shadowsEnabled while PCF shaders are still live makes
     // WebGL sample a regular colour texture through a sampler2DShadow.

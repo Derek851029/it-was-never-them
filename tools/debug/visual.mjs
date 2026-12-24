@@ -195,10 +195,11 @@ try {
   for (const name of ["day", "night", "rain"])
     await shoot(name, {
       street: true,
-      time: name === "night" ? 780 : 0,
+      time: name === "night" ? 480 : 0,
       weather: name === "rain" ? "雨" : "晴",
     });
-  for (const kind of ["住宅", "超市", "寵物店"]) await shoot(kind, { kind });
+  for (const kind of ["住宅", "超市", "寵物店", "工廠", "倉庫", "五金行"])
+    await shoot(kind, { kind });
   for (let breed = 0; breed < 9; breed++) {
     const y = [0.62, 0.56, 0.58, 0.39, 0.49, 0.6, 0.64, 0.62, 0.32][breed];
     if (process.argv.includes("--postures"))
