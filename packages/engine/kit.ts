@@ -8,6 +8,7 @@ import {
   TransformNode,
   Vector3,
 } from "./babylon";
+import dimensions from "../content/dimensions.json";
 import type { Library } from "./library";
 function packaging(scene: Scene, variant: number) {
   const id = "food" + variant,
@@ -62,10 +63,14 @@ export function kit(scene: Scene, library: Library, base: TransformNode) {
     angle = 0,
   ) {
     const batch = batches.get(key) ?? [];
-    // Source GLBs are fitted to a unit footprint and Babylon reflects glTF X.
+    // Collider dimensions are upper bounds in the prop local frame. Fit the
+    // longest constrained dimension and let the other axes retain their ratio.
+    const [sx, sy, sz] =
+      dimensions[key.split(":")[0] as keyof typeof dimensions];
+    const size = Math.min(w / sx, h / sy, d / sz);
     batch.push(
       Matrix.Compose(
-        new Vector3(w, h, d),
+        new Vector3(size, size, size),
         Quaternion.RotationYawPitchRoll(-angle, 0, 0),
         new Vector3(-x, y, z),
       ),

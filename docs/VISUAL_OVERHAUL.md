@@ -22,3 +22,7 @@
 ## 本輪覆核
 
 實作已覆蓋 A 至 F 的工程項目。已完成自動回歸、實拍及環境量測，仍有未通過的美術與裝置條件。逐項查閱[驗收矩陣](ACCEPTANCE.md)、[視覺品質](ASSET_QUALITY_REPORT.md)、[來源與授權](ASSET_LICENSES.md)、[測試報告](VALIDATION_REPORT.md)、[效能報告](PERFORMANCE_REPORT.md)及[已知限制](BLOCKERS.md)。新版與舊版可用[對照頁](VISUAL_COMPARE.html)並排及滑動查看。
+
+## 第二輪追蹤
+
+本輪基準改為 `27f80ac`。第一輪 A–F 留作歷史。由[第二輪圖庫](PASS2.html)核對各品種、步態、外觀、街景和異變，另按[驗收矩陣](ACCEPTANCE.md)判定。P0 未解除，獨立執行的居民、環境及效能工作未改變放行條件。

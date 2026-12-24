@@ -1,3 +1,4 @@
+import { stance } from "./stance";
 import { mixer, playback } from "./mixer";
 import {
   AssetContainer,
@@ -14,19 +15,40 @@ export function puppet(
   scene: Scene,
   asset: AssetContainer,
   descriptor: {
+    anatomy?: {
+      scale: number;
+      stride: { walk: number; run: number; runSupport: number };
+      coat: string;
+    };
     near: { bounds: number[] };
     joints: Record<string, string>;
     clips: Record<string, string>;
   },
   clock = playback(),
 ) {
-  const height = descriptor.near.bounds[1];
+  const height = descriptor.anatomy?.scale ?? descriptor.near.bounds[1];
   const root = new TransformNode("animal", scene),
     entries = asset.instantiateModelsToScene((n) => n, true);
   for (const n of entries.rootNodes) n.parent = root;
   const meshes = root.getChildMeshes();
   const bones = Object.fromEntries(
     root.getChildTransformNodes().map((n) => [n.name, n]),
+  );
+  const stride = descriptor.anatomy?.stride ?? {
+    walk: 1.12,
+    run: 2.05,
+    runSupport: 0.26,
+  };
+  if (bones.paw0)
+    bones.paw0.metadata = {
+      pad: descriptor.anatomy?.coat === "breeches" ? 0.044 : 0.056,
+    };
+  const plant = stance(
+    bones,
+    clock,
+    height,
+    descriptor.anatomy?.coat === "tabby",
+    stride.runSupport,
   );
   const animation = mixer(entries, clock, descriptor.clips);
   const binding = (role: string, fallback = role) =>
@@ -83,11 +105,20 @@ export function puppet(
       odd: number,
       tint: number,
       ground: number,
+      surface: (x: number, z: number) => number,
+      travel: number,
+      turn: number,
     ) {
-      const fast = speed > 2,
+      const dt = t - clock.last;
+      const mobile = travel < 0.98 && dt > 0 && dt <= 0.17;
+      const pivot = Math.abs(turn) * height * 0.42;
+      const actual = mobile ? (travel + pivot) / dt : speed;
+      if (dt > 0)
+        clock.speed += (actual - clock.speed) * (1 - Math.exp(-dt / 0.074));
+      const fast = clock.speed > 2.05 || (speed > 2 && clock.speed > 1.6),
         locomotion = ["Walk", "Run", "Follow", "追獵", "搜索"].includes(state);
       const clip =
-        speed > 0.1
+        clock.speed > 0.092 || speed > 0.1
           ? fast
             ? "Run"
             : state === "Follow"
@@ -101,7 +132,7 @@ export function puppet(
       animation.sample(
         clip,
         t,
-        speed / (height * root.scaling.x * (fast ? 2.05 : 1.12)),
+        actual / (height * root.scaling.x * (fast ? stride.run : stride.walk)),
         odd === 2,
       );
       const twist = change * change;
@@ -125,11 +156,40 @@ export function puppet(
         -0.42 * twist,
       );
       offset("mouth", change * 0.64, 0, 0);
-      offset("lower0", odd === 3 ? 0.86 : twist * 0.51, 0, -twist * 0.31);
-      offset("upper1", -0.29 * twist, 0, 0.21 * change);
+      // Preserve the crooked limb clue. Once transformed, flex a limb
+      // only while it is unloaded, leaving the contact side weight bearing.
+      const airborne = (i: number) => {
+        const run = clip === "Run";
+        if (!run && clip !== "Follow" && clip !== "Walk") return 0;
+        const phase = (clock.cycle + i * (run ? 0.13 : 0.5)) % 1;
+        return (
+          Math.sin(
+            Math.PI *
+              Math.max(
+                0,
+                (phase - (run ? stride.runSupport + 0.02 : 0.64)) /
+                  (run ? 0.98 - stride.runSupport : 0.36),
+              ),
+          ) **
+            2 *
+          clock.fade
+        );
+      };
+      offset(
+        "lower0",
+        odd === 3 ? 0.86 : twist * 0.115 * airborne(0),
+        0,
+        -twist * 0.104 * airborne(0),
+      );
+      offset(
+        "upper1",
+        -0.105 * twist * airborne(1),
+        0,
+        0.14 * change * airborne(1),
+      );
       binding("body", "thorax")?.scaling.set(
         1 + change * 0.07 * Math.sin(t * 8),
-        odd === 2 ? 1 : 1 + 0.012 * Math.sin(t * 3),
+        1,
         1,
       );
       for (const m of meshes) {
@@ -147,6 +207,7 @@ export function puppet(
         }
       }
       root.position.y = ground;
+      plant(surface, root, odd === 3);
       shadow.position.y = 0.012;
     },
   };

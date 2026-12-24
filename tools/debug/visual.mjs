@@ -31,10 +31,17 @@ try {
     await p.addInitScript(() =>
       Object.defineProperty(navigator, "gpu", { value: undefined }),
     );
-  await p.goto((process.env.GAME_URL ?? "http://127.0.0.1:5185") + "/?seed=77");
+  await p.goto(
+    (process.env.GAME_URL ?? "http://127.0.0.1:5185") +
+      "/?seed=" +
+      (process.env.SEED ?? "77"),
+  );
   await p.locator("nav button").first().click();
   await p.locator(".hud").waitFor({ timeout: 60000 });
-  await p.addStyleTag({ content: ".hud, .tip {visibility:hidden!important}" });
+  await p.addStyleTag({
+    content:
+      ".dot,.clock,.quick,.mission,.hud, .tip {visibility:hidden!important}",
+  });
   assert.equal(
     await p.evaluate(() => {
       const { g, scene, engine } = window.fog;
@@ -67,13 +74,18 @@ try {
         human = false,
         walk = false,
         residentIndex = 0,
+        wardrobe = -1,
+        talk = false,
+        house = 0,
+        park = false,
+        group = false,
       }) => {
         const { g, scene } = window.fog;
         const a = g.pets[0];
         g.time = time;
         g.tick += 60;
         g.weather = weather;
-        g.room = g.blocks.find((b) => b.kind === kind);
+        g.room = g.blocks.filter((b) => b.kind === kind)[house];
         Object.assign(g.p, {
           x: 6 + d * Math.sin(angle),
           y: y - 1.63,
@@ -94,6 +106,33 @@ try {
           stage: change ? "Changing" : "Healthy",
           next: time + (1 - change) * 3.8,
         });
+        if (group) {
+          const pack = g.pets.slice(0, 8);
+          for (const [k, dog] of pack.entries())
+            Object.assign(dog, {
+              x: -3.9 + k * 1.1,
+              z: 1,
+              yaw: Math.PI - 0.5,
+              breed: k,
+              goal: "Idle",
+              speed: 0,
+              scale: 1,
+              tint: 1,
+              stage: "Healthy",
+              room: -1,
+            });
+          Object.assign(g.p, { x: 0, z: -4.65, y: -0.45, yaw: 0, pitch: 0.14 });
+        }
+        if (park) {
+          const b = g.blocks.find((b) => b.kind === "公園");
+          Object.assign(g.p, {
+            x: b.x,
+            z: b.z - b.dir * 7.25,
+            y: 0,
+            yaw: b.dir < 0 ? Math.PI : 0,
+            pitch: 0.03,
+          });
+        }
         if (street)
           Object.assign(g.p, { x: 3.5, z: -1, y: 0, yaw: 1.38, pitch: -0.065 });
         if (kind)
@@ -101,15 +140,45 @@ try {
         const n = residentIndex
           ? g.people[residentIndex]
           : g.people.find((n) => n.id % 4 === 3);
+        if (wardrobe >= 0) {
+          const { appearance } = await import("/packages/engine/neighbors.ts");
+          let id = 100;
+          while (appearance(g.seed, id).style !== wardrobe) id++;
+          if (!g.people.some((r) => r.id === id)) g.people.push({ ...n, id });
+          residentIndex = g.people.findIndex((r) => r.id === id);
+          g.people[residentIndex].alert = talk ? 75 : 0;
+        }
         Object.defineProperty(g, "visiblePeople", {
           configurable: true,
-          value: human ? [{ n, x: 6, z: 1, yaw: Math.PI, moving: walk }] : [],
+          value: human
+            ? [
+                {
+                  n: wardrobe >= 0 ? g.people[residentIndex] : n,
+                  x: 6,
+                  z: 1,
+                  yaw: Math.PI,
+                  moving: walk,
+                },
+              ]
+            : [],
         });
         if (human) a.x = -35;
+        const gait = !human && ["Walk", "Run", "Follow"].includes(pose);
+        // The live mixer reads displacement. Start upstream of the marker
+        // and follow the animal during its final approach to the camera.
+        const cameraZ = g.p.z;
+        if (gait) {
+          a.z = 1 + (36 / 60) * a.speed;
+          g.p.z = cameraZ + a.z - 1;
+        }
         // Prime streamed assets and let rigs settle. Fixed clock offsets sample the same step.
         for (let i = 0; i < 8; i++) await window.frame();
         await scene.whenReadyAsync();
-        for (let i = 0; i <= 18; i++) {
+        for (let i = 0; i <= (group ? 60 : 36); i++) {
+          if (gait) {
+            a.z = 1 + ((36 - i) / 60) * a.speed;
+            g.p.z = cameraZ + a.z - 1;
+          }
           g.time = time + i / 60;
           a.next = g.time + (1 - change) * 3.8;
           await window.frame();
@@ -141,6 +210,19 @@ try {
           angle: Math.PI / 2,
           pose,
         });
+    const size = [0.83, 0.66, 0.73, 0.49, 0.49, 0.76, 0.83, 0.79, 0.36][breed];
+    await shoot("pet" + breed + "-back", {
+      breed,
+      y: y * 0.78,
+      d: size * 1.96,
+      angle: Math.PI,
+    });
+    await shoot("pet" + breed + "-detail", {
+      breed,
+      y: size * 0.81,
+      d: size * (breed === 3 ? 1.59 : 1.21),
+      angle: 0.31,
+    });
     await shoot("pet" + breed + "-front", {
       breed,
       y,
@@ -196,8 +278,39 @@ try {
       d: 2.2,
       residentIndex,
     });
+  if (process.argv.includes("--wardrobe"))
+    for (let wardrobe = 0; wardrobe < 18; wardrobe++)
+      await shoot("look" + wardrobe, {
+        human: true,
+        wardrobe,
+        y: 0.96,
+        d: 2.06,
+      });
+  if (process.argv.includes("--wardrobe"))
+    for (let k = 0; k < 6; k++) {
+      await shoot("talk" + k, {
+        human: true,
+        wardrobe: 6 + k,
+        talk: true,
+        y: 1.42,
+        d: 1.06,
+        angle: 0.15,
+      });
+      await shoot("bag" + k, {
+        human: true,
+        wardrobe: 12 + k,
+        walk: true,
+        y: 1.05,
+        d: 1.91,
+        angle: 2.49,
+      });
+    }
+  await shoot("park", { park: true });
+  for (const house of [1, 2, 3])
+    await shoot("flat" + house, { kind: "住宅", house });
   // Trigger impulse effects last to keep other frames independent of physics time.
   await shoot("Hurt", { pose: "Hurt", y: 0.42, angle: 1.2 });
+  await shoot("lineup", { group: true });
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

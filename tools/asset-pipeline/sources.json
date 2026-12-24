@@ -282,5 +282,37 @@
     "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
     "source": "https://sketchfab.com/3d-models/cat-food-bag-a6aa2be5b93249bd9b004a49ec012700",
     "title": "Cat Food Bag"
+  },
+  "b6f674.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-132/b6f6740f883b4749abac47af0045a9dd.glb",
+    "sha256": "bfdad6e685e75d92f5b9c38a635710530a27b5673a6e3d3a1119aca204ba2760",
+    "author": "manoeldarochadeoliveira (https://sketchfab.com/manoeldarochadeoliveira)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/business-man-low-polygon-game-character-b6f6740f883b4749abac47af0045a9dd",
+    "title": "Business Man - Low Polygon game character"
+  },
+  "caac59.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-137/caac59c9b30c4c428a3116d3f7ec8748.glb",
+    "sha256": "ff9b16e14e760e594e667dae0e2215a233822fe100b1e8183d098e9595ebba1a",
+    "author": "manoeldarochadeoliveira (https://sketchfab.com/manoeldarochadeoliveira)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/casual-male-architectural-and-mobile-games-caac59c9b30c4c428a3116d3f7ec8748",
+    "title": "Casual Male - Architectural and Mobile Games"
+  },
+  "9075b0.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-084/9075b0deb11b40bca7f5ce8a8e7b63cb.glb",
+    "sha256": "72eef3ba156f152775af2aaee239c8b51714caf6ad40759e9ae8ab86a3afefdb",
+    "author": "katelaruine (https://sketchfab.com/katelaruine)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/construction-worker-9075b0deb11b40bca7f5ce8a8e7b63cb",
+    "title": "Construction Worker"
+  },
+  "8be2aa.glb": {
+    "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-088/8be2aa8fb0374d04a127ed1ee42050b1.glb",
+    "sha256": "f6934aa0c1e4d67448dd5a8618eaa91f4053c6fc655257f353336cdd13f7b594",
+    "author": "JonatanSantana (https://sketchfab.com/JonatanSantana)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/woman-model-8be2aa8fb0374d04a127ed1ee42050b1",
+    "title": "woman Model"
   }
 }

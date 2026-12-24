@@ -129,7 +129,8 @@ function construct(
     }
     m.onDisposeObservable.addOnce(() => mat.dispose(false, true));
   }
-  const rng = random(400 + (b?.id ?? 0));
+  const rng = random(400 + (b?.id ?? 0) + 103 * (b?.facade ?? 0));
+  const style = b?.facade ?? 0;
   function shade(x: number, z: number, w: number, d: number, y = 0.003) {
     box(x, y, z, w, d, 1, "#ffffff", "shade", 0, Math.PI / 2);
   }
@@ -153,7 +154,8 @@ function construct(
     }
   }
   function tree(x: number, z: number) {
-    const h = 2.8 + rng() * 0.7;
+    const species = (style + Number(x > 0) + Number(z > 0)) % 3;
+    const h = [2.37, 3.43, 2.94][species] + rng() * 0.62;
     box(x, h / 2, z, 0.235, h, 0.213, "#825d42", "bark");
     for (let j = 0; j < 5; j++) {
       const a = j * 1.25;
@@ -170,8 +172,14 @@ function construct(
         0.54,
       );
     }
-    crown(x, h + 0.69, z, 1.8 + rng() * 0.52, 19);
-    shade(x, z, 3.9, 3.5, b?.out ? 0.05 : 0.005);
+    if (species === 0)
+      for (const side of [-1, 1])
+        crown(x + side * 0.79, h + 0.56, z + side * 0.17, 1.54, 14);
+    else if (species === 1)
+      for (let j = 0; j < 3; j++)
+        crown(x, h + j * 0.94, z, 1.38 - j * 0.31, 11);
+    else crown(x, h + 0.69, z, 1.8 + rng() * 0.52, 21);
+    shade(x, z, 3.9, 3.5, b?.out ? 0.001 : 0.005);
   }
   if (!b) {
     for (let j = -44; j <= 44; j += 4) {
@@ -268,6 +276,11 @@ function construct(
           box(x, h / 2, z, w, h, w, color, "tower");
           box(x, h + 0.16, z, w + 0.28, 0.32, w + 0.28, ink);
           box(x, h + 1.2, z, 4, 2.4, 5, "#9eaaa5");
+          if (j % 2 === 0)
+            for (let y = 4; y < h - 1; y += 4.2)
+              box(x, y, z, w + 0.55, 0.21, w + 0.55, "#b8c1c1");
+          else
+            box(x + w * 0.39, h * 0.5, z, w * 0.26, h + 2, w + 0.79, "#778385");
           box(x + 2, h + 2, z + 1, 1.8, 3.9, 1.8, "#9ea19d", "pole");
           box(
             x * 1.32,
@@ -360,7 +373,82 @@ function construct(
           box(x + t, 2.08, z - 1.44, 0.033, 0.51, 0.033, ink);
         shade(x, z, w * 1.8, d * 1.37, 0.066);
         const pet = b.kind === "寵物店";
-        if (!pet) {
+        if (!pet && (i === 0 || i === 2)) {
+          // Slanted produce trays and double-sided chilled drinks.
+          const chilled = i === 2;
+          box(x, 0.148, z, w, 0.182, d, ink);
+          box(x, 1, z, 0.075, 1.74, d, "#cbc8bc");
+          for (const t of [-1, 1])
+            box(x, 1, z + t * 1.465, w, 1.89, 0.07, chilled ? ink : wood);
+          box(x, 1.938, z, w, 0.105, d, ink);
+          for (const side of [-1, 1]) {
+            box(x + side * 0.48, 1.862, z, 0.072, 0.044, 2.8, white, "light");
+            for (let j = 0; j < (chilled ? 5 : 4); j++) {
+              const y = 0.26 + j * (chilled ? 0.32 : 0.392);
+              box(
+                x + side * 0.31,
+                y,
+                z,
+                0.56,
+                0.041,
+                2.88,
+                chilled ? "#d8dfd7" : "#946642",
+                "cube",
+                0,
+                0,
+                chilled ? 0 : -side * 0.19,
+              );
+              box(
+                x + side * 0.574,
+                y - (chilled ? 0 : 0.023),
+                z,
+                0.045,
+                chilled ? 0.068 : 0.119,
+                2.91,
+                chilled ? ink : wood,
+              );
+              for (let t = 0; t < 16; t++) {
+                const pos = z - 1.33 + t * 0.176;
+                const c = (
+                  chilled
+                    ? ["#875626", "#87b69f", "#eee3c8", "#557d66", "#c1d7e4"]
+                    : ["#eeb047", "#a7bc5f", "#cd4627", "#79964c"]
+                )[(j + Math.floor(t / 8)) % (chilled ? 5 : 4)];
+                if (chilled) {
+                  const X = x + side * 0.46;
+                  box(X, y + 0.12, pos, 0.124, 0.19, 0.124, c, "pole");
+                  box(X, y + 0.223, pos, 0.067, 0.035, 0.067, c, "pole");
+                  box(X, y + 0.25, pos, 0.069, 0.028, 0.069, paint[j], "pole");
+                  box(X, y + 0.109, pos, 0.128, 0.071, 0.128, white, "pole");
+                } else {
+                  for (let m = 0; m < 3; m++)
+                    box(
+                      x + side * (0.49 - m * 0.157),
+                      y + 0.067 + m * 0.031,
+                      pos,
+                      0.155,
+                      0.138 + rng() * 0.052,
+                      0.155,
+                      c,
+                      "leaf",
+                      rng(),
+                      rng() * 0.44,
+                    );
+                }
+              }
+              for (let t = -1; t <= 1; t++)
+                box(
+                  x + side * 0.6,
+                  y,
+                  z + t * 0.92,
+                  0.014,
+                  0.055,
+                  0.148,
+                  "#ffedb4",
+                );
+            }
+          }
+        } else if (!pet) {
           for (const side of [-1, 1])
             place(
               "market",
@@ -372,6 +460,23 @@ function construct(
               0.58,
               (side * Math.PI) / 2,
             );
+          // Shelf assets are narrower than the bay after uniform fitting.
+          for (const t of [-1, 1]) {
+            box(x, 0.99, z + t * 1.263, 1.18, 1.87, 0.43, paint[i]);
+            for (let k = 0; k < 6; k++) {
+              box(x, 0.23 + 0.297 * k, z + t * 1.487, 1.12, 0.053, 0.03, white);
+              for (let u = -2; u <= 2; u++)
+                box(
+                  x + u * 0.202,
+                  0.37 + 0.297 * k,
+                  z + t * 1.475,
+                  0.17,
+                  0.214,
+                  0.047,
+                  paint[(k + u + 6) % 6],
+                );
+            }
+          }
         } else if (i === 3) {
           for (let j = -1; j <= 1; j++)
             place(
@@ -393,7 +498,18 @@ function construct(
               box(x + side * 0.57, y, z, 0.05, 0.082, d, "#a05334");
               for (let t = 0; t < 10; t++) {
                 const q = z - 1.34 + t * 0.297;
-                if (i === 1 && j < 2)
+                if (i === 1 && j >= 2) {
+                  box(
+                    x + side * 0.32,
+                    y + 0.135,
+                    q,
+                    0.187,
+                    0.19,
+                    0.19,
+                    paint[(t + j) % 6],
+                    "leaf",
+                  );
+                } else if (i === 1 && j < 2)
                   place("bowl", x + side * 0.34, y + 0.03, q, 0.27, 0.16, 0.28);
                 else
                   place(
@@ -401,8 +517,8 @@ function construct(
                     x + side * 0.34,
                     y + 0.03,
                     q,
-                    0.28,
-                    0.39,
+                    0.264,
+                    0.345 + 0.048 * (j % 2),
                     0.31,
                     (side * Math.PI) / 2,
                   );
@@ -414,6 +530,18 @@ function construct(
         for (let j = 0; j < 3; j++) {
           box(x, 0.55 + j, z, w, 0.96, d, j === 1 ? wood : ink);
           box(x, 0.65 + j, z - d / 2, 0.35, 0.15, 0.03, white);
+          for (const t of [-0.4, 0.4])
+            box(x + w * t, 0.55 + j, z, 0.064, 0.977, d + 0.028, "#545d57");
+          for (let k = -2; k <= 2; k++)
+            box(
+              x + w * k * 0.205,
+              0.11 + j,
+              z,
+              0.08,
+              0.09,
+              d + 0.036,
+              "#bd935e",
+            );
         }
       } else {
         const dir = Math.sign(x);
@@ -425,9 +553,64 @@ function construct(
         }
         if (i === 1) {
           place("sofa", x, 0.057, z - 0.19, 2.84, 0.96, 1.21, Math.PI);
-          place("shelves", x, 0.057, z + 0.65, 2.65, 2.14, 0.34, 0);
+          place("shelves", x, 0.057, z + 0.548, 0.515, 2.14, 2.67, Math.PI / 2);
         }
         if (i === 2) place("bed", x, 0.058, z, w, 1.13, 2.46, Math.PI);
+        if (i === 4) {
+          const cabinet = ["#ab8050", "#667e74", "#906557"][b.plan];
+          box(x, 0.49, z, w, 0.873, 0.81, cabinet);
+          box(x, 0.965, z, w + 0.038, 0.092, 0.89, "#d1cdc2", "ceramic");
+          for (let k = -2; k <= 2; k++) {
+            const cx = x + k * 0.766;
+            box(cx, 0.51, z - 0.417, 0.746, 0.773, 0.04, cabinet);
+            box(cx, 0.825, z - 0.451, 0.29, 0.026, 0.043, ink, "alloy");
+            if (k !== 0) {
+              box(cx, 2.23, z + 0.16, 0.756, 0.899, 0.48, cabinet);
+              box(cx, 1.88, z - 0.103, 0.33, 0.026, 0.052, ink, "alloy");
+            }
+          }
+          box(x, 1.938, z + 0.076, 0.802, 0.122, 0.65, ink);
+          box(x, 2.34, z + 0.2, 0.47, 0.76, 0.386, "#626566", "alloy");
+          box(x, 1.024, z, 0.82, 0.048, 0.608, ink);
+          for (const t of [-1, 1])
+            box(
+              x + t * 0.218,
+              1.052,
+              z,
+              0.297,
+              0.026,
+              0.297,
+              "#14191c",
+              "pole",
+            );
+          box(
+            x + dir * 1.13,
+            1.012,
+            z,
+            0.716,
+            0.033,
+            0.595,
+            "#70787b",
+            "alloy",
+          );
+          box(x + dir * 1.13, 1.03, z, 0.641, 0.014, 0.509, ink);
+          box(
+            x + dir * 1.13,
+            1.204,
+            z + 0.295,
+            0.043,
+            0.36,
+            0.043,
+            white,
+            "pole",
+          );
+          box(x + dir * 1.13, 1.37, z + 0.157, 0.042, 0.044, 0.31, white);
+          for (let k = 0; k < 4; k++) {
+            const cx = x - dir * (1.12 + k * 0.156);
+            box(cx, 1.14, z, 0.132, 0.25, 0.132, paint[k], "pole");
+            box(cx, 1.27, z, 0.132, 0.029, 0.132, ink, "pole");
+          }
+        }
         if (i === 3) {
           place(
             "desk",
@@ -453,15 +636,65 @@ function construct(
       }
     });
     if (!b.store) {
+      if (b.house || b.kind === "住所") {
+        for (const side of [-1, 1])
+          for (const z of [-4, 0, 4]) {
+            box(side * 5.832, 2.823, z, 0.059, 0.058, 3.58, ink);
+            for (const edge of [-1, 1])
+              for (let k = 0; k < 7; k++)
+                box(
+                  side * (5.822 - 0.046 * (k % 2)),
+                  1.819,
+                  z + edge * (1.58 - 0.076 * k),
+                  0.077,
+                  1.91,
+                  0.092,
+                  ["#ceb799", "#adbbb8", "#b08670"][b.plan],
+                  "cube",
+                  k % 2 ? 0.36 : -0.36,
+                );
+          }
+        const divider = b.objects[0];
+        for (const side of [-1, 1]) {
+          box(
+            divider.x + side * 0.13,
+            1.65,
+            divider.z,
+            0.061,
+            0.86,
+            1.22,
+            wood,
+          );
+          box(
+            divider.x + side * 0.17,
+            1.65,
+            divider.z,
+            0.027,
+            0.783,
+            1.14,
+            "#d3c3a8",
+          );
+          for (let k = -3; k <= 3; k++)
+            box(
+              divider.x + side * 0.188,
+              1.52,
+              divider.z + k * 0.141,
+              0.023,
+              0.31 + rng() * 0.31,
+              0.125,
+              paint[(k + 4) % 6],
+            );
+        }
+      }
       place("bowl", -1, 0.09, -1, 0.36, 0.124, 0.36);
       place(
         "plant",
-        Math.sign(b.objects[0].x) * 3.91,
+        b.objects[2].x,
         0.06,
-        3.37,
+        b.objects[2].z + 1.338,
         0.63,
         1.25,
-        0.24,
+        0.42,
       );
 
       box(
@@ -503,11 +736,51 @@ function construct(
       w = b.w;
     if (b.out) {
       if (b.kind === "公園") {
-        box(0, 0.02, 0, 9, 0.04, 12, "#709555");
+        box(0, -0.026, 0, 9, 0.04, 12, "#d4d4bc", "grass");
+        for (let j = 0; j < 9; j++)
+          box(
+            rng() * 0.12 - 0.06,
+            0.001,
+            j * 1.28 - 5.05,
+            1.32 + rng() * 0.11,
+            0.012,
+            1.18,
+            "#beb8a8",
+            "paving",
+            rng() * 0.09 - 0.045,
+          );
+        // Separate this scatter stream from the crowns and pavement.
+        const scatter = random(12371 + style * 39 + b.id);
+        for (let k = 0; k < 310; k++) {
+          const x = (k % 2 ? -1 : 1) * (0.89 + scatter() * 3.49),
+            z = (scatter() - 0.5) * 11.8;
+          const h = 0.072 + (Math.abs(x) > 3.2 ? 0.162 : 0.078) * scatter();
+          box(
+            x,
+            h * 0.43 - 0.006,
+            z,
+            h * 2.12,
+            h,
+            1,
+            scatter() < 0.4 ? "#cad18e" : "#c4cfa3",
+            "tuft",
+            scatter() * Math.PI,
+          );
+        }
         for (const x of [-3, 3]) {
           tree(x, 2);
           tree(x, -3);
-          box(x, 0.41, 0, 2, 0.15, 0.58, wood);
+          for (const side of [-1, 1])
+            box(x + side * 0.776, 0.22, 0, 0.1, 0.377, 0.487, ink);
+          for (let k = -2; k <= 2; k++)
+            box(x, 0.428, k * 0.113, 2, 0.098, 0.102, wood);
+          for (let k = 0; k < 3; k++)
+            box(x, 0.59 + k * 0.13, 0.254, 2, 0.112, 0.061, wood);
+          for (let k = 0; k < 46; k++) {
+            const z = (k % 2 === 0 ? -3 : 2) + rng() * 1.49 - 0.7;
+            const dx = x + (rng() - 0.5) * 2.38;
+            crown(dx, 0.141, z, 0.178 + rng() * 0.24, 3);
+          }
         }
       } else
         for (const x of [-3, 0, 3]) {
@@ -522,19 +795,155 @@ function construct(
         w,
         b.h,
         12,
-        wall[b.id % 5],
-        near && b.id % 3 === 0 ? "tile" : "concrete",
+        wall[style % 5],
+        near && style % 2 === 0 ? "tile" : "concrete",
       );
       box(0, b.h, 0, w + 0.26, 0.36, 12.2, ink);
-      box(1, b.h + 0.95, 1, 1.7, 1.9, 1.7, "#899596", "pole");
+      if (style % 2 === 0)
+        box(1, b.h + 0.95, 1, 1.7, 1.9, 1.7, "#899596", "pole");
+      if (style === 1 || style === 4) {
+        box(
+          -w * 0.186,
+          b.h + 1.28,
+          -1.16,
+          w * 0.587,
+          2.49,
+          6.17,
+          "#9a9488",
+          "concrete",
+        );
+        box(
+          -w * 0.186,
+          b.h + 2.55,
+          -1.16,
+          w * 0.67,
+          0.171,
+          6.61,
+          style === 1 ? "#546967" : "#814838",
+          "cube",
+          0,
+          -0.058,
+        );
+      } else if (style === 3 || style === 5) {
+        for (const t of [-1, 1])
+          box(0, b.h + 0.547, t * 5.86, w, 1.047, 0.218, "#c0b69e");
+        for (let j = 0; j < 3; j++)
+          box(
+            -2 + j * 1.55,
+            b.h + 0.66,
+            -2,
+            1.43,
+            0.09,
+            3.11,
+            "#364958",
+            "cube",
+            0,
+            -0.25,
+          );
+      }
+      if (style === 2 || style === 5)
+        for (const t of [-1, 1])
+          box(
+            t * (w * 0.5 - 0.196),
+            b.h * 0.5,
+            -6.165,
+            0.329,
+            b.h + 0.79,
+            0.437,
+            style === 2 ? ink : "#b5907a",
+          );
+      const bays =
+        style === 1 || style === 4
+          ? [-2.98, -1.695, 1.695, 2.98]
+          : [-2.55, 2.55];
+      if (near)
+        for (const t of [-1, 1]) {
+          box(
+            t * 1.057,
+            1.335,
+            -6.209,
+            0.133,
+            2.721,
+            0.228,
+            style % 2 ? wood : ink,
+          );
+          if (!b.store)
+            for (let j = 0; j < (style % 3) + 1; j++)
+              box(
+                t * 0.743,
+                1.435 - j * 0.21,
+                -6.281,
+                0.244,
+                0.144,
+                0.078,
+                "#788483",
+              );
+        }
       for (let y = 1.6; y < b.h - 1; y += 3.15) {
-        for (const x of [-2.55, 2.55]) {
-          box(x, y, -6.03, 2.35, 1.91, 0.13, ink);
+        if (y > 4 && [0, 3, 5].includes(style)) {
+          const span = style === 0 ? w * 0.89 : w * 0.466,
+            mid = style === 0 ? 0 : style === 3 ? 2.16 : -2.16;
+          box(mid, y - 0.962, -6.546, span, 0.188, 1.141, ink);
+          box(
+            mid,
+            y - 0.466,
+            -7.052,
+            span,
+            0.913,
+            0.092,
+            style === 5 ? "#728082" : "#bcb6a4",
+            style === 3 ? "pane" : "tile",
+          );
+          box(mid, y + 0.013, -7.056, span, 0.069, 0.132, ink);
+          if (near) {
+            for (const side of [-1, 1])
+              box(
+                mid + side * (span / 2 - 0.058),
+                y - 0.461,
+                -6.54,
+                0.097,
+                0.892,
+                0.979,
+                ink,
+              );
+            for (let k = 0; k < 4; k++)
+              crown(mid + span * 0.31 - k * 0.24, y + 0.115, -6.81, 0.275, 5);
+            if (style !== 5) {
+              box(mid - 0.59, y + 0.757, -6.69, 1.96, 0.032, 0.034, ink);
+              for (let k = 0; k < 3; k++)
+                box(
+                  mid - 0.11 - k * 0.489,
+                  y + 0.44,
+                  -6.704,
+                  0.42,
+                  0.626,
+                  0.03,
+                  ["#a69c7c", "#b1ced5", "#d3b5af"][k],
+                );
+            }
+          }
+        }
+        if (style === 2)
+          box(
+            0,
+            y + 1.172,
+            -6.432,
+            w,
+            0.149,
+            0.948,
+            "#a06b52",
+            "cube",
+            0,
+            -0.121,
+          );
+        for (const x of y < 4 ? [-2.55, 2.55] : bays) {
+          const narrow = y > 4 && bays.length === 4;
+          box(x, y, -6.03, narrow ? 1.17 : 2.35, 1.91, 0.13, ink);
           box(
             x,
             y,
             -6.11,
-            2.17,
+            narrow ? 1.04 : 2.17,
             1.74,
             0.05,
             y > 4 && (b.id + Math.round(y) + Math.sign(x)) % 4 === 0
@@ -543,9 +952,19 @@ function construct(
             y < 4 && b.store ? "shop" : "pane",
           );
           if (near) {
-            box(x, y, -6.16, 0.085, 1.76, 0.07, white);
-            box(x, y - 0.95, -6.22, 2.65, 0.115, 0.43, white);
-            if (y > 4 && (b.id + Math.floor(y)) % 3 === 1) {
+            if (style === 2 || narrow)
+              box(
+                x,
+                y + 0.386,
+                -6.158,
+                narrow ? 1.091 : 2.186,
+                0.045,
+                0.076,
+                ink,
+              );
+            else box(x, y, -6.16, 0.085, 1.76, 0.07, white);
+            box(x, y - 0.95, -6.22, narrow ? 1.208 : 2.65, 0.115, 0.43, white);
+            if (y > 4 && style === 2) {
               for (let j = -4; j <= 4; j++)
                 box(
                   x + j * 0.25,
@@ -568,7 +987,11 @@ function construct(
                   "#bfc2bc",
                   "alloy",
                 );
-            } else if (y > 4) {
+            } else if (
+              y > 4 &&
+              !narrow &&
+              ((style === 3 && x < 0) || (style === 5 && x > 0))
+            ) {
               box(x, y - 1, -6.44, 3, 0.19, 1, ink);
               box(x, y - 0.24, -6.92, 3, 0.08, 0.08, ink);
               for (let j = -3; j <= 3; j++)
@@ -581,6 +1004,33 @@ function construct(
           // Service elevation. Keep ground-level details within the pavement clearance.
           for (const s of [-1, 1]) {
             const edge = (s * w) / 2;
+            if (style % 2 === 1)
+              box(
+                edge + s * 0.061,
+                y + 1.342,
+                0,
+                0.22,
+                0.184,
+                12.05,
+                style === 3 ? ink : "#9c7360",
+              );
+            if (style === 0 || style === 4)
+              for (const z of [-4.18, 1.45, 4.63])
+                box(edge + s * 0.089, y, z, 0.19, 3.14, 0.185, "#b6a58d");
+            if (style !== 4)
+              for (let j = 0; j < 7; j++) {
+                const length = 0.4 + rng() * 1.25;
+                box(
+                  edge + s * 0.064,
+                  y + 1.18 - length / 2,
+                  -5.27 + rng() * 0.66,
+                  0.012,
+                  length,
+                  0.036 + rng() * 0.101,
+                  "#948c7c",
+                  "runoff",
+                );
+              }
             for (const z of [-3, 0, 3]) {
               const utility = !z && b.id % 2 === 0;
               const rise = utility ? 0.87 : 1.58;
@@ -832,7 +1282,22 @@ function construct(
             "#44372a",
             "pole",
           );
-          crown(x, size + 0.215, -6.61, 0.39 + rng() * 0.22, 7);
+          if ((style + Number(x > 0)) % 2 === 0)
+            crown(x, size + 0.215, -6.61, 0.39 + rng() * 0.22, 7);
+          else
+            for (let k = 0; k < 8; k++)
+              box(
+                x,
+                size + 0.292,
+                -6.61,
+                0.112,
+                0.512 + rng() * 0.35,
+                0.041,
+                "#49744b",
+                "leaf",
+                k * 2.399,
+                0.57,
+              );
         }
         box(-3.78, b.h / 2, -6.16, 0.12, b.h, 0.12, "#6b6d68", "pole");
         for (let y = 0.55; y < b.h; y += 1.74)
@@ -848,7 +1313,7 @@ function construct(
   }
   for (const [key, list] of batch) {
     const m =
-      key === "shade" || key === "canopy"
+      key === "shade" || key === "canopy" || key === "tuft"
         ? MeshBuilder.CreatePlane(key, {}, scene)
         : key.startsWith("leaf")
           ? MeshBuilder.CreateSphere(key, { segments: 4 }, scene)

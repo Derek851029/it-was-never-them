@@ -35,6 +35,11 @@ export function generate(seed: number) {
         store = shops.includes(kind),
         out = kind === "公園" || kind === "停車場";
       const flip = r() > 0.5 ? 1 : -1;
+      // A separate deterministic sequence keeps building placement, sign,
+      // population, and story RNG consumption unchanged.
+      const facade =
+        (Math.abs(seed % 6) + q * 2 + j * 5 + Math.floor(j / 4)) % 6;
+      const plan = house ? (Math.abs(seed % 3) + q + j) % 3 : 0;
       const objects = store
         ? [-1, 1].flatMap((s) =>
             [-2, 2].map((z) => ({ x: s * 3, z, w: 1.2, d: 3 })),
@@ -45,6 +50,19 @@ export function generate(seed: number) {
             { x: flip * 3.9, z: 2, w: 1.6, d: 3 },
             { x: -flip * 4, z: -2, w: 1.4, d: 2 },
           ];
+      if (house || kind === "住所") {
+        if (plan === 1) {
+          objects[0] = { x: flip * 2, z: 2.42, w: 0.22, d: 4.64 };
+          objects[1] = { x: -flip * 3.45, z: -2.55, w: 3, d: 1.65 };
+          objects[3] = { x: -flip * 4.48, z: 1.41, w: 1.4, d: 2 };
+        } else if (plan === 2) {
+          objects[0] = { x: flip * 2.15, z: 0.9, w: 0.22, d: 4.2 };
+          objects[1] = { x: -flip * 2.56, z: 1.37, w: 3, d: 1.65 };
+          objects[2] = { x: flip * 4.2, z: 3.31, w: 1.6, d: 3 };
+          objects[3] = { x: flip * 4.65, z: -2.85, w: 1.4, d: 2 };
+        }
+        objects.push({ x: -flip * 3.72, z: 5.38, w: 3.87, d: 0.9 });
+      }
       const props: Box[] =
         kind === "停車場"
           ? [-3, 0, 3].map((dx) => ({ x: x + dx, z: z + dir, w: 1.87, d: 4 }))
@@ -72,6 +90,8 @@ export function generate(seed: number) {
         house,
         out,
         objects,
+        facade,
+        plan,
         dir,
         door: { x, z: z - dir * 6.65 },
         w: 8 + r(),
@@ -125,14 +145,19 @@ function nearby(p: Point, buildings: Building[]) {
   }
   return grid.get(Math.floor(p.x / 5) * 1000 + Math.floor(p.z / 5));
 }
-export function canWalk(p: Point, buildings: Building[], room?: Building) {
+export function canWalk(
+  p: Point,
+  buildings: Building[],
+  room?: Building,
+  pad = 0.32,
+) {
   if (room)
     return (
       Math.max(Math.abs(p.x), Math.abs(p.z)) < 5.63 &&
-      !room.objects.some((b) => blocked(p, b))
+      !room.objects.some((b) => blocked(p, b, pad))
     );
   return (
     Math.max(Math.abs(p.x), Math.abs(p.z)) < 47 &&
-    !nearby(p, buildings)?.some((b) => blocked(p, b))
+    !nearby(p, buildings)?.some((b) => blocked(p, b, pad))
   );
 }

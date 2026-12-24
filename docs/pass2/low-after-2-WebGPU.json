@@ -1,0 +1,64 @@
+{
+  "chrome": "159.0.8154.113",
+  "startupBytes": 26823817,
+  "results": [
+    {
+      "quality": 0.55,
+      "weather": "晴",
+      "api": "WebGPU",
+      "meanDraws": 108,
+      "meanTriangles": 85928,
+      "jsMB": 109.09119701385498,
+      "mean": 16.637333333293597,
+      "fps": 60.10578618382684,
+      "p95": 18,
+      "meshes": 280,
+      "visible": 110,
+      "textures": 46,
+      "materials": 59,
+      "width": 704,
+      "height": 440,
+      "chunks": 32
+    },
+    {
+      "quality": 0.55,
+      "weather": "雨",
+      "api": "WebGPU",
+      "meanDraws": 109,
+      "meanTriangles": 90968,
+      "jsMB": 113.08372497558594,
+      "mean": 16.65,
+      "fps": 60.06006006006007,
+      "p95": 18.19999999552965,
+      "meshes": 280,
+      "visible": 111,
+      "textures": 46,
+      "materials": 59,
+      "width": 704,
+      "height": 440,
+      "chunks": 32
+    }
+  ],
+  "transfers": [
+    {
+      "kind": "住宅",
+      "ms": 842.7000000029802,
+      "bytes": 45227957
+    },
+    {
+      "kind": "超市",
+      "ms": 266.1000000014901,
+      "bytes": 47648993
+    },
+    {
+      "kind": "寵物店",
+      "ms": 216.89999999850988,
+      "bytes": 47895433
+    },
+    {
+      "kind": "街道",
+      "ms": 351,
+      "bytes": 47895433
+    }
+  ]
+}

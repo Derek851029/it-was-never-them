@@ -1,5 +1,39 @@
 # 霧港視覺品質檢查
 
+## 第二輪 · 2026-12-23
+
+**商業美術驗收仍未通過。** 以開工版本 `27f80ac` 為唯一對照基準。[開啟本機實拍圖庫](PASS2.html)可選九種動物的全身、正側背面、特寫、坐臥與進食，並排播放連續動作。使用相同視窗和鏡位。以下第一輪留存的幾何動物不參與本輪評價。
+
+|八犬同框 · 基準|本輪|
+|---|---|
+|![基準](screens/pass2-before/lineup.jpg)|![第二輪](screens/pass2-after/lineup.jpg)|
+
+### 九種造型的逐項覆核
+
+兩種犬類來源和一種貓科來源仍可追溯至[授權清冊](ASSET_LICENSES.md)。九份衍生資料有各自的地標、權重、步幅、粗糙度、毛形、異變頂點與近遠模型，沿用同一套四足關節命名與 13 個動作語意。八犬仍有兩組共同的臉部拓撲。以下九項都保留為待精修版本。面數為交付網格實測值，無法代表視覺是否已通過。
+
+|品種特寫|近 / 遠面數|已見差異|未過項目|
+|---|---:|---|---|
+|[黃金獵犬](screens/pass2-after/pet0-detail.jpg)|21,470 / 4,936|收窄頭顱、加深胸廓與垂耳，補眼瞼鼻口，沿尾部加羽狀毛束|眼神、頭身比仍偏幼，長毛在逆光可見尖片。見[側面](screens/pass2-after/pet0-side.jpg)及[睡姿](screens/pass2-after/pet0Sleep.jpg)|
+|[柴犬](screens/pass2-after/pet1-detail.jpg)|33,902 / 7,779|重建尾部弧線及斷面方向，增加頰毛及胸廓|捲尾剪影可辨，睡時尾部仍太挺，雙層毛感不足。見[側面](screens/pass2-after/pet1-side.jpg)及[睡姿](screens/pass2-after/pet1Sleep.jpg)|
+|[台灣米克斯](screens/pass2-after/pet2-detail.jpg)|33,530 / 7,685|延長腿、腹線上收、縮腰、縮細尾巴與黑口鼻|仍容易看出柴犬眼型，後肢折疊需要細修。見[側面](screens/pass2-after/pet2-side.jpg)及[睡姿](screens/pass2-after/pet2Sleep.jpg)|
+|[柯基](screens/pass2-after/pet3-detail.jpg)|33,854 / 7,765|縮短四肢骨段、拉長背部、重塑臀肌和尾根|側面比例有區別，正面仍有柴犬臉部特徵。見[側面](screens/pass2-after/pet3-side.jpg)及[睡姿](screens/pass2-after/pet3Sleep.jpg)|
+|[貴賓犬](screens/pass2-after/pet4-detail.jpg)|77,232 / 17,761|細分並合併同位置法線後沿法線塑出捲毛體積，保留口鼻區|頭頂部分捲束過粗，表情與垂耳仍像獵犬。見[側面](screens/pass2-after/pet4-side.jpg)及[睡姿](screens/pass2-after/pet4Sleep.jpg)|
+|[邊境牧羊犬](screens/pass2-after/pet5-detail.jpg)|34,693 / 7,960|延伸口吻、前折耳尖、改胸頸毛流與白斑|耳根及嘴角仍近尖嘴犬，胸毛分束可見硬邊。見[側面](screens/pass2-after/pet5-side.jpg)及[睡姿](screens/pass2-after/pet5Sleep.jpg)|
+|[哈士奇](screens/pass2-after/pet6-detail.jpg)|34,267 / 7,864|增加肩胸、眉骨與頰部體積，以眼眶地標繪製面罩|眼周及狼型頸線不足，近拍仍與邊牧相似。見[側面](screens/pass2-after/pet6-side.jpg)及[睡姿](screens/pass2-after/pet6Sleep.jpg)|
+|[拉布拉多](screens/pass2-after/pet7-detail.jpg)|20,381 / 4,684|加寬頭顱、肩臀肌群、胸廓及厚尾，縮短毛束|頭型仍與黃金獵犬相近，嘴角和下顎欠活動。見[側面](screens/pass2-after/pet7-side.jpg)及[睡姿](screens/pass2-after/pet7Sleep.jpg)|
+|[虎斑貓](screens/pass2-after/pet8-detail.jpg)|7,795 / 1,791|校準眼球座標、鬍鬚、肩胛、腰椎擺幅與尾端曲線|躺姿仍偏犬科，缺蜷身與爪部細動作。見[側面](screens/pass2-after/pet8-side.jpg)及[睡姿](screens/pass2-after/pet8Sleep.jpg)|
+
+[動作逐格播放](PASS2.html#view-2)取樣自同一隻柴犬，其他八種有多角度定格與執行期軌跡。跑步同側腳掌相遇、坐姿臀部穿地與睡時胸腹偏高有改善。二段腿部求解仍未把飛節和趾關節分開，過渡期可見腿形收窄。進食時鼻端、前腳和碗的相對位置尚無逐品種驗收。 [五段異變](PASS2.html#view-7)沿用實際變形狀態。扭曲姿態下仍需檢查長邊與眼瞼接縫。
+
+### 居民與城市
+
+- [六個人體及十八種外觀](PASS2.html#view-5)依序為年輕女性、長者、西裝男性、休閒外套男性、編髮女性與工人。每個人體各以日常、斜背包及雙肩包拍攝，再另列交談與背面步行。後兩組有實際綁定的包體與背帶。外套剪裁仍重複，編髮女性的五官比例偏卡通，工人材質較簡略，表情骨骼覆蓋不齊。不能把 18 種配置全數列為有效寫實穿搭。
+- [種子 77 和 934](PASS2.html#view-6)採樣白天街景、公園、住宅、超市與寵物店，另有夜景、雨景及三戶室內。六種立面配置可改變窗格、遮陽、陽台、鐵窗、外機與屋頂，仍共用建築量體。三種住宅格局共用入口，家具與廚房使用同一碰撞資料源。商店可辨冷藏瓶罐、果蔬、寵物食品和用品。長街、遠樓、樹冠及重複商品仍易看出生成規律，草叢近看有片狀輪廓。
+- 原創程序內容包括毛束、工作服、包款、商品、草叢與立面變體。來源模型與照片材質見[清冊](ASSET_LICENSES.md)，未使用的候選見[逐件排除紀錄](pass2/SOURCES.md)。授權清冊及建置結果可以核對，角色與環境的最終美術核可仍保留。
+
+## 前一輪紀錄
+
 **結論　目前可以遊玩，仍未達商業發行美術驗收。** 最大落差在成犬品種的解剖與毛髮、坐臥動作、居民重複率、整體街廓與室內生活細節。以下為實際 Babylon 畫面。第三方內容、衍生處理及署名請見[授權清冊](ASSET_LICENSES.md)。
 
 [開啟 70 組滑動對照](VISUAL_COMPARE.html)　·　[改造前](screens/before/)　·　[改造後](screens/after/)　·　[驗證紀錄](VALIDATION_REPORT.md)

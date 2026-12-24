@@ -12,6 +12,7 @@ import { MeshoptSimplifier } from "meshoptimizer";
 import sharp from "sharp";
 import { mat4 } from "gl-matrix";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 const io = new NodeIO();
 export const props = {
   sofa: ["db5d"],
@@ -30,6 +31,7 @@ export const props = {
 };
 const path = (key) => "assets/processed/" + key + ".glb";
 export async function furnishings() {
+  const dims = {};
   await MeshoptSimplifier.ready;
   for (const [key, [id, keep]] of Object.entries(props)) {
     const doc = await io.read("assets/source/" + id + ".glb"),
@@ -56,9 +58,11 @@ export async function furnishings() {
       );
     const { min, max } = getBounds(root.listScenes()[0]);
     const span = max.map((v, i) => v - min[i]);
+    const size = Math.max(...span);
+    dims[key] = span.map((v) => v / size);
     const matrix = mat4.fromScaling(
       [],
-      span.map((s) => 1 / s),
+      span.map(() => 1 / size),
     );
     mat4.translate(matrix, matrix, [
       -(min[0] + max[0]) / 2,
@@ -84,7 +88,7 @@ export async function furnishings() {
             uv = p.getAttribute("TEXCOORD_0");
           for (let i = 0; i < xyz.getCount(); i++) {
             const [x, y] = xyz.getElement(i, []);
-            uv.setElement(i, [x + 0.5, 1 - y]);
+            uv.setElement(i, [x / dims[key][0] + 0.5, 1 - y / dims[key][1]]);
           }
         }
       await doc.transform(prune({ keepAttributes: true }));
@@ -108,9 +112,15 @@ export async function furnishings() {
     }
     await io.write(path(key), doc);
   }
+  fs.writeFileSync(
+    "packages/content/dimensions.json",
+    JSON.stringify(dims, null, 2),
+  );
 }
 export async function validateProps() {
+  const dims = JSON.parse(fs.readFileSync("packages/content/dimensions.json"));
   for (const key of Object.keys(props)) {
+    assert.equal(Math.max(...dims[key]), 1);
     const root = (await io.read(path(key))).getRoot();
     if (key === "kibble")
       assert(
@@ -118,8 +128,8 @@ export async function validateProps() {
       );
     const { min, max } = getBounds(root.listScenes()[0]);
     for (let i = 0; i < 3; i++) {
-      assert(Math.abs(max[i] - min[i] - 1) < 0.001, key);
-      assert(Math.abs(min[i] + (i === 1 ? 0 : 0.5)) < 0.001, key);
+      assert(Math.abs(max[i] - min[i] - dims[key][i]) < 0.001, key);
+      assert(Math.abs(min[i] + (i === 1 ? 0 : dims[key][i] / 2)) < 0.001, key);
     }
   }
 }

@@ -16,6 +16,15 @@ export async function actors(scene: Scene, g: Game) {
         joints: z.record(z.string(), z.string()),
         clips: z.record(z.string(), z.string()),
         model: z.string().regex(/^\/pet\d\.glb$/),
+        anatomy: z.object({
+          scale: z.number().positive(),
+          coat: z.string(),
+          stride: z.object({
+            walk: z.number().positive(),
+            run: z.number().positive(),
+            runSupport: z.number().min(0.12).max(0.5),
+          }),
+        }),
         near: z.object({ bounds: z.array(z.number()) }),
         lod: z.string().regex(/^\/far\d\.glb$/),
       }),
@@ -77,7 +86,7 @@ export async function actors(scene: Scene, g: Game) {
             scene,
             asset,
             registry[a.breed],
-            actor?.pet.clock,
+            actor && actor.key >> 1 === a.breed ? actor.pet.clock : undefined,
           );
           if (actor) {
             next.root.position.copyFrom(actor.pet.root.position);
@@ -97,6 +106,9 @@ export async function actors(scene: Scene, g: Game) {
         distance({ x: pos.x, z: pos.z }, a) > 1 || (pos.x === 0 && pos.z === 0)
           ? 1
           : Math.min(1, scene.getEngine().getDeltaTime() / 92);
+      const oldX = pos.x,
+        oldZ = pos.z,
+        oldYaw = pet.root.rotation.y;
       pos.x += (a.x - pos.x) * alpha;
       pos.z += (a.z - pos.z) * alpha;
       pet.root.rotation.y +=
@@ -115,6 +127,9 @@ export async function actors(scene: Scene, g: Game) {
         g.clue(a) ? a.level || 2 : 0,
         a.tint,
         groundHeight(pos.x, pos.z, g.room),
+        (x, z) => groundHeight(x, z, g.room),
+        Math.hypot(pos.x - oldX, pos.z - oldZ),
+        pet.root.rotation.y - oldYaw,
       );
     }
   };

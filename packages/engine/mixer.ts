@@ -6,6 +6,8 @@ export const playback = () => ({
   fade: 1,
   last: -1,
   cycle: 0,
+  anchors: Array.from({ length: 4 }, (): Vector3 | null => null),
+  speed: 0,
 });
 // Sample the authored tracks at simulation time. Stopping the simulation
 // also stops blending. Carry just the clocks across LOD, never target nodes.
@@ -45,7 +47,11 @@ export function mixer(
       clock.clip = name;
       clock.fade = clock.prior ? 0 : 1;
     }
-    clock.fade = Math.min(1, clock.fade + dt / 0.23);
+    const resting = [name, clock.prior].some((k) =>
+      ["Sit", "Sleep"].includes(k),
+    );
+    clock.fade = Math.min(1, clock.fade + dt / (resting ? 0.48 : 0.23));
+    const blend = clock.fade * clock.fade * (3 - 2 * clock.fade);
     if (!freeze) clock.cycle += dt * rate;
     const frame = (key: string, duration: number) =>
       ["Walk", "Follow", "Run"].includes(key)
@@ -68,12 +74,12 @@ export function mixer(
           : undefined;
       if (animation.targetProperty === "rotationQuaternion") {
         const q = (node.rotationQuaternion ??= Quaternion.Identity());
-        if (from) Quaternion.SlerpToRef(from, value, clock.fade, q);
+        if (from) Quaternion.SlerpToRef(from, value, blend, q);
         else q.copyFrom(value);
       } else {
         const out =
           animation.targetProperty === "scaling" ? node.scaling : node.position;
-        if (from) Vector3.LerpToRef(from, value, clock.fade, out);
+        if (from) Vector3.LerpToRef(from, value, blend, out);
         else out.copyFrom(value);
       }
     }

@@ -72,3 +72,51 @@ test("streamed shop, home and street keep live assets, identity and stable buffe
   expect(rows[2]).toEqual(rows[1]);
   expect(errors).toEqual([]);
 });
+
+test("park lawn repeats on both axes and follows the seeded block", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (
+      m.type() === "error" ||
+      /GPUValidationError|INVALID_OPERATION/.test(m.text())
+    )
+      errors.push(m.text());
+  });
+  for (const seed of [77, 934]) {
+    await page.goto("/?seed=" + seed);
+    await page.locator("nav button").first().click();
+    await page.locator(".hud").waitFor({ timeout: 60000 });
+    const stats = await page.evaluate(async () => {
+      const { g, scene } = window.fog as typeof window.fog & { scene: Scene };
+      g.step = () => {};
+      const park = g.blocks.find((b) => b.kind === "公園")!;
+      Object.assign(g.p, {
+        x: park.x,
+        z: park.z - park.dir * 7.25,
+        y: 0,
+        yaw: park.dir < 0 ? Math.PI : 0,
+        pitch: 0.03,
+      });
+      for (let i = 0; i < 8; i++)
+        await new Promise<void>((resolve) =>
+          scene.onAfterRenderObservable.addOnce(() => resolve()),
+        );
+      await scene.whenReadyAsync();
+      const lawn = scene.getMeshByName("grass")!;
+      const texture = lawn.material!.getActiveTextures()[0];
+      return {
+        wrap: [texture.wrapU, texture.wrapV],
+        x: lawn.getAbsolutePosition().x,
+        park: park.x,
+        tufts: scene.getMeshByName("tuft")?.isEnabled(),
+      };
+    });
+    expect(stats.wrap).toEqual([1, 1]);
+    expect(stats.x).toBeCloseTo(stats.park);
+    expect(stats.tufts).toBe(true);
+  }
+  expect(errors).toEqual([]);
+});

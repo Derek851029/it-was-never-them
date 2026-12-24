@@ -4,6 +4,7 @@ import {
   StandardMaterial,
   PBRMaterial,
   DynamicTexture,
+  Texture,
   MeshBuilder,
   Color3,
 } from "./babylon";
@@ -61,6 +62,9 @@ export function surface(scene: Scene, key: string) {
   mat.specularColor = Color3.Black();
   if (
     ![
+      "grass",
+      "tuft",
+      "runoff",
       "canopy",
       "shop",
       "pane",
@@ -217,6 +221,64 @@ export function surface(scene: Scene, key: string) {
       n,
       grad(0, n, "#1b1a1840", "#1b1a1800", "#1b1a1800", "#1b1a1860"),
     );
+  }
+  if (key === "runoff") {
+    for (let i = 0; i < 512; i++)
+      rect(
+        i,
+        0,
+        1,
+        n,
+        grad(
+          0,
+          n,
+          "#584b4010",
+          "#765f4632",
+          rng() < 0.5 ? "#7c665d85" : "#64513d73",
+        ),
+      );
+    tx.hasAlpha = true;
+    mat.useAlphaFromDiffuseTexture = true;
+  }
+  if (key === "grass") {
+    rect(0, 0, n, n, "#687643");
+    for (let k = 0; k < 325; k++) {
+      const x = rng() * n,
+        y = rng() * n;
+      c.fillStyle = rng() < 0.5 ? "#bfbd7321" : "#32392924";
+      c.beginPath();
+      c.arc(x, y, 12 + rng() * 28, 0, Math.PI * 2);
+      c.fill();
+    }
+    for (let k = 0; k < 69000; k++) {
+      const x = rng() * n,
+        y = rng() * n;
+      c.strokeStyle = rng() > 0.47 ? "#baba6975" : "#2635247a";
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(x + 3 * rng() - 1.5, y - 1 - rng() * 3);
+      c.stroke();
+    }
+    tx.wrapU = tx.wrapV = Texture.WRAP_ADDRESSMODE;
+    tx.uScale = 2;
+    tx.vScale = 3;
+  }
+  if (key === "tuft") {
+    for (let j = 0; j < 35; j++) {
+      const x = n * (0.22 + 0.56 * rng()),
+        end = x + (rng() - 0.5) * n * 0.46,
+        top = n * (0.08 + rng() * 0.64 + 0.21 * Math.abs(x / n - 0.5));
+      c.fillStyle = grad(top, n - top, "#fcf8bf", "#afc277", "#778c47");
+      c.beginPath();
+      c.moveTo(x - 8, n);
+      c.quadraticCurveTo(x - 8, top + 81, end, top);
+      c.quadraticCurveTo(x + 12, top + 81, x + 9, n);
+      c.fill();
+    }
+    tx.hasAlpha = true;
+    mat.backFaceCulling = false;
+    mat.twoSidedLighting = true;
+    mat.emissiveColor.set(0.32, 0.34, 0.21);
   }
   if (key === "canopy") {
     for (let j = 0; j < 62; j++) {

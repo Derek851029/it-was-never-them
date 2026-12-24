@@ -2,9 +2,9 @@
 
 在霧港找一隻願意跟你回家的動物。先去青田里買飼料，留意門前的風鈴和屋裡的聲音。每次出發都會重建世界，重新整理會失去這一局。單機繁中網頁遊戲，支援桌面鍵鼠及手機橫直向觸控。
 
-![青田里街道](docs/screens/after/day.jpg)
+![青田里街道](docs/screens/pass2-after/day.jpg)
 
-[視覺改造實拍與已知限制](docs/ASSET_QUALITY_REPORT.md) · [第三方素材及署名](docs/ASSET_LICENSES.md) · [實測效能](docs/PERFORMANCE_REPORT.md)
+[第二輪 400 張實拍與動作播放](docs/PASS2.html) · [視覺改造實拍與已知限制](docs/ASSET_QUALITY_REPORT.md) · [第三方素材及署名](docs/ASSET_LICENSES.md) · [實測效能](docs/PERFORMANCE_REPORT.md)
 
 ## 啟動
 
@@ -72,7 +72,7 @@ E2E 佔用 5191，正式版測試用 5199。截圖在 test-results，重跑會�
 |pnpm assets:optimize|去重與清除未用項目，輸出動物 registry.json 及所有 GLB 的 catalog.json|
 |pnpm assets:validate|重讀模型與清單，比對骨架、動作、權重、索引、變形、貼圖和尺寸。舊模型僅在 assets/source/legacy 內做回歸|
 
-修改品種時檢查 packages/content/breeds.json、tools/asset-pipeline/animals.mjs 的來源與骨架地標、motion.mjs 的步距、sources.json 的鎖定版本及署名。新增物件時以 packages/world 的碰撞資料為準，在 props.mjs 與 engine/city.ts 對齊其單位外框與地面。修改遊戲數值時先跑規則測試，再做瀏覽器回歸。
+修改品種時檢查 packages/content/breeds.json、packages/content/radii.json、tools/asset-pipeline/anatomy.mjs 的來源、地標與步距、animals.mjs 的蒙皮、groom.mjs 的毛形、motion.mjs 的姿態、sources.json 的鎖定版本及署名。新增物件時以 packages/world 的碰撞資料為準，在 props.mjs 與 engine/city.ts 對齊尺寸上限與地面，並重建 packages/content/dimensions.json。修改遊戲數值時先跑規則測試，再做瀏覽器回歸。
 
 參閱[架構](docs/ARCHITECTURE.md)、[遊戲規則](docs/GAMEPLAY_RULES.md)、[測試紀錄](docs/VALIDATION_REPORT.md)、[原始規格](docs/SPECIFICATION.md)、[視覺計畫](docs/VISUAL_OVERHAUL.md)及[驗收矩陣](docs/ACCEPTANCE.md)。
 
@@ -96,3 +96,20 @@ GAME_URL=http://127.0.0.1:5185 TEST_CHROME=1 node tools/debug/walk.mjs
 ```
 
 第一、二個命令在 docs/screens/review-local 以固定鏡位拍攝。效能工具依序取樣三種畫質、晴雨各 300 幀，WebGL 命令只在該分頁隱藏 WebGPU。預設 pnpm test:e2e 仍使用 Playwright 附帶的 Chromium。
+
+
+### 第二輪覆核
+
+直接用瀏覽器開啟 `docs/PASS2.html`。保留相鄰的 `screens` 目錄，可選品種、鏡位、步態和種子。下列命令使用專案根目錄及上述 5185 埠。第一個命令可獨立離線執行，驗證圖庫的解碼、逐格播放與窄螢幕版面。其餘命令使用開發中的 Babylon 場景。
+
+```sh
+node tools/debug/gallery.mjs
+node tools/debug/grounding.mjs --live
+node tools/debug/visual.mjs review-local WebGPU . --postures --wardrobe
+SEED=934 node tools/debug/visual.mjs review-local-934 WebGPU '^(day|park|住宅|超市|寵物店)$'
+node tools/debug/sequence.mjs review
+RUN=review node tools/debug/benchmark.mjs
+RUN=review node tools/debug/benchmark.mjs --webgl
+```
+
+動作會寫入 `docs/screens/pass2-review/sequence`，效能數據寫入 `docs/pass2/review-*.json`。本輪基準為 `27f80ac`。重拍時在另一個工作目錄啟動該版本，使用目前的工具、不同的輸出名稱及 GAME_URL 指向該埠，省略僅適用新外觀的 `--wardrobe`。

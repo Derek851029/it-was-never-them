@@ -1,4 +1,5 @@
 import { distance, Point, clamp, shuffle } from "../shared";
+import radii from "../content/radii.json";
 import { Building, canWalk } from "../world";
 import { names } from "../content";
 export type Stage =
@@ -126,13 +127,15 @@ export function line(a: Point, b: Point, walk: (p: Point) => boolean) {
 }
 // Square navigation cells with shared edge portals. Use a direct segment where possible.
 export function approach(
-  a: Point,
+  a: Point & { breed?: number; scale?: number },
   target: Point,
   amount: number,
   blocks: Building[],
   room?: Building,
 ) {
-  const walk = (p: Point) => canWalk(p, blocks, room);
+  const clearance =
+    a.breed === undefined ? 0.32 : radii[a.breed] * (a.scale ?? 1);
+  const walk = (p: Point) => canWalk(p, blocks, room, clearance);
   let to = target;
   if (!line(a, target, walk)) {
     const start = { x: Math.round(a.x), z: Math.round(a.z) },

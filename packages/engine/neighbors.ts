@@ -1,6 +1,14 @@
+import { dress } from "./wardrobe";
 import { groundHeight } from "./ground";
 import { surface } from "./surfaces";
-import { MeshBuilder, Scene, TransformNode, AssetContainer } from "./babylon";
+import {
+  Mesh,
+  Quaternion,
+  MeshBuilder,
+  Scene,
+  TransformNode,
+  AssetContainer,
+} from "./babylon";
 import { Game } from "../simulation";
 import { mixer } from "./mixer";
 import type { Library } from "./library";
@@ -8,18 +16,24 @@ import { random } from "../shared";
 
 export function appearance(seed: number, id: number) {
   const r = random(seed ^ Math.imul(id + 11, 0x45d9f3b));
-  const style = Math.floor(r() * 4);
-  return { style, height: 0.962 + r() * 0.08, width: 0.94 + r() * 0.17 };
+  const style = Math.floor(r() * 18);
+  return {
+    style,
+    base: style % 6,
+    height: 0.962 + r() * 0.08,
+    width: 0.94 + r() * 0.17,
+  };
 }
 function figure(scene: Scene, asset: AssetContainer, g: Game, id: number) {
   const anchor = new TransformNode("neighbor", scene);
-  const { style, width, height } = appearance(g.seed, id);
+  const { style, base, width, height } = appearance(g.seed, id);
   anchor.metadata = { residentId: id, style };
   const entries = asset.instantiateModelsToScene((n) => n, false, {
     doNotInstantiate: true,
   });
   for (const root of entries.rootNodes) root.parent = anchor;
   for (const mesh of anchor.getChildMeshes()) {
+    if (mesh instanceof Mesh) dress(mesh, style);
     mesh.receiveShadows = true;
     mesh.layerMask |= 0x10000000;
     mesh.isPickable = false;
@@ -36,6 +50,39 @@ function figure(scene: Scene, asset: AssetContainer, g: Game, id: number) {
   shade.position.y = 0.7;
   shade.isPickable = false;
   const player = mixer(entries);
+  const parts = anchor.getChildTransformNodes();
+  const select = (name: string) =>
+    parts.find((n) =>
+      new RegExp("^(mixamorig:)?" + name + "_\\d+$").test(n.name),
+    );
+  const head = select("Head"),
+    jaw = select("Jaw"),
+    brow = select("Eyebrow_L"),
+    arm = select("Lower_Arm_R");
+  const rest = new Map(
+    [head, jaw, brow, arm].map((n) => [n, n?.rotationQuaternion?.clone()]),
+  );
+  const animated = new Set(
+    entries.animationGroups.flatMap((group) =>
+      group.targetedAnimations
+        .filter((t) => t.animation.targetProperty === "rotationQuaternion")
+        .map((t) => group.name + t.target.name),
+    ),
+  );
+  function gesture(
+    n: TransformNode | undefined,
+    pitch: number,
+    yaw: number,
+    roll: number,
+  ) {
+    if (!n?.rotationQuaternion) return;
+    const initial = rest.get(n);
+    if (initial && !animated.has(player.clock.clip + n.name))
+      n.rotationQuaternion.copyFrom(initial);
+    n.rotationQuaternion.multiplyInPlace(
+      Quaternion.FromEulerAngles(pitch, yaw, roll),
+    );
+  }
   let relation = g.people.find((n) => n.id === id)!.relation,
     talking = -1;
   return {
@@ -63,15 +110,30 @@ function figure(scene: Scene, asset: AssetContainer, g: Game, id: number) {
       player.sample(
         talk ? "Talk" : moving ? "Walk" : "Idle",
         g.time + id * 0.27,
-        speed / 1.62,
+        speed / ([1.62, 1.62, 1.49, 1.58, 1.42, 1.87][base] * height),
       );
+      const time = g.time + id * 0.71;
+      const glance = Math.atan2(g.p.x - x, g.p.z - z) - anchor.rotation.y;
+      const focus = Math.atan2(Math.sin(glance), Math.cos(glance));
+      const look =
+        Math.abs(focus) < 1.42 && Math.hypot(g.p.x - x, g.p.z - z) < 4;
+      const voice = talk ? player.clock.fade : 0;
+      gesture(
+        head,
+        Math.sin(time * 4.8) * 0.044 * voice,
+        look ? -0.39 * focus : 0.048 * Math.sin(time * 1.6),
+        -0.035 * voice,
+      );
+      gesture(jaw, voice * (0.074 + 0.065 * Math.sin(time * 18)), 0, 0);
+      gesture(brow, 0.092 * voice, 0, 0);
+      gesture(arm, voice * (0.25 + Math.sin(time * 4) * 0.14), 0, voice * 0.17);
     },
   };
 }
 export function neighbors(scene: Scene, g: Game, library: Library) {
   const live = new Map<number, ReturnType<typeof figure>>();
   const model = (id: number) =>
-    "/resident" + appearance(g.seed, id).style + ".glb";
+    "/resident" + appearance(g.seed, id).base + ".glb";
   return {
     ready: Promise.all(
       g.visiblePeople.map(({ n }) => library.request(model(n.id))),

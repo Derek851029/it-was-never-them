@@ -1,9 +1,5 @@
 import { furnishings, validateProps, props } from "./props.mjs";
-import {
-  people,
-  validatePeople,
-  source as peopleSources,
-} from "./residents.mjs";
+import { people, validatePeople, residents } from "./residents.mjs";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import sources from "./sources.json" with { type: "json" };
@@ -14,7 +10,9 @@ import { road } from "./fetch.mjs";
 import { imports, validateRig } from "./imports.mjs";
 import { checkLegacy } from "./legacy.mjs";
 import { source, buildPet, lowDetail } from "./animals.mjs";
+import { anatomy } from "./anatomy.mjs";
 import { states } from "./motion.mjs";
+import radii from "../../packages/content/radii.json" with { type: "json" };
 import breeds from "../../packages/content/breeds.json" with { type: "json" };
 const io = new NodeIO(),
   out = "assets/processed/",
@@ -31,7 +29,8 @@ const registry = breeds.map((breed, id) => ({
   texture: "embedded",
   joints: { body: "thorax", head: "head", tail: "tail", mouth: "jaw" },
   clips: Object.fromEntries(states.map((s) => [s, s])),
-  collider: { radius: id === 8 ? 0.19 : 0.27 },
+  anatomy: anatomy[id],
+  collider: { radius: radii[id] },
 }));
 function describe(doc) {
   const root = doc.getRoot(),
@@ -70,13 +69,11 @@ async function catalog() {
       bytes: bytes.length,
       sha256: createHash("sha256").update(bytes).digest("hex"),
       ...info,
-      materials: root
-        .listMaterials()
-        .map((m) => ({
-          name: m.getName(),
-          albedo: m.getBaseColorTexture()?.getSize() ?? null,
-          normal: m.getNormalTexture()?.getSize() ?? null,
-        })),
+      materials: root.listMaterials().map((m) => ({
+        name: m.getName(),
+        albedo: m.getBaseColorTexture()?.getSize() ?? null,
+        normal: m.getNormalTexture()?.getSize() ?? null,
+      })),
       skeletons: root
         .listSkins()
         .map((s) => s.listJoints().map((n) => n.getName())),
@@ -94,13 +91,11 @@ async function catalog() {
       });
     }
   }
-  for (let i = 0; i < 4; i++)
-    await add(
-      "resident" + i,
-      "resident",
-      i % 2 ? peopleSources : [peopleSources[0], peopleSources[2]],
-      { unit: "cm", placement: "visiblePeople" },
-    );
+  for (const i of residents.keys())
+    await add("resident" + i, "resident", residents[i].sources, {
+      unit: "cm",
+      placement: "visiblePeople",
+    });
   for (const [key, [id]] of Object.entries(props))
     await add(key, "prop", [id], {
       unit: "normalized",
@@ -132,6 +127,31 @@ const stages = {
       for (const path of [item.model, item.lod]) {
         const doc = await io.read(cache + path);
         await doc.transform(dedup(), prune());
+        // glTF core supports normalized skin weights. Largest remainders give
+        // each vertex an exact sum of 255 even after mesh simplification.
+        for (const mesh of doc.getRoot().listMeshes())
+          for (const p of mesh.listPrimitives()) {
+            const w = p.getAttribute("WEIGHTS_0"),
+              bytes = new Uint8Array(w.getCount() * 4);
+            for (let k = 0; k < w.getCount(); k++) {
+              const weights = w.getElement(k, []),
+                sum = weights.reduce((a, b) => a + b, 0);
+              const exact = weights.map((x) => (255 * x) / sum);
+              const row = exact.map(Math.floor);
+              let deficit = 255 - row.reduce((a, b) => a + b, 0);
+              for (const j of [0, 1, 2, 3].sort(
+                (a, b) => exact[b] - row[b] - (exact[a] - row[a]),
+              ))
+                if (deficit-- > 0) row[j]++;
+              bytes.set(row, 4 * k);
+            }
+            w.setArray(bytes).setNormalized(true);
+            const uv = p.getAttribute("TEXCOORD_0");
+            if (uv.getArray().every((v) => v >= 0 && v <= 1))
+              uv.setArray(
+                Uint16Array.from(uv.getArray(), (v) => Math.round(65535 * v)),
+              ).setNormalized(true);
+          }
         await io.write(out + path, doc);
       }
       item.near = describe(await io.read(out + item.model));

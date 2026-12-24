@@ -8,14 +8,14 @@
         "6ff3.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 1230552,
-      "sha256": "95e6c8476421af05a495b7f6bfa17aab1e88623f838d3f0dc0a436003366ecf6",
+      "bytes": 1589412,
+      "sha256": "e425ffa8a510f0e4991a2ab2bdd6056a83a3e80cc942686c95cbc8c65a862f72",
       "bounds": [
-        0.4247595965862274,
-        0.8457398442551494,
-        1.6334158182144165
+        0.35586218535900116,
+        0.7868116649624426,
+        1.6496930122375488
       ],
-      "triangles": 16182,
+      "triangles": 21470,
       "materials": [
         {
           "name": "coat",
@@ -55,7 +55,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -90,7 +93,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.245
       },
       "alternate": "far0"
     },
@@ -101,14 +104,14 @@
         "6ff3.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 391804,
-      "sha256": "e9f4accde0b0c50714d9d91f3336253467865b97e3318dc163e78e989adc5cc9",
+      "bytes": 485768,
+      "sha256": "7bb0872089a744f93beb3df4db617abf250e7681a4232e1dda012f9284632d27",
       "bounds": [
-        0.4247595965862274,
-        0.8457398442551494,
-        1.6326074600219727
+        0.3547247052192688,
+        0.7866990121838171,
+        1.6459399461746216
       ],
-      "triangles": 4692,
+      "triangles": 4936,
       "materials": [
         {
           "name": "coat",
@@ -148,7 +151,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -183,7 +189,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.245
       },
       "alternate": "pet0"
     },
@@ -194,14 +200,14 @@
         "9abf.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 2207424,
-      "sha256": "a8949960b07767d85e0da08d39b08c63d19113557b6ba5c13ecd395638255b5d",
+      "bytes": 1964700,
+      "sha256": "6503f46f0484ba34faf1ada446050c3d9b23a7169649c5fe29a2f543cec58487",
       "bounds": [
-        0.27372078597545624,
-        0.6604300814506132,
-        0.7549439668655396
+        0.28161416947841644,
+        0.6380844514933415,
+        0.7857183516025543
       ],
-      "triangles": 33384,
+      "triangles": 33902,
       "materials": [
         {
           "name": "coat",
@@ -233,7 +239,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -268,7 +277,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.185
       },
       "alternate": "far1"
     },
@@ -279,14 +288,14 @@
         "9abf.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 683196,
-      "sha256": "64f17cc3988fb3f3c7a651c13b175ea2ddb12431f35ca1910edcb6c7ca30372f",
+      "bytes": 533996,
+      "sha256": "c7f67d5707ed066654dbc5cb9364ca7e4b4b2da9bd5108519dda8a46c8a0496f",
       "bounds": [
-        0.27372078597545624,
-        0.6601993374497397,
-        0.7543556690216064
+        0.27643440663814545,
+        0.6378575073904358,
+        0.7840566635131836
       ],
-      "triangles": 9660,
+      "triangles": 7779,
       "materials": [
         {
           "name": "coat",
@@ -318,7 +327,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -353,7 +365,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.185
       },
       "alternate": "pet1"
     },
@@ -364,14 +376,14 @@
         "9abf.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 2148904,
-      "sha256": "f711b1582ba3b13020013b257551be085b595301a35f4f1f575148962864dc32",
+      "bytes": 1836068,
+      "sha256": "fd43acdb0a6146f190c692389799159a9f6800f6bc728b4dc0dd4f57ca267b3b",
       "bounds": [
-        0.2543115019798279,
-        0.7633256835106295,
-        0.9867587089538574
+        0.27326060831546783,
+        0.8083046603715047,
+        1.241919219493866
       ],
-      "triangles": 33384,
+      "triangles": 33530,
       "materials": [
         {
           "name": "coat",
@@ -403,7 +415,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -438,7 +453,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.18
       },
       "alternate": "far2"
     },
@@ -449,14 +464,14 @@
         "9abf.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 682372,
-      "sha256": "7054e1f203ed8e0ec9c3e4a372b4bae51612dc1912e47f93e8af248f188c52f7",
+      "bytes": 524764,
+      "sha256": "6e0af09bcc84e408e14acf009ccb27f268dd538fc9da6d9d2693d2b6f9350514",
       "bounds": [
-        0.2543115019798279,
-        0.7630704666444217,
-        0.9864659905433655
+        0.2721804976463318,
+        0.8080479478812777,
+        1.241531252861023
       ],
-      "triangles": 9661,
+      "triangles": 7685,
       "materials": [
         {
           "name": "coat",
@@ -488,7 +503,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -523,7 +541,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.18
       },
       "alternate": "pet2"
     },
@@ -534,14 +552,14 @@
         "9abf.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 2207380,
-      "sha256": "095a597a33ec69943174d6516614964e1d8f3771c7be564cb6661d9eff645c43",
+      "bytes": 1957312,
+      "sha256": "46dbc3b0772d11b152a6791b3af53e85ec8aeee6043ebe91812994077102a933",
       "bounds": [
-        0.2656980901956558,
-        0.5206993333704304,
-        0.8349936008453369
+        0.27313730120658875,
+        0.5069662658061134,
+        0.7648531496524811
       ],
-      "triangles": 33384,
+      "triangles": 33854,
       "materials": [
         {
           "name": "coat",
@@ -573,7 +591,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -608,7 +629,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.173
       },
       "alternate": "far3"
     },
@@ -619,14 +640,14 @@
         "9abf.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 683644,
-      "sha256": "0ab341f121b2135cc3d2b9ee363cb019fa3953f396416516c47338fe476f4b87",
+      "bytes": 543140,
+      "sha256": "0669bbf158e02d4b4e3f76aecf827a83f720e8d8ca57e50d8ff0975f74e3a6da",
       "bounds": [
-        0.2656980901956558,
-        0.5205228212871589,
-        0.8349592685699463
+        0.2729658931493759,
+        0.5069032352912473,
+        0.7646220326423645
       ],
-      "triangles": 9662,
+      "triangles": 7765,
       "materials": [
         {
           "name": "coat",
@@ -658,7 +679,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -693,7 +717,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.173
       },
       "alternate": "pet3"
     },
@@ -704,14 +728,14 @@
         "6ff3.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 1230472,
-      "sha256": "ef500ee7fc9287a6669a88323d7f5c0e5171b2ed1c7affa1efbb92cac02c87b0",
+      "bytes": 3569268,
+      "sha256": "4004938a070a789fee5355da20cb47e625755c0fb4cfc49f734eaa1435f41b8f",
       "bounds": [
-        0.2910626530647278,
-        0.5316322038706858,
-        0.7986726760864258
+        0.2776314914226532,
+        0.5754933959542541,
+        0.7425931394100189
       ],
-      "triangles": 16182,
+      "triangles": 77232,
       "materials": [
         {
           "name": "coat",
@@ -751,7 +775,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -786,7 +813,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.144
       },
       "alternate": "far4"
     },
@@ -797,14 +824,14 @@
         "6ff3.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 391324,
-      "sha256": "6e6dd5751ee9c4e38c596aa774b73dcc0bb548ec38e633b3df198a7061cc2398",
+      "bytes": 931876,
+      "sha256": "f34ddf6dc617e57583a5389803d7652dd76dd18fd2e8cdccaea169659ce6b840",
       "bounds": [
-        0.2910626530647278,
-        0.5316322038706858,
-        0.7983883023262024
+        0.2776314914226532,
+        0.5745788818894653,
+        0.7417600154876709
       ],
-      "triangles": 4692,
+      "triangles": 17761,
       "materials": [
         {
           "name": "coat",
@@ -844,7 +871,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -879,7 +909,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.144
       },
       "alternate": "pet4"
     },
@@ -890,14 +920,14 @@
         "9abf.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 2148900,
-      "sha256": "67da1dfb66cbbfcfc2b5593a4ff4ef71fcc591a4146e78b61a2f7280d04ec344",
+      "bytes": 2052440,
+      "sha256": "5402a4558a0cda89a26c2108e820d4d77ee39d984097d5cb9d4ca0a295d56b26",
       "bounds": [
-        0.3471790701150894,
-        0.7429493266972713,
-        1.2183916568756104
+        0.36484888195991516,
+        0.7589822270383593,
+        1.385834813117981
       ],
-      "triangles": 33384,
+      "triangles": 34693,
       "materials": [
         {
           "name": "coat",
@@ -929,7 +959,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -964,7 +997,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.226
       },
       "alternate": "far5"
     },
@@ -975,14 +1008,14 @@
         "9abf.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 679140,
-      "sha256": "c0724d9aa6571c1bd146ebf4454ef834df664a254933979da75c6dabd01b2ded",
+      "bytes": 657800,
+      "sha256": "a2e576543bedff0ec19c3654a9d1d45d5d8f824ae4319ed76255fc7d9bbf54bd",
       "bounds": [
-        0.3471790701150894,
-        0.7425722699554171,
-        1.218128502368927
+        0.36484888195991516,
+        0.7587156569716171,
+        1.3851267099380493
       ],
-      "triangles": 9657,
+      "triangles": 7960,
       "materials": [
         {
           "name": "coat",
@@ -1014,7 +1047,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -1049,7 +1085,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.226
       },
       "alternate": "pet5"
     },
@@ -1060,14 +1096,14 @@
         "9abf.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 2148960,
-      "sha256": "78060cf2a4aa9268ba26ba3cd39d00bc062086ff11de51a85eb29d4da26bef1d",
+      "bytes": 1973188,
+      "sha256": "ff02f2e0b7baf51394e0430c20725a402123f44687ab31bb5ea17c664cb2ba9e",
       "bounds": [
-        0.3773098587989807,
-        0.8305408997402992,
-        0.9907683432102203
+        0.39883197844028473,
+        0.8290284044342116,
+        1.3615618348121643
       ],
-      "triangles": 33384,
+      "triangles": 34267,
       "materials": [
         {
           "name": "coat",
@@ -1099,7 +1135,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -1134,7 +1173,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.243
       },
       "alternate": "far6"
     },
@@ -1145,14 +1184,14 @@
         "9abf.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 681188,
-      "sha256": "b075aee077bc3088385edc20ac73d1c548d3c6dc4a73ef99a805c1eb597c32fb",
+      "bytes": 578604,
+      "sha256": "2d7169a67dbea440603d299599b5acebe132e09563de5e08a700d1138a9d0168",
       "bounds": [
-        0.3773098587989807,
-        0.8304295905400068,
-        0.9903523027896881
+        0.39883197844028473,
+        0.8287402214482427,
+        1.361136794090271
       ],
-      "triangles": 9670,
+      "triangles": 7864,
       "materials": [
         {
           "name": "coat",
@@ -1184,7 +1223,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -1219,7 +1261,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.243
       },
       "alternate": "pet6"
     },
@@ -1230,14 +1272,14 @@
         "6ff3.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 1230572,
-      "sha256": "1101c5e01ed70fb2daddd68c5cc2f73a091f7310521a93ad61f65291aef9589f",
+      "bytes": 1386756,
+      "sha256": "dfd59b6063e53e54e1be304812cc40e1055ba6b2ce4d7960dd89f71ebfc76290",
       "bounds": [
-        0.4267497658729553,
-        0.7915513211628422,
-        1.5148316621780396
+        0.41232118010520935,
+        0.7766873802465852,
+        1.487425982952118
       ],
-      "triangles": 16182,
+      "triangles": 20381,
       "materials": [
         {
           "name": "coat",
@@ -1277,7 +1319,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -1312,7 +1357,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.25
       },
       "alternate": "far7"
     },
@@ -1323,14 +1368,14 @@
         "6ff3.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 390944,
-      "sha256": "1e08dd54d57d329503a6a9c24f80091c27f89bcf4f8cc127ebce3c2a8ea336af",
+      "bytes": 433516,
+      "sha256": "d83415b797c946e288c906c1a9bbb237b09f34c1b67f8f2ad8304759c0e4c222",
       "bounds": [
-        0.4267497658729553,
-        0.7915513211628422,
-        1.5137994289398193
+        0.4109717160463333,
+        0.7765738333982881,
+        1.4868203401565552
       ],
-      "triangles": 4691,
+      "triangles": 4684,
       "materials": [
         {
           "name": "coat",
@@ -1370,7 +1415,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -1405,7 +1453,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.27
+        "radius": 0.25
       },
       "alternate": "pet7"
     },
@@ -1416,14 +1464,14 @@
         "0ab14.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 883188,
-      "sha256": "dc193031f59597b078aca4cbeb1991041e4cc0b99ed8017d78b7989f87c7fda1",
+      "bytes": 898540,
+      "sha256": "75eba273a2a23f8623194d74fe14109eac8dc1acb51a9edde0855279ceb6216f",
       "bounds": [
-        0.13778748363256454,
+        0.14409588277339935,
         0.36015909853330186,
-        0.6836916208267212
+        0.6822820007801056
       ],
-      "triangles": 7416,
+      "triangles": 7795,
       "materials": [
         {
           "name": "coat",
@@ -1463,7 +1511,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -1498,7 +1549,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.19
+        "radius": 0.109
       },
       "alternate": "far8"
     },
@@ -1509,14 +1560,14 @@
         "0ab14.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 271272,
-      "sha256": "2d1c28160dc9006cedd78011e5ed997cca1384fb4ebb4e188afb8676baf20f81",
+      "bytes": 274624,
+      "sha256": "92f0631cf6dfe3c2a8495538fe798411f74ef86c5d26600dcc64fb4cf1404f8f",
       "bounds": [
-        0.13764319568872452,
-        0.36015909567822746,
-        0.6834189295768738
+        0.14330033957958221,
+        0.3600928336236393,
+        0.6822820007801056
       ],
-      "triangles": 2148,
+      "triangles": 1791,
       "materials": [
         {
           "name": "coat",
@@ -1556,7 +1607,10 @@
           "paw2",
           "upper3",
           "lower3",
-          "paw3"
+          "paw3",
+          "lumbar",
+          "scapulaL",
+          "scapulaR"
         ]
       ],
       "animations": [
@@ -1591,7 +1645,7 @@
         "Hurt": "Hurt"
       },
       "collider": {
-        "radius": 0.19
+        "radius": 0.109
       },
       "alternate": "pet8"
     },
@@ -1603,20 +1657,28 @@
         "0cb49.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 1778128,
-      "sha256": "ef543ed2dee41d52db156b11015da83b9bfe13812aeed8c4e4ec0b87fad5470a",
+      "bytes": 1639560,
+      "sha256": "24b911ffeb165ded268b5f208d80a2b48a69b04e07b90272a49015d9a1836e90",
       "bounds": [
         65.70886611938477,
         161.7113629579544,
-        28.06689167022705
+        48.29999923706055
       ],
-      "triangles": 19422,
+      "triangles": 21136,
       "materials": [
         {
           "name": "018-01",
           "albedo": [
             1024,
             1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "canvas",
+          "albedo": [
+            32,
+            32
           ],
           "normal": null
         }
@@ -1703,30 +1765,38 @@
       "type": "resident",
       "path": "/resident1.glb",
       "origin": [
-        "f465.glb",
         "8ec8f8.glb",
+        "f465.glb",
         "0cb49.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 3228372,
-      "sha256": "f942c3bbfc363590ed40e722c040afe1034ccba66c30af556e1d4586aa9a9b54",
+      "bytes": 2692020,
+      "sha256": "6181040e2eb1c18dba8494a3bf172a5bb7a5c2bd2ce2bc9ee6f73ee507a743a1",
       "bounds": [
         136.0038604736328,
         180.2065944671631,
-        36.93402290344238
+        53.39999961853027
       ],
-      "triangles": 39220,
+      "triangles": 40934,
       "materials": [
         {
           "name": "default",
           "albedo": [
-            1024,
-            1024
+            768,
+            768
           ],
           "normal": [
-            1024,
-            1024
+            768,
+            768
           ]
+        },
+        {
+          "name": "canvas",
+          "albedo": [
+            32,
+            32
+          ],
+          "normal": null
         }
       ],
       "skeletons": [
@@ -1811,24 +1881,276 @@
       "type": "resident",
       "path": "/resident2.glb",
       "origin": [
-        "f465.glb",
-        "0cb49.glb"
+        "b6f674.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 1778128,
-      "sha256": "62f733ea7f5cafd03bc6bbe678d2ceb2f855f9b981f182abb17c1db762910b6f",
+      "bytes": 1224948,
+      "sha256": "d3ee0a09e6eb00da53dda7c0ecc34a7a07f6c60039ebcc7d3f246f2bcab3a1e2",
       "bounds": [
-        65.70886611938477,
-        161.7113629579544,
-        28.06689167022705
+        163.24678829492512,
+        55.5280078636751,
+        182.28925257612147
       ],
-      "triangles": 19422,
+      "triangles": 6288,
       "materials": [
         {
-          "name": "018-01",
+          "name": "business_suit_man",
           "albedo": [
             1024,
             1024
+          ],
+          "normal": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "name": "canvas",
+          "albedo": [
+            32,
+            32
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "_rootJoint",
+          "Hips_01",
+          "Spine_02",
+          "Spine 1_03",
+          "Chest_04",
+          "Neck_05",
+          "Head_06",
+          "Jaw_07",
+          "Lower_lip_08",
+          "Lower_lip_L_09",
+          "Lower_lip_R_010",
+          "Face_011",
+          "Upper_lip_012",
+          "Upper_lip_L_013",
+          "Upper_lip_R_014",
+          "Eye_L_015",
+          "Eye_R_016",
+          "Up_Lid_L_017",
+          "Up_Lid_R_018",
+          "Lower_Lid_L_019",
+          "Lower_Lid_R_020",
+          "Eyebrow_L_021",
+          "Eyebrow_1_L_022",
+          "Eyebrow_R_023",
+          "Eyebrow_1_R_024",
+          "Tongue_025",
+          "Clavicle_L_026",
+          "Upper_Arm_L_027",
+          "Lower_Arm_L_028",
+          "Hand_L_029",
+          "Index_L_030",
+          "Index_1_L_031",
+          "Index_2_L_032",
+          "Thumb_L_033",
+          "Thumb_1_L_034",
+          "Thumb_2_L_035",
+          "Middle_L_036",
+          "Middle_1_L_037",
+          "Middle_2_L_038",
+          "Ring_R_039",
+          "Ring_1_R_040",
+          "Ring_2_R_041",
+          "Pinky_L_042",
+          "Pinky_1_L_043",
+          "Pinky_2_L_044",
+          "Clavicle_R_045",
+          "Upper_Arm_R_046",
+          "Lower_Arm_R_047",
+          "Hand_R_048",
+          "Index_R_049",
+          "Index_1_R_050",
+          "Index_2_R_00",
+          "Thumb_R_051",
+          "Thumb_1_R_052",
+          "Thumb_2_R_053",
+          "Middle_R_054",
+          "Middle_1_R_055",
+          "Middle_2_R_056",
+          "Ring_L_057",
+          "Ring_1_L_058",
+          "Ring_2_L_059",
+          "Pinky_R_060",
+          "Pinky_1_R_061",
+          "Pinky_2_R_062",
+          "Upper_Leg_L_063",
+          "Lower_Leg_L_064",
+          "Foot_L_065",
+          "Toes_L_066",
+          "Upper_Leg_R_067",
+          "Lower_Leg_R_068",
+          "Foot_R_069",
+          "Toes_R_070"
+        ]
+      ],
+      "animations": [
+        "Walk",
+        "Idle",
+        "Talk"
+      ],
+      "unit": "cm",
+      "placement": "visiblePeople"
+    },
+    "resident3": {
+      "type": "resident",
+      "path": "/resident3.glb",
+      "origin": [
+        "caac59.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 1435396,
+      "sha256": "c25258792eb7d9ffb3592580da49b49e14742120ac976b47d6d6140f0831d626",
+      "bounds": [
+        93272.66631959355,
+        31083.50202061743,
+        103835.40705618469
+      ],
+      "triangles": 6174,
+      "materials": [
+        {
+          "name": "Casual_Male",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "name": "canvas",
+          "albedo": [
+            32,
+            32
+          ],
+          "normal": null
+        }
+      ],
+      "skeletons": [
+        [
+          "_rootJoint",
+          "Hips_01",
+          "Spine_02",
+          "Spine 1_03",
+          "Chest_04",
+          "Shoulder_L_05",
+          "Upper_Arm_L_06",
+          "Lower_Arm_L_07",
+          "hand_L_08",
+          "Middle_L_09",
+          "Middle_1_L_010",
+          "Middle_2_L_011",
+          "Ring_L_012",
+          "Ring_1_L_013",
+          "Ring_2_L_014",
+          "Pinky_L_015",
+          "Pinky_1_L_016",
+          "Pinky_2_L_017",
+          "Index_L_018",
+          "Index_1_L_019",
+          "Index_2_L_020",
+          "Thumb_L_021",
+          "Thumb_1_L_022",
+          "Thumb_2_L_023",
+          "Shoulder_R_024",
+          "Upper_Arm_R_025",
+          "Lower_Arm_R_026",
+          "hand_R_027",
+          "Middle_R_028",
+          "Middle_1_R_029",
+          "Middle_2_R_030",
+          "Ring_R_031",
+          "Ring_1_R_032",
+          "Ring_2_R_033",
+          "Pinky_R_034",
+          "Pinky_1_R_035",
+          "Pinky_2_R_036",
+          "Index_R_037",
+          "Index_1_R_038",
+          "Index_2_R_039",
+          "Thumb_R_040",
+          "Thumb_1_R_041",
+          "Thumb_2_R_042",
+          "Neck_043",
+          "Head_044",
+          "Jaw_045",
+          "Lower_Lip_046",
+          "Lower_Lip_L_047",
+          "Lower_Lip_R_048",
+          "Upper_LIp_00",
+          "Upper_LIp_L_049",
+          "Upper_LIp_R_050",
+          "Eye_L_051",
+          "Eye_R_052",
+          "Upper_Eye_Lid_L_053",
+          "Upper_Eye_Lid_R_054",
+          "Lower_Eye_Lid_L_055",
+          "Lower_Eye_Lid_R_056",
+          "Eyebrow_L_057",
+          "Eyebrow_1_L_058",
+          "Eyebrow_R_059",
+          "Eyebrow_1_R_060",
+          "Nose_061",
+          "Nose_L_062",
+          "Nose_R_063",
+          "muscle_buccinator_L_064",
+          "muscle_buccinator_R_065",
+          "tongue_066",
+          "Upper_Leg_R_067",
+          "Lower_Leg_R_068",
+          "Foot_R_069",
+          "Toes_R_070",
+          "Upper_Leg_L_071",
+          "Lower_Leg_L_072",
+          "Foot_L_073",
+          "Toes_L_074"
+        ]
+      ],
+      "animations": [
+        "Walk",
+        "Idle",
+        "Talk"
+      ],
+      "unit": "cm",
+      "placement": "visiblePeople"
+    },
+    "resident4": {
+      "type": "resident",
+      "path": "/resident4.glb",
+      "origin": [
+        "8be2aa.glb",
+        "0cb49.glb"
+      ],
+      "license": "CC-BY-4.0",
+      "bytes": 2343816,
+      "sha256": "d8c804152120f5d0d9410e9bd08ac0d1bc10a5ee1d020e2969f736185c4d9686",
+      "bounds": [
+        152.6461655158615,
+        168.642352440788,
+        50.09192975835305
+      ],
+      "triangles": 33773,
+      "materials": [
+        {
+          "name": "Scene_-_Root",
+          "albedo": [
+            1024,
+            1024
+          ],
+          "normal": null
+        },
+        {
+          "name": "canvas",
+          "albedo": [
+            32,
+            32
           ],
           "normal": null
         }
@@ -1890,13 +2212,13 @@
           "mixamorig:RightHandPinky1_052",
           "mixamorig:RightHandPinky2_053",
           "mixamorig:RightHandPinky3_054",
-          "mixamorig:RightHandPinky4_055",
-          "mixamorig:LeftUpLeg_056",
-          "mixamorig:LeftLeg_057",
-          "mixamorig:LeftFoot_058",
-          "mixamorig:LeftToeBase_059",
-          "mixamorig:LeftToe_End_060",
-          "mixamorig:RightUpLeg_00",
+          "mixamorig:RightHandPinky4_00",
+          "mixamorig:LeftUpLeg_055",
+          "mixamorig:LeftLeg_056",
+          "mixamorig:LeftFoot_057",
+          "mixamorig:LeftToeBase_058",
+          "mixamorig:LeftToe_End_059",
+          "mixamorig:RightUpLeg_060",
           "mixamorig:RightLeg_061",
           "mixamorig:RightFoot_062",
           "mixamorig:RightToeBase_063",
@@ -1911,104 +2233,121 @@
       "unit": "cm",
       "placement": "visiblePeople"
     },
-    "resident3": {
+    "resident5": {
       "type": "resident",
-      "path": "/resident3.glb",
+      "path": "/resident5.glb",
       "origin": [
-        "f465.glb",
-        "8ec8f8.glb",
+        "9075b0.glb",
         "0cb49.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 3228372,
-      "sha256": "bb0b5cb4f8e17bd507a68cb7030e08ccd3567b6f915fa038cc5ca5b4416c6587",
+      "bytes": 2157276,
+      "sha256": "1f7595b6ce458ff4a3687fda8fa5be5d5ebbf119edd40c83fd2c8f2eb913d11a",
       "bounds": [
-        136.0038604736328,
-        180.2065944671631,
-        36.93402290344238
+        194.0913848876953,
+        185.55038928985596,
+        54.89999961853027
       ],
-      "triangles": 39220,
+      "triangles": 28480,
       "materials": [
         {
-          "name": "default",
+          "name": "PackedMaterial0mat",
           "albedo": [
-            1024,
-            1024
+            64,
+            64
           ],
-          "normal": [
-            1024,
-            1024
-          ]
+          "normal": null
+        },
+        {
+          "name": "canvas",
+          "albedo": [
+            32,
+            32
+          ],
+          "normal": null
         }
       ],
       "skeletons": [
         [
           "_rootJoint",
-          "mixamorig:Hips_02",
-          "mixamorig:Spine_062",
-          "mixamorig:Spine1_063",
-          "mixamorig:Spine2_064",
-          "mixamorig:Neck_032",
-          "mixamorig:Head_00",
-          "mixamorig:HeadTop_End_01",
-          "mixamorig:LeftShoulder_028",
-          "mixamorig:LeftArm_03",
-          "mixamorig:LeftForeArm_05",
-          "mixamorig:LeftHand_06",
-          "mixamorig:LeftHandThumb1_023",
-          "mixamorig:LeftHandThumb2_024",
-          "mixamorig:LeftHandThumb3_025",
-          "mixamorig:LeftHandThumb4_026",
-          "mixamorig:LeftHandIndex1_07",
-          "mixamorig:LeftHandIndex2_08",
-          "mixamorig:LeftHandIndex3_09",
-          "mixamorig:LeftHandIndex4_010",
-          "mixamorig:LeftHandMiddle1_011",
-          "mixamorig:LeftHandMiddle2_012",
-          "mixamorig:LeftHandMiddle3_013",
-          "mixamorig:LeftHandMiddle4_014",
-          "mixamorig:LeftHandRing1_019",
-          "mixamorig:LeftHandRing2_020",
-          "mixamorig:LeftHandRing3_021",
-          "mixamorig:LeftHandRing4_022",
-          "mixamorig:LeftHandPinky1_015",
-          "mixamorig:LeftHandPinky2_016",
-          "mixamorig:LeftHandPinky3_017",
-          "mixamorig:LeftHandPinky4_018",
-          "mixamorig:RightShoulder_058",
+          "mixamorig:Hips_01",
+          "mixamorig:Spine_02",
+          "mixamorig:Spine1_03",
+          "mixamorig:Spine2_04",
+          "mixamorig:Neck_05",
+          "mixamorig:Head_06",
+          "mixamorig:HeadTop_End_07",
+          "mixamorig:HeadTop_End_end_065",
+          "mixamorig:LeftShoulder_08",
+          "mixamorig:LeftArm_09",
+          "mixamorig:LeftForeArm_010",
+          "mixamorig:LeftHand_011",
+          "mixamorig:LeftHandThumb1_012",
+          "mixamorig:LeftHandThumb2_013",
+          "mixamorig:LeftHandThumb3_014",
+          "mixamorig:LeftHandThumb4_015",
+          "mixamorig:LeftHandThumb4_end_066",
+          "mixamorig:LeftHandIndex1_016",
+          "mixamorig:LeftHandIndex2_017",
+          "mixamorig:LeftHandIndex3_018",
+          "mixamorig:LeftHandIndex4_019",
+          "mixamorig:LeftHandIndex4_end_067",
+          "mixamorig:LeftHandMiddle1_020",
+          "mixamorig:LeftHandMiddle2_021",
+          "mixamorig:LeftHandMiddle3_022",
+          "mixamorig:LeftHandMiddle4_023",
+          "mixamorig:LeftHandMiddle4_end_068",
+          "mixamorig:LeftHandRing1_024",
+          "mixamorig:LeftHandRing2_025",
+          "mixamorig:LeftHandRing3_026",
+          "mixamorig:LeftHandRing4_027",
+          "mixamorig:LeftHandRing4_end_069",
+          "mixamorig:LeftHandPinky1_028",
+          "mixamorig:LeftHandPinky2_029",
+          "mixamorig:LeftHandPinky3_030",
+          "mixamorig:LeftHandPinky4_031",
+          "mixamorig:LeftHandPinky4_end_070",
+          "mixamorig:RightShoulder_032",
           "mixamorig:RightArm_033",
-          "mixamorig:RightForeArm_035",
-          "mixamorig:RightHand_036",
-          "mixamorig:RightHandThumb1_053",
-          "mixamorig:RightHandThumb2_054",
-          "mixamorig:RightHandThumb3_055",
-          "mixamorig:RightHandThumb4_056",
-          "mixamorig:RightHandIndex1_037",
-          "mixamorig:RightHandIndex2_038",
-          "mixamorig:RightHandIndex3_039",
-          "mixamorig:RightHandIndex4_040",
-          "mixamorig:RightHandMiddle1_041",
-          "mixamorig:RightHandMiddle2_042",
-          "mixamorig:RightHandMiddle3_043",
-          "mixamorig:RightHandMiddle4_044",
-          "mixamorig:RightHandRing1_049",
-          "mixamorig:RightHandRing2_050",
-          "mixamorig:RightHandRing3_051",
-          "mixamorig:RightHandRing4_052",
-          "mixamorig:RightHandPinky1_045",
-          "mixamorig:RightHandPinky2_046",
-          "mixamorig:RightHandPinky3_047",
-          "mixamorig:RightHandPinky4_048",
-          "mixamorig:LeftUpLeg_031",
-          "mixamorig:LeftLeg_027",
-          "mixamorig:LeftFoot_04",
-          "mixamorig:LeftToeBase_029",
-          "mixamorig:LeftToe_End_030",
-          "mixamorig:RightUpLeg_061",
-          "mixamorig:RightLeg_057",
-          "mixamorig:RightFoot_034",
-          "mixamorig:RightToeBase_059",
-          "mixamorig:RightToe_End_060"
+          "mixamorig:RightForeArm_034",
+          "mixamorig:RightHand_035",
+          "mixamorig:RightHandThumb1_036",
+          "mixamorig:RightHandThumb2_037",
+          "mixamorig:RightHandThumb3_038",
+          "mixamorig:RightHandThumb4_039",
+          "mixamorig:RightHandThumb4_end_071",
+          "mixamorig:RightHandIndex1_00",
+          "mixamorig:RightHandIndex2_040",
+          "mixamorig:RightHandIndex3_041",
+          "mixamorig:RightHandIndex4_042",
+          "mixamorig:RightHandIndex4_end_072",
+          "mixamorig:RightHandMiddle1_043",
+          "mixamorig:RightHandMiddle2_044",
+          "mixamorig:RightHandMiddle3_045",
+          "mixamorig:RightHandMiddle4_046",
+          "mixamorig:RightHandMiddle4_end_073",
+          "mixamorig:RightHandRing1_047",
+          "mixamorig:RightHandRing2_048",
+          "mixamorig:RightHandRing3_049",
+          "mixamorig:RightHandRing4_050",
+          "mixamorig:RightHandRing4_end_074",
+          "mixamorig:RightHandPinky1_051",
+          "mixamorig:RightHandPinky2_052",
+          "mixamorig:RightHandPinky3_053",
+          "mixamorig:RightHandPinky4_054",
+          "mixamorig:RightHandPinky4_end_075",
+          "mixamorig:LeftUpLeg_055",
+          "mixamorig:LeftLeg_056",
+          "mixamorig:LeftFoot_057",
+          "mixamorig:LeftToeBase_058",
+          "mixamorig:LeftToe_End_059",
+          "mixamorig:LeftToe_End_end_076",
+          "mixamorig:RightUpLeg_060",
+          "mixamorig:RightLeg_061",
+          "mixamorig:RightFoot_062",
+          "mixamorig:RightToeBase_063",
+          "mixamorig:RightToe_End_064",
+          "mixamorig:RightToe_End_end_077"
         ]
       ],
       "animations": [
@@ -2026,12 +2365,12 @@
         "db5d.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 647064,
-      "sha256": "88757a8072b7be35be281465510a8b47c346e9f7363cecd5f29822d4a2f6ea45",
+      "bytes": 647108,
+      "sha256": "dc1db28ed31d46a3d2498ff525a03aaaf59b7a80449086a65807b26ae7bf1d82",
       "bounds": [
         1,
-        1,
-        1
+        0.3542974591255188,
+        0.4151350259780884
       ],
       "triangles": 10104,
       "materials": [
@@ -2059,11 +2398,11 @@
         "352f8.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 555208,
-      "sha256": "86e59889a77fd8bcb10e39c1555a7fa5748487bfa8526e1fd4a12b876bf71b72",
+      "bytes": 555260,
+      "sha256": "597c9bea5b71ac4558df066b4bc6700f8c1a9f7b63c72b1c8b4130fc3032d84d",
       "bounds": [
-        1,
-        1,
+        0.6962790489196777,
+        0.39339205622673035,
         1
       ],
       "triangles": 5739,
@@ -2136,12 +2475,12 @@
         "6e35f.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 194808,
-      "sha256": "816840dccb191d4bc6437a6c9a9e89475a00df0e732a4aa8c4aa7e4910e8f034",
+      "bytes": 194864,
+      "sha256": "b9f3c4523159d2d2556032110c9a33f2e1b6bb91d5952deb09f0143063ba561b",
       "bounds": [
+        0.63994961977005,
         1,
-        1,
-        1
+        0.7329459190368652
       ],
       "triangles": 1560,
       "materials": [
@@ -2169,11 +2508,11 @@
         "8df6a.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 1313040,
-      "sha256": "34e259b4219ee05d691f7c766f24f7222af8650c21b88773062567ce37e525a3",
+      "bytes": 1313096,
+      "sha256": "3e3478c9d861ebd19738e29ecede28f0af92d5efd9712cd38652b67d538b15d9",
       "bounds": [
-        1,
-        1,
+        0.24699361622333527,
+        0.7613575458526611,
         1
       ],
       "triangles": 16373,
@@ -2301,12 +2640,12 @@
         "9bca7.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 1614836,
-      "sha256": "cead3b4b62cc98891201314679913f27dbb1428cc2abb6b5d8afd31788e31701",
+      "bytes": 1614884,
+      "sha256": "ea31eed5a984c9f0cd60c257851a37966071dd334670e473828432ba97a6e855",
       "bounds": [
         1,
-        1,
-        1
+        0.8177670240402222,
+        0.5024399757385254
       ],
       "triangles": 18204,
       "materials": [
@@ -2345,12 +2684,12 @@
         "1ab9.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 822328,
-      "sha256": "947e9f250f637b0f6033d5f3d34de652e7fff3da6221192e249a10e0b7d4c1fa",
+      "bytes": 822388,
+      "sha256": "8c3c06d2d4b74895726779426be936192da5cb5d0b28caae8dffd7d37251c528",
       "bounds": [
+        0.6390193104743958,
         1,
-        1,
-        1
+        0.5813806056976318
       ],
       "triangles": 9310,
       "materials": [
@@ -2400,11 +2739,11 @@
         "54c589.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 324456,
-      "sha256": "027596458705bd7f9b2819c6dd48f7e36ec4b6c5961612cb89b596e321ccf686",
+      "bytes": 324804,
+      "sha256": "ed42a183dcd6cc747f715ed6a7e63823a40946ae937f0cd7b944cf383255ce53",
       "bounds": [
-        1,
-        1,
+        0.3347477614879608,
+        0.6812824010848999,
         1
       ],
       "triangles": 2150,
@@ -2505,11 +2844,11 @@
         "2205.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 1526528,
-      "sha256": "803aaab90219c3fc3b86219969c746076331e95b9fa952704e8cc7c8e4e24091",
+      "bytes": 1526580,
+      "sha256": "402a3ed1d1d1d3a218af7c0d18312d6b9df265a356649d40cd46a23f3b1d6d37",
       "bounds": [
-        1,
-        1,
+        0.4208294153213501,
+        0.7182523608207703,
         1
       ],
       "triangles": 22396,
@@ -2593,11 +2932,11 @@
         "20f9a.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 458540,
-      "sha256": "e57702633644e2a3ce5f842ae15354e4825711ec60539bead3ce3f34d9e4def0",
+      "bytes": 458592,
+      "sha256": "5058003abef5d86839648db966040f9974e39c5ebdf9268a91126a8f413edd35",
       "bounds": [
-        1,
-        1,
+        0.4453979432582855,
+        0.30790138244628906,
         1
       ],
       "triangles": 7122,
@@ -2644,12 +2983,12 @@
         "15db5.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 2420676,
-      "sha256": "7568606c4a934719f36f1de181bd21afc01a2a371b10b016de4c494d8719c115",
+      "bytes": 2420736,
+      "sha256": "b25bc181d246b7c81144b6caf5a0d766b1af70ce1ce62e870f8bc5e5b5828b71",
       "bounds": [
         1,
-        1,
-        1
+        0.9380139708518982,
+        0.2606250047683716
       ],
       "triangles": 29550,
       "materials": [
@@ -2801,11 +3140,11 @@
         "98624.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 241316,
-      "sha256": "89887a318c199cbbb8891b760c202ba380bcece4baffce54e9dc4230c484b7b9",
+      "bytes": 241384,
+      "sha256": "4ba5f839dd1347480963ea58a77b51f7fd88e0c59d32737291dfcad5b9014620",
       "bounds": [
-        1,
-        1,
+        0.5340608954429626,
+        0.42019873857498174,
         1
       ],
       "triangles": 2316,
@@ -2834,12 +3173,12 @@
         "98624.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 233724,
-      "sha256": "95e9b55c7da1eed8001e6a6306ee505f204eeef309ce9a89dd9942c7cbbfaa39",
+      "bytes": 233788,
+      "sha256": "349c00fd0b69c74482620d2d6f8bdbe1a04be1e2080eaeccc0a6f03ef4227d6e",
       "bounds": [
+        0.7540110945701599,
         1,
-        1,
-        1
+        0.6750529408454895
       ],
       "triangles": 2314,
       "materials": [
@@ -2867,12 +3206,12 @@
         "a6aa2.glb"
       ],
       "license": "CC-BY-4.0",
-      "bytes": 11988,
-      "sha256": "065e5565fd415bc84ab061fd0a4a768474af3a28b8f47f373cbb833ecf05334c",
+      "bytes": 12052,
+      "sha256": "e8d1f04031a057ed4efbe12d0d0b163035ef3e30a9132fd24fb034959b997e3b",
       "bounds": [
+        0.7506008744239807,
         1,
-        1,
-        1
+        0.6052616238594055
       ],
       "triangles": 172,
       "materials": [

@@ -10,11 +10,11 @@
 |---|---|---|---|
 |[Animated Dog, Shiba Inu](https://sketchfab.com/3d-models/animated-dog-shiba-inu-9abfce885a834399b2c3ccaed51cd474)|quander|pet / far 1、2、3、5、6|`964e627aacc1`|
 |[3d modelling my cat: Fripouille](https://sketchfab.com/3d-models/3d-modelling-my-cat-fripouille-0ab14bf98e754f8d90fe1bf1c84ca66c)|guillaume bolis|pet / far 8|`c2762ca867fb`|
-|[Free 018 Kana Walk](https://sketchfab.com/3d-models/free-018-kana-walk-f465652729944a66aed790cd88fa0b0f)|ddd|resident 0、2 及共用步行|`98de0a867c4d`|
-|[Free 018 Kana Talk](https://sketchfab.com/3d-models/free-018-kana-talk-0cb49eca498e4ce1b44d271a98d07148)|ddd|居民交談、站姿|`167076ca4847`|
+|[Free 018 Kana Walk](https://sketchfab.com/3d-models/free-018-kana-walk-f465652729944a66aed790cd88fa0b0f)|ddd|resident 0 與 1 的步行|`98de0a867c4d`|
+|[Free 018 Kana Talk](https://sketchfab.com/3d-models/free-018-kana-talk-0cb49eca498e4ce1b44d271a98d07148)|ddd|resident 0、1、4、5 的站姿或交談|`167076ca4847`|
 |[Sofá - IKEA NOCKEBY](https://sketchfab.com/3d-models/sofa-ikea-nockeby-db5d6bbf7f34482ca1be89456fcc4070)|Filipe.Soares|sofa|`0ef12b08762d`|
 |[Vino](https://sketchfab.com/3d-models/vino-2205f4e69bc64df3aab03c71ab9d7492)|minghauLoh|scooter|`258cff4cb1b9`|
-|[Old Man Idle](https://sketchfab.com/3d-models/old-man-idle-8ec8f8a2022d491fa0d74279c4f07304)|Jamie|resident 1、3 及年長待機|`6429598e27a7`|
+|[Old Man Idle](https://sketchfab.com/3d-models/old-man-idle-8ec8f8a2022d491fa0d74279c4f07304)|Jamie|resident 1、年長待機與交談上肢參考|`6429598e27a7`|
 |[Bed](https://sketchfab.com/3d-models/bed-352f853f03194e9dac551e2c8afe7d1a)|rerwandi|bed|`8d6bbaf78b76`|
 |[Potted Monstera Deliciosa Mid-Century ( free )](https://sketchfab.com/3d-models/potted-monstera-deliciosa-mid-century-free-1ab9bf841df04c07b1819be596327629)|Pandurus|plant|`a5fdf79738a9`|
 |[Old desk Scene](https://sketchfab.com/3d-models/old-desk-scene-9bca78879f35438db7372814e62e924c)|Loïc|desk|`a5acf104d328`|
@@ -26,8 +26,14 @@
 |[Old Chair](https://sketchfab.com/3d-models/old-chair-6e35f6fdf1264db4880049b802f18ea2)|A18K|chair|`b627e4040a0c`|
 |[Bookshelf](https://sketchfab.com/3d-models/bookshelf-8df6adc634bd4004894a5e70565dc52a)|Idmental|shelves|`b83794710bae`|
 |[Cat Food Bag](https://sketchfab.com/3d-models/cat-food-bag-a6aa2be5b93249bd9b004a49ec012700)|jon u|kibble|`dc0e8f5d7487`|
+|[Business Man - Low Polygon game character](https://sketchfab.com/3d-models/business-man-low-polygon-game-character-b6f6740f883b4749abac47af0045a9dd)|manoeldarochadeoliveira|resident 2，第二輪新增|`bfdad6e685e7`|
+|[Casual Male - Architectural and Mobile Games](https://sketchfab.com/3d-models/casual-male-architectural-and-mobile-games-caac59c9b30c4c428a3116d3f7ec8748)|manoeldarochadeoliveira|resident 3，第二輪新增|`ff9b16e14e76`|
+|[woman Model](https://sketchfab.com/3d-models/woman-model-8be2aa8fb0374d04a127ed1ee42050b1)|JonatanSantana|resident 4，第二輪新增|`f6934aa0c1e4`|
+|[Construction Worker](https://sketchfab.com/3d-models/construction-worker-9075b0deb11b40bca7f5ce8a8e7b63cb)|katelaruine|resident 5，第二輪新增|`72eef3ba156f`|
 
-動物保留來源拓撲、UV 及底色細節，修改比例、毛色、法線和材質，重做權重、骨架、動作、眼睛與變形資料，另簡化遠景。人物共用重定向動作，移除走路根位移並修改衣著顏色。物件選取子網格、合併、縮放、簡化或壓縮。汽車取其中一部轎車，寵物用品分開匯出。
+第二輪在原網格上重新塑形、補齊鼻口與眼周分片、改耳尾輪廓、產生毛束或細分捲毛、重新綁定與製作 13 段動作、異變和兩級 LOD。原先兩份犬類及一份貓科來源不變。人物保留原骨架，調整長度單位與動作、混合手勢、製作工作服及用品。新增的後背包、斜背包、草地、污漬、窗簾和貨架商品細節由專案程序生成。四個新增人體模型的原檔與嵌入授權均由建置檢查。詳見[本輪候選與排除依據](pass2/SOURCES.md)。
+
+物件選取子網格、合併、等比縮放、簡化或壓縮。汽車取其中一部轎車，寵物用品分開匯出。
 
 - 書架原作亦基於 Brandon Westlake 的 [Chocolate Beech Bookshelf](https://sketchfab.com/3d-models/chocolate-beech-bookshelf-free-77f811c4953d4d9295c85ce8aa3fee7a)，CC BY 4.0。
 - Cat Food Bag 另署名 [jku](https://jku.itch.io)。原作者所列的 [Julio Sillet 塑膠貼圖](https://juliovii.itch.io/plasticpk01) 為 CC BY。遊戲改用自繪包裝。
@@ -49,4 +55,4 @@
 
 另有 [Wood Floor Deck](https://polyhaven.com/a/wood_floor_deck) 由 Dimitrios Savva 製作，CC0。road.jpg、concrete_wall_007.jpg 來自上表同名資產的漫射圖。title.jpg 沿用原有 Codex 封面插畫。街景字樣、天空、植栽裁切圖、窗景與地標記號沿用本專案繪製內容。
 
-原版的 model.mjs、canine.mjs、coat.mjs 僅用於離線回歸測試。舊版遊戲截圖所示的自製模型沒有包含在改造版的 35 個 GLB 中。
+原版的 model.mjs、canine.mjs、coat.mjs 僅用於離線回歸測試。舊版遊戲截圖所示的自製模型沒有包含在第二輪的 37 個 GLB 中。
