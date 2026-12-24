@@ -61,4 +61,4 @@
 
 本輪沿用上表標記的可改作來源，網格修訂包括頭骨和胸廓比例、頜部蒙皮、眼瞼變形、護毛曲線及材質。角色沿用原有六套授權資產。出貨 GLB 版本見 catalog.json。無新增第三方模型。
 
-[foley.wav](../assets/processed/foley.wav) 為本專案使用 Sound 生成的原創非音樂音效。八份來源的完整 SHA-256、25 個片段起點與長度（秒）、單聲道 24 kHz 成品雜湊均在 [foley.json](../packages/content/foley.json)。[剪輯腳本](../tools/asset-pipeline/foley.mjs) 使用實錄式生成片段，裁切、降採樣、調整峰值及交叉淡化循環，不含外部錄音或樂曲。私有來源檔不進公開目錄。持有原始 WAV 時可執行 `node tools/asset-pipeline/foley.mjs edit-foley`，日常建置和驗證只需要已提交的音效庫。
+[foley.wav](../assets/processed/foley.wav) 為本專案使用 Sound 生成的原創非音樂音效。八份來源的完整 SHA-256、24 個片段起點與長度（秒）、單聲道 24 kHz 成品雜湊均在 [foley.json](../packages/content/foley.json)。[剪輯腳本](../tools/asset-pipeline/foley.mjs) 使用實錄式生成片段，裁切、降採樣、調整峰值及交叉淡化循環，不含外部錄音或樂曲。私有來源檔不進公開目錄。持有原始 WAV 時可執行 `node tools/asset-pipeline/foley.mjs edit-foley`，日常建置和驗證只需要已提交的音效庫。

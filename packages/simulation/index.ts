@@ -41,6 +41,8 @@ export class Game {
   zones = new Set<number>();
   weather = "晴";
   notice = 0;
+  doorCall?: { room: number; at: number; cat: boolean };
+  nextDoorCall = 0;
   constructor(
     public seed: number,
     public config = { ...defaults },
@@ -362,6 +364,7 @@ export class Game {
     );
     this.focus = -1;
     this.director.active = undefined;
+    this.doorCall = undefined;
     this.photoRequest = undefined;
     this.room = b;
     if (b) b.visited = true;

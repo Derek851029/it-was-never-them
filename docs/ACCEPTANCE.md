@@ -105,3 +105,30 @@ Phase 6 · 首版遊戲循環已實測，16 項邏輯與 9 項瀏覽器測試及
 ### 7E · 轉場、資源及正式包
 
 M2 Pro 上 [WebGPU](phase7/soak-WebGPU.json) 及 [WebGL 2](phase7/soak-WebGL.json) 各連續控制遊戲超過 30 分鐘，帶夥伴各進入 86 次、進食兩次、另重開三次，無瀏覽器錯誤。兩條鍵盤路線已重跑，見 [效能比較與限制](PERFORMANCE_REPORT.md)。lint、typecheck、37 項 Vitest、assets:validate、build（41.03s）、24 項 Chrome E2E、test:production 通過。仍保留冷啟動停頓、群體 P99、長期 GPU 記憶體及實體手機。
+
+
+### 7F · 最終回歸與發行審查
+
+[場勘](screens/phase7-after/door-field.jpg)記錄一次叫聲，實際 Web Audio 播放一次。濾除沉睡及死亡個體，換場清空。見[品質報告](PRODUCTION_POLISH_REPORT.md)及[逐項測試](phase7/validation.json)。lint、typecheck、38 項 Vitest、assets:validate、build（25.12s）、25 項 Chrome E2E、test:production 通過。仍保留原模與動作、冷啟動及群體長幀、初玩時長及行動實機。
+
+#### §37 最終功能複核 · Phase 7F
+
+以下列出通過的功能範圍。規則測試可指定情境，瀏覽器測試含一般按鍵實走和指定位置兩種。逐項名稱與結果見[測試清單](phase7/validation.json)。操作證據與美術、體感及效能限制見[發行審查](PRODUCTION_POLISH_REPORT.md)。
+
+|項次|實際核對|證據|
+|---|---|---|
+|1–3|新局、四里 32 地塊、移動、暫停、室內外和地圖縮放|start、engine、world、journal、[選單](screens/phase7-after/menu.jpg)|
+|4|狗飼料成交，扣款、庫存、格數及重量同步，非法數量無副作用|field、life、正式包操作|
+|5|吊飾及近期叫聲可記錄，未聞聲時不推斷戶內數量|field、survey、[門前筆記](screens/phase7-after/door-field.jpg)|
+|6|進出住宅、住戶對話、天候回家、警戒及中止拜訪|play、neighbors、world|
+|7–8|八犬一貓雙精度模型、偏好與記憶、實際扣糧、信任及進食鎖|behavior、fidelity、rig、play、life、[進食](screens/phase7-after/eat.jpg)|
+|9–10|同刺激無法靠重複觀察解鎖，取得異常反應才可引出同一隻動物的變形|director、disguise、[變形](screens/phase7-after/morph.jpg)|
+|11|視線、概略聲源、搜索、撤退、追逐及攻擊窗口|behavior、outbreak、[追逐](screens/phase7-after/hunt.jpg)|
+|12–13|同處且無牆才累積接觸，離屏病程有來源和次序，免疫者保持穩定，後續病例可從遠處門口進入街道|outbreak、behavior，免疫屬性隱藏，是否由初玩者自行推斷尚待盲測|
+|14–15|邀請、示警、暫停、跨門、離屏返家、預留床位、安置與據點升級|return、portal、behavior、story、[據點](screens/phase7-after/home.jpg)|
+|16–17|拆料、倉儲、製作、消耗、連擊目標、帶夥伴撤離及脈衝反擊|story、director、[反擊紀錄](phase7/walk-after.log)|
+|18–19|三組線索任選來源，開關可修正，兩種處理方式均顯示實際獲救夥伴|director、story、[錄音紀錄](phase7/trace-after.log)、[觸控結局](screens/phase7-after/mobile-ending.jpg)|
+|20|致命傷結束本局，能重新開始|outbreak、[死亡結算](screens/phase7-after/death.jpg)|
+|21–22|新種子，重開清空照片、庫存及舊場景，重新整理不繼承進度|start、quality、stream、audio、journal、正式包及兩後端長測|
+
+§34 已檢視列出的畫面及動作，角色美術一致性、全地形足部、手機實機流暢度和首次體驗仍未核可。Phase 0–6 的功能回歸通過，保留美術及效能限制。整體公開發行驗收未通過。

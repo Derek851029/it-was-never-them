@@ -87,7 +87,10 @@ export class Director {
       add("gaze", animal.visits ? 4 : 2, animal);
       if (animal.visits || phase > 1) add("echo", night ? 4 : 1, animal);
     }
-    if (place?.house && (!person || person.away)) add("knock", phase + 1);
+    if (place?.house) {
+      const occupant = person ?? g.people.find((n) => n.id === place.id);
+      if (!occupant || occupant.away) add("knock", phase + 1);
+    }
     if (
       person?.away &&
       person.relation > 0 &&

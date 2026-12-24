@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-24",
+  "timeZone": "Asia/Taipei",
+  "branch": "phase7/production-polish",
+  "phaseResults": {
+    "7A": {
+      "unitPassed": 28,
+      "browserPassed": 17,
+      "productionPassed": true,
+      "buildTime": "37.46s"
+    },
+    "7B": {
+      "unitPassed": 33,
+      "browserPassed": 18,
+      "productionPassed": true,
+      "buildTime": "31.82s"
+    },
+    "7C": {
+      "unitPassed": 33,
+      "browserPassed": 19,
+      "productionPassed": true,
+      "buildTime": "23.92s"
+    },
+    "7D": {
+      "unitPassed": 35,
+      "browserPassed": 22,
+      "productionPassed": true,
+      "buildTime": "29.22s"
+    },
+    "7E": {
+      "unitPassed": 37,
+      "browserPassed": 24,
+      "productionPassed": true,
+      "buildTime": "41.03s"
+    },
+    "7F": {
+      "unitPassed": 38,
+      "browserPassed": 25,
+      "productionPassed": true,
+      "buildTime": "25.12s"
+    }
+  },
+  "7F": {
+    "node": "26.12.0",
+    "pnpm": "10.27.0",
+    "commands": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test",
+      "pnpm assets:validate",
+      "pnpm build",
+      "TEST_CHROME=1 pnpm test:e2e",
+      "pnpm test:production"
+    ],
+    "vitest": [
+      "Test Files  12 passed (12)",
+      "Tests  38 passed (38)",
+      "Duration  3.54s (transform 925ms, setup 0ms, import 1.80s, tests 4.34s, environment 1ms)"
+    ],
+    "vitestTitlesFromSource": {
+      "tests/behavior.test.ts": [
+        "return follows the road and both doors, respects pause and physical arrival",
+        "care and noise change goals, memory is retained offscreen",
+        "a companion warns in advance, does not pursue through a wall or teleport while recalled",
+        "creatures can lose sight and hear only the last coarse sound",
+        "contact cannot bridge a partition, symptomatic rescue is interrupted by actual change",
+        "followers cross doors on foot, including from offscreen, and reserve distinct beds"
+      ],
+      "tests/controls.test.ts": [
+        "stick controls noise, running and jumping without accelerating keyboard input"
+      ],
+      "tests/core.test.ts": [
+        "per-session streams"
+      ],
+      "tests/director.test.ts": [
+        "the same view never unlocks a response, a changed stimulus does",
+        "director replay, cooldown, quiet opening, room change and pause",
+        "alternate investigations converge without weapon use, wrong switches are recoverable",
+        "bandages cost water, depleted industrial crates do not refill",
+        "ending and shelter count only living arrivals, not orders or absent actors"
+      ],
+      "tests/fidelity.test.ts": [
+        "six independent residents and all combinations retain deterministic wardrobe IDs",
+        "coat and skeleton refinements survive both detail levels",
+        "prop dimensions retain aspect ratios after export",
+        "facades vary within a row and floor plans keep the entrance and spawn clear"
+      ],
+      "tests/field.test.ts": [
+        "orders are atomic across count, cash, slots, stock and weight",
+        "photos are bounded, discard stale room captures and only mark known notes",
+        "door survey and spatial calls share a recent audible cue, not a hidden population count"
+      ],
+      "tests/outbreak.test.ts": [
+        "observation, reveal, timed hit and death",
+        "offscreen contact has a source, immunity and ordered stages",
+        "secondary cases leave via a distant door without moving the original"
+      ],
+      "tests/play.test.ts": [
+        "atomic purchase",
+        "correct feeding only once and persistence",
+        "resident alert and calm behavior",
+        "recovery when broke, selection and instant travel reset",
+        "a neighbor has one location, reacts to weather and remembers dialogue"
+      ],
+      "tests/rig.test.ts": [
+        "all walk and run keys land paws at the same height on both LODs",
+        "actor grounding follows the slab, gutter, carpet and furniture-free floor",
+        "skinned coat stays within two millimetres of the floor in all authored poses"
+      ],
+      "tests/soak.test.ts": [
+        "street spatial index agrees with exact narrow phase over 25000 positions",
+        "agent finds a portal around the apartment wall",
+        "one simulated hour without hard cutoff, interleaved pauses and meals"
+      ],
+      "tests/story.test.ts": [
+        "complete loop without seed-specific inventory or quest flags",
+        "second pulse stays on the stunned target when a faster monster overtakes it"
+      ],
+      "tests/world.test.ts": [
+        "all doors connected to main streets and safe interior spawn",
+        "wall, daylight and pause"
+      ]
+    },
+    "playwright": [
+      "1 e2e/audio.spec.ts:2:1 › decoded Foley, continuous ambience, motion and pause / teardown use real Web Audio (2.8s)",
+      "2 e2e/audio.spec.ts:65:1 › pause and resume audio without waiting for a graphics frame (2.0s)",
+      "3 e2e/disguise.spec.ts:5:1 › disguise leaves pose, eyes and shape identical until a clue, then deforms the same animal (1.6s)",
+      "4 e2e/disguise.spec.ts:96:1 › room streaming restores the resident's own wardrobe and dimensions (1.7s)",
+      "5 e2e/engine.spec.ts:2:1 › walk and pause (1.8s)",
+      "6 e2e/journal.spec.ts:3:3 › first walk, quantities, plan and camera WebGPU (3.4s)",
+      "7 e2e/journal.spec.ts:3:3 › first walk, quantities, plan and camera WebGL2 (3.9s)",
+      "8 e2e/life.spec.ts:2:1 › shop, meal and observations (1.8s)",
+      "9 e2e/lod.spec.ts:3:1 › a delayed LOD keeps moving and retains identity and morph across both swaps (1.6s)",
+      "10 e2e/neighbors.spec.ts:2:1 › street conversation and rain recall share household identity (1.9s)",
+      "11 e2e/outbreak.spec.ts:2:1 › morph and death (6.6s)",
+      "12 e2e/portal.spec.ts:3:1 › a doorway preserves static batches, hides inactive rooms and evicts the last room after leaving its block (2.1s)",
+      "13 e2e/portal.spec.ts:75:1 › a follower walks to the shop, freezes on pause and uses one visible rig on either side (2.4s)",
+      "14 e2e/quality-switch.spec.ts:3:1 › WebGL can cross the shadow threshold in both directions during rain (2.1s)",
+      "15 e2e/quality.spec.ts:4:1 › real input, rig, rain and disposal (11.5s)",
+      "16 e2e/return.spec.ts:3:1 › return order leaves a moving visible companion, then the same companion enters home (8.4s)",
+      "17 e2e/start.spec.ts:2:1 › memory only (271ms)",
+      "18 e2e/story.spec.ts:13:5 › keyboard › rescue, shelter and signal (2.9s)",
+      "19 e2e/story.spec.ts:13:5 › touch › rescue, shelter and signal (8.5s)",
+      "20 e2e/stream.spec.ts:3:1 › repeated room and street transitions release cloned resources (1.8s)",
+      "21 e2e/survey.spec.ts:3:1 › door survey records only a recent audible call, the mixer plays it once (2.5s)",
+      "22 e2e/touch.spec.ts:7:1 › touch-only exploration, concurrent steering and looking, shop and feeding (6.7s)",
+      "23 e2e/visual.spec.ts:4:1 › streamed shop, home and street keep live assets, identity and stable buffers (3.2s)",
+      "24 e2e/visual.spec.ts:76:1 › park lawn repeats on both axes and follows the seeded block (3.4s)",
+      "25 e2e/world.spec.ts:8:1 › door projection, interior and streaming (4.3s)"
+    ],
+    "assetCheck": "Verified 18 imported animal rigs and isolated legacy regression fixtures",
+    "production": [
+      "Walking to the supermarket (ms) 2351",
+      "Production controls, store, reset and debug isolation OK"
+    ],
+    "productionEnvironment": "Playwright Chromium, WebGL 2 SwiftShader",
+    "visualWebGPU": [
+      "docs/screens/phase7-after/day.jpg",
+      "docs/screens/phase7-after/night.jpg",
+      "docs/screens/phase7-after/rain.jpg",
+      "docs/screens/phase7-after/住宅.jpg",
+      "docs/screens/phase7-after/超市.jpg",
+      "docs/screens/phase7-after/pet0-detail.jpg",
+      "docs/screens/phase7-after/pet6-detail.jpg",
+      "docs/screens/phase7-after/pet8-detail.jpg",
+      "docs/screens/phase7-after/change75.jpg",
+      "docs/screens/phase7-after/resident-front.jpg",
+      "docs/screens/phase7-after/park.jpg",
+      "docs/screens/phase7-after/lineup.jpg"
+    ],
+    "visualWebGL2": [
+      "docs/screens/phase7-after/day-gl.jpg",
+      "docs/screens/phase7-after/night-gl.jpg",
+      "docs/screens/phase7-after/rain-gl.jpg",
+      "docs/screens/phase7-after/住宅-gl.jpg",
+      "docs/screens/phase7-after/超市-gl.jpg",
+      "docs/screens/phase7-after/pet0-detail-gl.jpg",
+      "docs/screens/phase7-after/pet6-detail-gl.jpg",
+      "docs/screens/phase7-after/pet8-detail-gl.jpg",
+      "docs/screens/phase7-after/change75-gl.jpg",
+      "docs/screens/phase7-after/resident-front-gl.jpg",
+      "docs/screens/phase7-after/park-gl.jpg",
+      "docs/screens/phase7-after/lineup-gl.jpg"
+    ]
+  }
+}

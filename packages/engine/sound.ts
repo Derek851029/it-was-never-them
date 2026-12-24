@@ -74,6 +74,7 @@ function mixer(ctx: AudioContext, g: Game, buffer: AudioBuffer) {
     call = 0,
     foot = false,
     lastEvent = -1,
+    lastDoorCall = -1,
     threat = 0;
   let previous = "";
   function update() {
@@ -155,13 +156,22 @@ function mixer(ctx: AudioContext, g: Game, buffer: AudioBuffer) {
       const copy = near.find((a) => a.level === 4 && g.clue(a));
       if (copy) play(key, 0.31, copy, false, 0.19);
     }
+    const doorCall = g.doorCall;
+    if (
+      doorCall &&
+      doorCall.at !== lastDoorCall &&
+      g.time - doorCall.at < 0.5
+    ) {
+      lastDoorCall = doorCall.at;
+      play(
+        doorCall.cat ? "meow2" : "bark2",
+        0.43,
+        g.blocks[doorCall.room].door,
+        true,
+      );
+    }
     if (call <= g.time) {
       call = g.time + 5.8;
-      if (g.door && !g.room) {
-        const pet = g.pets.find((a) => a.room === g.door!.id);
-        if (pet)
-          play(pet.breed === 8 ? "meow2" : "bark2", 0.43, g.door.door, true);
-      }
       const a = near.find(
         (a) =>
           a.goal === "Bark" || g.clue(a) || a.goal === "Fear" || a.speed > 1.7,

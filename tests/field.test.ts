@@ -44,3 +44,35 @@ test("photos are bounded, discard stale room captures and only mark known notes"
   g.mark("A0", "可能正常");
   expect(g.notes.A0).toBeUndefined();
 });
+test("door survey and spatial calls share a recent audible cue, not a hidden population count", () => {
+  const g = new Game(77),
+    b = g.blocks[g.pets[1].room];
+  Object.assign(g.p, b.door);
+  const inside = g.pets.filter((a) => a.room === b.id);
+  inside.forEach((a) => (a.goal = "Sleep"));
+  const survey = () => {
+    g.key("r");
+    return g.notes["B" + b.id].history[0];
+  };
+  expect(survey()).toContain("四周安靜");
+  const awake = inside[0];
+  awake.goal = "Look";
+  let heard = false;
+  for (let j = 0; j < 60 * 24; j++) {
+    g.step(1 / 60);
+    if (g.doorCall) {
+      heard = true;
+      expect(g.doorCall.room).toBe(b.id);
+      expect(survey()).toContain("門後傳來短促的叫聲");
+      break;
+    }
+  }
+  expect(heard).toBe(true);
+  g.key("e");
+  expect(g.doorCall).toBeUndefined();
+  g.key("q");
+  inside.forEach((a) => (a.hp = 0));
+  for (let j = 0; j < 60 * 24; j++) g.step(1 / 60);
+  expect(g.doorCall).toBeUndefined();
+  expect(survey()).toContain("四周安靜");
+});

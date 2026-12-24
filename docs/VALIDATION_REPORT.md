@@ -158,7 +158,7 @@ lint、typecheck、33 項 Vitest、assets:validate、build（31.82s）、18 項 
 
 lint、typecheck、33 項 Vitest、assets:validate、build（23.92s）、19 項 Chrome E2E、test:production 通過。[角色及場景](screens/phase7-after)、[接地](phase7/contacts.json)及 Chrome 音訊生命週期已檢查。測試發現尾尖穿地後修正，未調整門檻。未核可獨立犬種原模、居民髮型與年齡跨度、實體裝置聽感及不平地形。
 
-7D 實走，無傳送與調時。Chrome seed 77 的[脈衝路線](phase7/walk-after.log)走公園、廢屋與工廠。[錄音路線](phase7/trace-after.log)走寵物店、超市與停車場，沒有擊退敵人。兩條均實際救援一隻並完成結局。試走時使用鍵盤及 UI，讀取位置做導航。109 與 140 秒是已知答案的快速路線，不能推估初次遊玩時長。
+7D 實走，無傳送與調時。Chrome seed 77 的[脈衝路線](phase7/walk-after.log)走公園、廢屋與工廠。[錄音路線](phase7/trace-after.log)走寵物店、超市與停車場，沒有擊退敵人。兩條均實際救援一隻並完成結局。試走時使用鍵盤及 UI，讀取位置做導航。該輪的 109 與 140 秒是已知答案的快速路線，不能推估初次遊玩時長。
 
 
 ### 7D · 引導、地圖、筆記與操作
@@ -174,3 +174,14 @@ lint、typecheck、35 項 Vitest、assets:validate、build（29.22s）、22 項 
 ### 7E · 轉場、資源及正式包
 
 lint、typecheck、37 項 Vitest、assets:validate、build（41.03s）、24 項 Chrome E2E、test:production 通過。M2 Pro 上 [WebGPU](phase7/soak-WebGPU.json) 及 [WebGL 2](phase7/soak-WebGL.json) 各連續控制遊戲超過 30 分鐘，帶夥伴各進入 86 次、進食兩次、另重開三次，無瀏覽器錯誤。兩條鍵盤路線已重跑，見 [效能比較與限制](PERFORMANCE_REPORT.md)。未核可冷啟動停頓、群體 P99、長期 GPU 記憶體及實體手機。
+
+
+### 7F · 最終回歸與發行審查
+
+lint、typecheck、38 項 Vitest、assets:validate、build（25.12s）、25 項 Chrome E2E、test:production 通過。[場勘](screens/phase7-after/door-field.jpg)記錄一次叫聲，實際 Web Audio 播放一次。濾除沉睡及死亡個體，換場清空。見[品質報告](PRODUCTION_POLISH_REPORT.md)及[逐項測試](phase7/validation.json)。未核可原模與動作、冷啟動及群體長幀、初玩時長及行動實機。
+
+場勘修復前的獨立重現使用種子 77，讓海棠里 6 號的動物睡著。在門外立即按 R，筆記仍顯示「狗鈴，屋內有動靜」。先加入失敗案例，再改動模擬、筆記、導演與混音器。field 測試還覆蓋醒來、進出、死亡後持續觀察。Playwright 初次讀取片段表時缺少 JSON 匯入類型，補上 ESM 屬性後，以原生 AudioBufferSourceNode.start 的實際 offset 核對播放次數和 UI。音檔清單實有 24 段，已更正授權文件。
+
+正式包補驗使用本機 Vite preview，另以 Chrome 的 WebGPU 與 WebGL 2 啟動。開場讀取動物 GLB，實際 W、E、E 進入青田里超市，以按鈕購買狗飼料。兩次餘額都是 408，無 HTTP 失敗、頁面錯誤或 GPU 驗證錯誤。開局沒有 window.fog，localStorage 和 sessionStorage 項目數量為零。瀏覽器報告的畫布解析度分別是 1103 × 689 和 1280 × 800。見 [WebGPU](screens/phase7-after/dist-auto.jpg) 和 [WebGL 2](screens/phase7-after/dist-webgl.jpg)。
+
+7F 聲源修正後重跑種子 77。反擊 140 秒，錄音 108 秒，皆餵食兩次、安置奶茶、調查三組線索並完成「天亮以前」。紀錄連結更新為最後一輪。[反擊](phase7/walk-after.log) · [錄音](phase7/trace-after.log)。80 個種子的 [2,560 條門口返程](phase7/nav-final.json)再次全數抵達。兩後端各 12 組實拍無缺檔，接地重測與 7C 的 contacts.json 相同。

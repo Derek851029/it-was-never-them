@@ -12,9 +12,49 @@ export const bond = (a: Animal) =>
       : a.trust >= 20
         ? "熟悉"
         : "陌生";
+// Both the journal and spatial mixer consume this short-lived event. A
+// silent doorway gives no information about the actual household roster.
+function listen(g: Game) {
+  const door = g.room ? undefined : g.door;
+  if (
+    g.doorCall &&
+    (g.doorCall.room !== door?.id || g.time - g.doorCall.at > 3)
+  )
+    g.doorCall = undefined;
+  if (
+    !door?.house ||
+    g.time < g.nextDoorCall ||
+    g.director.active?.kind === "knock"
+  )
+    return;
+  const period = Math.floor(g.time / 6);
+  if (((period + door.id + g.seed) >>> 0) % 3 !== 0) return;
+  const caller = g.pets.find(
+    (a) =>
+      a.room === door.id &&
+      a.hp > 0 &&
+      !["Sleep", "Eat", "Drink", "蛻變"].includes(a.goal) &&
+      a.stage !== "Changing" &&
+      a.stage !== "Transformed",
+  );
+  if (!caller) return;
+  g.doorCall = { room: door.id, at: g.time, cat: caller.breed === 8 };
+  g.nextDoorCall = g.time + 6;
+}
+function heard(g: Game, id: number) {
+  if (g.room)
+    return g.near.some((a) => a.speed > 0 || a.goal === "Bark")
+      ? "，附近有動靜"
+      : "，四周安靜";
+  const event = g.director.active;
+  if (event?.kind === "knock" && distance(event, g.blocks[id].door) < 1)
+    return "，門後像有椅子在拖動";
+  return g.doorCall?.room === id ? "，門後傳來短促的叫聲" : "，四周安靜";
+}
 export function life(g: Game) {
   const { room, p, time: t, resident: n } = g;
   streetLife(g);
+  listen(g);
   // Freeze the visibility list for this tick. A companion that crosses
   // a threshold off-screen gets its next steering step on the next tick.
   const near = g.near;
@@ -125,8 +165,7 @@ export function note(g: Game, a?: Animal) {
   const clue = a
     ? g.clue(a) ||
       (a.stimulus === "光" ? "瞇著眼側過頭" : behavior[a.goal] || a.goal)
-    : (b!.sign || "門前沒有吊飾") +
-      (g.pets.some((v) => v.room === b!.id) ? "，屋內有動靜" : "，四周安靜");
+    : (b!.sign || "門前沒有吊飾") + heard(g, b!.id);
   entry.history.unshift(
     g.clock + " " + where + (a ? " · " + a.stimulus : "") + "　" + clue,
   );
