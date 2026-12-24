@@ -686,3 +686,62 @@ button:disabled {
   color: #f1ca9a;
   width: 16px;
 }
+.save-row {
+  border-top: 1px solid #e3c89655;
+  padding: 10px 0 16px;
+}
+.save-row h3,
+.save-row p {
+  margin: 0 0 6px;
+}
+.save-row p {
+  color: #ccd9d3;
+  font-size: 14px;
+}
+.import {
+  cursor: pointer;
+  position: relative;
+  color: #efc58c;
+  padding: 8px;
+  margin: 0;
+}
+.import input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100% !important;
+  height: 100%;
+}
+.import:focus-within {
+  outline: 1px solid #efc58c;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.title {
+  overflow: auto;
+  padding-top: clamp(40px, 14vh, 150px);
+}
+.title nav {
+  margin-top: clamp(10px, 5vh, 64px);
+}
+.title footer {
+  position: static;
+  margin-top: 6vh;
+}
+@media (max-height: 525px) and (orientation: landscape) {
+  .title nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: min(485px, 90vw);
+    margin-top: 10px;
+  }
+  .title nav button {
+    margin: 0;
+  }
+  .title footer {
+    margin-top: 12px;
+  }
+}

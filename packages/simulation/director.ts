@@ -40,6 +40,24 @@ export class Director {
   constructor(seed: number) {
     this.roll = random(seed ^ 0x72bbde);
   }
+  state() {
+    return {
+      roll: this.roll.state(),
+      next: this.next,
+      quietUntil: this.quietUntil,
+      recent: this.recent,
+      history: this.history,
+      active: this.active,
+    };
+  }
+  resume(data: ReturnType<Director["state"]>) {
+    this.roll = random(data.roll);
+    this.next = data.next;
+    this.quietUntil = data.quietUntil;
+    this.recent = data.recent;
+    this.history = data.history;
+    this.active = data.active;
+  }
   danger(t: number) {
     this.quietUntil = t + 14;
     this.active = undefined;

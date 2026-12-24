@@ -14,6 +14,9 @@ import { Panels } from "./panels";
 import { items } from "../content";
 import { MapView } from "./map";
 import { Game, defaults } from "../simulation";
+import { Archive, type Entry } from "../simulation/archive";
+import { restore } from "../simulation/snapshot";
+import { Saves, download, list, useSaving } from "./saves";
 import { fresh } from "../shared";
 import "./style.css";
 import { touch, instructions, Controls } from "./touch";
@@ -36,22 +39,84 @@ const labels = {
 export function App() {
   useFrame();
   const [id] = useState(fresh),
-    [config] = useState(() => ({ ...defaults })),
+    [settings] = useState(() => ({ ...defaults })),
+    [entries, changeEntries] = useState(list),
+    [archive, bind] = useState<Archive>(),
     [game, play] = useState<Game>(),
     [menu, set] = useState(""),
     [ready, load] = useState(""),
     canvas = useRef<HTMLCanvasElement>(null);
-  function begin() {
+  const config = game?.config ?? settings;
+  const update = () => changeEntries(list());
+  useEffect(() => {
+    if (game) return;
+    window.addEventListener("storage", update);
+    return () => window.removeEventListener("storage", update);
+  }, [game]);
+  useSaving(game, archive, repaint);
+  const latest = entries
+    .filter((e) => e.file)
+    .sort((a, b) => b.file!.savedAt - a.file!.savedAt)[0];
+  function launch(g: Game, a: Archive) {
     load("正在前往霧港…");
     set("");
-    play(
-      new Game(
-        import.meta.env.DEV && location.search.includes("seed=")
-          ? Number(new URLSearchParams(location.search).get("seed"))
-          : fresh(),
-        config,
-      ),
-    );
+    bind(a);
+    play(g);
+  }
+  function home() {
+    if (
+      game &&
+      !game.end &&
+      archive &&
+      !archive.save(game) &&
+      !confirm(archive.status + " 仍要離開？")
+    )
+      return;
+    Object.assign(settings, config);
+    play(undefined);
+    bind(undefined);
+    set("");
+    load("");
+    update();
+  }
+  function resume(e: Entry) {
+    if (e.file) launch(restore(e.file.state), new Archive(e));
+  }
+  function createGame(e: Entry) {
+    const seed = import.meta.env.DEV
+      ? new URLSearchParams(location.search).get("seed")
+      : null;
+    const g = new Game(seed === null ? fresh() : Number(seed) >>> 0, {
+        ...config,
+      }),
+      a = new Archive(e);
+    if (!a.save(g, "new") && !e.empty && !e.blocked) {
+      alert(a.status);
+      update();
+      return;
+    }
+    launch(g, a);
+  }
+  function begin() {
+    const all = list(),
+      empty = all.find((e) => e.empty || e.blocked);
+    if (empty) {
+      if (
+        game &&
+        !game.end &&
+        archive &&
+        !archive.save(game) &&
+        !confirm(archive.status + " 仍要重新開始？")
+      )
+        return;
+      createGame(empty);
+    } else if (game && archive) {
+      if (confirm("三個欄位已滿。覆蓋目前欄位與備份，重新開始？"))
+        createGame(archive.entry);
+    } else {
+      update();
+      set("存檔管理");
+    }
   }
   const finished = !!game?.end;
   useEffect(() => {
@@ -94,8 +159,21 @@ export function App() {
           <h1>牠不是牠</h1>
           <small>IT WAS NEVER THEM</small>
           <nav>
+            {latest && (
+              <button onClick={() => resume(latest)}>
+                繼續遊戲 <span>欄位 {latest.slot}</span>
+              </button>
+            )}
             <button onClick={begin}>
               開始新遊戲 <span>⟶</span>
+            </button>
+            <button
+              onClick={() => {
+                update();
+                set("存檔管理");
+              }}
+            >
+              存檔管理
             </button>
             <button onClick={() => set("設定")}>
               <Settings2 />
@@ -107,7 +185,10 @@ export function App() {
             </button>
           </nav>
           <footer>
-            每次出發都是新的旅程　·　本局不會存檔　
+            {entries[0].blocked
+              ? "瀏覽器禁止儲存 · 可匯出旅程"
+              : "自動存檔 · 僅此瀏覽器"}
+            　
             <a
               href="/credits.txt"
               target="_blank"
@@ -124,7 +205,7 @@ export function App() {
           {ready ? (
             <aside>
               {ready}
-              <button onClick={() => play(undefined)}>返回主選單</button>
+              <button onClick={home}>返回主選單</button>
             </aside>
           ) : (
             p &&
@@ -194,6 +275,19 @@ export function App() {
               </button>
             )}
             <h2>{game?.end || panel}</h2>
+            {panel === "存檔管理" && (
+              <Saves
+                entries={entries}
+                update={update}
+                begin={createGame}
+                resume={resume}
+              />
+            )}
+            {game?.end === "迷失霧港" && archive?.canRetry && (
+              <button onClick={() => launch(archive.checkpoint!, archive)}>
+                回到安全檢查點
+              </button>
+            )}
             {game?.end === "天亮以前" && <p>{game.story.epilogue(game)}</p>}
             {game?.end && (
               <p>
@@ -334,6 +428,28 @@ export function App() {
                 <br />V 旅程　T 邀請　K 夥伴　L 搜集　X 脈衝
               </p>
             )}
+            {game && archive && panel === "暫停" && (
+              <>
+                <p role="status">
+                  {archive.status || "欄位 " + archive.entry.slot}　
+                  {!game.safe && "脫離危險並落地後可手動儲存"}
+                </p>
+                <div className="tabs">
+                  <button
+                    disabled={!game.safe}
+                    onClick={() => {
+                      archive.save(game, "manual");
+                      repaint();
+                    }}
+                  >
+                    手動存檔
+                  </button>
+                  <button onClick={() => download(archive, game)}>
+                    匯出旅程
+                  </button>
+                </div>
+              </>
+            )}
             {panel === "暫停" && (
               <div className="goods">
                 {["旅程", "觀察筆記", "夥伴", "操作", "設定"].map((v) => (
@@ -351,7 +467,7 @@ export function App() {
             {game && (
               <>
                 <button onClick={begin}>重新開始</button>
-                <button onClick={() => play(undefined)}>返回主選單</button>
+                <button onClick={home}>返回主選單</button>
               </>
             )}
           </article>

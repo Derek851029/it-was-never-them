@@ -136,3 +136,24 @@ export function approach(
   if (walk(p) && clear(a, p)) Object.assign(a, p);
   return angle;
 }
+
+// A cached detour can affect the next contact. Store waypoints, never the
+// world references or search instrumentation.
+export function routeData(a: Point) {
+  const r = routes.get(a);
+  return r
+    ? {
+        target: r.target,
+        path: r.path,
+        radius: r.radius,
+        room: r.room?.id ?? -1,
+      }
+    : null;
+}
+export function loadRoute(
+  a: Point,
+  blocks: Building[],
+  r: NonNullable<ReturnType<typeof routeData>>,
+) {
+  routes.set(a, { ...r, blocks, room: blocks[r.room] });
+}

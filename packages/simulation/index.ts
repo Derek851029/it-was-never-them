@@ -46,13 +46,15 @@ export class Game {
   constructor(
     public seed: number,
     public config = { ...defaults },
+    restored?: ReturnType<typeof populate> & { shops: number[][]; rng: number },
   ) {
     this.blocks = generate(seed);
     this.director = new Director(seed);
     this.story = new Story(seed);
-    this.r = random(seed ^ 1234);
-    this.shops = this.blocks.map((b) => stock(b.kind, this.r));
-    const { pets, residents } = populate(this.blocks, this.r);
+    this.r = random(restored?.rng ?? seed ^ 1234);
+    this.shops =
+      restored?.shops ?? this.blocks.map((b) => stock(b.kind, this.r));
+    const { pets, residents } = restored ?? populate(this.blocks, this.r);
     this.pets = pets;
     this.people = residents;
   }
@@ -326,6 +328,26 @@ export class Game {
       ? "WASD 移動　E 進門　M 地圖　J 筆記　Esc 暫停"
       : "";
   }
+  get date() {
+    return 1 + Math.floor((14 + (this.time * 0.4) / this.config.day) / 24);
+  }
+  get safe() {
+    return (
+      !this.end &&
+      this.p.hp > 0 &&
+      this.p.hunger < 100 &&
+      this.wound <= this.time &&
+      !this.p.y &&
+      !this.resident?.alert &&
+      !this.near.some(
+        (a) =>
+          a.hit ||
+          a.stage === "Changing" ||
+          a.stage === "Transformed" ||
+          a.stage === "Symptomatic",
+      )
+    );
+  }
   get hour() {
     return (14 + (this.time * 0.4) / this.config.day) % 24;
   }
@@ -370,6 +392,7 @@ export class Game {
     if (b) b.visited = true;
     this.resetInput();
     this.notice = 0;
+    if (b?.id === 0 && this.story.level) this.onCheckpoint?.();
   }
   p = {
     x: 4,
@@ -401,13 +424,16 @@ export class Game {
     });
   }
   private currentPanel = "";
+  onCheckpoint?: () => void;
   onPauseChange?: () => void;
   get panel() {
     return this.currentPanel;
   }
   set panel(value: string) {
     const changed = !!this.currentPanel !== !!value;
+    const pause = value === "暫停" && value !== this.currentPanel;
     this.currentPanel = value;
+    if (pause) this.onCheckpoint?.();
     if (changed) {
       if (value) this.resetInput();
       this.onPauseChange?.();

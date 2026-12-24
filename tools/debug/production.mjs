@@ -61,13 +61,39 @@ try {
   await key("q");
   await key("Tab");
   assert.match(await page.locator("article").innerText(), /狗飼料\s*×\s*1/);
+  await page.keyboard.press("Escape");
+  await key("Escape");
+  await page.getByText("手動存檔", { exact: true }).click();
+  assert.match(await page.locator("article").innerText(), /手動存檔完成/);
+  await page.reload();
+  await page.getByText("繼續遊戲").click();
+  await page.locator(".hud").waitFor();
+  assert.equal(await page.evaluate(() => Reflect.has(window, "fog")), false);
+  await key("Tab");
+  assert.match(await page.locator("article").innerText(), /408/);
+  assert.match(await page.locator("article").innerText(), /狗飼料\s*×\s*1/);
   await page.getByText("重新開始").click();
   await page.locator(".hud").waitFor();
   await key("Tab");
   assert.match(await page.locator("article").innerText(), /420/);
   assert.equal(
-    await page.evaluate(() => localStorage.length + sessionStorage.length),
+    await page.evaluate(
+      () =>
+        sessionStorage.length +
+        Object.keys(localStorage).filter(
+          (k) => !/^fog\.trip\.[123](\.backup)?$/.test(k),
+        ).length,
+    ),
     0,
+  );
+  assert.deepEqual(
+    await page.evaluate(() =>
+      [1, 2].map(
+        (n) =>
+          JSON.parse(localStorage.getItem("fog.trip." + n)).state.pack.cash,
+      ),
+    ),
+    [408, 420],
   );
   assert.deepEqual(errors, []);
   console.log("Production controls, store, reset and debug isolation OK");
