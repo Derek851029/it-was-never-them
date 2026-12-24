@@ -144,6 +144,7 @@ export function note(g: Game, a?: Animal) {
     history: [],
   });
   if (a) {
+    g.focus = a.id;
     const stimulus = g.p.lamp
       ? "光"
       : g.p.noise > 2
@@ -227,7 +228,7 @@ export function interact(g: Game, key: string) {
   }
   if (a.hunger < 8 || (a.personality === "膽小" && p.noise > 2))
     return g.say("牠現在不想吃");
-  if (a.level && !a.oddSeen) {
+  if (a.level && (!a.oddSeen || !g.trip.unlocked)) {
     a.goal = "Look";
     return g.say("牠現在不想吃");
   }

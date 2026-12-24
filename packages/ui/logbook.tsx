@@ -1,0 +1,139 @@
+import { useState } from "react";
+import { departures, transmissions } from "../content/campaign";
+import type { Game } from "../simulation";
+type Props = { g: Game; paint: () => void };
+function Entries({ g }: { g: Game }) {
+  return (
+    <>
+      {g.trip.book.log
+        .slice()
+        .reverse()
+        .map((e) => (
+          <p key={e.id}>
+            <small>
+              {Math.floor(e.at / 60)}′
+              {String(Math.floor(e.at % 60)).padStart(2, "0")}″　
+            </small>
+            {e.text}
+          </p>
+        ))}
+    </>
+  );
+}
+export function Logbook({ g, paint }: Props) {
+  const trip = g.trip,
+    [channel, set] = useState(-1);
+  return (
+    <>
+      {trip.pending(g).map((t) => (
+        <p key={t.id}>
+          ◇　{t.building.name}　{t.label}
+        </p>
+      ))}
+      {trip.solving && (
+        <section>
+          <h3>哪一條線上有人在說話？</h3>
+          <p>
+            重讀三份紀錄，找出能聯絡阿禾的線。發出警告會暴露所在，鎖線能保留電力。
+          </p>
+          <div className="goods">
+            {transmissions.map((t, i) => (
+              <button
+                key={t}
+                aria-pressed={channel === i}
+                onClick={() => set(i)}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          <div className="goods">
+            {["警告阿禾", "鎖住外線"].map((t, i) => (
+              <button
+                key={t}
+                disabled={channel < 0}
+                onClick={() => {
+                  trip.decide(g, channel, !i);
+                  paint();
+                }}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+      <Entries g={g} />
+    </>
+  );
+}
+export function Ending({ g, paint }: Props) {
+  return (
+    <>
+      <p>三組訊號對上了。備用電只夠傳送一次。</p>
+      {departures.map((d) => (
+        <section key={d.id}>
+          <button
+            disabled={d.id === "reply" && !g.trip.resonance(g)}
+            onClick={() => {
+              g.trip.final(g, d.id);
+              paint();
+            }}
+          >
+            {d.label}
+          </button>
+          <p>
+            {d.id === "stay"
+              ? "把電留給住所，繼續收容失散的動物。"
+              : d.id === "leave"
+                ? "讓營地的人與已安置的夥伴先撤離。"
+                : "需要先警告阿禾，錄下叫聲並保全所有異變者。"}
+          </p>
+        </section>
+      ))}
+    </>
+  );
+}
+export function Recap({ g }: { g: Game }) {
+  const saved = g.story.sheltered(g);
+  const last = g.trip.book.log.at(-1);
+  return (
+    <>
+      {last?.id === "end" && (
+        <>
+          <p>{last.text}</p>
+          <p>
+            {g.trip.book.decision === "warn"
+              ? "阿禾帶著街坊的名冊，逐一點名。"
+              : "阿禾始終沒有回來，街坊為她留了一個位置。"}
+          </p>
+          <p>
+            {saved.map((a) => a.name).join("、")}
+            {g.end === "最後一班渡輪"
+              ? " 跟你一起登船了。"
+              : " 在熟悉的燈下等你。"}
+          </p>
+          {g.pets
+            .filter((a) => a.command && !saved.includes(a))
+            .map((a) => (
+              <p key={a.id}>
+                {a.name}　留在{g.blocks[a.room]?.name ?? "街上"}
+              </p>
+            ))}
+        </>
+      )}
+      <details>
+        <summary>
+          旅程手記　{g.trip.title} · 第 {g.date} 天
+        </summary>
+        <p>
+          拜訪 {g.blocks.filter((b) => b.visited).length} 處　街坊{" "}
+          {g.people.filter((n) => n.relation > 0).length} 人　筆記{" "}
+          {Object.keys(g.notes).length} 則　照片 {g.photos.length} 張　倖存者{" "}
+          {g.trip.has("ferry") ? 2 : 0} 人
+        </p>
+        <Entries g={g} />
+      </details>
+    </>
+  );
+}

@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 test("morph and death", async ({ page }) => {
   await page.goto("/?seed=77");
-  await page.locator("nav button").first().click();
+  await page.getByText("原版短篇").click();
   await expect(page.locator(".hud")).toBeVisible({ timeout: 60000 });
   await page.evaluate(() => {
     const g = window.fog.g;

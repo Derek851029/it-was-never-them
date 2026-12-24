@@ -23,7 +23,7 @@ export function preview(entry: Entry) {
         : "檔案損毀或版本不相容";
   const g = restore(f.state);
   return (
-    names[g.story.phase(g)] +
+    (g.trip.chapter ? g.trip.title : "短篇 · " + names[g.story.phase(g)]) +
     "　日 " +
     g.date +
     " · " +

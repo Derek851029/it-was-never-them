@@ -1,3 +1,4 @@
+import { bookSchema } from "./campaign";
 import { z } from "zod";
 import { Game, marks } from "./index";
 import { items } from "../content";
@@ -170,6 +171,7 @@ const route = z.object({
   path: z.array(point).max(400),
 });
 const data = z.object({
+  book: bookSchema.default(() => bookSchema.parse({})),
   seed: uint,
   config: settings,
   rng: uint,
@@ -244,6 +246,7 @@ export function snapshot(g: Game): Snapshot {
   const s = g.story,
     relay = s.relay;
   return data.parse({
+    book: g.trip.book,
     seed: g.seed,
     config: g.config,
     rng: g.r.state(),
@@ -315,6 +318,12 @@ export function restore(input: unknown) {
   } = d;
   const records = s.relay.records.map(leadFor);
   if (
+    (d.book.below && g.blocks[local]?.kind !== "廢屋") ||
+    (d.book.chapter > 0 &&
+      (!g.blocks[pets[1]?.home]?.house ||
+        pets[1]?.home !== people[0]?.id ||
+        !pets[0]?.immune)) ||
+    d.book.log.some((e) => e.at > d.time) ||
     records.includes(-1) ||
     new Set(records).size !== records.length ||
     s.relay.code.some((v, i) => v !== g.story.relay.code[i] || !leads[i]) ||
@@ -361,6 +370,7 @@ export function restore(input: unknown) {
     events,
     contacts,
   } = d;
+  g.trip.book = d.book;
   Object.assign(g, {
     time,
     tick,

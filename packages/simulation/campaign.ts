@@ -1,0 +1,330 @@
+import { breeds } from "../content";
+import { z } from "zod";
+import type { Game } from "./index";
+import {
+  cases,
+  chapters,
+  departures,
+  transmissions,
+} from "../content/campaign";
+import { clamp } from "../shared";
+export const bookSchema = z
+  .object({
+    chapter: z.int().min(0).max(5).default(0),
+    log: z
+      .array(
+        z.object({
+          id: z.string().max(52),
+          text: z.string().max(400),
+          at: z.number().nonnegative(),
+          chapter: z.int().min(1).max(5),
+        }),
+      )
+      .max(300)
+      .default([]),
+    decision: z.enum(["", "warn", "silent"]).default(""),
+    receiver: z.int().min(0).max(2).default(0),
+    below: z.boolean().default(false),
+  })
+  .refine(
+    (b) =>
+      new Set(b.log.map((e) => e.id)).size === b.log.length &&
+      b.log.every((e) => e.chapter <= b.chapter) &&
+      (!b.below || b.receiver === 2),
+    "旅程紀錄不一致",
+  );
+export class Campaign {
+  book = bookSchema.parse({});
+  get chapter() {
+    return this.book.chapter;
+  }
+  get title() {
+    return chapters[this.chapter];
+  }
+  has(id: string) {
+    return this.book.log.some((e) => e.id === id);
+  }
+  begin(g: Game) {
+    if (!this.chapter) {
+      this.advance(g);
+      g.notice = 0;
+    }
+  }
+  private advance(g: Game) {
+    this.book.chapter++;
+    this.record(
+      g,
+      "chapter" + this.chapter,
+      "第 " + this.chapter + " 章　" + this.title,
+    );
+  }
+  record(g: Game, id: string, text: string) {
+    if (!this.chapter || this.has(id) || g.end) return false;
+    this.book.log.push({ id, text, at: g.time, chapter: this.chapter });
+    g.say(text);
+    return true;
+  }
+  address(g: Game, place: string) {
+    if (place === "寄養戶") return g.blocks[g.pets[1].home];
+    if (place === "避難戶") return g.blocks.find((b) => b.q === 3 && b.house)!;
+    return g.blocks.find((b) => b.kind === place)!;
+  }
+  get unlocked() {
+    return !this.chapter || !!this.book.decision;
+  }
+  channel(g: Game) {
+    return (g.seed + g.pets[1].home) % 3;
+  }
+  text(g: Game, id: string) {
+    const raw = cases.find((c) => c.id === id)!.text;
+    switch (id) {
+      case "tag":
+        return raw + "　送回 " + this.address(g, "寄養戶").name;
+      case "bell":
+        return (
+          g.people[0].title +
+          "　" +
+          raw +
+          "　" +
+          g.pets[1].name +
+          " 在客廳睡覺。"
+        );
+      case "tape":
+        return (
+          raw +
+          "　" +
+          transmissions
+            .map(
+              (t, i) => t + (i === this.channel(g) ? "有喀噠聲" : "只有人聲"),
+            )
+            .join("，") +
+          "。"
+        );
+      case "camp":
+        return (
+          raw +
+          (this.book.decision === "warn"
+            ? "阿禾聽見了警告，平安趕到。"
+            : "沒人敢再開外線。阿禾仍然失聯。")
+        );
+      default:
+        return raw;
+    }
+  }
+  pending(g: Game) {
+    return cases
+      .filter(
+        (c) =>
+          c.chapter === this.chapter &&
+          !this.has(c.id) &&
+          (c.id !== "camp" || this.has("ferry")),
+      )
+      .map((c) => ({ ...c, building: this.address(g, c.place) }));
+  }
+  get solving() {
+    return (
+      this.chapter === 2 &&
+      !this.book.decision &&
+      ["tape", "log", "radio"].every((k) => this.has(k))
+    );
+  }
+  decide(g: Game, line: number, warn: boolean) {
+    if (!this.solving || g.panel !== "旅程") return;
+    if (line !== this.channel(g))
+      return g.say("聽筒裡只有自己的聲音。核對錄音帶和行車紀錄器的按鍵聲。");
+    this.book.decision = warn ? "warn" : "silent";
+    if (warn) {
+      g.people[0].relation++;
+      g.people[0].alert = clamp(g.people[0].alert + 18);
+    } else g.pack.charge = 100;
+    this.record(
+      g,
+      "choice",
+      warn
+        ? "我警告阿禾別回去。她要我看看寄養的孩子。"
+        : "我鎖了外線，取下備用電源。通訊錄上只剩寄養戶的地址。",
+    );
+  }
+  update(g: Game) {
+    if (!this.chapter || g.end) return;
+    const s = g.story;
+    if (
+      this.chapter === 1 &&
+      !this.pending(g).length &&
+      s.getAllies(g).length
+    ) {
+      this.advance(g);
+      g.people[0].state = "守在門邊";
+      g.pets[1].fear = clamp(g.pets[1].fear + 20);
+    }
+    if (this.chapter === 2 && this.book.decision && g.discovered.size) {
+      this.record(
+        g,
+        "breach",
+        "寄養簿上記的那聲呼喚，竟從一張變了形的嘴裡傳出來。",
+      );
+      this.advance(g);
+    }
+    if (
+      this.chapter === 3 &&
+      this.has("camp") &&
+      s.level >= 2 &&
+      s.sheltered(g).length
+    )
+      this.advance(g);
+    if (
+      this.chapter === 4 &&
+      this.has("origin") &&
+      s.records.size === 3 &&
+      (s.relay.traced || s.kills)
+    )
+      this.advance(g);
+  }
+  field(g: Game) {
+    const b = g.room ?? g.door;
+    if (!this.chapter || !b) return;
+    if (this.book.below)
+      return this.has("origin")
+        ? "返回地面"
+        : g.p.z < 2
+          ? "靠近北牆主機"
+          : "讀取黑盒";
+    const task = this.pending(g).find(
+      (t) => t.building === b && (b.out || g.room),
+    );
+    if (task) return task.label;
+    if (g.room?.kind === "廢屋" && this.chapter >= 4)
+      return this.book.receiver === 2 ? "開啟地下泵房" : "檢查磁鎖";
+  }
+  inspect(g: Game) {
+    const action = this.field(g);
+    if (!action) return g.say("這裡沒有新發現。V 查看旅程");
+    const task = this.pending(g).find((t) => t.label === action);
+    if (task) {
+      if (task.id === "bell") {
+        const n = g.people[0];
+        n.relation++;
+        n.alert = 0;
+        n.talkingUntil = g.time + 6;
+      }
+      if (task.id === "ferry") {
+        const n = g.people.find((n) => n.id === task.building.id)!;
+        n.relation += 2;
+        n.away = true;
+        n.evacuatedAt = g.time;
+      }
+      task.building.visited = true;
+      this.record(g, task.id, this.text(g, task.id));
+      this.update(g);
+      return;
+    }
+    if (this.book.receiver < 2)
+      return g.say("磁鎖上有一道結晶。回住所校準偵測器。");
+    if (!this.book.below) {
+      g.travel(g.room);
+      this.book.below = true;
+      this.record(
+        g,
+        "stairs",
+        "泵房入口的水退了。我往下走，鞋底黏滿一團團白色的毛。",
+      );
+      return;
+    }
+    if (this.has("origin")) return g.travel();
+    if (g.p.z < 2) return g.say("沿黃色引導線走到盡頭，靠近主機再讀取。");
+    this.record(
+      g,
+      "origin",
+      "港區潮汐試驗，第零號。海底電纜把遇難者的求救聲帶回泵房。培養槽先學會了聲音，再學會了肉身。牠們只會複誦，從沒有人真的在求救。",
+    );
+    this.update(g);
+  }
+  research(g: Game) {
+    if (g.local !== 0 || this.chapter !== 4 || g.panel !== "住所") return;
+    if (!this.book.receiver) {
+      if (!this.has("foil") || !this.has("lens"))
+        return g.say("需要工廠屏蔽網與寵物店換能器");
+      this.book.receiver = 1;
+      this.record(g, "sensor", "寬頻偵測器接上了。門外也能判讀室內訊號。");
+    } else if (this.book.receiver === 1) {
+      if (!this.has("salt")) return g.say("需要廢屋井沿的鹽晶");
+      this.book.receiver = 2;
+      this.record(g, "calibrate", "晶體校準完成。現在可以打開廢屋裡的磁鎖。");
+    }
+  }
+  reading(g: Game) {
+    const b = g.room ?? g.door;
+    if (!this.book.receiver || !b) return "";
+    const n = g.pets.filter(
+      (a) =>
+        a.hp &&
+        a.room === b.id &&
+        (a.level || !["Healthy", "Immune"].includes(a.stage)),
+    ).length;
+    return (
+      "偵測　" +
+      (!n ? "平穩" : this.book.receiver === 1 ? "有干擾" : n + " 道異波")
+    );
+  }
+  goal(g: Game) {
+    if (!this.chapter) return "";
+    const s = g.story;
+    if (this.chapter === 1 && !g.fed.size) return "";
+    if (!s.getAllies(g).length) return "餵食與撫摸街狗至信任 55，按 T 邀請";
+    if (this.chapter === 3 && !s.level) return "到海棠里住所按 E 建立據點";
+    if (
+      this.chapter >= 3 &&
+      !s.sheltered(g).length &&
+      !s.getAllies(g).some((a) => a.command === "returning")
+    )
+      return "K 夥伴 → 返回據點，安置至少一隻";
+    if (this.book.below)
+      return this.has("origin") ? "Q 回到地面" : "走到北牆主機按 B 讀取黑盒";
+    const next = this.pending(g)[0];
+    if (next) return next.building.name + "　B " + next.label;
+    if (this.solving) return "V 旅程，核對錄音並決定是否警告阿禾";
+    if (this.chapter === 2)
+      return (
+        this.address(g, "寄養戶").name +
+        " 的 " +
+        breeds[g.pets[1].breed] +
+        g.pets[1].name +
+        "，R 觀察 → F 開燈 → R 比對 → G 餵食"
+      );
+    if (this.chapter === 3 && s.level >= 2)
+      return "確認夥伴安抵住所，K 查看返家進度";
+    if (this.chapter === 4) {
+      if (this.book.receiver < 2) return "回住所按 E 製作並校準偵測器";
+      if (!this.has("origin")) return "進入松川里廢屋，按 B 打開磁鎖";
+      if (s.records.size === 3 && !s.kills && !s.relay.traced)
+        return (
+          "回到 " +
+          this.address(g, "寄養戶").name +
+          "，面向異變者按 R 錄音或用 X 反擊"
+        );
+    }
+    return "";
+  }
+  final(g: Game, choice: string) {
+    const route = departures.find((d) => d.id === choice);
+    if (
+      this.chapter !== 5 ||
+      !route ||
+      g.panel !== "最後的選擇" ||
+      !g.story.ready(g) ||
+      g.room?.kind !== "倉庫" ||
+      g.end
+    )
+      return;
+    if (choice === "reply" && !this.resonance(g))
+      return g.say("需要阿禾的原聲和未中斷的錄音");
+    this.record(g, "end", route.text);
+    g.panel = "";
+    g.end = route.name;
+  }
+  resonance(g: Game) {
+    return (
+      this.book.decision === "warn" && g.story.relay.traced && !g.story.kills
+    );
+  }
+}

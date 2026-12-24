@@ -20,6 +20,9 @@ export function instructions(text: string) {
       "按住 W 走向超市　滑鼠轉向　E 進門",
       "左搖桿走向超市，滑動畫面轉向",
     )
+    .replace(/B /g, "調查 · ")
+    .replace(/V 旅程/g, "點目標列")
+    .replace(/F 開燈/g, "手電筒")
     .replace("M 地圖", "點地圖")
     .replace("E 購物", "點購物")
     .replace(/WASD 移動.*/, "左搖桿移動，滑動畫面轉向")
@@ -225,6 +228,8 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
         {items[g.pack.selected][0]} × {g.pack.bag[g.pack.selected]}
       </button>
       <div className="actions">
+        {g.trip.field(g) &&
+          button("b", g.trip.book.below ? "泵房" : "調查", true)}
         {g.choices.length > 1 && button("z", "切換")}
         {a && a.trust >= 55 && !a.command && button("t", "邀請")}
         {a && button("h", "撫摸")}

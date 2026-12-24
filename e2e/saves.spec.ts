@@ -104,7 +104,7 @@ test("reload preserves staged infection, individual identity, base and stock", a
   page,
 }) => {
   await page.goto("/?seed=77");
-  await page.locator("nav button").first().click();
+  await page.getByText("原版短篇").click();
   await page.locator(".hud").waitFor();
   await page.evaluate(() => {
     const g = window.fog.g;

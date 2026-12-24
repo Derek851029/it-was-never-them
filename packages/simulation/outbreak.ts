@@ -13,6 +13,7 @@ export const rate = {
   reveal: 3.8,
 };
 export function anomaly(g: Game, a: Animal) {
+  if (g.trip.chapter === 1) return "";
   if (a.stage === "Incubating" && a.next - g.time < 12 && g.time % 6 < 2)
     return "呼吸忽快忽慢";
   if (a.stage === "Symptomatic")
@@ -53,10 +54,18 @@ function transition(g: Game, a: Animal, stage: Stage, duration: number) {
   }
 }
 export function reveal(g: Game, a: Animal) {
-  if (!a.level || a.immune || a.stage === "Immune" || a.hp <= 0 || changing(a))
+  if (
+    !g.trip.unlocked ||
+    !a.level ||
+    a.immune ||
+    a.stage === "Immune" ||
+    a.hp <= 0 ||
+    changing(a)
+  )
     return;
   a.source = a.id;
   g.discovered.add(a.id);
+  g.trip.update(g);
   g.director.danger(g.time);
   transition(g, a, "Changing", rate.reveal);
   g.say("牠的背脊裂開了！　Q 離開　Shift 跑");

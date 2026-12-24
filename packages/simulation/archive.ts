@@ -218,6 +218,7 @@ export class Archive {
     const s = g.story;
     return [
       s.phase(g),
+      g.trip.book.log.length,
       s.level,
       s.records.size,
       s.kills,

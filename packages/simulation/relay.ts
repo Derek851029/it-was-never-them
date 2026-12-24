@@ -91,6 +91,10 @@ export class Relay {
         : "保險絲跳脫，再核對「" + leads[wrong].label + "」的紀錄。";
       return;
     }
+    if (g.trip.chapter) {
+      g.panel = "最後的選擇";
+      return;
+    }
     g.panel = "";
     g.end = "天亮以前";
   }

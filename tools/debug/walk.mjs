@@ -2,8 +2,12 @@
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
+const campaign = process.argv.includes("--campaign");
+const dates = [];
+let strike = Date.now();
 const trace = process.argv.includes("--trace");
-const prefix = "test-results/" + (trace ? "trace-" : "");
+const prefix =
+  "test-results/" + (campaign ? "campaign-" : "") + (trace ? "trace-" : "");
 const browser = await chromium.launch({
   ...(process.env.TEST_CHROME === "1" ? { channel: "chrome" } : {}),
   args: ["--enable-unsafe-swiftshader"],
@@ -82,10 +86,30 @@ try {
   await page.goto(
     (process.env.GAME_URL ?? "http://127.0.0.1:5173") + "/?seed=77",
   );
-  await page.locator("nav button").first().click();
+  if (campaign) await page.locator("nav button").first().click();
+  else await button("原版短篇");
   await page.locator(".hud").waitFor({ timeout: 45000 });
   const blocks = await page.evaluate(() => window.fog.g.blocks);
   const haunt = await page.evaluate(() => window.fog.g.pets[1].room);
+  const chapter = async (n, reload = false) => {
+    await page.waitForFunction((n) => window.fog?.g.trip.chapter === n, n, {
+      timeout: 5500,
+    });
+    const elapsed = (Date.now() - strike) / 1000;
+    if (n > 1) dates.push(elapsed);
+    strike = Date.now();
+    console.log("chapter", n, elapsed, (await info()).goal);
+    if (reload) {
+      await key("Escape");
+      await button("手動存檔");
+      assert.match(await page.getByRole("status").innerText(), /手動存檔完成/);
+      await page.reload();
+      await page.getByText("繼續遊戲").click();
+      await page.locator(".hud").waitFor();
+      assert.equal(await page.evaluate(() => window.fog.g.trip.chapter), n);
+    }
+  };
+  if (campaign) await chapter(1);
   const visit = async (dest) => {
     const b =
       typeof dest === "number"
@@ -111,6 +135,7 @@ try {
   for (let i = 0; i < 5; i++)
     await page.getByRole("button", { name: /狗飼料/ }).click();
   await key("Escape");
+  if (campaign) await key("b");
   await key("q");
   await walk(10, 1.6);
   const dog = await page.evaluate(() => {
@@ -132,19 +157,82 @@ try {
   await key("k");
   await button("等待");
   await key("k");
+  if (campaign) {
+    await visit("公園");
+    await key("b");
+    await visit(haunt);
+    await key("b");
+    await chapter(2);
+    for (const site of ["停車場", "寵物店", "便利店"]) {
+      await visit(site);
+      await key("b");
+    }
+    await key("v");
+    const log = await page.locator("article").innerText();
+    const line = log.match(/(左聲道|右聲道|備用線)有喀噠聲/);
+    assert(line);
+    await button(line[1]);
+    await button(trace ? "警告阿禾" : "鎖住外線");
+    await page.screenshot({ path: prefix + "case.jpg" });
+    await key("v");
+  }
   await visit(haunt);
   await page.keyboard.down("c");
   await walk(-1, -3.6);
-  if (await page.evaluate(() => window.fog.g.target?.id !== 1)) await key("z");
+  async function target() {
+    for (let move = 0; move < 24; move++) {
+      const step = await page.evaluate(() => {
+        const g = window.fog.g;
+        const pet = g.pets[1];
+        if (g.choices.includes(pet)) return null;
+        const origin = { x: g.p.x, z: g.p.z },
+          queue = [{ ...origin, path: [] }],
+          seen = new Set();
+        for (let i = 0; i < queue.length; i++) {
+          const q = queue[i];
+          if (Math.hypot(q.x - pet.x, q.z - pet.z) < 2.35 && g.clear(q, pet)) {
+            return q.path.filter((p) => g.clear(origin, p)).at(-1);
+          }
+          for (const [x, z] of [
+            [q.x + 0.4, q.z],
+            [q.x - 0.4, q.z],
+            [q.x, q.z + 0.4],
+            [q.x, q.z - 0.4],
+          ]) {
+            const k = Math.round(x * 10) + "/" + Math.round(z * 10);
+            if (seen.has(k) || !g.walkable(x, z)) continue;
+            seen.add(k);
+            queue.push({ x, z, path: [...q.path, { x, z }] });
+          }
+        }
+        throw Error(
+          "no sightline from " +
+            JSON.stringify(origin) +
+            " to " +
+            pet.x +
+            "," +
+            pet.z,
+        );
+      });
+      if (!step) break;
+      await walk(step.x, step.z, 0.13);
+    }
+    if (await page.evaluate(() => window.fog.g.target?.id !== 1))
+      await key("z");
+    assert.equal(await page.evaluate(() => window.fog.g.target?.id), 1);
+  }
+  await target();
   await key("r");
   await key("r");
   await key("f");
   await key("r");
   await key("f");
+  await target();
   await key("g");
   await page.keyboard.up("c");
   assert.equal(await page.evaluate(() => window.fog.g.discovered.size), 1);
   await key("q");
+  if (campaign) await chapter(3);
   await visit("住所");
   await key("e");
   await button("建立安全據點");
@@ -152,6 +240,12 @@ try {
   await key("k");
   await button("返回據點");
   await key("k");
+  if (campaign) {
+    await visit(blocks.find((b) => b.q === 3 && b.house).id);
+    await key("b");
+    await visit("停車場");
+    await key("b");
+  }
   await visit("五金行");
   await key("l");
   await visit("住所");
@@ -159,13 +253,33 @@ try {
   await button("升級接收器");
   if (!trace) await button("製作共振彈");
   await key("Escape");
-  for (const k of trace
-    ? ["寵物店", "超市", "停車場"]
-    : ["公園", "廢屋", "工廠"]) {
-    await visit(k);
-    await key("r");
-    await key("l");
-  }
+  if (campaign) {
+    await chapter(4, true);
+    for (const site of ["工廠", "寵物店", "廢屋"]) {
+      await visit(site);
+      await key("r");
+      await key("b");
+    }
+    await visit("住所");
+    await key("e");
+    await button("製作偵測器");
+    await button("用鹽晶校準");
+    await key("Escape");
+    await visit("廢屋");
+    await key("b");
+    assert(await page.evaluate(() => window.fog.g.trip.book.below));
+    await walk(0, 3);
+    await page.screenshot({ path: prefix + "basement.jpg" });
+    await key("b");
+    await key("q");
+  } else
+    for (const k of trace
+      ? ["寵物店", "超市", "停車場"]
+      : ["公園", "廢屋", "工廠"]) {
+      await visit(k);
+      await key("r");
+      await key("l");
+    }
   await visit(haunt);
   if (trace) {
     await key("r");
@@ -182,6 +296,7 @@ try {
     await key("x");
     assert(await page.evaluate(() => window.fog.g.story.kills > 0));
   }
+  if (campaign) await chapter(5);
   await visit("倉庫");
   await key("e");
   await page
@@ -194,12 +309,20 @@ try {
   await page.screenshot({ path: prefix + "relay.jpg" });
   const rescued = await page.evaluate(() => window.fog.g.pets[0].name);
   await button("切斷訊號");
+  if (campaign) {
+    await button(trace ? "保留原聲，反向送回" : "引導居民登船");
+    dates.push((Date.now() - strike) / 1000);
+    console.log("WALL_SECONDS", JSON.stringify(dates));
+  }
   await page
-    .getByRole("heading", { name: "天亮以前" })
+    .getByRole("heading", {
+      name: campaign ? (trace ? "第零號錄音" : "最後一班渡輪") : "天亮以前",
+    })
     .waitFor({ timeout: 5000 });
   const ending = await page.locator("article").innerText();
   console.log(ending);
-  assert.match(ending, trace ? /錄下的叫聲/ : /最後一道脈衝/);
+  if (campaign) assert.match(ending, trace ? /阿禾帶著/ : /阿禾始終/);
+  else assert.match(ending, trace ? /錄下的叫聲/ : /最後一道脈衝/);
   assert(ending.includes(rescued));
   await page.waitForFunction(() => !Reflect.has(window, "fog"), null, {
     timeout: 5000,
@@ -211,7 +334,22 @@ try {
   await page.screenshot({ path: prefix + "walk.jpg" });
   assert.deepEqual(errors, []);
 } catch (e) {
-  console.log(await info().catch(() => null), errors);
+  console.log(
+    await info().catch(() => null),
+    errors,
+    await page
+      .evaluate(() =>
+        window.fog?.g.near.map((a) => [
+          a.id,
+          a.x,
+          a.z,
+          a.name,
+          a.goal,
+          a.stage,
+        ]),
+      )
+      .catch(() => null),
+  );
   await page.screenshot({ path: prefix + "stuck.jpg" });
   throw e;
 } finally {

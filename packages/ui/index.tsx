@@ -9,6 +9,7 @@ import {
   Footprints,
   Wheat,
 } from "lucide-react";
+import { Recap } from "./logbook";
 import { Shelter } from "./shelter";
 import { Panels } from "./panels";
 import { items } from "../content";
@@ -85,6 +86,7 @@ export function App() {
   function resume(e: Entry) {
     if (e.file) launch(restore(e.file.state), new Archive(e));
   }
+  const classic = useRef(false);
   function createGame(e: Entry) {
     const seed = import.meta.env.DEV
       ? new URLSearchParams(location.search).get("seed")
@@ -93,6 +95,7 @@ export function App() {
         ...config,
       }),
       a = new Archive(e);
+    if (!classic.current) g.trip.begin(g);
     if (!a.save(g, "new") && !e.empty && !e.blocked) {
       alert(a.status);
       update();
@@ -100,7 +103,8 @@ export function App() {
     }
     launch(g, a);
   }
-  function begin() {
+  function begin(short = game?.trip.chapter === 0) {
+    classic.current = short;
     const all = list(),
       empty = all.find((e) => e.empty || e.blocked);
     if (empty) {
@@ -169,7 +173,7 @@ export function App() {
                 繼續遊戲 <span>欄位 {latest.slot}</span>
               </button>
             )}
-            <button onClick={begin}>
+            <button onClick={() => begin(false)}>
               開始新遊戲 <span>⟶</span>
             </button>
             <button
@@ -180,6 +184,7 @@ export function App() {
             >
               存檔管理
             </button>
+            <button onClick={() => begin(true)}>原版短篇</button>
             <button onClick={() => set("設定")}>
               <Settings2 />
               遊戲設定
@@ -252,7 +257,11 @@ export function App() {
                   )
                 )}
                 <div className="clock">
-                  {game.clock}　{game.weather}　{game.room?.name ?? "霧港"}
+                  {game.clock}　{game.weather}　
+                  {game.trip.book.below
+                    ? "地下泵房"
+                    : (game.room?.name ?? "霧港")}
+                  {game.trip.reading(game)}
                   {p.noise > 4 ? "　奔跑" : p.low ? "　低姿" : ""}
                   {touch && game.resident && !game.resident.away
                     ? "　警戒 " + Math.floor(game.resident.alert)
@@ -309,6 +318,7 @@ export function App() {
                 回到安全檢查點
               </button>
             )}
+            {game?.end && !!game.trip.chapter && <Recap g={game} />}
             {game?.end === "天亮以前" && <p>{game.story.epilogue(game)}</p>}
             {game?.end && (
               <p>
@@ -489,7 +499,7 @@ export function App() {
             )}
             {game && (
               <>
-                <button onClick={begin}>重新開始</button>
+                <button onClick={() => begin()}>重新開始</button>
                 <button onClick={home}>返回主選單</button>
               </>
             )}

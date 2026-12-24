@@ -1,3 +1,4 @@
+import { Logbook, Ending } from "./logbook";
 import { touch, instructions } from "./touch";
 import { Game } from "../simulation";
 import { items } from "../content";
@@ -16,6 +17,7 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
       <p>{instructions(g.message)}</p>
     </>
   );
+  if (g.panel === "最後的選擇") return <Ending g={g} paint={paint} />;
   if (g.panel === "發射機") {
     const relay = s.relay;
     return (
@@ -84,8 +86,9 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
   if (g.panel === "旅程")
     return (
       <>
-        <h3>{names[s.phase(g)]}　／　霧港</h3>
+        <h3>{g.trip.chapter ? g.trip.title : names[s.phase(g)]}　／　霧港</h3>
         {info}
+        {!!g.trip.chapter && <Logbook g={g} paint={paint} />}
         {touch ? (
           <p>
             點背包選食物，蹲下靠近動物。先觀察再餵食、撫摸，信任達 55
@@ -156,6 +159,23 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
             <p>
               包紮消耗飲用水。製作、升級各需工具與鋁材一份。維修消耗一份鋁材。
             </p>
+            {g.trip.chapter >= 4 && (
+              <section>
+                <h3>偵測工作台</h3>
+                <p>
+                  屏蔽網 {Number(g.trip.has("foil"))}　換能器{" "}
+                  {Number(g.trip.has("lens"))}　鹽晶{" "}
+                  {Number(g.trip.has("salt"))}
+                </p>
+                {g.trip.book.receiver < 2 ? (
+                  <button onClick={run(() => g.trip.research(g))}>
+                    {g.trip.book.receiver ? "用鹽晶校準" : "製作偵測器"}
+                  </button>
+                ) : (
+                  <p>已校準，靠近門口可判斷異波數量。</p>
+                )}
+              </section>
+            )}
             <h3>物資櫃</h3>
             <div className="goods">
               {items.map(([name], i) =>

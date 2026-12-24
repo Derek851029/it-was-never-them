@@ -36,6 +36,7 @@ function construct(
   near = true,
   closed = false,
   level = 0,
+  below = false,
 ) {
   const base = new TransformNode("block", scene),
     batch = new Map<string, Matrix[]>();
@@ -296,6 +297,36 @@ function construct(
       }
   } else if (inside) {
     const industrial = ["倉庫", "工廠", "廢屋"].includes(b.kind);
+    if (below) {
+      box(0, 1.58, 5.75, 11.9, 3.15, 0.14, "#203938", "alloy");
+      sign("B2　潮 汐　／　零 號 機", 0, 2.28, 5.61, 4.6, 0.66, "#5ac7b7");
+      for (let i = -5; i <= 5; i++) {
+        box(
+          i * 0.85,
+          3,
+          -0.2,
+          0.16,
+          0.21,
+          11.6,
+          i % 2 ? "#458980" : "#884531",
+          "alloy",
+        );
+        box(i * 0.75, 1.2, 5.54, 0.6, 0.7, 0.2, "#112526");
+        box(
+          i * 0.75,
+          1.25,
+          5.4,
+          0.45,
+          0.07 + ((i * i) % 4) * 0.1,
+          0.08,
+          "#54e0c1",
+        );
+      }
+      for (const x of [-1, 1])
+        for (let i = 0; i < 6; i++)
+          box(x * 5.55, 1.5, i * 1.85 - 5, 0.32, 3, 0.36, "#2a8181", "alloy");
+    } else if (b.kind === "廢屋")
+      sign("排 水 井　↓　封 閉", 0, 1.67, 5.64, 3.3, 0.62, "#e0b466");
     if (industrial) {
       for (const side of [-1, 1]) {
         box(side * 1.74, 0.068, 0, 0.089, 0.013, 11.7, "#d3a03a");
@@ -1507,7 +1538,15 @@ export async function city(scene: Scene, g: Game) {
     lastZ = -100;
   return () => {
     const state =
-      g.detail + ":" + g.story.level + ":" + g.local + ":" + g.evacuated;
+      g.detail +
+      ":" +
+      g.story.level +
+      ":" +
+      g.local +
+      ":" +
+      g.evacuated +
+      "/" +
+      g.trip.book.below;
     if (g.room && prior === state) return;
     if (
       prior === state &&
@@ -1524,7 +1563,14 @@ export async function city(scene: Scene, g: Game) {
     if (g.room) {
       const b = g.room;
       for (const node of chunks.values()) node.setEnabled(false);
-      const key = b.id + "/" + g.story.level + "/" + g.evacuated;
+      const key =
+        b.id +
+        "/" +
+        g.story.level +
+        "/" +
+        g.evacuated +
+        "/" +
+        g.trip.book.below;
       if (indoor?.key !== key) {
         indoor?.node.dispose(false, false);
         indoor = {
@@ -1538,6 +1584,7 @@ export async function city(scene: Scene, g: Game) {
             true,
             g.evacuated,
             g.story.level,
+            g.trip.book.below,
           ),
         };
       }

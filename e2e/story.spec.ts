@@ -69,8 +69,8 @@ for (const mobile of [false, true])
         await key("e");
       };
       await page.goto("/?seed=77");
-      if (mobile) await page.locator("nav button").first().tap();
-      else await page.locator("nav button").first().click();
+      if (mobile) await page.getByText("原版短篇").tap();
+      else await page.getByText("原版短篇").click();
       await expect(page.locator(".hud")).toBeVisible({ timeout: 60000 });
       await visit("超市");
       await key("e");

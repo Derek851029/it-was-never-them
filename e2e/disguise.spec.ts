@@ -15,7 +15,7 @@ test("disguise leaves pose, eyes and shape identical until a clue, then deforms 
       errors.push(m.text());
   });
   await page.goto("/?seed=77");
-  await page.locator("nav button").first().click();
+  await page.getByText("原版短篇").click();
   await page.locator(".hud").waitFor({ timeout: 60000 });
   const samples = await page.evaluate(async () => {
     const { g, scene } = window.fog as typeof window.fog & { scene: Scene };

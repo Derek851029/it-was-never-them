@@ -1,0 +1,57 @@
+import { expect, test } from "@playwright/test";
+test.use({
+  viewport: { width: 390, height: 844 },
+  hasTouch: true,
+  isMobile: true,
+});
+test("new story gates the first clue, touch investigation survives a reload", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  await page.goto("/?seed=77");
+  await page.getByText("開始新遊戲").tap();
+  await page.locator(".hud").waitFor();
+  const result = await page.evaluate(() => {
+    const { g, refresh } = window.fog;
+    g.pack.buy(g.shops[8], 0, 5);
+    g.key("r");
+    g.key("g");
+    g.travel(g.blocks[g.pets[1].room]);
+    g.p.x = -1;
+    for (const key of ["r", "f", "r", "g"]) g.key(key);
+    const state = [
+      g.trip.chapter,
+      g.pets[1].stage,
+      g.fed.size,
+      g.discovered.size,
+      g.pack.bag[0],
+    ];
+    g.travel(g.blocks[8]);
+    refresh();
+    return state;
+  });
+  expect(result).toEqual([1, "Healthy", 1, 0, 4]);
+  const tap = async (name: string) =>
+    page.getByRole("button", { name, exact: true }).tap();
+  await tap("調查");
+  await page.locator(".mission").tap();
+  await expect(page.locator("article")).toContainText("林蔭路");
+  await tap("關閉");
+  await tap("暫停");
+  await tap("手動存檔");
+  await expect(page.getByRole("status")).toContainText("手動存檔完成");
+  await page.reload();
+  await page.getByText("繼續遊戲").tap();
+  await page.locator(".hud").waitFor();
+  await expect(
+    page.getByRole("button", { name: "調查", exact: true }),
+  ).toHaveCount(0);
+  await page.locator(".mission").tap();
+  await expect(page.locator("article")).toContainText("平靜的日常");
+  await expect(page.locator("article")).toContainText("林蔭路");
+  expect(errors).toEqual([]);
+});

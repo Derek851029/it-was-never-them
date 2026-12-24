@@ -19,6 +19,7 @@ export class Story {
   }
   ready(g: Game) {
     return (
+      (!g.trip.chapter || g.trip.chapter === 5) &&
       this.phase(g) === 5 &&
       !!(this.kills || this.relay.traced) &&
       this.sheltered(g).length > 0
@@ -62,6 +63,8 @@ export class Story {
     return g.discovered.size ? 2 : g.fed.size ? 1 : 0;
   }
   goal(g: Game) {
+    const goal = g.trip.goal(g);
+    if (goal) return goal;
     const crew = this.getAllies(g);
     if (!g.discovered.size && g.pack.cash < 12 && !g.pack.bag[0])
       return "公園按 L 領取飼料。背包已滿可丟棄物品";
@@ -269,6 +272,7 @@ export class Story {
       else {
         a.command = "follow";
         remember(a, "加入");
+        g.trip.update(g);
         g.say(a.name + " 願意跟隨你　K 管理");
       }
       return true;

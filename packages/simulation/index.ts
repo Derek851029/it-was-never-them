@@ -1,3 +1,4 @@
+import { Campaign } from "./campaign";
 import { Director } from "./director";
 import { Story } from "./story";
 import { hunt, spread, anomaly, rate, reveal } from "./outbreak";
@@ -5,7 +6,7 @@ import { Point } from "../shared";
 import { clearSegment } from "../world";
 import { populate, Animal } from "../ai";
 import { Pack, stock } from "../gameplay";
-import { items } from "../content";
+import { breeds, items } from "../content";
 import { life, interact, bond } from "./life";
 import { random } from "../shared";
 import { generate, canWalk, Building, zones, district } from "../world";
@@ -75,6 +76,7 @@ export class Game {
     nav: undefined as
       { searches: number; ms: number; hits: number } | undefined,
   };
+  trip = new Campaign();
   story: Story;
   director: Director;
   rain = random(23);
@@ -275,6 +277,8 @@ export class Game {
     if (!a || !a.visits || a.stage === "Changing" || a.stage === "Transformed")
       return "";
     return (
+      breeds[a.breed] +
+      " " +
       a.name +
       "  ·  " +
       bond(a) +
@@ -305,6 +309,8 @@ export class Game {
         ? "危險！　Q 離開　X 脈衝"
         : "危險！　Shift 奔跑　X 脈衝";
     if (this.tutor) return this.tutor;
+    const task = this.trip.field(this);
+    if (task) return "B " + task + (this.room ? "　Q 離開" : "");
     if (this.room?.kind === "住所") return "E 住所管理　K 夥伴　Q 離開";
     if (this.room?.kind === "倉庫") return "E 檢查訊號　Q 離開";
     if (this.room?.store)
@@ -382,6 +388,10 @@ export class Game {
   }
   travel(b?: Building) {
     if (!b && !this.room) return;
+    if (this.trip.book.below) {
+      this.trip.book.below = false;
+      if (!b) b = this.room;
+    }
     for (const a of this.near) if (a.stage === "Transformed") a.hit = 0;
     Object.assign(
       this.p,
@@ -510,6 +520,7 @@ export class Game {
       const before = performance.now();
       this.director.update(this);
       life(this);
+      if (this.tick % 60 === 0) this.trip.update(this);
       this.metrics.aiMs = +(performance.now() - before).toFixed(3);
     }
     if (this.tick % 600 === 0)
@@ -551,6 +562,7 @@ export class Game {
       this.notice = 0;
       return;
     }
+    if (key === "b" && this.trip.chapter) return this.trip.inspect(this);
     if (key === "p") return this.photograph();
     if (key === "q") return this.travel();
     if (/^[1-5]$/.test(key)) return this.use(Number(key) - 1);
