@@ -20,7 +20,7 @@ export const bookSchema = z
           chapter: z.int().min(1).max(5),
         }),
       )
-      .max(300)
+      .max(512)
       .default([]),
     decision: z.enum(["", "warn", "silent"]).default(""),
     receiver: z.int().min(0).max(2).default(0),

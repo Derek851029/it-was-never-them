@@ -1,4 +1,5 @@
 import { active, relationship } from "./team";
+import { Streets } from "./streets";
 import { Refuge } from "./refuge";
 import { Campaign } from "./campaign";
 import { Director } from "./director";
@@ -78,6 +79,7 @@ export class Game {
     nav: undefined as
       { searches: number; ms: number; hits: number } | undefined,
   };
+  streets = new Streets();
   refuge = new Refuge();
   trip = new Campaign();
   story: Story;
@@ -159,7 +161,23 @@ export class Game {
         : [];
     }
     const people = [];
+    if (this.trip.has("camp")) {
+      const lot = this.trip.address(this, "停車場"),
+        id = this.trip.address(this, "避難戶").id;
+      if (distance(this.p, lot) < 21) {
+        const rescued = [this.people.find((n) => n.id === id)!, this.people[0]];
+        for (const [i, n] of rescued.entries())
+          people.push({
+            n,
+            x: lot.x + (i ? 2.2 : -2.2),
+            z: lot.z - 2.1,
+            yaw: Math.PI + (i ? 0.42 : -0.42),
+            moving: false,
+          });
+      }
+    }
     for (const n of this.people) {
+      if (people.some((p) => p.n === n)) continue;
       if (n.evacuatedAt >= 0 || !this.isOut(n.id) || !this.blocks[n.id])
         continue;
       const x = n.streetX,
@@ -302,6 +320,9 @@ export class Game {
                 : "體力尚好")
     );
   }
+  get field() {
+    return this.trip.field(this) ?? this.streets.field(this);
+  }
   get hint() {
     const a = this.target;
     if (
@@ -313,7 +334,7 @@ export class Game {
         ? "危險！　Q 離開　X 脈衝"
         : "危險！　Shift 奔跑　X 脈衝";
     if (this.tutor) return this.tutor;
-    const task = this.trip.field(this);
+    const task = this.field;
     if (task) return "B " + task + (this.room ? "　Q 離開" : "");
     if (this.room?.kind === "住所") return "E 住所管理　K 夥伴　Q 離開";
     if (this.room?.kind === "倉庫") return "E 檢查訊號　Q 離開";
@@ -527,7 +548,10 @@ export class Game {
       const before = performance.now();
       this.director.update(this);
       life(this);
-      if (this.tick % 60 === 0) this.trip.update(this);
+      if (this.tick % 60 === 0) {
+        this.trip.update(this);
+        this.streets.watch(this);
+      }
       this.metrics.aiMs = +(performance.now() - before).toFixed(3);
     }
     if (this.tick % 600 === 0) this.refuge.tend(this);
@@ -594,7 +618,11 @@ export class Game {
       this.notice = 0;
       return;
     }
-    if (key === "b" && this.trip.chapter) return this.trip.inspect(this);
+    if (key === "n" && this.trip.chapter) return this.streets.inspect(this);
+    if (key === "b" && this.trip.chapter)
+      return this.trip.field(this)
+        ? this.trip.inspect(this)
+        : this.streets.inspect(this);
     if (key === "p") return this.photograph();
     if (key === "q") return this.travel();
     if (/^[1-5]$/.test(key)) return this.use(Number(key) - 1);

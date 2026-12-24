@@ -7,6 +7,30 @@ export function talk(g: Game, n: Person) {
   n.relation++;
   n.alert = clamp(n.alert - 20);
   n.talkingUntil = g.time + 3.5;
+  if (
+    g.trip.has("camp") &&
+    !g.room &&
+    Math.hypot(
+      g.p.x - g.trip.address(g, "停車場").x,
+      g.p.z - g.trip.address(g, "停車場").z,
+    ) < 6
+  ) {
+    const msg =
+      n.title +
+      " · " +
+      (n === g.people[0]
+        ? g.trip.book.decision === "warn"
+          ? "阿禾說，船上的收音機也會回話。"
+          : "有人用阿禾的聲音求救。我不敢開門。"
+        : "多虧你找到那道夾層。先拿水，沿路別開著燈。");
+    if (
+      g.trip.record(g, "talk-camp-" + n.id, msg) &&
+      n !== g.people[0] &&
+      !g.pack.add(5)
+    )
+      g.story.storage[5]++;
+    return g.say(msg);
+  }
   const b = g.blocks[n.id],
     pet = g.pets[n.animals[0]];
   const remark = pet

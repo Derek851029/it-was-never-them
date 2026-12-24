@@ -5,6 +5,7 @@ import { mkdirSync } from "node:fs";
 const campaign = process.argv.includes("--campaign");
 const dates = [];
 let strike = Date.now();
+const fieldwork = campaign && process.argv.includes("--fieldwork");
 const trace = process.argv.includes("--trace");
 const prefix =
   "test-results/" + (campaign ? "campaign-" : "") + (trace ? "trace-" : "");
@@ -158,6 +159,29 @@ try {
   await button("等待");
   await key("k");
   if (campaign) {
+    if (fieldwork) {
+      for (let i = 0; i < 3; i++) {
+        await key("v");
+        await page.locator("summary").filter({ hasText: "街坊委託" }).click();
+        const label = await page
+          .getByRole("heading", { name: /沒有地址的信/ })
+          .locator("..")
+          .locator("p")
+          .innerText();
+        const site = blocks.find((b) => label.includes(b.name) && b.house);
+        assert(site);
+        await key("v");
+        await visit(site.id);
+        if (i === 1) {
+          await key("p");
+          await page.waitForFunction(() =>
+            window.fog.g.photos.some((p) => p.room === window.fog.g.local),
+          );
+        }
+        await key("n");
+      }
+      assert(await page.evaluate(() => window.fog.g.trip.has("side-post")));
+    }
     await visit("公園");
     await key("b");
     await visit(haunt);
@@ -250,11 +274,27 @@ try {
   await key("l");
   await visit("住所");
   await key("e");
+  if (fieldwork) {
+    await page
+      .getByRole("button", { name: /搬櫃子抵住門/ })
+      .click({ timeout: 4000 });
+    await page.locator("summary").filter({ hasText: "據點設施" }).click();
+    await button("建造 雙向電台");
+    await button("廣播營地暗號");
+  }
   await button("升級接收器");
   if (!trace) await button("製作共振彈");
   await key("Escape");
   if (campaign) {
     await chapter(4, true);
+    if (fieldwork)
+      assert(
+        await page.evaluate(
+          () =>
+            window.fog.g.refuge.state.alerted &&
+            window.fog.g.trip.has("side-post"),
+        ),
+      );
     for (const site of ["工廠", "寵物店", "廢屋"]) {
       await visit(site);
       await key("r");

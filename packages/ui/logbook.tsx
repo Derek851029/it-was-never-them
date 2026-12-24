@@ -1,7 +1,48 @@
+import { errands, homes } from "../content/streets";
+import { touch } from "./touch";
 import { useState } from "react";
 import { departures, transmissions } from "../content/campaign";
 import type { Game } from "../simulation";
 type Props = { g: Game; paint: () => void };
+function Requests({ g, paint }: Props) {
+  const [open, set] = useState(false);
+  return (
+    <details onToggle={(e) => set(e.currentTarget.open)}>
+      <summary>
+        街坊委託　{errands.filter((q) => g.streets.complete(g, q)).length} /{" "}
+        {errands.length}
+      </summary>
+      {open && (
+        <>
+          <p>
+            {touch ? "到達後點委託。" : "到達後按 N 調查委託。"}
+            室內要先進門，有暗格時往北牆找。其他案件將隨章節或前案的發現展開。
+          </p>
+          {g.streets.next(g).map((t) => (
+            <section key={t.key}>
+              <h3>
+                {t.q.name}　{t.i + 1} / {t.q.steps.length}
+              </h3>
+              <p>
+                {t.b.name}　{t.b.house ? homes[t.b.plan] : ""} · {t.label}
+              </p>
+              {g.streets.getAt(g, t.q.id) && (
+                <button
+                  onClick={() => {
+                    g.streets.inspect(g, t.q.id);
+                    paint();
+                  }}
+                >
+                  現場調查 · {t.q.name}
+                </button>
+              )}
+            </section>
+          ))}
+        </>
+      )}
+    </details>
+  );
+}
 function Entries({ g }: { g: Game }) {
   return (
     <>
@@ -63,6 +104,7 @@ export function Logbook({ g, paint }: Props) {
           </div>
         </section>
       )}
+      <Requests g={g} paint={paint} />
       <Entries g={g} />
     </>
   );

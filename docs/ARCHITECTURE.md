@@ -59,3 +59,7 @@ Phase 7B 由 simulation/companions.ts 逐步處理室內出口、街道及床位
 ## 章節與結局
 
 content/campaign.ts 定義調查地、證詞與結局，simulation/campaign.ts 用 Game 的建築物、住戶及夥伴解析實際地址，進度按事件 ID 去重。Story.phase 仍供原版危險曲線、導演和撤離使用。旅程由 Campaign.chapter 推進，chapter 0 為短篇。Relay 成功後，長篇進入去留選擇。通關前的存檔可重新選擇，死亡不能取代安全檢查點。
+
+## 四里事件
+
+content/streets.ts 的委託用公開地標或住宅序號，simulation/streets.ts 先排除兩戶主線，按世界種子從四里各取四個門牌。每一步的行動以當下地點、姿勢、帶回的物件或同伴狀態判斷。已完成步驟與結案紀錄寫入旅程，重入時由它們還原。世界事件需達到指定章節及天氣或夜間條件。只有同室、視線無遮擋並在範圍內的來源才會套用區域暴露倍率。霧天會移動高風險區域，修復水井能降低松川里的暴露量。

@@ -1,3 +1,4 @@
+import { homes } from "../content/streets";
 import { library, type Library } from "./library";
 import { kit } from "./kit";
 import { surface } from "./surfaces";
@@ -38,6 +39,7 @@ function construct(
   level = 0,
   below = false,
   fixtures = 0,
+  camp = false,
 ) {
   const base = new TransformNode("block", scene),
     batch = new Map<string, Matrix[]>();
@@ -297,6 +299,25 @@ function construct(
         }
       }
   } else if (inside) {
+    if (b.house) {
+      sign(homes[b.plan], 0, 2.19, 5.64, 1.8, 0.46, paint[b.plan]);
+      box(0, 1.27, 5.73, 1.37, 0.82, 0.1, wood);
+      for (let j = -2; j <= 2; j++) {
+        const x = j * 0.23;
+        if (!b.plan) {
+          box(x, 1.25, 5.6, 0.18, 0.49, 0.08, paint[j + 2]);
+          box(x, 1.48, 5.55, 0.2, 0.05, 0.11, white);
+        } else if (b.plan === 1) {
+          box(x, 1.53, 5.6, 0.18, 0.17, 0.04, white);
+          box(x, 1.28, 5.57, 0.04, 0.41, 0.03, ink);
+          box(x, 1.09, 5.53, 0.13, 0.12, 0.07, "#dcb667", "leaf");
+        } else if (b.plan === 2) {
+          box(x, 1.24, 5.62, 0.2, 0.32, 0.04, white);
+          box(x, 1.26, 5.57, 0.16, 0.21, 0.03, ink);
+          box(x, 1.47, 5.57, 0.035, 0.12, 0.06, "#ad6949");
+        } else box(x, 1.25, 5.61, 0.17, 0.48, 0.06, j === 1 ? ink : white);
+      }
+    }
     const industrial = ["倉庫", "工廠", "廢屋"].includes(b.kind);
     if (below) {
       box(0, 1.58, 5.75, 11.9, 3.15, 0.14, "#203938", "alloy");
@@ -969,11 +990,65 @@ function construct(
             crown(dx, 0.141, z, 0.178 + rng() * 0.24, 3);
           }
         }
-      } else
+      } else {
+        if (camp) {
+          sign("海 棠　避 難 站", 0, 2.3, -1.34, 3.47, 0.56, "#28665f");
+          for (const x of [-3, 0, 3]) {
+            box(x, 2.76, 1, 2.95, 0.16, 4.7, x === 0 ? "#bc7a45" : "#48665e");
+            for (const side of [-1, 1])
+              for (const z of [-0.74, 2.75])
+                box(x + side * 0.76, 1.37, z, 0.07, 2.7, 0.07, ink, "alloy");
+            for (let j = -2; j <= 2; j++)
+              box(x + j * 0.52, 2.61, -1.26, 0.31, 0.22, 0.08, white);
+          }
+        }
         for (const x of [-3, 0, 3]) {
-          place("sedan", x, 0, 1, 1.86, 1.47, 4, x === 0 ? Math.PI : 0);
+          if (camp && x) {
+            box(x, 0.37, 1, 1.86, 0.73, 4, x < 0 ? "#826953" : "#557669");
+            box(x, 0.78, 1, 1.9, 0.12, 4, white);
+            if (x < 0) {
+              for (let j = 0; j < 5; j++)
+                box(
+                  x,
+                  0.93,
+                  j * 0.69 - 0.35,
+                  1.69,
+                  0.21,
+                  0.54,
+                  ["#8f5c43", "#657989"][j % 2],
+                );
+              box(x, 1.35, 2.66, 1.69, 1, 0.25, "#516257");
+              sign("臨 時 床 位", x, 1.46, 2.51, 1.47, 0.39, paint[1]);
+            } else {
+              for (let j = 0; j < 3; j++)
+                for (const s of [-1, 1]) {
+                  box(
+                    x + s * 0.42,
+                    1.19,
+                    j * 0.98,
+                    0.76,
+                    0.69,
+                    0.9,
+                    j === 1 ? white : "#ae825d",
+                  );
+                  box(x + s * 0.42, 1.53, j * 0.98, 0.14, 0.03, 0.93, wood);
+                }
+              for (const v of [-1, 1])
+                box(
+                  x - 0.42,
+                  1.2,
+                  -0.47,
+                  v < 0 ? 0.11 : 0.45,
+                  v < 0 ? 0.45 : 0.11,
+                  0.05,
+                  "#aa3c33",
+                );
+              sign("飲 水　藥 品", x, 2.05, 1.58, 1.76, 0.38, paint[0]);
+            }
+          } else place("sedan", x, 0, 1, 1.86, 1.47, 4, x === 0 ? Math.PI : 0);
           shade(x, 1, 2.8, 5, 0.015);
         }
+      }
     } else {
       box(
         0,
@@ -1575,6 +1650,7 @@ export async function city(scene: Scene, g: Game) {
     lastX = -100,
     lastZ = -100;
   return () => {
+    const camp = g.trip.has("camp");
     const state =
       g.detail +
       ":" +
@@ -1586,7 +1662,9 @@ export async function city(scene: Scene, g: Game) {
       "/" +
       g.trip.book.below +
       "/" +
-      g.refuge.signature;
+      g.refuge.signature +
+      "/" +
+      camp;
     if (g.room && prior === state) return;
     if (
       prior === state &&
@@ -1643,12 +1721,12 @@ export async function city(scene: Scene, g: Game) {
     }
     const wanted = new Set<string>();
     for (const b of visible(g.p, g.blocks, undefined)) {
+      const shelter = camp && b.kind === "停車場";
+      const suffix = "/" + g.evacuated + (shelter ? "/camp" : "");
       const close =
         distance(g.p, b) <
-        10 +
-          16 * g.detail +
-          (chunks.has(b.id + "/true/" + g.evacuated) ? 1 : 0);
-      const key = b.id + "/" + close + "/" + g.evacuated;
+        10 + 16 * g.detail + (chunks.has(b.id + "/true" + suffix) ? 1 : 0);
+      const key = b.id + "/" + close + suffix;
       wanted.add(key);
       const old = chunks.get(key);
       if (!old)
@@ -1662,6 +1740,9 @@ export async function city(scene: Scene, g: Game) {
             close,
             g.evacuated,
             g.refuge.grade(g),
+            false,
+            0,
+            shelter,
           ),
         );
       else if (!old.isEnabled()) old.setEnabled(true);

@@ -20,6 +20,7 @@ export function instructions(text: string) {
       "按住 W 走向超市　滑鼠轉向　E 進門",
       "左搖桿走向超市，滑動畫面轉向",
     )
+    .replace(/按 P /g, "點相機")
     .replace(/B /g, "調查 · ")
     .replace(/V 旅程/g, "點目標列")
     .replace(/F 開燈/g, "手電筒")
@@ -230,12 +231,19 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
       <div className="actions">
         {g.trip.field(g) &&
           button("b", g.trip.book.below ? "泵房" : "調查", true)}
+        {g.streets.field(g) && button("n", "委託")}
         {g.choices.length > 1 && button("z", "切換")}
         {a && a.trust >= 55 && !a.command && button("t", "邀請")}
         {a && button("h", "撫摸")}
         {a && button("g", "餵食")}
         {b &&
-          !b.house &&
+          (!b.house ||
+            !!(
+              g.trip.chapter &&
+              g.room &&
+              g.evacuated &&
+              !g.trip.has("cache-" + b.id)
+            )) &&
           b.kind !== "住所" &&
           (g.discovered.size > 0 || b.kind === "公園") &&
           button("l", "搜集")}

@@ -171,7 +171,8 @@ export function spread(g: Game) {
       continue;
     }
     if (a.source !== source.id) a.exposure = 0;
-    if (!a.exposure || a.exposure + g.config.difficulty >= rate.threshold)
+    const dose = g.config.difficulty * g.streets.factor(g, a);
+    if (!a.exposure || a.exposure + dose >= rate.threshold)
       g.contacts.push({
         id: a.id,
         source: source.id,
@@ -180,7 +181,7 @@ export function spread(g: Game) {
         at: g.time,
       });
     if (g.contacts.length > 512) g.contacts.shift();
-    a.exposure += g.config.difficulty;
+    a.exposure += dose;
     a.source = source.id;
     if (a.stage === "Healthy") transition(g, a, "Exposed", 0);
     if (a.exposure >= rate.threshold) {

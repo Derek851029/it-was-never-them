@@ -130,6 +130,7 @@ export class Story {
   }
   loot(g: Game) {
     const b = g.room ?? g.door;
+    if (g.room && g.streets.supplies(g, g.room)) return;
     if (!b || b.house || b.kind === "住所")
       return g.say("在店面、公園或工業區搜尋");
     const firstAid = !g.discovered.size;
