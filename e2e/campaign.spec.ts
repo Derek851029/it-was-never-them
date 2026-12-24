@@ -55,3 +55,49 @@ test("new story gates the first clue, touch investigation survives a reload", as
   await expect(page.locator("article")).toContainText("林蔭路");
   expect(errors).toEqual([]);
 });
+test("touch sends a companion to search, then post-load guard and care are usable", async ({
+  page,
+}) => {
+  await page.goto("/?seed=77");
+  await page.getByText("開始新遊戲").tap();
+  await page.locator(".hud").waitFor();
+  const tap = (name: string) =>
+    page.getByRole("button", { name, exact: true }).tap();
+  await page.evaluate(() => {
+    const { g, refresh } = window.fog;
+    g.travel(g.blocks[8]);
+    Object.assign(g.pets[0], {
+      room: 8,
+      x: 0,
+      z: -3,
+      trust: 65,
+      command: "follow",
+      hp: 70,
+    });
+    g.pack.add(8);
+    refresh();
+  });
+  await tap("暫停");
+  await tap("夥伴");
+  await tap("搜尋");
+  await tap("關閉");
+  await page.waitForFunction(() => window.fog.g.trails.includes(8));
+  await page.waitForFunction(() => window.fog.g.pets[0].z < -1.6);
+  await tap("暫停");
+  await tap("手動存檔");
+  await page.reload();
+  await page.getByText("繼續遊戲").tap();
+  await page.locator(".hud").waitFor();
+  await tap("暫停");
+  await tap("夥伴");
+  await tap("警戒");
+  await tap("包紮");
+  await expect(page.locator("article")).toContainText("警戒中");
+  expect(
+    await page.evaluate(() => {
+      const g = window.fog.g;
+      return [g.pets[0].hp, g.pack.bag[8], g.trails];
+    }),
+  ).toEqual([100, 0, [8]]);
+  await page.screenshot({ path: "test-results/guard.jpg" });
+});

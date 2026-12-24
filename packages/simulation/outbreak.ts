@@ -1,3 +1,4 @@
+import { intercept } from "./team";
 import { Animal, approach, remember, face } from "../ai";
 import { distance, clamp } from "../shared";
 import type { Game } from "./index";
@@ -40,6 +41,8 @@ function transition(g: Game, a: Animal, stage: Stage, duration: number) {
   g.events.push({ at: g.time, id: a.id, source: a.source, stage });
   if (stage === "Changing") {
     a.command = "";
+    a.scout = -1;
+    a.berth = undefined;
     a.hit = 0;
     a.goal = "蛻變";
     a.speed = 0;
@@ -214,8 +217,9 @@ export function hunt(g: Game, a: Animal, near = g.near) {
   if (a.hit) {
     if (t >= a.hit) {
       if (d < 1.85 && clear) {
-        g.p.hp = clamp(g.p.hp - 42 * g.config.difficulty);
-        g.say("受到撕咬　快離開！");
+        const damage = intercept(g, a);
+        g.p.hp = clamp(g.p.hp - Math.round(42 * g.config.difficulty * damage));
+        if (damage === 1) g.say("受到撕咬　快離開！");
         g.wound = t + 0.6;
       }
       a.hit = 0;

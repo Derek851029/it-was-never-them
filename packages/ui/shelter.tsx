@@ -1,7 +1,8 @@
 import { Logbook, Ending } from "./logbook";
 import { touch, instructions } from "./touch";
 import { Game } from "../simulation";
-import { items } from "../content";
+import { assigned, beds, role, care } from "../simulation/team";
+import { breeds, items } from "../content";
 import { leads } from "../simulation/relay";
 import { names } from "../simulation/story";
 export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
@@ -49,10 +50,18 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
     return (
       <>
         {info}
+        {g.trip.chapter > 0 && (
+          <p>
+            外出 {crew.filter(assigned).length} / 2　床位{" "}
+            {crew.filter((a) => !assigned(a)).length} / {beds(g)}
+            　物資櫃可留糧給已安置夥伴。
+          </p>
+        )}
+        {!crew.length && <p>觀察、餵食和撫摸，信任達 55 可邀請。</p>}
         {crew.map((a) => (
           <section key={a.id}>
             <h3>
-              {a.name}　
+              {a.name}　{breeds[a.breed]}　
               {a.command === "returning"
                 ? "返家途中 · " + (g.blocks[a.room]?.name ?? "街上")
                 : a.command === "home"
@@ -64,21 +73,51 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
                       : (g.blocks[a.room]?.name ?? "街上")}
             </h3>
             <p>
-              生命 {a.hp}　精力 {Math.round(a.energy)}　飢餓{" "}
+              {a.personality} · {role(a)}　喜歡{items[a.prefer][0]}　親密{" "}
+              {Math.round(a.attachment)}
+              <br />
+              口渴 {Math.round(a.thirst)}　恐懼 {Math.round(a.fear)}　生命{" "}
+              {Math.round(a.hp)}　精力 {Math.round(a.energy)}　飢餓{" "}
               {Math.round(a.hunger)}　信任 {a.trust}
             </p>
             <div className="goods">
-              {["跟隨", "等待", "休息", "返回據點"].map((m, i) => (
-                <button
-                  key={m}
-                  onClick={run(() =>
-                    s.command(g, a, ["follow", "wait", "rest", "home"][i]),
-                  )}
-                >
-                  {m}
-                </button>
-              ))}
+              {["跟隨", "等待", "休息", "返回據點", "搜尋", "警戒"].map(
+                (m, i) => (
+                  <button
+                    key={m}
+                    onClick={run(() =>
+                      s.command(
+                        g,
+                        a,
+                        ["follow", "wait", "rest", "home", "search", "guard"][
+                          i
+                        ],
+                      ),
+                    )}
+                  >
+                    {m}
+                  </button>
+                ),
+              )}
+              {a.thirst > 0 && (
+                <button onClick={run(() => care(g, a, 5))}>給水</button>
+              )}
+              {a.hp < 100 && (
+                <button onClick={run(() => care(g, a, 8))}>包紮</button>
+              )}
             </div>
+            <p>
+              {a.command === "guard"
+                ? "警戒中"
+                : a.command === "search"
+                  ? "循跡中"
+                  : a.command === "wait"
+                    ? "等候中"
+                    : a.command === "rest"
+                      ? "休息中"
+                      : ""}
+              　{a.memory.slice(-3).join(" · ")}
+            </p>
           </section>
         ))}
       </>

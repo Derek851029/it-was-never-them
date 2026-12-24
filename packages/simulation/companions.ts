@@ -1,3 +1,4 @@
+import { active, investigate, alertRange } from "./team";
 import type { Game } from "./index";
 import { type Animal, steer, face, remember } from "../ai";
 import { changing } from "./outbreak";
@@ -71,7 +72,7 @@ export function journey(g: Game, a: Animal) {
 
 function position(g: Game, a: Animal) {
   const followers = g.pets.filter(
-    (b) => b.command === "follow" && b.room === g.local && b.hp > 0,
+    (b) => active(b) && b.room === g.local && b.hp > 0,
   );
   const index = followers.indexOf(a);
   // Fan out in staggered rows, rotating with the camera. Try the other
@@ -95,7 +96,11 @@ function position(g: Game, a: Animal) {
 export function companion(g: Game, a: Animal) {
   if (!a.command || changing(a)) return false;
   if (a.command === "returning" || a.until > g.time) return true;
-  if (a.command !== "follow") {
+  if (a.command === "search") {
+    investigate(g, a);
+    return true;
+  }
+  if (!active(a)) {
     a.speed = 0;
     a.goal = a.command === "wait" ? "Sit" : "Sleep";
     a.energy = clamp(a.energy + 0.13);
@@ -105,15 +110,25 @@ export function companion(g: Game, a: Animal) {
     danger = near.find(
       (b) =>
         b !== a &&
-        (changing(b) || g.clue(b)) &&
-        distance(a, b) < 8 &&
+        (changing(b) ||
+          g.clue(b) ||
+          (a.command === "guard" &&
+            (b.stage === "Symptomatic" || b.stage === "Incubating"))) &&
+        distance(a, b) < alertRange(a) &&
         g.clear(a, b),
     );
   const d = distance(a, g.p);
   if (danger && g.time >= a.alertAt) {
     a.alertAt = g.time + 12;
     remember(a, "示警");
-    a.fear = clamp(a.fear + 18);
+    a.fear = clamp(
+      a.fear + (a.personality === "膽小" ? 25 : a.command === "guard" ? 7 : 14),
+    );
+    g.trip.record(
+      g,
+      "alert" + a.id,
+      a.name + " 停在門邊不肯前進。我記住了牠發出警告時的樣子。",
+    );
     if (g.notice <= g.time) g.say(a.name + " 盯著一個方向，急促地叫了兩聲。");
   }
   const { slot, group } = position(g, a);
@@ -126,7 +141,11 @@ export function companion(g: Game, a: Animal) {
   }
   const before = { x: a.x, z: a.z };
   a.goal = danger ? "Run" : "Follow";
-  steer(a, slot, clamp((d - 1) * 2.35, 1.3, 6.65), g.blocks, g.room);
+  const pace =
+    a.hp < 35 || a.energy < 10 || a.hunger === 100 || a.thirst === 100
+      ? 2.4
+      : 6.65;
+  steer(a, slot, clamp((d - 1) * 2.35, 1.3, pace), g.blocks, g.room);
   for (const b of near) {
     if (b === a || !b.command || distance(b, a) >= 0.67) continue;
     const away = Math.atan2(a.x - b.x, a.z - b.z);

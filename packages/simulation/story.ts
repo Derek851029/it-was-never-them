@@ -1,3 +1,4 @@
+import { allows } from "./team";
 import { Relay } from "./relay";
 import type { Game } from "./index";
 import { companion, berth } from "./companions";
@@ -100,17 +101,23 @@ export class Story {
   command(g: Game, a: Animal, order: string) {
     if (!a.command || changing(a)) return;
     if (order === "home" && !this.level) return g.say("先建立據點");
-    if (!["follow", "rest", "wait", "home"].includes(order) || a.hp <= 0)
+    if (
+      !["follow", "guard", "search", "rest", "wait", "home"].includes(order) ||
+      a.hp <= 0
+    )
       return;
     if (order === "home" && a.command === "home") return;
-    if (order === "follow" && a.room !== g.local)
-      return g.say("回到牠身邊才能召回");
+    const why = allows(g, a, order);
+    if (why) return g.say(why);
+    if (order !== "search") a.scout = -1;
     a.berth = order === "home" ? berth(g, a) : undefined;
     a.command = order === "home" ? "returning" : order;
     g.say(
       a.name +
         "　" +
         {
+          guard: "保持警戒",
+          search: "循跡搜尋",
           wait: "原地等待",
           home: "返回據點",
           follow: "跟著你",
@@ -270,6 +277,15 @@ export class Story {
       if (!a || a.level || a.trust < 55 || changing(a))
         g.say("信任達 55，靠近動物再邀請");
       else {
+        if (a.command) {
+          this.command(g, a, "follow");
+          return true;
+        }
+        const why = allows(g, a, "follow");
+        if (why) {
+          g.say(why);
+          return true;
+        }
         a.command = "follow";
         remember(a, "加入");
         g.trip.update(g);

@@ -35,7 +35,17 @@ const settings = z.object({
   difficulty: n.min(0.5).max(2),
 });
 const pet = point.extend({
-  command: z.enum(["", "follow", "home", "rest", "returning", "wait"]),
+  scout: room.default(-1),
+  command: z.enum([
+    "guard",
+    "search",
+    "",
+    "follow",
+    "home",
+    "rest",
+    "returning",
+    "wait",
+  ]),
   berth: point.optional(),
   stage: z.enum([
     "Healthy",
@@ -212,6 +222,7 @@ const data = z.object({
   people: z.array(person).max(32),
   pets: z.array(pet).min(1).max(100),
   routes: z.array(route.nullable()).max(132),
+  trails: z.array(room.min(1)).max(31).default([]),
   fed: z.array(id).max(100),
   discovered: z.array(id).max(100),
   evacuated: yes,
@@ -270,6 +281,7 @@ export function snapshot(g: Game): Snapshot {
     people: g.people,
     pets: g.pets,
     routes: [...g.pets, ...g.people].map(routeData),
+    trails: g.trails,
     fed: [...g.fed],
     discovered: [...g.discovered],
     evacuated: g.evacuated,
@@ -337,6 +349,7 @@ export function restore(input: unknown) {
     ) ||
     pets.some(
       (a, i) =>
+        (a.command === "search" && a.scout < 1) ||
         a.id !== i ||
         a.immune !== (a.stage === "Immune") ||
         a.source >= pets.length ||
@@ -392,6 +405,7 @@ export function restore(input: unknown) {
     room: g.blocks[local],
     rain: random(rain),
     zones: new Set(zones),
+    trails: d.trails,
     fed: new Set(fed),
     discovered: new Set(discovered),
   });

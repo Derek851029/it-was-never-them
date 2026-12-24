@@ -21,6 +21,7 @@ export function populate(blocks: Building[], r: () => number) {
     breed: number,
   ) => ({
     command: "",
+    scout: -1,
     berth: undefined as Point | undefined,
     stage: "Healthy" as Stage,
     source: -1,

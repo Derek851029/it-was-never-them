@@ -1,3 +1,4 @@
+import { active } from "./team";
 import type { Game } from "./index";
 import { Animal, calm, approach, remember } from "../ai";
 import { distance, clamp } from "../shared";
@@ -58,8 +59,13 @@ export function life(g: Game) {
   // Freeze the visibility list for this tick. A companion that crosses
   // a threshold off-screen gets its next steering step on the next tick.
   const near = g.near;
-  for (const a of g.pets)
-    if (a.command === "returning" || a.command === "follow") journey(g, a);
+  for (const a of g.pets) {
+    if (a.command === "search" && a.room !== g.local) {
+      a.command = "follow";
+      a.scout = -1;
+    }
+    if (a.command === "returning" || active(a)) journey(g, a);
+  }
   const night = g.hour < 6 || g.hour >= 21;
   if (n) {
     n.away =

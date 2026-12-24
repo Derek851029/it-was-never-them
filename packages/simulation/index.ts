@@ -1,3 +1,4 @@
+import { active, relationship } from "./team";
 import { Campaign } from "./campaign";
 import { Director } from "./director";
 import { Story } from "./story";
@@ -102,6 +103,7 @@ export class Game {
   people;
   pets;
   pack = new Pack();
+  trails: number[] = [];
   fed = new Set<number>();
   evacuated = false;
   notes: Record<string, { name: string; mark: string; history: string[] }> = {};
@@ -524,12 +526,36 @@ export class Game {
       this.metrics.aiMs = +(performance.now() - before).toFixed(3);
     }
     if (this.tick % 600 === 0)
-      for (const a of this.pets) {
-        a.hunger = clamp(a.hunger + 0.72);
-        a.thirst = clamp(a.thirst + (a.command === "home" ? -5 : 1.25));
-        a.lonely = clamp(
-          a.lonely + a.social * 2 - (a.command === "follow" ? 3 : 0),
+      // Feed the hungriest first without reordering the persistent entity IDs.
+      for (const a of [...this.pets].sort((a, b) => b.hunger - a.hunger)) {
+        if (a.command) {
+          relationship(this, a);
+          if (a.command === "home" || a.command === "rest")
+            a.fear = clamp(a.fear - 6);
+          if (a.command === "home" && a.hunger >= 55) {
+            const food = [
+              a.prefer,
+              ...(a.breed === 8 ? [3, 4] : [0, 1, 2]),
+            ].find((i) => this.story.storage[i] > 0);
+            if (food !== undefined) {
+              this.story.storage[food]--;
+              a.hunger = clamp(a.hunger - 38);
+              a.attachment = clamp(a.attachment + (food === a.prefer ? 3 : 1));
+            }
+          }
+        }
+        a.hunger = clamp(
+          a.hunger + (this.trip.chapter && a.command ? 0.34 : 0.72),
         );
+        a.thirst = clamp(
+          a.thirst +
+            (a.command === "home"
+              ? -5
+              : this.trip.chapter && a.command
+                ? 0.36
+                : 1.25),
+        );
+        a.lonely = clamp(a.lonely + a.social * 2 - (active(a) ? 3 : 0));
         if (a.command === "home" || a.command === "rest")
           a.energy = clamp(a.energy + 3);
         if (a.command && a.hunger === 100 && !a.immune)
