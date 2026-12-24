@@ -156,6 +156,7 @@ export class Streets {
     const wave = (g.seed + g.date + (g.weather === "霧" ? 1 : 0)) % 4;
     return (
       (q === wave ? 1.4 : q === (wave + 2) % 4 ? 0.85 : 1) *
+      (g.trip.has("plan-4-1") ? 0.8 : 1) *
       (g.trip.has("side-well") && q === 2 ? 0.75 : 1)
     );
   }

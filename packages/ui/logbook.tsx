@@ -1,3 +1,4 @@
+import { InvestigationPage } from "./investigations";
 import { errands, homes } from "../content/streets";
 import { touch } from "./touch";
 import { useState } from "react";
@@ -43,6 +44,28 @@ function Requests({ g, paint }: Props) {
     </details>
   );
 }
+function JourneyTimes({ g }: { g: Game }) {
+  const clock = (s: number) =>
+    Math.floor(s / 60) +
+    " 分 " +
+    String(Math.floor(s % 60)).padStart(2, "0") +
+    " 秒";
+  return (
+    <details>
+      <summary>旅程用時　{clock(g.trip.duration(g))}</summary>
+      {g.trip.splits(g).map((t) => (
+        <p key={t.title}>
+          {t.title}　{clock(t.field + t.notes)}
+          <br />
+          <small>
+            街上與室內 {clock(t.field)}　查閱與操作 {clock(t.notes)}
+          </small>
+        </p>
+      ))}
+      <small>包含前景查閱手記、地圖與物資管理。暫停與離線不計。</small>
+    </details>
+  );
+}
 function Entries({ g }: { g: Game }) {
   return (
     <>
@@ -71,6 +94,7 @@ export function Logbook({ g, paint }: Props) {
           ◇　{t.building.name}　{t.label}
         </p>
       ))}
+      <InvestigationPage key={trip.chapter} g={g} paint={paint} />
       {trip.solving && (
         <section>
           <h3>哪一條線上有人在說話？</h3>
@@ -105,6 +129,7 @@ export function Logbook({ g, paint }: Props) {
         </section>
       )}
       <Requests g={g} paint={paint} />
+      <JourneyTimes g={g} />
       {g.trip.endings.length > 0 && (
         <p>走過的結局　{g.trip.endings.map((d) => d.name).join(" · ")}</p>
       )}
@@ -147,6 +172,11 @@ export function Recap({ g }: { g: Game }) {
       {last && (
         <>
           <p>{last.text}</p>
+          {g.trip.book.log
+            .filter((e) => e.id.startsWith("plan-5-"))
+            .map((e) => (
+              <p key={e.id}>{e.text}</p>
+            ))}
           <p>
             {g.trip.book.decision === "warn"
               ? "阿禾帶著街坊的名冊，逐一點名。"
@@ -176,7 +206,7 @@ export function Recap({ g }: { g: Game }) {
           拜訪 {g.blocks.filter((b) => b.visited).length} 處　街坊{" "}
           {g.people.filter((n) => n.relation > 0).length} 人　筆記{" "}
           {Object.keys(g.notes).length} 則　照片 {g.photos.length} 張　倖存者{" "}
-          {g.trip.has("ferry") ? 2 : 0} 人
+          {(g.trip.has("ferry") ? 2 : 0) + (g.trip.has("plan-5-1") ? 3 : 0)} 人
           <br />
           街坊委託 {
             errands.filter((q) => g.streets.complete(g, q)).length
@@ -184,6 +214,7 @@ export function Recap({ g }: { g: Game }) {
           {g.refuge.state.installed.length} / 7　結局 {g.trip.endings.length} /
           3
         </p>
+        {!!g.trip.chapter && <JourneyTimes g={g} />}
         <Entries g={g} />
       </details>
     </>

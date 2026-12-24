@@ -1,4 +1,5 @@
 import { refugeSchema } from "./refuge";
+import { validDraft } from "./investigations";
 import { bookSchema } from "./campaign";
 import { z } from "zod";
 import { Game, marks } from "./index";
@@ -390,6 +391,13 @@ export function restore(input: unknown) {
   } = d;
   g.refuge.state = d.refuge;
   g.trip.book = d.book;
+  if (
+    d.book.draft.length &&
+    (!validDraft(g.trip.investigation.sheet(g), d.book.draft) ||
+      g.trip.investigation.solved(g) ||
+      g.trip.investigation.done(g))
+  )
+    throw Error("手記草稿不一致");
   Object.assign(g, {
     time,
     tick,

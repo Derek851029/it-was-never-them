@@ -30,7 +30,7 @@ export function preview(entry: Entry) {
     " · " +
     g.clock +
     "　" +
-    Math.floor(g.time / 60) +
+    Math.floor(g.trip.duration(g) / 60) +
     " 分　" +
     new Date(f.savedAt).toLocaleString("zh-TW", {
       dateStyle: "short",

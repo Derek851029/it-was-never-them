@@ -20,7 +20,8 @@ export class Story {
   }
   ready(g: Game) {
     return (
-      (!g.trip.chapter || g.trip.chapter === 5) &&
+      (!g.trip.chapter ||
+        (g.trip.chapter === 5 && g.trip.investigation.done(g))) &&
       this.phase(g) === 5 &&
       !!(this.kills || this.relay.traced) &&
       this.sheltered(g).length > 0

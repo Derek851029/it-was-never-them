@@ -19,6 +19,34 @@ function trip(seed: number, warn: boolean) {
   const run = (seconds: number) => {
     for (let i = 0; i < 60 * seconds; i++) g.step(1 / 60);
   };
+  const solve = (ch: number) => {
+    const task = g.trip.investigation;
+    expect(g.trip.chapter).toBe(ch);
+    expect(task.active(g)).toBe(true);
+    g.key("v");
+    task.check(g);
+    expect(task.solved(g)).toBe(false);
+    const plan = task.sheet(g);
+    plan.solution.forEach((v, i) => {
+      if (ch === 1) task.change(g, i, v);
+      if (ch === 2 || ch === 3) task.change(g, v);
+      if (ch === 4)
+        for (let j = 0; task.cells(g)[i] !== v && j < 3; j++) task.change(g, i);
+      if (ch === 5 && v) task.change(g, i);
+    });
+    g = restore(JSON.parse(JSON.stringify(snapshot(g))));
+    g.key("v");
+    const loaded = g.trip.investigation;
+    expect(loaded.cells(g)).toEqual(plan.solution);
+    loaded.check(g);
+    expect(loaded.solved(g)).toBe(true);
+    if (ch === 2) return;
+    loaded.choose(g, warn ? 0 : 1);
+    const result = snapshot(g);
+    loaded.choose(g, warn ? 1 : 0);
+    expect(snapshot(g)).toEqual(result);
+    g.key("v");
+  };
   g.trip.begin(g);
   reveal(g, g.pets[1]);
   expect(g.discovered.size).toBe(0);
@@ -36,10 +64,12 @@ function trip(seed: number, warn: boolean) {
   g.story.command(g, g.pets[0], "wait");
   field("公園");
   field("寄養戶");
+  expect(g.trip.chapter).toBe(1);
+  solve(1);
   expect(g.trip.chapter).toBe(2);
   g = restore(snapshot(g));
   for (const kind of ["停車場", "便利店", "寵物店"]) field(kind);
-  g.key("v");
+  solve(2);
   const n = g.trip.channel(g);
   g.trip.decide(g, (n + 1) % 3, true);
   expect(g.trip.unlocked).toBe(false);
@@ -56,6 +86,8 @@ function trip(seed: number, warn: boolean) {
   g.story.command(g, g.pets[0], "home");
   field("避難戶");
   field("停車場");
+  solve(3);
+  expect(g.story.storage[warn ? 8 : 5]).toBe(2);
   visit("五金行");
   g.key("l");
   visit("住所");
@@ -77,6 +109,7 @@ function trip(seed: number, warn: boolean) {
   g.trip.research(g);
   g.key("escape");
   expect(g.trip.book.receiver).toBe(2);
+  solve(4);
   field("廢屋");
   g = restore(snapshot(g));
   expect(g.trip.book.below).toBe(true);
@@ -93,6 +126,8 @@ function trip(seed: number, warn: boolean) {
   run(1);
   expect(g.trip.chapter).toBe(5);
   visit("倉庫");
+  expect(g.story.ready(g)).toBe(false);
+  solve(5);
   g.key("e");
   const r = g.story.relay;
   r.cut(g);

@@ -880,3 +880,146 @@ article small {
     overflow: hidden;
   }
 }
+
+.dossier {
+  margin-block: 18px;
+  padding: 16px;
+  background:
+    linear-gradient(102deg, #d8c69a09, #d8c69a01),
+    repeating-linear-gradient(transparent 0 25px, #b7d1ca08 25px 26px);
+  border: 1px solid #e4c39447;
+  border-left: 3px solid #c89e65;
+  line-height: 1.6;
+}
+.dossier h3 {
+  font: 600 1.32rem serif;
+  letter-spacing: 0.12em;
+  margin: 10px 0;
+  color: #f6dcb2;
+}
+.file-no,
+.dossier .directions {
+  color: #cbdecf;
+}
+.file-no {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+}
+.file-choice,
+.strip {
+  width: 100%;
+  text-align: left;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}
+.file-choice {
+  display: grid;
+  gap: 4px;
+}
+.file-choice strong,
+.file-echo {
+  color: #f9cc90;
+}
+.file-choice:is(:hover, :focus-visible) strong {
+  color: inherit;
+}
+.roster {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 6px;
+  align-items: center;
+}
+.roster select {
+  background: #0f2224;
+  color: #ebd7b0;
+  border: 1px solid #dbc48c66;
+  padding: 6px;
+  min-width: 0;
+}
+.strip b {
+  flex-shrink: 0;
+}
+.strip[aria-pressed="true"],
+.sheet button[aria-pressed="true"] {
+  background: #284c4a;
+  color: #fcd599;
+  border-color: #d1b176;
+}
+.sheet {
+  display: grid;
+  margin: auto;
+  max-width: 340px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.sheet button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  letter-spacing: 0;
+  padding: 0;
+  touch-action: manipulation;
+  border-radius: 0;
+  transition: none;
+}
+.sheet button:focus-visible {
+  outline: 2px solid #eee;
+  outline-offset: -3px;
+}
+.sheet .here[aria-pressed="true"] {
+  background: #f4c179;
+  color: #173135;
+}
+.pipes svg {
+  height: auto;
+  width: 100%;
+}
+.pipes button {
+  color: #849895;
+}
+.pipes button[aria-pressed="true"] {
+  color: #aadecf;
+}
+.lantern-wrap {
+  overflow-x: auto;
+}
+.lantern {
+  grid-template-columns: 38px repeat(8, minmax(0, 1fr));
+  min-width: 294px;
+}
+.lantern span {
+  white-space: pre;
+  line-height: 1.2;
+  align-self: end;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  padding: 3px 0;
+}
+.lantern span:nth-child(n + 10) {
+  align-self: center;
+}
+.lantern button[aria-pressed="true"] {
+  background: #efc58c;
+  color: #513824;
+}
+.file-tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+@media (max-width: 500px) {
+  .dossier {
+    padding: 10px 8px;
+  }
+  .dossier button:not(.sheet button) {
+    padding: 10px;
+  }
+  .dossier .sheet button {
+    min-height: 0;
+    padding: 0;
+    font-size: 14px;
+  }
+}

@@ -1,3 +1,5 @@
+import { Investigation } from "./investigations";
+import { dossiers } from "../content/investigations";
 import { breeds } from "../content";
 import { z } from "zod";
 import type { Game } from "./index";
@@ -10,6 +12,11 @@ import {
 import { distance, clamp } from "../shared";
 export const bookSchema = z
   .object({
+    reading: z
+      .array(z.number().min(0).max(1e10))
+      .length(6)
+      .default(() => [0, 0, 0, 0, 0, 0]),
+    draft: z.array(z.int().min(-1).max(35)).max(64).default([]),
     chapter: z.int().min(0).max(5).default(0),
     log: z
       .array(
@@ -35,6 +42,40 @@ export const bookSchema = z
   );
 export class Campaign {
   book = bookSchema.parse({});
+  investigation = new Investigation();
+  // Simulation pauses for field notes. Count only visible, focused frames
+  // spent investigating, never the delay between a save and a later load.
+  read(g: Game, seconds: number) {
+    if (
+      !g.end &&
+      Number.isFinite(seconds) &&
+      seconds > 0 &&
+      seconds <= 1 &&
+      [
+        "旅程",
+        "地圖",
+        "夥伴",
+        "住所",
+        "商店",
+        "背包",
+        "觀察筆記",
+        "發射機",
+        "最後的選擇",
+      ].includes(g.panel)
+    )
+      this.book.reading[this.chapter] += seconds;
+  }
+  duration(g: Game) {
+    return g.time + this.book.reading.reduce((n, v) => n + v, 0);
+  }
+  splits(g: Game) {
+    const history = this.book.log.filter((e) => e.id === "chapter" + e.chapter);
+    return history.map((e, i) => ({
+      title: chapters[e.chapter],
+      field: (history[i + 1]?.at ?? g.time) - e.at,
+      notes: this.book.reading[e.chapter],
+    }));
+  }
   get chapter() {
     return this.book.chapter;
   }
@@ -54,6 +95,7 @@ export class Campaign {
     }
   }
   private advance(g: Game) {
+    this.book.draft = [];
     this.book.chapter++;
     this.record(
       g,
@@ -128,6 +170,7 @@ export class Campaign {
     return (
       this.chapter === 2 &&
       !this.book.decision &&
+      this.has("proof-2") &&
       ["tape", "log", "radio"].every((k) => this.has(k))
     );
   }
@@ -153,6 +196,7 @@ export class Campaign {
     const s = g.story;
     if (
       this.chapter === 1 &&
+      this.investigation.done(g) &&
       !this.pending(g).length &&
       s.getAllies(g).length
     ) {
@@ -171,6 +215,7 @@ export class Campaign {
     if (
       this.chapter === 3 &&
       this.has("camp") &&
+      this.investigation.done(g) &&
       s.level >= 2 &&
       s.sheltered(g).length
     )
@@ -197,7 +242,10 @@ export class Campaign {
     );
     if (task) return task.label;
     if (g.room?.kind === "廢屋" && this.chapter >= 4)
-      return this.book.receiver === 2 ? "開啟地下泵房" : "檢查磁鎖";
+      return this.book.receiver === 2 &&
+        (this.chapter > 4 || this.investigation.done(g))
+        ? "開啟地下泵房"
+        : "檢查磁鎖";
   }
   inspect(g: Game) {
     const action = this.field(g);
@@ -223,6 +271,8 @@ export class Campaign {
     }
     if (this.book.receiver < 2)
       return g.say("磁鎖上有一道結晶。回住所校準偵測器。");
+    if (this.chapter === 4 && !this.investigation.done(g))
+      return g.say("V 旅程，依管線圖排掉積水。");
     if (!this.book.below) {
       g.travel(g.room);
       this.book.below = true;
@@ -287,6 +337,12 @@ export class Campaign {
       return this.has("origin") ? "Q 回到地面" : "走到北牆主機按 B 讀取黑盒";
     const next = this.pending(g)[0];
     if (next) return next.building.name + "　B " + next.label;
+    if (this.investigation.active(g) && !this.solving)
+      return (
+        "V 旅程，" +
+        (this.investigation.solved(g) ? "決定下一步 · " : "調查 · ") +
+        dossiers[this.chapter - 1].title
+      );
     if (this.solving) return "V 旅程，核對錄音並決定是否警告阿禾";
     if (this.chapter === 2)
       return (

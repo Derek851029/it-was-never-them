@@ -219,6 +219,7 @@ export class Archive {
     return [
       s.phase(g),
       g.trip.book.log.length,
+      g.trip.book.draft.join(","),
       g.refuge.state.delivery,
       g.refuge.signature,
       g.refuge.state.crisis,
@@ -233,7 +234,10 @@ export class Archive {
     ].join("/");
   }
   poll(g: Game) {
-    if (!g.end && (g.time >= this.next || this.progress(g) !== this.milestone))
+    if (
+      !g.end &&
+      (g.trip.duration(g) >= this.next || this.progress(g) !== this.milestone)
+    )
       this.save(g);
   }
   save(g: Game, kind: "manual" | "auto" | "new" = "auto") {
@@ -242,7 +246,7 @@ export class Archive {
       this.status = "附近不安全，暫時無法手動存檔";
       return false;
     }
-    this.next = g.time + 45;
+    this.next = g.trip.duration(g) + 45;
     this.milestone = this.progress(g);
     if (kind === "new") this.lastSafe = undefined;
     try {

@@ -234,6 +234,7 @@ export async function start(
           refresh();
           return;
         }
+        if (g.panel === "旅程" && (k === "tab" || k === " ")) return;
         if (["tab", " ", "control"].includes(k)) e.preventDefault();
         if (e.repeat) return;
         g.key(k);
@@ -274,6 +275,8 @@ export async function start(
     const viewfinder = document.createElement("canvas");
     engine.runRenderLoop(() => {
       sounds();
+      if (g.panel && !document.hidden && document.hasFocus())
+        g.trip.read(g, engine.getDeltaTime() / 1000);
       if (g.panel || g.end || document.hidden) {
         g.resetInput();
         if (document.pointerLockElement === canvas) document.exitPointerLock();

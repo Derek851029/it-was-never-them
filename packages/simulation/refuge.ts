@@ -162,8 +162,10 @@ export class Refuge {
     );
   }
   tend(g: Game) {
-    if (!this.has("clinic") && !this.has("beds")) return;
+    const gentle = g.trip.has("plan-4-0");
+    if (!gentle && !this.has("clinic") && !this.has("beds")) return;
     for (const a of g.story.sheltered(g)) {
+      if (gentle) a.fear = clamp(a.fear - 5);
       if (this.has("clinic") && a.hunger < 80) a.hp = clamp(a.hp + 3);
       if (this.has("beds")) {
         a.fear = clamp(a.fear - 12);
