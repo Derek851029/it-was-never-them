@@ -116,6 +116,13 @@ for (const mobile of [false, true])
       await key("k");
       await click("返回據點");
       await key("k");
+      expect(await page.evaluate(() => window.fog.g.pets[0].command)).toBe(
+        "returning",
+      );
+      await page.evaluate(() => {
+        for (let i = 0; i < 540; i++) window.fog.g.step(1 / 60);
+      });
+      expect(await page.evaluate(() => window.fog.g.pets[0].room)).toBe(0);
       await visit("五金行");
       await key("l");
       await visit("住所");

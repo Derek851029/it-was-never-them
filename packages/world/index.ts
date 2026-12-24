@@ -161,3 +161,46 @@ export function canWalk(
     !nearby(p, buildings)?.some((b) => blocked(p, b, pad))
   );
 }
+
+// Intersect the swept centre with expanded colliders, including corners that
+// a sampled line can miss. Tangency is allowed, as it is in blocked().
+const colliders = new WeakMap<Building[], Box[]>();
+export function clearSegment(
+  a: Point,
+  b: Point,
+  blocks: Building[],
+  room?: Building,
+  pad = 0.32,
+) {
+  let boxes = room?.objects ?? colliders.get(blocks);
+  if (!boxes) {
+    boxes = blocks.flatMap((v) => (v.out ? v.props : [...v.props, v]));
+    colliders.set(blocks, boxes);
+  }
+  const dx = b.x - a.x,
+    dz = b.z - a.z;
+  for (const box of boxes) {
+    const x = box.x - a.x,
+      z = box.z - a.z,
+      w = box.w / 2 + pad,
+      d = box.d / 2 + pad;
+    if (
+      Math.max(0, dx) <= x - w ||
+      Math.min(0, dx) >= x + w ||
+      Math.max(0, dz) <= z - d ||
+      Math.min(0, dz) >= z + d
+    )
+      continue;
+    if (!dx || !dz) return false;
+    const x1 = (x - w) / dx,
+      x2 = (x + w) / dx,
+      z1 = (z - d) / dz,
+      z2 = (z + d) / dz;
+    if (
+      Math.max(Math.min(x1, x2), Math.min(z1, z2), 0) <
+      Math.min(Math.max(x1, x2), Math.max(z1, z2), 1)
+    )
+      return false;
+  }
+  return true;
+}

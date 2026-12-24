@@ -95,7 +95,7 @@ function figure(scene: Scene, asset: AssetContainer, g: Game, id: number) {
         relation = n.relation;
         talking = g.time + 3.6;
       }
-      const talk = g.time < talking || n.alert > 60;
+      const talk = g.time < talking || n.talkingUntil > g.time || n.alert > 60;
       const dir = talk ? Math.atan2(g.p.x - x, g.p.z - z) : yaw;
       const delta = dir - anchor.rotation.y;
       anchor.rotation.y +=
@@ -104,9 +104,7 @@ function figure(scene: Scene, asset: AssetContainer, g: Game, id: number) {
           ? 1
           : 1 - Math.exp(-scene.getEngine().getDeltaTime() / 105));
       anchor.position.set(x, groundHeight(x, z, g.room), z);
-      const speed = g.room
-        ? 0.72
-        : Math.abs(Math.cos(g.time * 0.24 + n.id)) * 1.02;
+      const speed = g.room ? 0.72 : moving ? 0.81 + 0.07 * (n.id % 5) : 0;
       player.sample(
         talk ? "Talk" : moving ? "Walk" : "Idle",
         g.time + id * 0.27,

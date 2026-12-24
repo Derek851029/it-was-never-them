@@ -1,7 +1,9 @@
 import type { Game } from "./index";
-import { Animal, calm, approach, line } from "../ai";
+import { Animal, calm, approach, remember } from "../ai";
 import { distance, clamp } from "../shared";
-import { behavior, breeds, dialogue } from "../content";
+import { streetLife, talk } from "./residents";
+import { returning } from "./companions";
+import { behavior, breeds } from "../content";
 export const bond = (a: Animal) =>
   a.trust >= 80
     ? "親密"
@@ -12,9 +14,12 @@ export const bond = (a: Animal) =>
         : "陌生";
 export function life(g: Game) {
   const { room, p, time: t, resident: n } = g;
+  streetLife(g);
+  for (const a of g.pets) if (a.command === "returning") returning(g, a);
   const night = g.hour < 6 || g.hour >= 21;
   if (n) {
     n.away =
+      n.evacuatedAt >= 0 ||
       g.evacuated ||
       g.near.some((a) => a.stage === "Changing" || a.stage === "Transformed") ||
       (g.isOut(n.id) && n.alert === 0);
@@ -23,7 +28,7 @@ export function life(g: Game) {
       const d = distance(p, n),
         see =
           d < 5 &&
-          line(n, p, (v) => g.walkable(v.x, v.z)) &&
+          g.clear(n, p) &&
           Math.cos(Math.atan2(p.x - n.x, p.z - n.z) - n.eyes) > 0.05;
       const heard = p.noise > d;
       n.alert = clamp(
@@ -34,7 +39,7 @@ export function life(g: Game) {
               (night ? 0.65 : 1)
             : -0.45),
       );
-      if (!night || heard || n.alert > 28)
+      if (g.time >= n.talkingUntil && (!night || heard || n.alert > 28))
         n.eyes = approach(
           n,
           n.alert > 36
@@ -74,7 +79,9 @@ export function life(g: Game) {
       night,
       g.blocks,
       room,
-      g.near.find((b) => a !== b),
+      g.near.find(
+        (b) => a !== b && b.stage !== "Transformed" && b.stage !== "Changing",
+      ),
     );
   }
 }
@@ -131,16 +138,7 @@ export function interact(g: Game, key: string) {
     p = g.p,
     n = g.resident;
   if (key === "e" && !g.room && !g.door && g.neighbor) {
-    const person = g.neighbor;
-    person.relation++;
-    const house = g.blocks[person.id];
-    const quote =
-      person.relation % 2
-        ? dialogue[person.id % dialogue.length]
-        : house.name +
-          "，" +
-          (person.animals.length ? "晚上常聽見抓門聲。" : "以前的吊飾還掛著。");
-    return g.say(quote);
+    return talk(g, g.neighbor);
   }
   if (key === "r") return note(g, !g.room && g.door?.house ? undefined : a);
   if (key === "e" && g.room) {
@@ -148,9 +146,7 @@ export function interact(g: Game, key: string) {
       if (g.open) g.panel = "商店";
       else g.say("鐵門深鎖，找找剩下的物資");
     } else if (n && !n.away && distance(n, p) < 3) {
-      n.relation++;
-      n.alert = clamp(n.alert - 20);
-      g.say(dialogue[Math.abs(n.id + n.relation) % dialogue.length]);
+      talk(g, n);
     } else g.say("R 觀察周圍　Q 回到街道");
   }
   if (!a || !["g", "h"].includes(key)) return;
@@ -158,6 +154,7 @@ export function interact(g: Game, key: string) {
     return g.say("快逃！");
   if (!a.visits) return g.say("先按 R 觀察牠的反應");
   if (a.until > g.time) return g.say("等牠完成動作");
+  if (a.home >= 0 && !g.fed.size) return g.say("先和街坊熟悉的動物建立信任");
   if (a.home >= 0 && !a.responses && !a.trust)
     return g.say("先比較光線或腳步改變後的反應");
   if (key === "h") {
@@ -166,7 +163,9 @@ export function interact(g: Game, key: string) {
     if (!a.trust) return g.say("先餵一點食物吧");
     a.lastPat = g.time;
     a.trust = clamp(a.trust + (a.trust < 45 ? 7 : 3));
-    a.memory.push("撫摸");
+    remember(a, "撫摸");
+    a.attachment = clamp(a.attachment + 6);
+    a.fear = clamp(a.fear - 15);
     a.goal = "Interact";
     a.until = g.time + 2;
     return g.say("牠蹭了蹭你的手");
@@ -192,7 +191,8 @@ export function interact(g: Game, key: string) {
       Number(a.prefer === id) * 11 +
       Number(a.personality === "親人") * 6,
   );
-  a.memory.push("餵食");
+  remember(a, "餵食");
+  a.attachment = clamp(a.attachment + 14 + Number(a.prefer === id) * 7);
   a.goal = "Eat";
   a.until = g.time + 2.1;
   g.fed.add(a.id);

@@ -1,6 +1,7 @@
 import { Relay } from "./relay";
 import type { Game } from "./index";
-import { Animal, approach, line } from "../ai";
+import { companion } from "./companions";
+import { Animal, remember } from "../ai";
 import { clamp, distance } from "../shared";
 import { empty } from "../gameplay";
 import { changing } from "./outbreak";
@@ -54,7 +55,7 @@ export class Story {
       return "海棠里傳來回音。觀察後改變光線或腳步，再比對反應";
     if (!crew.length) return "找超市旁的狗。餵食與撫摸至信任 55，按 T 邀請";
     if (!this.level) return "到海棠里住所按 E，將住所改建成據點";
-    if (!crew.some((a) => a.command === "home"))
+    if (!crew.some((a) => a.command === "home" || a.command === "returning"))
       return "K 夥伴 → 返回據點，讓牠留在安全區";
     if (this.level < 2) return "到五金行按 L 搜集工具和鋁材，回住所升級接收器";
     const next = this.relay.missing;
@@ -69,20 +70,19 @@ export class Story {
       );
     if (!this.kills && !this.relay.traced)
       return "面向已變形的生物，按 R 錄音或用 X 脈衝反擊";
+    if (!crew.some((a) => a.command === "home"))
+      return "夥伴正在返家。K 查看位置";
     return "前往南港里倉庫按 E 切斷訊號";
   }
   command(g: Game, a: Animal, order: string) {
     if (!a.command || changing(a)) return;
     if (order === "home" && !this.level) return g.say("先建立據點");
-    if (order === "home") {
-      a.room = 0;
-      a.x = 0;
-      a.z = 0;
-      a.anchor = { x: 0, z: 0 };
-    }
+    if (!["follow", "rest", "wait", "home"].includes(order) || a.hp <= 0)
+      return;
+    if (order === "home" && a.command === "home") return;
     if (order === "follow" && a.room !== g.local)
       return g.say("回到牠身邊才能召回");
-    a.command = order;
+    a.command = order === "home" ? "returning" : order;
     g.say(
       a.name +
         "　" +
@@ -95,24 +95,7 @@ export class Story {
     );
   }
   ally(g: Game, a: Animal) {
-    if (!a.command || changing(a) || a.until > g.time) return false;
-    a.speed = 0;
-    if (a.command !== "follow") {
-      a.goal = a.command === "wait" ? "Sit" : "Sleep";
-      a.energy = clamp(a.energy + 0.13);
-      return true;
-    }
-    const danger = g.near.find((b) => changing(b) || g.clue(b));
-    const d = distance(a, g.p);
-    if (d < 1.62) {
-      a.goal = danger ? "Bark" : "Interact";
-      a.yaw = Math.atan2(g.p.x - a.x, g.p.z - a.z);
-      return true;
-    }
-    a.goal = danger ? "Run" : "Follow";
-    a.speed = d > 4 ? 6.8 : 3.6;
-    a.yaw = approach(a, g.p, a.speed * 0.1, g.blocks, g.room);
-    return true;
+    return companion(g, a);
   }
   loot(g: Game) {
     const b = g.room ?? g.door;
@@ -232,7 +215,7 @@ export class Story {
         (a) =>
           a.stage === "Transformed" &&
           distance(a, g.p) < 6 &&
-          line(a, g.p, (p) => g.walkable(p.x, p.z)) &&
+          g.clear(a, g.p) &&
           Math.cos(Math.atan2(a.x - g.p.x, a.z - g.p.z) - g.p.yaw) > 0.56,
       )
       .sort((a, b) => distance(a, g.p) - distance(b, g.p));
@@ -264,7 +247,7 @@ export class Story {
         g.say("信任達 55，靠近動物再邀請");
       else {
         a.command = "follow";
-        a.memory.push("加入");
+        remember(a, "加入");
         g.say(a.name + " 願意跟隨你　K 管理");
       }
       return true;

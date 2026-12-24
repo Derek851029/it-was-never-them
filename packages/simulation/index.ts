@@ -2,7 +2,8 @@ import { Director } from "./director";
 import { Story } from "./story";
 import { hunt, spread, anomaly, rate, reveal } from "./outbreak";
 import { Point } from "../shared";
-import { populate, Animal, line } from "../ai";
+import { clearSegment } from "../world";
+import { populate, Animal } from "../ai";
 import { Pack, stock } from "../gameplay";
 import { items } from "../content";
 import { life, interact, bond } from "./life";
@@ -48,6 +49,16 @@ export class Game {
   rain = random(23);
   wound = 0;
   events: { at: number; id: number; source: number; stage: string }[] = [];
+  contacts: {
+    id: number;
+    source: number;
+    room: number;
+    at: number;
+    distance: number;
+  }[] = [];
+  clear(a: Point, b: Point, room = this.local) {
+    return clearSegment(a, b, this.blocks, this.blocks[room], 0.06);
+  }
   broadcast: string[] = [];
   discovered = new Set<number>();
   freeAt(p: Point, id: number) {
@@ -84,19 +95,12 @@ export class Game {
     }
     const people = [];
     for (const n of this.people) {
-      if (!this.isOut(n.id) || !this.blocks[n.id]) continue;
-      const b = this.blocks[n.id],
-        phase = this.time * 0.24 + n.id;
-      const x = b.x + Math.sin(phase) * 4.25,
-        z = b.door.z - b.dir * 1.5;
+      if (n.evacuatedAt >= 0 || !this.isOut(n.id) || !this.blocks[n.id])
+        continue;
+      const x = n.streetX,
+        z = n.streetZ;
       if (distance(this.p, { x, z }) < 21)
-        people.push({
-          n,
-          x,
-          z,
-          yaw: Math.cos(phase) > 0 ? Math.PI / 2 : -Math.PI / 2,
-          moving: true,
-        });
+        people.push({ n, x, z, yaw: n.streetYaw, moving: n.streetMoving });
       if (people.length === 5) break;
     }
     return people;
@@ -115,11 +119,7 @@ export class Game {
   focus = -1;
   get choices() {
     return this.near
-      .filter(
-        (a) =>
-          distance(a, this.p) < 3.2 &&
-          line(a, this.p, (v) => this.walkable(v.x, v.z)),
-      )
+      .filter((a) => distance(a, this.p) < 3.2 && this.clear(a, this.p))
       .sort((a, b) => distance(a, this.p) - distance(b, this.p));
   }
   get target() {
@@ -357,6 +357,12 @@ export class Game {
     if (this.tick % 600 === 0)
       for (const a of this.pets) {
         a.hunger = clamp(a.hunger + 0.72);
+        a.thirst = clamp(a.thirst + (a.command === "home" ? -5 : 1.25));
+        a.lonely = clamp(
+          a.lonely + a.social * 2 - (a.command === "follow" ? 3 : 0),
+        );
+        if (a.command === "home" || a.command === "rest")
+          a.energy = clamp(a.energy + 3);
         if (a.command && a.hunger === 100 && !a.immune)
           a.hp = clamp(a.hp - 1, 1);
       }

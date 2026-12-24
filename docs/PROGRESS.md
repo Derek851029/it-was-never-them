@@ -65,3 +65,10 @@ Phase 5 · 5 種子規則整合測試走到正常結局，含倉儲與夥伴位�
 已整合六處交叉線索、錄音或反擊、發射機判斷與補救、限量物資、消耗飲水的休息、情境觀察與事件導演。48 種子非擊殺路線與五種子脈衝路線通過。Chrome 驗證同一視角重按不會觸發、燈光比對後可餵食，見[凝視](phase7/Aevent.jpg)、[線索](phase7/Aclue.jpg)、[變形](phase7/Areveal.jpg)。近期事件淘汰方向錯誤曾讓停電重複，修正後重跑。
 
 本次驗證為 lint、typecheck、28 項 Vitest、assets:validate、build（37.46s）、17 項 Chrome E2E、test:production 通過。未驗項目與問題包含自然時長和事件音效，夥伴返家仍為舊行為。接續工作為7B 改為實走返家、感知與記憶。
+
+
+## Phase 7B · 行為、感染與返家
+
+已整合需求與互動記憶、室外作息與撤離、感知追獵、接觸紀錄和跨門返家。原始 5 項行為案例均失敗，修正後全過。[瀏覽器返家](phase7/Breturn.jpg)驗證仍在街上的同一實體到達據點，[80 種子全門口導航](phase7/nav-all.json)無卡住。
+
+本次驗證為 lint、typecheck、33 項 Vitest、assets:validate、build（31.82s）、18 項 Chrome E2E、test:production 通過。未驗項目與問題包含非平面地勢、居民進門過場與複數夥伴擁擠動線。接續工作為7C 細修動物、角色、街景及音效。

@@ -1,6 +1,6 @@
 import type { Game } from "./index";
 import { random, distance, type Point } from "../shared";
-import { line, type Animal } from "../ai";
+import { type Animal } from "../ai";
 
 type Omen =
   | "gaze"
@@ -75,7 +75,7 @@ export class Director {
       (a) =>
         distance(g.p, a) < 6 &&
         a.until <= time &&
-        line(a, g.p, (p) => g.freeAt(p, g.local)) &&
+        g.clear(a, g.p) &&
         a.stage !== "Transformed",
     );
     const animal = visible.find((a) => a.visits > 0) ?? visible[0];

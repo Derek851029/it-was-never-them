@@ -1,4 +1,4 @@
-import { Animal, approach, line } from "../ai";
+import { Animal, approach, remember, face } from "../ai";
 import { distance, clamp } from "../shared";
 import type { Game } from "./index";
 import type { Stage } from "../ai";
@@ -13,7 +13,12 @@ export const rate = {
   reveal: 3.8,
 };
 export function anomaly(g: Game, a: Animal) {
-  if (a.stage === "Symptomatic") return "叫聲拖著低沉的回音";
+  if (a.stage === "Incubating" && a.next - g.time < 12 && g.time % 6 < 2)
+    return "呼吸忽快忽慢";
+  if (a.stage === "Symptomatic")
+    return a.next - g.time < 10
+      ? "前肢開始抽搐，叫聲像從牆裡傳出"
+      : "叫聲拖著低沉的回音";
   if (changing(a) || !a.level || !g.fed.size || a.room !== g.local) return "";
   const natural =
     a.visits > 0 &&
@@ -33,15 +38,23 @@ function transition(g: Game, a: Animal, stage: Stage, duration: number) {
   a.next = g.time + duration;
   g.events.push({ at: g.time, id: a.id, source: a.source, stage });
   if (stage === "Changing") {
+    a.command = "";
+    a.hit = 0;
     a.goal = "蛻變";
     a.speed = 0;
     a.until = a.next;
     const owner = g.people.find((n) => n.id === a.room);
-    if (owner) owner.away = true;
+    if (owner) {
+      owner.away = true;
+      owner.evacuatedAt = g.time;
+      if (owner.relation > 0)
+        g.broadcast.unshift(g.clock + "　" + owner.title + " 的門再也沒開過。");
+    }
   }
 }
 export function reveal(g: Game, a: Animal) {
-  if (!a.level || changing(a)) return;
+  if (!a.level || a.immune || a.stage === "Immune" || a.hp <= 0 || changing(a))
+    return;
   a.source = a.id;
   g.discovered.add(a.id);
   g.director.danger(g.time);
@@ -71,7 +84,7 @@ export function spread(g: Game) {
       g.local === a.room
     )
       continue;
-    if (!g.room && distance(g.p, house.door) < 17) continue;
+    if (!g.room && distance(g.p, house.door) < 23) continue;
     Object.assign(a, house.door, {
       room: -1,
       anchor: { ...house.door },
@@ -93,17 +106,24 @@ export function spread(g: Game) {
         (b) =>
           a.room === b.room &&
           distance(a, b) < rate.contact &&
-          line(a, b, (p) => g.freeAt(p, a.room)),
+          g.clear(a, b, a.room),
       ) &&
       !a.memory.includes("無症狀")
     ) {
-      a.memory.push("無症狀");
+      remember(a, "無症狀");
       if (g.notes["A" + a.id])
         g.notes["A" + a.id].history.unshift(
           g.clock + "　近距離接觸後，呼吸依舊平穩。",
         );
     }
-    if (a.immune || a.level || a.hp <= 0 || a.stage === "Transformed") continue;
+    if (
+      a.immune ||
+      a.stage === "Immune" ||
+      a.level ||
+      a.hp <= 0 ||
+      a.stage === "Transformed"
+    )
+      continue;
     if (a.stage === "Changing") {
       if (a.next <= g.time) transition(g, a, "Transformed", 0);
       continue;
@@ -120,9 +140,22 @@ export function spread(g: Game) {
       (b) =>
         a.room === b.room &&
         distance(a, b) <= rate.contact &&
-        line(a, b, (p) => g.freeAt(p, a.room)),
+        g.clear(a, b, a.room),
     );
-    if (!source) continue;
+    if (!source) {
+      a.exposure = Math.max(0, a.exposure - 0.5);
+      continue;
+    }
+    if (a.source !== source.id) a.exposure = 0;
+    if (!a.exposure || a.exposure + g.config.difficulty >= rate.threshold)
+      g.contacts.push({
+        id: a.id,
+        source: source.id,
+        room: a.room,
+        distance: distance(a, source),
+        at: g.time,
+      });
+    if (g.contacts.length > 512) g.contacts.shift();
     a.exposure += g.config.difficulty;
     a.source = source.id;
     if (a.stage === "Healthy") transition(g, a, "Exposed", 0);
@@ -139,19 +172,24 @@ export function spread(g: Game) {
 export function hunt(g: Game, a: Animal) {
   const t = g.time,
     d = distance(a, g.p),
-    clear = line(a, g.p, (p) => g.walkable(p.x, p.z));
-  a.speed = 0;
-  if (a.stage === "Changing") return true;
+    clear = g.clear(a, g.p);
+  if (a.stage === "Changing") {
+    a.speed = 0;
+    return true;
+  }
   if (a.stage !== "Transformed") {
-    if (anomaly(g, a) && a.level) {
+    if (anomaly(g, a) && a.level && clear) {
+      a.speed = 0;
       a.goal = a.level === 4 && g.p.noise ? "Walk" : "Look";
       if (a.level === 4) a.speed = g.p.noise;
       a.yaw = Math.atan2(g.p.x - a.x, g.p.z - a.z);
       return true;
     }
-    if (g.near.some((b) => changing(b) && distance(a, b) < 4)) a.fear = 60;
+    if (g.near.some((b) => changing(b) && distance(a, b) < 4 && g.clear(a, b)))
+      a.fear = 60;
     return false;
   }
+  a.speed = 0;
   if (a.stun > t) {
     a.goal = "Hurt";
     a.hit = 0;
@@ -171,23 +209,49 @@ export function hunt(g: Game, a: Animal) {
   }
   const range =
     (g.weather === "霧" ? 6 : 11) * (g.hour >= 19 || g.hour < 6 ? 1.5 : 1);
-  if (clear && d < range * g.p.visibility + g.p.noise + 2) {
+  const facing = Math.cos(Math.atan2(g.p.x - a.x, g.p.z - a.z) - a.yaw);
+  const seen =
+    clear &&
+    (d < 2.8 || ((facing > -0.12 || g.p.lamp) && d < range * g.p.visibility));
+  const heard =
+    g.p.noise > 1.8 &&
+    d < g.p.noise * (clear ? 2.4 : 1.1) * (g.weather === "雨" ? 0.74 : 1);
+  if (seen) {
     a.last = { x: g.p.x, z: g.p.z };
     a.search = t + 5;
+  } else if (heard && a.listen <= t) {
+    // Occluded footfalls locate a patch of floor, never an exact target.
+    const sound = {
+      x: Math.round(g.p.x / 2) * 2 + 0.31,
+      z: Math.round(g.p.z / 2) * 2 - 0.23,
+    };
+    if (g.freeAt(sound, a.room)) a.last = sound;
+    else a.last = { x: a.x, z: a.z };
+    a.listen = t + 1.25;
+    a.search = t + 3;
   }
   if (clear && d < 1.35) {
     a.goal = "撲擊";
     a.hit = t + 0.66;
     return true;
   }
-  a.goal = a.search <= t ? "撤退" : d > range || !clear ? "搜索" : "追獵";
+  a.goal = seen ? "追獵" : a.search > t ? "搜索" : "撤退";
+  const goal = a.search > t ? a.last : a.anchor;
+  if (distance(a, goal) < 0.23) {
+    face(a, a.yaw + (a.goal === "搜索" ? 0.14 : 0.04));
+    return true;
+  }
   a.speed = a.goal === "追獵" ? 3.3 + 0.55 * g.config.difficulty : 1.8;
-  a.yaw = approach(
+  face(
     a,
-    a.search > t ? a.last : a.anchor,
-    a.speed * 0.1,
-    g.blocks,
-    g.room,
+    approach(
+      a,
+      a.search > t ? a.last : a.anchor,
+      a.speed * 0.1,
+      g.blocks,
+      g.room,
+    ),
+    0.7,
   );
   return true;
 }

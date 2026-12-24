@@ -51,13 +51,15 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
           <section key={a.id}>
             <h3>
               {a.name}　
-              {a.command === "home"
-                ? "已安置"
-                : a.goal === "Follow"
-                  ? "跟隨中"
-                  : a.room === g.local
-                    ? "附近"
-                    : (g.blocks[a.room]?.name ?? "街上")}
+              {a.command === "returning"
+                ? "返家途中 · " + (g.blocks[a.room]?.name ?? "街上")
+                : a.command === "home"
+                  ? "已安置"
+                  : a.goal === "Follow"
+                    ? "跟隨中"
+                    : a.room === g.local
+                      ? "附近"
+                      : (g.blocks[a.room]?.name ?? "街上")}
             </h3>
             <p>
               生命 {a.hp}　精力 {Math.round(a.energy)}　飢餓{" "}

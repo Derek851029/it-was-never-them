@@ -147,3 +147,8 @@ Phase 5 · 5 種子規則整合測試走到正常結局，含倉儲與夥伴位�
 ### 7A · 故事與心理恐怖
 
 lint、typecheck、28 項 Vitest、assets:validate、build（37.46s）、17 項 Chrome E2E、test:production 通過。48 種子非擊殺路線與五種子脈衝路線通過。Chrome 驗證同一視角重按不會觸發、燈光比對後可餵食，見[凝視](phase7/Aevent.jpg)、[線索](phase7/Aclue.jpg)、[變形](phase7/Areveal.jpg)。近期事件淘汰方向錯誤曾讓停電重複，修正後重跑。未核可自然時長和事件音效，夥伴返家仍為舊行為。
+
+
+### 7B · 行為、感染與返家
+
+lint、typecheck、33 項 Vitest、assets:validate、build（31.82s）、18 項 Chrome E2E、test:production 通過。原始 5 項行為案例均失敗，修正後全過。[瀏覽器返家](phase7/Breturn.jpg)驗證仍在街上的同一實體到達據點，[80 種子全門口導航](phase7/nav-all.json)無卡住。未核可非平面地勢、居民進門過場與複數夥伴擁擠動線。

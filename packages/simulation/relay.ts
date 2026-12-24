@@ -1,6 +1,5 @@
 import type { Game } from "./index";
 import { distance, random } from "../shared";
-import { line } from "../ai";
 
 export const leads = [
   {
@@ -64,7 +63,7 @@ export class Relay {
       (a) =>
         a.stage === "Transformed" &&
         distance(g.p, a) < 5.6 &&
-        line(a, g.p, (p) => g.freeAt(p, g.local)) &&
+        g.clear(a, g.p) &&
         Math.cos(Math.atan2(a.x - g.p.x, a.z - g.p.z) - g.p.yaw) > 0.62,
     );
     if (!threat) return false;

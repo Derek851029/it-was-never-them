@@ -39,6 +39,10 @@ test("complete loop without seed-specific inventory or quest flags", () => {
     g.travel(g.blocks[0]);
     g.story.base(g, "建立");
     g.story.command(g, a, "home");
+    expect(a.command).toBe("returning");
+    expect(a.room).toBe(-1);
+    wait(9);
+    expect(a.command).toBe("home");
     expect(a.room).toBe(0);
     g.travel(g.blocks.find((b) => b.kind === "五金行"));
     g.key("l");

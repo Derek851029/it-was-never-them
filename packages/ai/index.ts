@@ -1,5 +1,7 @@
 import { distance, Point, clamp, shuffle } from "../shared";
-import radii from "../content/radii.json";
+import { clearSegment } from "../world";
+import { approach } from "./navigation";
+export { approach, line } from "./navigation";
 import { Building, canWalk } from "../world";
 import { names } from "../content";
 export type Stage =
@@ -25,6 +27,7 @@ export function populate(blocks: Building[], r: () => number) {
     next: 0,
     hit: 0,
     stun: 0,
+    listen: 0,
     search: 0,
     last: { x: 0, z: 0 },
     oddSeen: false,
@@ -35,6 +38,15 @@ export function populate(blocks: Building[], r: () => number) {
     clueUntil: 0,
     lastPat: -100,
     meals: 0,
+    thirst: 20 + ((id * 17) % 37),
+    lonely: 26 + ((id * 9) % 31),
+    ownerBond: room < 0 ? 0 : 55,
+    attachment: 0,
+    caution: 0,
+    alertAt: 0,
+    intent: "探索",
+    decide: 0,
+    destination: { x, z },
     id,
     room,
     x,
@@ -97,6 +109,22 @@ export function populate(blocks: Building[], r: () => number) {
     }
     return {
       id: b.id,
+      title: ["林藥師", "吳伯伯", "阿良", "許店長", "小滿", "邱師傅"][b.id % 6],
+      background: [
+        "夜班藥師",
+        "退休水電工",
+        "送貨員",
+        "雜貨店主",
+        "動物志工",
+        "港區技師",
+      ][b.id % 6],
+      evacuatedAt: -1,
+      talkingUntil: 0,
+      streetTime: 0,
+      streetX: b.x,
+      streetZ: b.door.z - b.dir * 1.55,
+      streetYaw: Math.PI / 2,
+      streetMoving: false,
       x: 0,
       z: 3,
       alert: 0,
@@ -123,57 +151,33 @@ export function populate(blocks: Building[], r: () => number) {
 }
 export type Animal = ReturnType<typeof populate>["pets"][number];
 export type Person = ReturnType<typeof populate>["residents"][number];
-export function line(a: Point, b: Point, walk: (p: Point) => boolean) {
-  const n = Math.ceil(distance(a, b) * 5);
-  for (let j = 1; j < n; j++)
-    if (
-      !walk({ x: a.x + ((b.x - a.x) * j) / n, z: a.z + ((b.z - a.z) * j) / n })
-    )
-      return false;
-  return true;
+export function remember(a: Animal, label: string) {
+  if (a.memory.at(-1) === label) return;
+  a.memory.push(label);
+  if (a.memory.length > 24) a.memory.shift();
 }
-// Square navigation cells with shared edge portals. Use a direct segment where possible.
-export function approach(
-  a: Point & { breed?: number; scale?: number },
+export function face(a: Animal, yaw: number, limit = 0.53) {
+  const diff = yaw - a.yaw;
+  a.yaw += clamp(Math.atan2(Math.sin(diff), Math.cos(diff)), -limit, limit);
+}
+export function steer(
+  a: Animal,
   target: Point,
-  amount: number,
+  speed: number,
   blocks: Building[],
   room?: Building,
 ) {
-  const clearance =
-    a.breed === undefined ? 0.32 : radii[a.breed] * (a.scale ?? 1);
-  const walk = (p: Point) => canWalk(p, blocks, room, clearance);
-  let to = target;
-  if (!line(a, target, walk)) {
-    const start = { x: Math.round(a.x), z: Math.round(a.z) },
-      seen = new Set<number>();
-    const queue = [{ p: start, first: start }];
-    for (let i = 0; i < queue.length && i < 1200; i++) {
-      const { p, first } = queue[i];
-      if (i && line(p, target, walk)) {
-        to = first;
-        break;
-      }
-      for (const [x, z] of [
-        [1, 0],
-        [-1, 0],
-        [0, 1],
-        [0, -1],
-      ]) {
-        const next = { x: p.x + x, z: p.z + z },
-          id = next.x * 100 + next.z;
-        if (seen.has(id) || !walk(next) || !line(i ? p : a, next, walk))
-          continue;
-        seen.add(id);
-        queue.push({ p: next, first: i ? first : next });
-      }
-    }
-  }
-  const angle = Math.atan2(to.x - a.x, to.z - a.z),
-    d = Math.min(amount, distance(a, to));
-  const next = { x: a.x + Math.sin(angle) * d, z: a.z + Math.cos(angle) * d };
-  if (walk(next) && line(a, next, walk)) Object.assign(a, next);
-  return angle;
+  const x = a.x,
+    z = a.z;
+  const next = approach(
+    a,
+    target,
+    Math.min(speed, a.speed + 0.85) * 0.1,
+    blocks,
+    room,
+  );
+  a.speed = Math.hypot(a.x - x, a.z - z) * 10;
+  if (a.speed > 0.01) face(a, next);
 }
 export function calm(
   a: Animal,
@@ -185,50 +189,123 @@ export function calm(
   room?: Building,
   friend?: Animal,
 ) {
-  a.speed = 0;
-  if (a.until > t) return;
-  const d = distance(a, p),
-    cycle = t * (0.23 + a.curious * 0.13) + a.id;
-  let target: Point | undefined;
-  if (a.fear > 0) {
-    a.fear = clamp(a.fear - 1);
-    a.goal = "Fear";
-    target = a.anchor;
-  } else if (d < 3 && p.noise > 4 && a.personality === "膽小") {
-    a.goal = "Fear";
-    target = { x: 0, z: 1 };
-  } else if (a.trust >= 35 && d > 1.6 && d < 5) {
-    a.goal = "Follow";
-    target = p;
-  } else if (d < 3) {
-    a.goal = p.noise > 3 ? "Bark" : a.trust ? "Interact" : "Look";
-    a.yaw = Math.atan2(p.x - a.x, p.z - a.z);
-  } else if (a.energy < 18 || (night && a.personality === "慵懶")) {
-    a.goal = "Sleep";
-    a.energy += 0.12;
-  } else if (Math.sin(cycle) > 0.4 || a.hunger > 90) {
-    a.goal = "Walk";
-    target =
-      a.hunger > 90
-        ? room
-          ? { x: -1, z: -1 }
-          : a.anchor
-        : friend && a.social > 0.75
-          ? friend
-          : person && a.social < 0.22
-            ? person
-            : {
-                x: a.anchor.x + Math.cos(cycle) * 1.25,
-                z: a.anchor.z + Math.sin(cycle) * 1.25,
-              };
-    if (distance(a, target) < 0.5) {
-      a.goal = a.hunger > 90 ? "Drink" : "Sit";
-      target = undefined;
-    }
-  } else a.goal = Math.sin(cycle) < -0.7 ? "Sit" : "Idle";
-  if (target) {
-    a.speed = 1.15;
-    a.yaw = approach(a, target, 0.115, blocks, room);
-    a.energy = clamp(a.energy - 0.02);
+  if (a.until > t) {
+    a.speed = 0;
+    return;
   }
+  const d = distance(a, p);
+  const sees = d < 7 && clearSegment(a, p, blocks, room, 0.06);
+  const startle =
+    d < 3 && p.noise > 4 && a.trust < 30 && a.personality === "膽小";
+  if (startle && t > a.caution) {
+    a.caution = t + (a.memory.includes("被腳步嚇到") ? 16 : 9);
+    a.fear = Math.max(a.fear, 22);
+    remember(a, "被腳步嚇到");
+  }
+  const safe = a.anchor;
+  const owner = person && !person.away ? person : undefined;
+  const food = room ? { x: -1, z: -1.52 } : safe;
+  const friendHere = friend && distance(a, friend) < 5;
+  // Choose one intention and keep it until arrival or interruption. Immediate
+  // threats and a familiar visitor can interrupt even a long-term routine.
+  if (a.fear > 0) {
+    a.fear = clamp(a.fear - (a.attachment > 25 ? 1.5 : 0.85));
+    a.goal = "Fear";
+    a.intent = "躲藏";
+    a.decide = t;
+    const cover = room ? { x: 0, z: 2.8 } : safe;
+    if (distance(a, cover) > 0.36) steer(a, cover, 2.6, blocks, room);
+    else a.speed = 0;
+    return;
+  }
+  if (
+    sees &&
+    (a.attachment >= 10 || a.trust >= 35) &&
+    d > 1.65 &&
+    d < 5.8 &&
+    t >= a.caution
+  ) {
+    a.goal = "Follow";
+    a.intent = "親近";
+    steer(a, p, 1.55, blocks, room);
+    return;
+  }
+  if (sees && d < 3.1 && a.thirst < 94) {
+    a.intent = a.trust ? "招呼" : "觀望";
+    a.goal = p.noise > 3 ? "Bark" : a.trust ? "Interact" : "Look";
+    face(a, Math.atan2(p.x - a.x, p.z - a.z));
+    a.speed = 0;
+    a.decide = t;
+    return;
+  }
+  if (t >= a.decide) {
+    const mood = (a.curious * 11 + a.id * 0.71 + Math.floor(t / 6) * 0.618) % 1;
+    const options: [number, string, Point][] = [
+      [a.thirst, "喝水", food],
+      [a.hunger * 0.82, "找食物", food],
+      [
+        100 -
+          a.energy +
+          (night ? 38 : 0) +
+          (a.personality === "慵懶" ? 14 : 0) +
+          (100 - a.hp) * 0.65,
+        "休息",
+        safe,
+      ],
+      [
+        a.lonely * 0.7 + (owner ? a.ownerBond * 0.38 : -30),
+        "找主人",
+        owner ?? safe,
+      ],
+      [
+        a.lonely * 0.65 + (friendHere ? 26 : 0),
+        "玩耍",
+        friendHere ? friend : safe,
+      ],
+      [
+        30 + 30 * a.curious + 24 * mood,
+        "嗅聞",
+        {
+          x: safe.x + Math.cos(mood * 6.28) * 1.5,
+          z: safe.z + Math.sin(mood * 6.28) * 1.5,
+        },
+      ],
+      [54 - mood * 14, "放鬆", safe],
+    ];
+    const choice = options
+      .filter((o) => canWalk(o[2], blocks, room))
+      .sort((a, b) => b[0] - a[0])[0];
+    a.intent = choice?.[1] ?? "放鬆";
+    const dest = choice?.[2] ?? a;
+    a.destination = { x: dest.x, z: dest.z };
+    a.decide = t + 4 + mood * 4;
+  }
+  const goal = a.intent;
+  if (
+    distance(a, a.destination) >
+    (["找主人", "玩耍"].includes(goal) ? 0.85 : 0.24)
+  ) {
+    a.goal = goal === "玩耍" ? "Run" : "Walk";
+    steer(a, a.destination, a.goal === "Run" ? 2.7 : 1.15, blocks, room);
+    a.energy = clamp(a.energy - 0.035);
+    return;
+  }
+  a.speed = 0;
+  if (goal === "喝水" || goal === "找食物") {
+    a.goal = goal === "喝水" ? "Drink" : "Eat";
+    if (room) face(a, Math.atan2(-1 - a.x, -1 - a.z));
+    if (goal === "喝水") a.thirst = clamp(a.thirst - 2);
+    else a.hunger = Math.max(55, a.hunger - 0.5);
+  } else if (goal === "休息") {
+    a.goal = "Sleep";
+    a.energy = clamp(a.energy + 0.38);
+  } else if (goal === "玩耍" || goal === "找主人") {
+    a.goal = "Interact";
+    a.lonely = clamp(a.lonely - 1);
+    if (owner && distance(a, owner) < 1.1) {
+      remember(a, "主人陪伴");
+      a.fear = 0;
+      a.ownerBond = clamp(a.ownerBond + 0.3);
+    }
+  } else a.goal = goal === "嗅聞" ? "Look" : night ? "Sit" : "Idle";
 }
