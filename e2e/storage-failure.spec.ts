@@ -50,3 +50,30 @@ for (const error of ["SecurityError", "QuotaExceededError"]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("pagehide after pause preserves a different, recoverable backup", async ({
+  page,
+}) => {
+  await page.goto("/?seed=77");
+  await page.getByText("開始新遊戲").click();
+  await page.locator(".hud").waitFor();
+  await page.keyboard.press("f");
+  await page.keyboard.press("Escape");
+  const read = () =>
+    page.evaluate(() => {
+      const raw = localStorage.getItem("fog.trip.1")!;
+      const backup = localStorage.getItem("fog.trip.1.backup")!;
+      return [
+        JSON.parse(raw).state.p.lamp,
+        JSON.parse(backup).state.p.lamp,
+        JSON.parse(raw).savedAt,
+        JSON.parse(backup).savedAt,
+      ];
+    });
+  const before = await read();
+  expect(before.slice(0, 2)).toEqual([true, false]);
+  await page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent("pagehide")),
+  );
+  expect(await read()).toEqual(before);
+});

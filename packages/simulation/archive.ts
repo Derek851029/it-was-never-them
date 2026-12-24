@@ -159,11 +159,23 @@ export class Archive {
     this.entry = readSlot(this.entry.slot, this.storage);
     this.lastSafe = undefined;
   }
-  private write(file: FileData, replace = false) {
+  private write(file: FileData, replace = false, auto = false) {
+    const prior = this.entry;
+    // Blur, visibilitychange and pagehide may describe the exact same
+    // world. Menus can also change items or notes without advancing a tick.
+    // Compare the complete payload (including the checkpoint) on a tie.
+    const duplicate =
+      !replace &&
+      prior.file?.state.tick === file.state.tick &&
+      encode({ ...file, savedAt: prior.file.savedAt }) === prior.raw;
+    if (auto && duplicate) {
+      this.check(); // A competing tab still invalidates the writer.
+      return;
+    }
     const raw = encode(file);
     const db = this.check();
-    const prior = this.entry;
     if (
+      !duplicate &&
       prior.file &&
       prior.raw !== null &&
       !replace &&
@@ -254,7 +266,7 @@ export class Archive {
       // Check cross-entity constraints before replacing a known-good file.
       restore(f.state);
       if (g.safe) this.lastSafe = f.state;
-      this.write(f, kind === "new");
+      this.write(f, kind === "new", kind === "auto");
       this.status =
         (kind === "manual" ? "手動" : "自動") +
         "存檔完成 · 欄位 " +

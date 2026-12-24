@@ -170,3 +170,33 @@ test("shared checkpoint photographs resolve exactly, missing references are reje
   raw.checkpoint.photos[0].image = 3;
   expect(() => decode(JSON.stringify(raw))).toThrow();
 });
+
+test("a pause, background and page exit at one tick retain the last distinct backup and honor edits", () => {
+  const { open, db, files } = disk(),
+    a = open(),
+    g = new Game(77);
+  expect(a.save(g, "new")).toBe(true);
+  const initial = files.get(keyOf(1));
+  g.key("f");
+  expect(a.save(g)).toBe(true);
+  const prior = files.get(keyOf(1));
+  let writes = 0;
+  const put = db.setItem;
+  db.setItem = (k, v) => {
+    writes++;
+    put(k, v);
+  };
+  expect(a.save(g)).toBe(true);
+  expect(a.save(g)).toBe(true);
+  expect(writes).toBe(0);
+  expect(a.save(g, "manual")).toBe(true);
+  expect(files.get(keyOf(1) + ".backup")).toBe(initial);
+  expect(open().entry.previous?.state.p.lamp).toBe(false);
+  const stale = open();
+  g.config.volume = 0;
+  expect(a.save(g)).toBe(true);
+  expect(open().entry.file?.state.config.volume).toBe(0);
+  expect(open().entry.previous?.state.p.lamp).toBe(true);
+  expect(stale.save(restore(decode(prior!).state))).toBe(false);
+  expect(stale.status).toContain("分頁");
+});
