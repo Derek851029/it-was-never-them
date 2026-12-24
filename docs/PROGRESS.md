@@ -102,3 +102,7 @@ Phase 5 · 5 種子規則整合測試走到正常結局，含倉儲與夥伴位�
 本次驗證為 lint、typecheck、38 項 Vitest、assets:validate、build（25.12s）、25 項 Chrome E2E、test:production 通過。未驗項目與問題包含原模與動作、冷啟動及群體長幀、初玩時長及行動實機。接續工作為在中階 Android 與 iPhone 上冷啟動並各跑 30 分鐘，另安排無攻略試玩和獨立犬種近景審查。
 
 目前為 Phase 7F，工程回歸已完成，公開發行仍受阻。正在追蹤角色近景、首次載入、群體長幀和獨立試玩條件。正式包另由硬體 Chrome 兩後端驗證進店、購買及開發介面隔離。未發現阻斷遊戲循環的 P0 或 P1 錯誤。發行前的工作、解除條件與重現方法見 [BLOCKERS](BLOCKERS.md) 及 [效能報告](PERFORMANCE_REPORT.md)。
+
+### 持續生存 0 · 基線
+
+原工作區 e6ecb08 加未提交的署名修正。lint、typecheck、38 項 Vitest、25 項 Chrome E2E、build（23.39 秒）、assets:validate 和 test:production 均通過。已檢視開場街道與柴犬，正式包實走進店購買後重開。保留原有美術、實機及初玩時長限制。接續 1，先驗證遊戲狀態重建，再串接儲存、選單與錯誤恢復。

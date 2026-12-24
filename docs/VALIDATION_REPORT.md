@@ -185,3 +185,7 @@ lint、typecheck、38 項 Vitest、assets:validate、build（25.12s）、25 項 
 正式包補驗使用本機 Vite preview，另以 Chrome 的 WebGPU 與 WebGL 2 啟動。開場讀取動物 GLB，實際 W、E、E 進入青田里超市，以按鈕購買狗飼料。兩次餘額都是 408，無 HTTP 失敗、頁面錯誤或 GPU 驗證錯誤。開局沒有 window.fog，localStorage 和 sessionStorage 項目數量為零。瀏覽器報告的畫布解析度分別是 1103 × 689 和 1280 × 800。見 [WebGPU](screens/phase7-after/dist-auto.jpg) 和 [WebGL 2](screens/phase7-after/dist-webgl.jpg)。
 
 7F 聲源修正後重跑種子 77。反擊 140 秒，錄音 108 秒，皆餵食兩次、安置奶茶、調查三組線索並完成「天亮以前」。紀錄連結更新為最後一輪。[反擊](phase7/walk-after.log) · [錄音](phase7/trace-after.log)。80 個種子的 [2,560 條門口返程](phase7/nav-final.json)再次全數抵達。兩後端各 12 組實拍無缺檔，接地重測與 7C 的 contacts.json 相同。
+
+### 持續生存 0 · 基線
+
+原工作區 e6ecb08 加未提交的署名修正。lint、typecheck、38 項 Vitest、25 項 Chrome E2E、build（23.39 秒）、assets:validate 和 test:production 均通過。已檢視開場街道與柴犬，正式包實走進店購買後重開。保留原有美術、實機及初玩時長限制。接續 1，先驗證遊戲狀態重建，再串接儲存、選單與錯誤恢復。
