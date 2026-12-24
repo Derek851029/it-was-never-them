@@ -12,7 +12,7 @@
 |7 操作|第一人稱繁中、旅程地圖、管理與觸控|橫直向、情境按鈕、多點及畫面複查|
 |8 整合|新局到各結局、死亡、重開、讀檔、長測與正式版|七項命令、benchmark、walk、人工檢查與限制記錄|
 
-依列序執行。外部驗收缺口記在 BLOCKERS，持續做可獨立驗證工作，只有取得實測證據的項目才列通過。
+各項結果見[擴充整合驗收](PERSISTENT_SURVIVAL_REPORT.md#階段核對)。階段 0、1、4、5、6、7 已通過對應本機功能驗證。階段 2 的實體手機及階段 3 的時長尚未驗收。階段 8 的發行判定保留，另有[既有美術與效能限制](BLOCKERS.md)。
 
 ## 首版歷史
 
@@ -210,3 +210,7 @@ M2 Pro 上 [WebGPU](phase7/soak-WebGPU.json) 及 [WebGL 2](phase7/soak-WebGL.jso
 ### 持續生存 8 · 串流及陰影
 
 修正模型抵達時整條街改用另一組材質，以及初次降解析度反覆切換投影的問題。WebGPU 同路線單幀新增效果峰值由 [23](expansion/street-before-WebGPU.json) 降至 [13](expansion/street-after-WebGPU.json)，最大幀 399.4 → 267.7 ms。群犬最大幀仍有波動。[WebGL 2](expansion/lighting-WebGL.json) 跨里最大 127.4 ms。兩後端三次重開、追擊和接觸通過，77 項規則及四項針對性瀏覽器測試通過。接續正式包及全套回歸。
+
+### 持續生存 8 · 開場畫面複核
+
+從正式包[開場畫面](expansion/title-wrapped.jpg)重現主按鈕斷行，另發現調整視窗時字級和間隔過渡導致暫時溢出。調整後[桌機](expansion/title-desktop.jpg)、[直向](expansion/title-phone.jpg)和[橫向](expansion/title-wide.jpg)均可完整顯示。首次和續玩選單各測四個尺寸，另核對六個寬度下的桌機 Chrome、觸控 Chrome 及 WebKit。接續重建正式包及最後回歸。

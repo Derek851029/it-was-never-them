@@ -140,3 +140,7 @@ Phase 7F · 最終回歸與發行審查。門外聲源與筆記共用事件、�
 ### 持續生存 8 · 串流及陰影
 
 修正模型抵達時整條街改用另一組材質，以及初次降解析度反覆切換投影的問題。WebGPU 同路線單幀新增效果峰值由 [23](expansion/street-before-WebGPU.json) 降至 [13](expansion/street-after-WebGPU.json)，最大幀 399.4 → 267.7 ms。群犬最大幀仍有波動。[WebGL 2](expansion/lighting-WebGL.json) 跨里最大 127.4 ms。兩後端三次重開、追擊和接觸通過，77 項規則及四項針對性瀏覽器測試通過。接續正式包及全套回歸。
+
+### 持續生存 8 · 開場畫面複核
+
+從正式包[開場畫面](expansion/title-wrapped.jpg)重現主按鈕斷行，另發現調整視窗時字級和間隔過渡導致暫時溢出。調整後[桌機](expansion/title-desktop.jpg)、[直向](expansion/title-phone.jpg)和[橫向](expansion/title-wide.jpg)均可完整顯示。首次和續玩選單各測四個尺寸，另核對六個寬度下的桌機 Chrome、觸控 Chrome 及 WebKit。接續重建正式包及最後回歸。
