@@ -61,3 +61,28 @@ test("decoded Foley, continuous ambience, motion and pause / teardown use real W
   await expect.poll(async () => (await state()).loops).toBe(6);
   expect(errors).toEqual([]);
 });
+
+test("pause and resume audio without waiting for a graphics frame", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const create = AudioContext.prototype.createBufferSource;
+    AudioContext.prototype.createBufferSource = function () {
+      Object.assign(window, { audibleContext: this });
+      return create.call(this);
+    };
+  });
+  await page.goto("/?seed=77");
+  await page.locator("nav button").first().click();
+  await page.locator(".hud").waitFor({ timeout: 60000 });
+  await page.keyboard.press("f");
+  const state = () =>
+    page.evaluate(() => Reflect.get(window, "audibleContext")?.state);
+  await expect.poll(state).toBe("running");
+  await page.evaluate(() => Reflect.get(window.fog, "engine").stopRenderLoop());
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("heading", { name: "暫停" })).toBeVisible();
+  await expect.poll(state).toBe("suspended");
+  await page.getByText("回到街坊").click();
+  await expect.poll(state).toBe("running");
+});

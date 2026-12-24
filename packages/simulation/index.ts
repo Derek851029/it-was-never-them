@@ -8,7 +8,7 @@ import { Pack, stock } from "../gameplay";
 import { items } from "../content";
 import { life, interact, bond } from "./life";
 import { random } from "../shared";
-import { generate, canWalk, Building, district } from "../world";
+import { generate, canWalk, Building, zones, district } from "../world";
 import { clamp, distance } from "../shared";
 export const defaults = {
   sensitivity: 1,
@@ -19,10 +19,21 @@ export const defaults = {
   music: 0.4,
   sfx: 0.8,
   bob: true,
+  shake: 0.7,
+  deadzone: 0.14,
+  hints: 2,
   blur: false,
   day: 24,
   difficulty: 1,
 };
+export const marks = [
+  "未調查",
+  "需要進一步觀察",
+  "可能正常",
+  "可能異常",
+  "已確認危險",
+];
+type Exposure = { note: string; room: number; time: string; place: string };
 export class Game {
   blocks: Building[];
   room?: Building;
@@ -72,6 +83,34 @@ export class Game {
   fed = new Set<number>();
   evacuated = false;
   notes: Record<string, { name: string; mark: string; history: string[] }> = {};
+  photos: (Exposure & { image: string })[] = [];
+  photoRequest?: Exposure;
+  photograph(note = "") {
+    if (this.panel || this.end) return;
+    this.photoRequest = {
+      note,
+      room: this.local,
+      time: this.clock,
+      place:
+        this.room?.name ?? this.door?.name ?? zones[district(this.p)] + "街道",
+    };
+  }
+  savePhoto(request: Exposure, image: string) {
+    if (request !== this.photoRequest || request.room !== this.local) return;
+    this.photoRequest = undefined;
+    if (!image) return;
+    this.photos.unshift({ ...request, image });
+    this.photos.length = Math.min(16, this.photos.length);
+    if (!request.note) this.say("已拍攝 · 觀察筆記");
+  }
+  mark(id: string, mark: string) {
+    if (
+      this.panel === "觀察筆記" &&
+      Object.hasOwn(this.notes, id) &&
+      marks.includes(mark)
+    )
+      this.notes[id].mark = mark;
+  }
   get resident() {
     return this.people.find((p) => p.id === this.room?.id);
   }
@@ -136,11 +175,17 @@ export class Game {
       (this.room.kind === "便利店" || (this.hour >= 7 && this.hour < 22))
     );
   }
-  purchase(id: number) {
+  purchase(id: number, n = 1) {
     if (this.open && this.panel === "商店")
-      this.say(this.pack.buy(this.goods, id));
+      this.say(this.pack.buy(this.goods, id, n));
+  }
+  discard(id: number, n = 1) {
+    if (this.panel !== "背包" || id === 12) return;
+    if (!this.pack.take(id, n)) return this.say("數量不足");
+    this.say("已丟棄 " + items[id][0] + " × " + n);
   }
   use(id: number) {
+    if (!Number.isInteger(id) || !items[id]) return;
     const b = this.pack;
     if (id <= 4) {
       b.selected = id;
@@ -175,6 +220,60 @@ export class Game {
     a.energy = clamp(a.energy + 12);
     a.fear = clamp(a.fear - 8);
   }
+  get tutor() {
+    if (this.config.hints !== 2 || this.discovered.size) return "";
+    const a = this.target;
+    if (a && a.visits) {
+      if (a.home >= 0 && this.fed.size && !a.responses)
+        return "改變光線或蹲下，再觀察一次";
+      if (!this.fed.size && this.pack.bag[this.pack.selected])
+        return "已認識" + a.name + "　G 餵食";
+    }
+    if (this.room?.store && this.open && !this.pack.bag[0] && !this.fed.size)
+      return "E 購物　先買一份狗飼料";
+    if (
+      !this.room &&
+      !this.door &&
+      !this.neighbor &&
+      !this.fed.size &&
+      !this.pack.bag[0] &&
+      !a?.visits
+    )
+      return distance(this.p, this.blocks[8].door) < 11 &&
+        Math.cos(
+          Math.atan2(
+            this.blocks[8].x - this.p.x,
+            this.blocks[8].door.z - this.p.z,
+          ) - this.p.yaw,
+        ) > 0.81
+        ? "按住 W 走向超市　滑鼠轉向　E 進門"
+        : "M 地圖　找青田里超市";
+    return "";
+  }
+  get observation() {
+    const a = this.target;
+    if (!a || !a.visits || a.stage === "Changing" || a.stage === "Transformed")
+      return "";
+    return (
+      a.name +
+      "  ·  " +
+      bond(a) +
+      " " +
+      a.trust +
+      "  ·  " +
+      (a.hp < 50
+        ? "負傷"
+        : a.fear >= 40
+          ? "受驚"
+          : a.hunger >= 65
+            ? "飢餓"
+            : a.thirst >= 65
+              ? "口渴"
+              : a.energy < 30
+                ? "疲倦"
+                : "體力尚好")
+    );
+  }
   get hint() {
     const a = this.target;
     if (
@@ -185,6 +284,7 @@ export class Game {
       return this.room
         ? "危險！　Q 離開　X 脈衝"
         : "危險！　Shift 奔跑　X 脈衝";
+    if (this.tutor) return this.tutor;
     if (this.room?.kind === "住所") return "E 住所管理　K 夥伴　Q 離開";
     if (this.room?.kind === "倉庫") return "E 檢查訊號　Q 離開";
     if (this.room?.store)
@@ -200,22 +300,19 @@ export class Game {
     if (a && (a.stage === "Changing" || a.stage === "Transformed"))
       return "危險！　Q 離開　Shift 奔跑";
     if (!this.room && this.neighbor) return "E 和街坊聊聊";
-    if (!this.room && this.time < 10 && !a?.visits && !this.pack.bag[0])
-      return "按住 W 走向超市　滑鼠轉向　E 進門";
+
     if (a)
       return (
         (this.choices.length > 1 ? "Z 切換　" : "") +
-        a.name +
-        " · " +
-        bond(a) +
-        " " +
-        a.trust +
+        (this.observation || a.name) +
         "　R 觀察　G 餵食　H 撫摸" +
         (a.trust >= 55 && !a.command ? "　T 邀請" : "") +
         (this.room ? "　Q 離開" : "")
       );
     if (this.room) return "C 蹲下　R 觀察　E 交談　Q 離開";
-    return "WASD 移動　E 進門　M 地圖　J 筆記　Esc 暫停";
+    return this.config.hints === 2 && this.time < 14
+      ? "WASD 移動　E 進門　M 地圖　J 筆記　Esc 暫停"
+      : "";
   }
   get hour() {
     return (14 + (this.time * 0.4) / this.config.day) % 24;
@@ -262,6 +359,7 @@ export class Game {
       }
     this.focus = -1;
     this.director.active = undefined;
+    this.photoRequest = undefined;
     this.room = b;
     if (b) b.visited = true;
     this.resetInput();
@@ -296,7 +394,19 @@ export class Game {
       jump: false,
     });
   }
-  panel = "";
+  private currentPanel = "";
+  onPauseChange?: () => void;
+  get panel() {
+    return this.currentPanel;
+  }
+  set panel(value: string) {
+    const changed = !!this.currentPanel !== !!value;
+    this.currentPanel = value;
+    if (changed) {
+      if (value) this.resetInput();
+      this.onPauseChange?.();
+    }
+  }
   message = "WASD 移動　滑鼠轉向　C 蹲下　Shift 跑步";
   end = "";
   walkable(x: number, z: number) {
@@ -306,7 +416,17 @@ export class Game {
     if (this.panel || this.end) return;
     this.time += dt;
     this.tick++;
-    if (!this.room) this.zones.add(district(this.p));
+    if (!this.room) {
+      this.zones.add(district(this.p));
+      if (this.tick % 15 === 1)
+        for (const b of this.blocks)
+          if (
+            !b.seen &&
+            distance(this.p, b.door) < 12 &&
+            this.clear(this.p, b.door)
+          )
+            b.seen = true;
+    }
     if (this.tick % 5400 === 0)
       this.weather = ["晴", "陰", "雨", "霧"][
         (this.seed + this.tick / 5400) % 4
@@ -393,6 +513,7 @@ export class Game {
       this.notice = 0;
       return;
     }
+    if (key === "p") return this.photograph();
     if (key === "q") return this.travel();
     if (/^[1-5]$/.test(key)) return this.use(Number(key) - 1);
     if (this.story.action(this, key)) return;

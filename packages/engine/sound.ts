@@ -229,13 +229,29 @@ export function audio(g: Game, signal: AbortSignal) {
     desired = false;
   const audible = () =>
     !g.end && !g.panel && !document.hidden && !signal.aborted;
-  function toggle(on: boolean) {
-    if (!ctx || desired === on || ctx.state === "closed") return;
-    desired = on;
-    (on ? ctx.resume() : ctx.suspend()).catch((error) => {
-      if (!signal.aborted) console.warn("AudioContext", error);
-    });
+  // A hidden or stalled renderer cannot be responsible for silencing audio.
+  // Serialize browser promises so a late resume cannot win over a newer pause.
+  let pending = false;
+  function sync() {
+    if (!ctx || pending || ctx.state === "closed" || signal.aborted) return;
+    if (desired ? ctx.state === "running" : ctx.state === "suspended") return;
+    const request = desired;
+    pending = true;
+    (request ? ctx.resume() : ctx.suspend())
+      .catch((error) => {
+        if (!signal.aborted) console.warn("AudioContext", error);
+      })
+      .finally(() => {
+        pending = false;
+        if (request !== desired) sync();
+      });
   }
+  function toggle(on: boolean) {
+    if (!ctx || desired === on) return;
+    desired = on;
+    sync();
+  }
+  g.onPauseChange = () => toggle(audible());
   function enable() {
     if (!window.AudioContext || signal.aborted) return;
     if (!ctx) {
@@ -266,6 +282,7 @@ export function audio(g: Game, signal: AbortSignal) {
   signal.addEventListener(
     "abort",
     () => {
+      g.onPauseChange = undefined;
       sound?.dispose();
       sound = undefined;
       if (ctx && ctx.state !== "closed") void ctx.close();

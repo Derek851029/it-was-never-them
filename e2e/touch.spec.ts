@@ -81,12 +81,29 @@ test("touch-only exploration, concurrent steering and looking, shop and feeding"
   await expect.poll(() => page.evaluate(() => window.fog.g.fed.size)).toBe(1);
   expect(await page.evaluate(() => window.fog.g.pack.bag[0])).toBe(0);
   await page.screenshot({ path: "test-results/landscape.jpg" });
+  await tap("拍照");
+  await page.waitForFunction(() =>
+    window.fog.g.photos.some((pic) => !pic.note),
+  );
   await tap("地圖");
+  await tap("放大");
+  await expect(page.locator(".tabs")).toContainText("150%");
   await tap("關閉");
   await tap("暫停");
   await tap("觀察筆記");
   await expect(page.locator("article")).toContainText("動物圖鑑");
   await tap("關閉");
+  const idle = await center();
+  await dispatch("touchStart", idle);
+  await dispatch("touchMove", { ...idle, x: idle.x + 3 });
+  expect(await page.evaluate(() => window.fog.g.stick.x)).toBe(0);
+  await dispatch("touchMove", { ...idle, x: idle.x + 39 });
+  await expect
+    .poll(() => page.evaluate(() => window.fog.g.p.noise))
+    .toBeGreaterThan(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => page.evaluate(() => window.fog.g.p.noise)).toBe(0);
+  await dispatch("touchCancel");
   await page.locator(".quick").tap();
   await expect(page.locator("h2")).toHaveText("背包");
   await tap("關閉");

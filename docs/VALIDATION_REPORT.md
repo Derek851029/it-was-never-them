@@ -157,3 +157,10 @@ lint、typecheck、33 項 Vitest、assets:validate、build（31.82s）、18 項 
 ### 7C · 街景、角色及聲音
 
 lint、typecheck、33 項 Vitest、assets:validate、build（23.92s）、19 項 Chrome E2E、test:production 通過。[角色及場景](screens/phase7-after)、[接地](phase7/contacts.json)及 Chrome 音訊生命週期已檢查。測試發現尾尖穿地後修正，未調整門檻。未核可獨立犬種原模、居民髮型與年齡跨度、實體裝置聽感及不平地形。
+
+7D 實走，無傳送與調時。Chrome seed 77 的[脈衝路線](phase7/walk-after.log)走公園、廢屋與工廠。[錄音路線](phase7/trace-after.log)走寵物店、超市與停車場，沒有擊退敵人。兩條均實際救援一隻並完成結局。試走時使用鍵盤及 UI，讀取位置做導航。109 與 140 秒是已知答案的快速路線，不能推估初次遊玩時長。
+
+
+### 7D · 引導、地圖、筆記與操作
+
+lint、typecheck、35 項 Vitest、assets:validate、build（29.22s）、22 項 Chrome E2E、test:production 通過。先證實非法數量會扣款，再以餘額、負重和庫存的原子操作修復。[WebGPU 照片](screens/phase7-after/film.jpg)及 [WebGL 照片](screens/phase7-after/film-gl.jpg)均檢查實際像素和重開清空。觸控模擬涵蓋拖曳中轉屏、死區、拍照、地圖與重新開始。未核可實體手機、獨立新玩家和長時遊玩。

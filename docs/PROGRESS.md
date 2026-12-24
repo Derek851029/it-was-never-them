@@ -79,3 +79,10 @@ Phase 5 · 5 種子規則整合測試走到正常結局，含倉儲與夥伴位�
 已整合第四類住宅、區域路牌、工廠管線、五金陳列、夜間窗光、潮濕路面、角色表情與視線、九種動物眼瞼和姿態、原創聲音庫與遮蔽反射。[角色及場景](screens/phase7-after)、[接地](phase7/contacts.json)及 Chrome 音訊生命週期已檢查。測試發現尾尖穿地後修正，未調整門檻。
 
 本次驗證為 lint、typecheck、33 項 Vitest、assets:validate、build（23.92s）、19 項 Chrome E2E、test:production 通過。未驗項目與問題包含獨立犬種原模、居民髮型與年齡跨度、實體裝置聽感及不平地形。接續工作為7D 介面與觸控。
+
+
+## Phase 7D · 引導、地圖、筆記與操作
+
+已整合情境教學、提示三級設定、觀察狀態、當局實景相簿、足跡與地圖縮放、補給分類和批次交易、鏡頭與觸控調整。先證實非法數量會扣款，再以餘額、負重和庫存的原子操作修復。[WebGPU 照片](screens/phase7-after/film.jpg)及 [WebGL 照片](screens/phase7-after/film-gl.jpg)均檢查實際像素和重開清空。觸控模擬涵蓋拖曳中轉屏、死區、拍照、地圖與重新開始。
+
+本次驗證為 lint、typecheck、35 項 Vitest、assets:validate、build（29.22s）、22 項 Chrome E2E、test:production 通過。未驗項目與問題包含實體手機、獨立新玩家和長時遊玩。接續工作為7E 量測轉場及資源壓力。

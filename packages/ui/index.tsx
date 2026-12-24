@@ -26,7 +26,9 @@ const labels = {
   quality: "畫質",
   volume: "總音量",
   ambient: "環境",
-  music: "音樂",
+  music: "音樂（未配置）",
+  shake: "晃動幅度",
+  deadzone: "搖桿死區",
   sfx: "音效",
   day: "每日分鐘",
   difficulty: "難度",
@@ -135,14 +137,21 @@ export function App() {
                 )}
                 {touch ? (
                   <button className="mission" onClick={() => open("旅程")}>
-                    {instructions(game.story.goal(game))}
+                    {game.config.hints === 2
+                      ? instructions(game.story.goal(game))
+                      : "旅程"}
                   </button>
                 ) : (
-                  <div className="mission">V　{game.story.goal(game)}</div>
+                  game.config.hints > 0 && (
+                    <div className="mission">
+                      V　
+                      {game.config.hints === 2 ? game.story.goal(game) : "旅程"}
+                    </div>
+                  )
                 )}
                 <div className="clock">
-                  {game.clock}　{game.weather}　{game.room?.name ?? "霧港"}　◌{" "}
-                  {p.noise.toFixed(1)}
+                  {game.clock}　{game.weather}　{game.room?.name ?? "霧港"}
+                  {p.noise > 4 ? "　奔跑" : p.low ? "　低姿" : ""}
                   {touch && game.resident && !game.resident.away
                     ? "　警戒 " + Math.floor(game.resident.alert)
                     : ""}
@@ -164,7 +173,7 @@ export function App() {
                         ? "　警戒 " + Math.floor(game.resident.alert)
                         : ""}
                     </div>
-                    <div className="tip">{game.prompt}</div>
+                    {game.prompt && <div className="tip">{game.prompt}</div>}
                   </>
                 )}
               </>
@@ -217,6 +226,20 @@ export function App() {
             {panel === "地圖" && game && <MapView g={game} />}
             {panel === "設定" && (
               <>
+                <label>
+                  旅程提示
+                  <select
+                    value={config.hints}
+                    onChange={(e) => {
+                      config.hints = Number(e.target.value);
+                      repaint();
+                    }}
+                  >
+                    <option value={2}>情境教學與目標</option>
+                    <option value={1}>只顯示旅程入口</option>
+                    <option value={0}>隱藏目標</option>
+                  </select>
+                </label>
                 {Object.entries(labels).map(([k, v]) => {
                   const key = k as keyof typeof labels;
                   if (k === "quality")
@@ -242,26 +265,36 @@ export function App() {
                       <input
                         type="range"
                         min={
-                          k === "fov"
-                            ? 52
-                            : k === "day"
-                              ? 8
-                              : k === "difficulty"
-                                ? 0.5
-                                : 0
+                          k === "sensitivity"
+                            ? 0.2
+                            : k === "fov"
+                              ? 52
+                              : k === "day"
+                                ? 8
+                                : k === "difficulty"
+                                  ? 0.5
+                                  : 0
                         }
                         max={
-                          k === "fov"
-                            ? 105
-                            : k === "day"
-                              ? 60
-                              : k === "sensitivity"
-                                ? 3
-                                : k === "difficulty"
-                                  ? 2
-                                  : 1
+                          k === "deadzone"
+                            ? 0.38
+                            : k === "fov"
+                              ? 105
+                              : k === "day"
+                                ? 60
+                                : k === "sensitivity"
+                                  ? 3
+                                  : k === "difficulty"
+                                    ? 2
+                                    : 1
                         }
-                        step={k === "fov" || k === "day" ? 1 : 0.1}
+                        step={
+                          k === "deadzone"
+                            ? 0.02
+                            : k === "fov" || k === "day"
+                              ? 1
+                              : 0.1
+                        }
                         value={config[key]}
                         onChange={(e) => {
                           config[key] = +e.target.value;
@@ -304,7 +337,7 @@ export function App() {
                 <br />E 進入／購物／交談　Q 離開　R 觀察　Z 切換目標
                 <br />
                 1–5 選食物　G 餵食　H 撫摸
-                <br />J 筆記　M 地圖　Tab 背包
+                <br />J 筆記　P 拍照　M 地圖　Tab 背包
                 <br />V 旅程　T 邀請　K 夥伴　L 搜集　X 脈衝
               </p>
             )}

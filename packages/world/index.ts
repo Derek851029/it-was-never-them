@@ -108,6 +108,7 @@ export function generate(seed: number) {
           : "",
         name: zone + (house ? " " + (j + 1) + " 號" : kind),
         visited: false,
+        seen: false,
       };
     });
   });

@@ -2,6 +2,8 @@
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
+const trace = process.argv.includes("--trace");
+const prefix = "test-results/" + (trace ? "trace-" : "");
 const browser = await chromium.launch({
   ...(process.env.TEST_CHROME === "1" ? { channel: "chrome" } : {}),
   args: ["--enable-unsafe-swiftshader"],
@@ -155,20 +157,31 @@ try {
   await visit("住所");
   await key("e");
   await button("升級接收器");
-  await button("製作共振彈");
+  if (!trace) await button("製作共振彈");
   await key("Escape");
-  for (const k of ["公園", "廢屋", "工廠"]) {
+  for (const k of trace
+    ? ["寵物店", "超市", "停車場"]
+    : ["公園", "廢屋", "工廠"]) {
     await visit(k);
     await key("r");
     await key("l");
   }
   await visit(haunt);
-  await key("x");
-  await page.waitForFunction(
-    () => window.fog.g.story.cool <= window.fog.g.time,
-  );
-  await key("x");
-  assert(await page.evaluate(() => window.fog.g.story.kills > 0));
+  if (trace) {
+    await key("r");
+    assert(
+      await page.evaluate(
+        () => window.fog.g.story.relay.traced && window.fog.g.story.kills === 0,
+      ),
+    );
+  } else {
+    await key("x");
+    await page.waitForFunction(
+      () => window.fog.g.story.cool <= window.fog.g.time,
+    );
+    await key("x");
+    assert(await page.evaluate(() => window.fog.g.story.kills > 0));
+  }
   await visit("倉庫");
   await key("e");
   await page
@@ -178,17 +191,17 @@ try {
   await button(evidence.includes("日出") ? "清晨" : "深夜");
   await button(evidence.includes("頂樓") ? "屋頂" : "地下");
   await button(evidence.includes("紅色") ? "白線" : "紅線");
-  await page.screenshot({ path: "test-results/relay.jpg" });
+  await page.screenshot({ path: prefix + "relay.jpg" });
   await button("切斷訊號");
   await page
     .getByRole("heading", { name: "天亮以前" })
     .waitFor({ timeout: 5000 });
   console.log(await page.locator("article").innerText());
-  await page.screenshot({ path: "test-results/walk.jpg" });
+  await page.screenshot({ path: prefix + "walk.jpg" });
   assert.deepEqual(errors, []);
 } catch (e) {
   console.log(await info().catch(() => null), errors);
-  await page.screenshot({ path: "test-results/stuck.jpg" });
+  await page.screenshot({ path: prefix + "stuck.jpg" });
   throw e;
 } finally {
   await browser.close();

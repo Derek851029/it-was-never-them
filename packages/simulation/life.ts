@@ -131,6 +131,11 @@ export function note(g: Game, a?: Animal) {
     a.visits++;
     if (!a.memory.includes("被觀察")) a.memory.push("被觀察");
   }
+  const subject = a ?? b?.door;
+  if (subject) {
+    const angle = Math.atan2(subject.x - g.p.x, subject.z - g.p.z) - g.p.yaw;
+    if (Math.cos(angle) > 0.83) g.photograph(id);
+  }
   g.say("已記錄　" + clue);
 }
 export function interact(g: Game, key: string) {

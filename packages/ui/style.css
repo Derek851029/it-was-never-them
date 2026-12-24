@@ -523,3 +523,166 @@ main[data-touch="true"] {
   background: #efd59f;
   color: #182526;
 }
+
+/* Field notes and folded street plan */
+.tabs,
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tabs button,
+.quantity button {
+  margin: 0;
+  font-size: 14px;
+  padding: 6px 10px;
+}
+.tabs button[aria-pressed="true"] {
+  border-color: #efc58c;
+  color: #efc58c;
+  background: #253634;
+}
+.quantity {
+  justify-content: flex-end;
+  margin: 12px 0;
+  color: #cfded2;
+}
+.quantity output {
+  min-width: 2em;
+  text-align: center;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.supplies button {
+  background: transparent;
+  width: 100%;
+  margin: 0;
+  justify-content: space-between;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #dec99e41;
+  letter-spacing: 0.04em;
+  padding-inline: 4px;
+}
+.supplies button:hover,
+.supplies button:focus-visible {
+  background: #274042;
+  color: #fff8e8;
+}
+.supplies small {
+  letter-spacing: 0.04em;
+  font-size: 13px;
+}
+.entry {
+  border-top: 1px solid #efc58c44;
+  margin: 16px 0;
+  display: flow-root;
+}
+.entry img {
+  float: right;
+  width: 34%;
+  margin: 16px 0 6px 9px;
+  max-height: 135px;
+  object-fit: contain;
+}
+.entry p,
+.film figcaption {
+  font-size: 14px;
+  color: #d2ded4;
+}
+.entry select {
+  color: #efc58c;
+  background: #122326;
+  font: inherit;
+  border: 1px solid #ceb89477;
+}
+.film {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.film figure {
+  margin: 0;
+}
+.film img {
+  width: 100%;
+  max-height: 215px;
+  object-fit: contain;
+  background: #0b1414;
+  padding: 5px;
+  border: 1px solid #efc58c44;
+}
+.chart {
+  overflow: auto;
+  touch-action: pan-x pan-y;
+  aspect-ratio: 1.12;
+  margin-top: 12px;
+  cursor: grab;
+  overscroll-behavior: contain;
+}
+.map {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      #bed5c347 49.8% 50.2%,
+      transparent 50.2%
+    ),
+    repeating-linear-gradient(0deg, #42605c 0 0.35%, transparent 0.35% 20%),
+    #152828;
+  background-position:
+    0 0,
+    0 10%,
+    0 0;
+}
+.map div {
+  background: #223939;
+  border: 1px solid #476564;
+  color: #b4c4b9;
+  border-radius: 1px;
+}
+.map .seen {
+  background: #36524d;
+  color: #ffeed4;
+}
+.map .visited {
+  background: #695136;
+  border-color: #dcb57b;
+  color: #ffe7b6;
+}
+.map b {
+  text-shadow: 0 1px 4px #000;
+  filter: drop-shadow(0 0 3px #ffad62);
+}
+[data-touch="true"] .mission {
+  max-width: min(460px, 100vw - var(--left) - var(--right) - 151px);
+}
+[data-touch="true"] .tabs {
+  gap: 3px;
+}
+[data-touch="true"] .tabs button {
+  font-size: 13px;
+  padding-inline: 6px;
+}
+[data-touch="false"] :is(.clock, .hud, .quick, .tip, .mission) {
+  letter-spacing: 0.04em;
+  font-size: 14px;
+  background: #081617bc;
+  backdrop-filter: blur(4px);
+}
+[data-touch="false"] .tip {
+  bottom: 11vh;
+  border-bottom: 1px solid #efc58c91;
+  max-width: 80vw;
+  width: max-content;
+}
+[data-touch="false"] .hud {
+  gap: 9px;
+}
+[data-touch="false"] .hud svg {
+  color: #f1ca9a;
+  width: 16px;
+}

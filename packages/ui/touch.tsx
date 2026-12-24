@@ -1,5 +1,11 @@
 import { useEffect, useRef, type PointerEvent } from "react";
-import { Pause, Backpack, Map as MapIcon, Flashlight } from "lucide-react";
+import {
+  Camera,
+  Pause,
+  Backpack,
+  Map as MapIcon,
+  Flashlight,
+} from "lucide-react";
 import { leadFor } from "../simulation/relay";
 import { items } from "../content";
 import { clamp } from "../shared";
@@ -14,6 +20,8 @@ export function instructions(text: string) {
       "按住 W 走向超市　滑鼠轉向　E 進門",
       "左搖桿走向超市，滑動畫面轉向",
     )
+    .replace("M 地圖", "點地圖")
+    .replace("E 購物", "點購物")
     .replace(/WASD 移動.*/, "左搖桿移動，滑動畫面轉向")
     .replace(
       "青田里超市買狗飼料 → 找街狗按 R 觀察、G 餵食",
@@ -47,8 +55,10 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
       look.current = null;
       if (knob.current) knob.current.style.transform = "";
     }
+    window.addEventListener("blur", reset);
     window.addEventListener("resize", reset);
     return () => {
+      window.removeEventListener("blur", reset);
       window.removeEventListener("resize", reset);
       reset();
     };
@@ -62,7 +72,12 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
       radius = r.width * 0.39,
       scale = Math.min(1, radius / (len || 1));
     knob.current!.style.transform = `translate(${x * scale}px,${-z * scale}px)`;
-    const strength = clamp((len / radius - 0.14) / 0.68, 0, 1) / (len || 1);
+    const strength =
+      clamp(
+        (len / radius - g.config.deadzone) / (0.82 - g.config.deadzone),
+        0,
+        1,
+      ) / (len || 1);
     Object.assign(g.stick, {
       x: x * strength,
       z: z * strength,
@@ -121,22 +136,25 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
         ? g.director.active.text
         : threat
           ? "危險！推到底奔跑"
-          : g.time < 7 &&
-              !g.room &&
-              !g.door &&
-              !g.fed.size &&
-              !g.pack.bag[0] &&
-              !g.target?.visits
-            ? "左搖桿走向超市，滑動畫面轉向"
-            : a
-              ? [a.name, "信任 " + a.trust].join(" · ")
-              : b
-                ? b.name + " " + b.sign
-                : g.neighbor
-                  ? "附近有街坊"
-                  : g.time < 10
-                    ? "左搖桿走向超市，滑動畫面轉向"
-                    : "";
+          : g.tutor
+            ? instructions(g.tutor)
+            : g.config.hints === 2 &&
+                g.time < 7 &&
+                !g.room &&
+                !g.door &&
+                !g.fed.size &&
+                !g.pack.bag[0] &&
+                !g.target?.visits
+              ? "左搖桿走向超市，滑動畫面轉向"
+              : a
+                ? g.observation || a.name
+                : b
+                  ? b.name + " " + b.sign
+                  : g.neighbor
+                    ? "附近有街坊"
+                    : g.config.hints === 2 && g.time < 10
+                      ? "左搖桿走向超市，滑動畫面轉向"
+                      : "";
   return (
     <>
       <div
@@ -181,6 +199,9 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
         <span ref={knob} />
       </div>
       <div className="toolbar">
+        <button aria-label="拍照" onClick={() => act("p")}>
+          <Camera />
+        </button>
         <button aria-label="地圖" onClick={() => act("m")}>
           <MapIcon />
         </button>

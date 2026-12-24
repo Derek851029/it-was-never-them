@@ -1,0 +1,10 @@
+{
+  api: 'WebGPU',
+  seed: 77,
+  t: 5.599999999999985,
+  stats: { fps: 60, meshes: 33, frameMs: 16.5, aiMs: 0 },
+  heap: 122560654,
+  meshes: 330,
+  triangles: 196066,
+  draws: 254
+}

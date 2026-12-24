@@ -229,6 +229,7 @@ export async function start(
     window.addEventListener("resize", () => engine.resize(), { signal });
     let debt = 0,
       last = -1;
+    const viewfinder = document.createElement("canvas");
     engine.runRenderLoop(() => {
       sounds();
       if (g.panel || g.end) {
@@ -245,7 +246,9 @@ export async function start(
         p.x,
         p.y +
           (p.low ? 1 : 1.63) +
-          (g.config.bob && p.noise ? Math.sin(g.time * 10) * 0.026 : 0),
+          (g.config.bob && p.noise
+            ? Math.sin(g.time * 10) * 0.029 * g.config.shake
+            : 0),
         p.z,
       );
       camera.rotation.set(p.pitch, p.yaw, 0);
@@ -329,6 +332,26 @@ export async function start(
       skybox(light, !!g.room, g.evacuated, dim, g.weather === "雨");
       fx();
       scene.render();
+      // WebGPU queues the draw calls until endFrame. Capture after submission
+      // and before the browser releases the frame's presentation texture.
+      if (g.photoRequest)
+        engine.onEndFrameObservable.addOnce(() => {
+          const request = g.photoRequest;
+          if (request) {
+            const ratio = Math.min(
+              1,
+              360 / Math.max(canvas.width, canvas.height),
+            );
+            viewfinder.width = Math.round(canvas.width * ratio);
+            viewfinder.height = Math.round(canvas.height * ratio);
+            const ctx = viewfinder.getContext("2d");
+            ctx?.drawImage(canvas, 0, 0, viewfinder.width, viewfinder.height);
+            g.savePhoto(
+              request,
+              ctx ? viewfinder.toDataURL("image/jpeg", 0.82) : "",
+            );
+          }
+        });
       if (g.time - last > 0.1 || g.time < last || g.end) {
         g.metrics.fps = Math.round(engine.getFps());
         g.metrics.frameMs = +engine.getDeltaTime().toFixed(2);
