@@ -302,18 +302,38 @@ export class Campaign {
     } else if (this.book.receiver === 1) {
       if (!this.has("salt")) return g.say("需要廢屋井沿的鹽晶");
       this.book.receiver = 2;
-      this.record(g, "calibrate", "晶體校準完成。現在可以打開廢屋裡的磁鎖。");
+      this.record(
+        g,
+        "calibrate",
+        "晶體校準完成。能偵測門外威脅。先接通管線，再打開廢屋裡的磁鎖。",
+      );
     }
   }
   reading(g: Game) {
     const b = g.room ?? g.door;
     if (!this.book.receiver || !b) return "";
-    const n = g.pets.filter(
-      (a) =>
-        a.hp &&
+    let n = 0,
+      outside = 0;
+    for (const a of g.pets) {
+      if (a.hp <= 0) continue;
+      if (
         a.room === b.id &&
-        (a.level || !["Healthy", "Immune"].includes(a.stage)),
-    ).length;
+        (a.level || (a.stage !== "Healthy" && a.stage !== "Immune"))
+      )
+        n++;
+      if (
+        this.book.receiver === 2 &&
+        g.room &&
+        !this.book.below &&
+        a.room === -1 &&
+        (a.stage === "Changing" || a.stage === "Transformed") &&
+        distance(a, b.door) < 8 &&
+        g.clear(a, b.door, -1)
+      )
+        outside++;
+    }
+    if (outside)
+      return (n ? "室內 " + n + "／" : "") + "門外 " + outside + " 道異波";
     return (
       "偵測　" +
       (!n ? "平穩" : this.book.receiver === 1 ? "有干擾" : n + " 道異波")

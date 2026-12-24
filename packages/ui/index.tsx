@@ -146,6 +146,8 @@ export function App() {
       });
     return () => c.abort();
   }, [game, finished, lost]);
+  const reading =
+    game && !game.end && !game.panel ? game.trip.reading(game) : "";
   const p = game?.p,
     panel = game ? game.panel : menu;
   function open(s = "") {
@@ -267,7 +269,7 @@ export function App() {
                   {game.trip.book.below
                     ? "地下泵房"
                     : (game.room?.name ?? "霧港")}
-                  {game.trip.reading(game) && "　" + game.trip.reading(game)}
+                  {reading && "　" + reading}
                   {p.noise > 4 ? "　奔跑" : p.low ? "　低姿" : ""}
                   {touch && game.resident && !game.resident.away
                     ? "　警戒 " + Math.floor(game.resident.alert)

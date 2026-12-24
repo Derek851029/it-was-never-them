@@ -194,9 +194,42 @@ export function spread(g: Game) {
     if (a.level && a.stage === "Changing" && a.next <= g.time)
       transition(g, a, "Transformed", 0);
 }
+// Two paths can converge on the exact same portal or last known position.
+// Make room in small, collision-checked steps, keeping the attack wind-up fixed.
+function giveSpace(g: Game, a: Animal, near: Animal[]) {
+  for (const b of near) {
+    if (b === a || b.hp <= 0 || a.room !== b.room || b.stage !== "Transformed")
+      continue;
+    const d = distance(a, b);
+    if (d >= 0.84) continue;
+    const angle =
+      d < 0.0001
+        ? a.id < b.id
+          ? -Math.PI / 2
+          : Math.PI / 2
+        : Math.atan2(a.x - b.x, a.z - b.z);
+    const step = Math.min(0.23, 0.84 - d);
+    for (const turn of [0, Math.PI / 3, -Math.PI / 3]) {
+      const next = {
+        x: a.x + Math.sin(angle + turn) * step,
+        z: a.z + Math.cos(angle + turn) * step,
+      };
+      if (
+        g.freeAt(next, a.room) &&
+        g.clear(a, next, a.room) &&
+        distance(next, b) > d
+      ) {
+        Object.assign(a, next);
+        return;
+      }
+    }
+  }
+}
 export function hunt(g: Game, a: Animal, near = g.near) {
   const t = g.time,
-    d = distance(a, g.p),
+    transformed = a.stage === "Transformed";
+  if (transformed && !a.hit && a.stun <= t) giveSpace(g, a, near);
+  const d = distance(a, g.p),
     clear = g.clear(a, g.p);
   if (a.stage === "Changing") {
     a.speed = 0;
@@ -222,7 +255,7 @@ export function hunt(g: Game, a: Animal, near = g.near) {
   }
   if (a.hit) {
     if (t >= a.hit) {
-      if (d < 1.85 && clear) {
+      if (d < 1.85 && clear && t >= g.wound) {
         const damage = intercept(g, a);
         g.p.hp = clamp(g.p.hp - Math.round(42 * g.config.difficulty * damage));
         if (damage === 1) g.say("受到撕咬　快離開！");
