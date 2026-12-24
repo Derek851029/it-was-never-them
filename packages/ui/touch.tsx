@@ -11,8 +11,8 @@ import { items } from "../content";
 import { clamp } from "../shared";
 import type { Game } from "../simulation";
 
-export const touch =
-  navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches;
+import { touch } from "../shared/device";
+export { touch };
 export function instructions(text: string) {
   if (!touch) return text;
   return text

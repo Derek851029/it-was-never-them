@@ -57,6 +57,14 @@ export function streetLife(g: Game) {
     const dir = n.id % 3 === 0 ? -1 : 1;
     const pace = 0.81 + 0.07 * (n.id % 5);
     n.streetTime = (n.streetTime + 0.1 * pace) % 23;
+    // Keep the route clock exact. Only project distant positions at 1 Hz.
+    if (
+      (g.room ||
+        Math.abs(g.p.x - b.x) > 26 ||
+        Math.abs(g.p.z - n.streetZ) > 23) &&
+      (g.tick / 6 + n.id) % 10 !== 0
+    )
+      continue;
     const t = n.streetTime;
     const progress =
       t < 4 ? t : t < 8 ? 4 : t < 16 ? 12 - t : t < 19 ? -4 : t - 23;

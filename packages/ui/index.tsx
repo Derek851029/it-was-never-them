@@ -39,12 +39,13 @@ const labels = {
 export function App() {
   useFrame();
   const [id] = useState(fresh),
-    [settings] = useState(() => ({ ...defaults })),
+    [settings] = useState(() => ({ ...defaults, quality: touch ? 0 : 1 })),
     [entries, changeEntries] = useState(list),
     [archive, bind] = useState<Archive>(),
     [game, play] = useState<Game>(),
     [menu, set] = useState(""),
     [ready, load] = useState(""),
+    [lost, contextLost] = useState(false),
     canvas = useRef<HTMLCanvasElement>(null);
   const config = game?.config ?? settings;
   const update = () => changeEntries(list());
@@ -60,6 +61,7 @@ export function App() {
   function launch(g: Game, a: Archive) {
     load("正在前往霧港…");
     set("");
+    contextLost(false);
     bind(a);
     play(g);
   }
@@ -73,6 +75,7 @@ export function App() {
     )
       return;
     Object.assign(settings, config);
+    contextLost(false);
     play(undefined);
     bind(undefined);
     set("");
@@ -120,13 +123,15 @@ export function App() {
   }
   const finished = !!game?.end;
   useEffect(() => {
-    if (!game || finished) return;
+    if (!game || finished || lost) return;
     const c = new AbortController();
     import("../engine")
       .then(({ start }) =>
         c.signal.aborted
           ? undefined
-          : start(canvas.current!, game, repaint, c.signal),
+          : start(canvas.current!, game, repaint, c.signal, () =>
+              contextLost(true),
+            ),
       )
       .then((result) => {
         if (result && !c.signal.aborted) load("");
@@ -136,7 +141,7 @@ export function App() {
         if (!c.signal.aborted) load("初始化失敗，請檢查 WebGL 支援");
       });
     return () => c.abort();
-  }, [game, finished]);
+  }, [game, finished, lost]);
   const p = game?.p,
     panel = game ? game.panel : menu;
   function open(s = "") {
@@ -201,8 +206,24 @@ export function App() {
         </section>
       ) : (
         <>
-          {!finished && <canvas ref={canvas} />}
-          {ready ? (
+          {!finished && !lost && <canvas ref={canvas} />}
+          {lost ? (
+            <aside>
+              <article>
+                <h2>繪圖已中斷</h2>
+                <p>遊戲已暫停。{archive?.status}</p>
+                <button
+                  onClick={() => {
+                    load("正在恢復霧港…");
+                    contextLost(false);
+                  }}
+                >
+                  重建畫面
+                </button>
+                <button onClick={home}>返回主選單</button>
+              </article>
+            </aside>
+          ) : ready ? (
             <aside>
               {ready}
               <button onClick={home}>返回主選單</button>
@@ -262,7 +283,7 @@ export function App() {
           )}
         </>
       )}
-      {(panel || game?.end) && (
+      {!lost && !ready && (panel || game?.end) && (
         <aside>
           <article key={panel}>
             {touch && !game?.end && (
@@ -340,6 +361,8 @@ export function App() {
                             repaint();
                           }}
                         >
+                          <option value={0}>自動畫質</option>
+                          <option value={-1}>行動低耗</option>
                           <option value={0.55}>低</option>
                           <option value={0.8}>中</option>
                           <option value={1}>高</option>

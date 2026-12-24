@@ -1507,13 +1507,7 @@ export async function city(scene: Scene, g: Game) {
     lastZ = -100;
   return () => {
     const state =
-      g.config.quality +
-      ":" +
-      g.story.level +
-      ":" +
-      g.local +
-      ":" +
-      g.evacuated;
+      g.detail + ":" + g.story.level + ":" + g.local + ":" + g.evacuated;
     if (g.room && prior === state) return;
     if (
       prior === state &&
@@ -1559,7 +1553,11 @@ export async function city(scene: Scene, g: Game) {
     }
     const wanted = new Set<string>();
     for (const b of visible(g.p, g.blocks, undefined)) {
-      const close = distance(g.p, b) < 10 + 16 * g.config.quality;
+      const close =
+        distance(g.p, b) <
+        10 +
+          16 * g.detail +
+          (chunks.has(b.id + "/true/" + g.evacuated) ? 1 : 0);
       const key = b.id + "/" + close + "/" + g.evacuated;
       wanted.add(key);
       const old = chunks.get(key);

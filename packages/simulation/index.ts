@@ -58,7 +58,13 @@ export class Game {
     this.pets = pets;
     this.people = residents;
   }
+  get detail() {
+    return this.config.quality === -1
+      ? 0.55
+      : this.config.quality || this.metrics.quality;
+  }
   metrics = {
+    quality: 0.8,
     fps: 0,
     meshes: 0,
     frameMs: 0,

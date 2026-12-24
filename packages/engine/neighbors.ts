@@ -174,7 +174,9 @@ export function neighbors(scene: Scene, g: Game, library: Library) {
         if (!live.has(id)) {
           const asset = library.get(model(id));
           if (!asset) continue;
-          live.set(id, figure(scene, asset, g, id));
+          const next = figure(scene, asset, g, id);
+          library.pin(model(id), next.anchor);
+          live.set(id, next);
         }
         const actor = live.get(id)!;
         if (!actor.anchor.isEnabled()) actor.anchor.setEnabled(true);

@@ -99,10 +99,17 @@ export function spread(g: Game) {
     g.say(g.broadcast[0]);
   }
   const sources = g.pets.filter((a) => a.hp > 0 && (a.level || changing(a)));
+  const rooms = new Map<number, Animal[]>();
+  for (const source of sources) {
+    const group = rooms.get(source.room);
+    if (group) group.push(source);
+    else rooms.set(source.room, [source]);
+  }
   for (const a of g.pets) {
+    const local = rooms.get(a.room);
     if (
       a.immune &&
-      sources.some(
+      local?.some(
         (b) =>
           a.room === b.room &&
           distance(a, b) < rate.contact &&
@@ -136,7 +143,7 @@ export function spread(g: Game) {
       }
       continue;
     }
-    const source = sources.find(
+    const source = local?.find(
       (b) =>
         a.room === b.room &&
         distance(a, b) <= rate.contact &&

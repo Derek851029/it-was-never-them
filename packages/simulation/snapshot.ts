@@ -20,7 +20,7 @@ const n = z.number().min(-1e10).max(1e10),
 const settings = z.object({
   sensitivity: n.min(0.2).max(3),
   fov: n.min(52).max(105),
-  quality: z.literal([0.55, 0.8, 1]),
+  quality: z.literal([-1, 0, 0.55, 0.8, 1]),
   volume: ratio,
   ambient: ratio,
   music: ratio,

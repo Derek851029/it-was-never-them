@@ -47,8 +47,10 @@ async function stationary() {
     await page.goto(
       (process.env.GAME_URL ?? "http://127.0.0.1:5185") + "/?seed=77",
     );
+    const start = performance.now();
     await page.locator("nav button").first().click();
     await page.locator(".hud").waitFor();
+    const hudMs = performance.now() - start;
     await page.waitForTimeout(2500);
     const load = () =>
       page.evaluate(() =>
@@ -58,7 +60,11 @@ async function stationary() {
       );
     const startupBytes = await load();
     assert.equal(await page.evaluate(() => window.fog.engine.name), api);
-    const qualities = process.argv.includes("--low") ? [0.55] : [1, 0.8, 0.55];
+    const qualities = process.argv.includes("--adaptive")
+      ? [0, -1]
+      : process.argv.includes("--low")
+        ? [0.55]
+        : [1, 0.8, 0.55];
     for (const quality of qualities)
       for (const weather of ["晴", "雨"]) {
         await page.evaluate((q) => {
@@ -86,6 +92,8 @@ async function stationary() {
             const mean = times.reduce((sum, v) => sum + v, 0) / times.length;
             return {
               api: engine.name,
+              detail: g.detail,
+              assets: window.fog.assets?.(),
               meanDraws: draws.reduce((a, b) => a + b, 0) / draws.length,
               meanTriangles:
                 triangles.reduce((a, b) => a + b, 0) / triangles.length,
@@ -151,7 +159,13 @@ async function stationary() {
       fs.writeFileSync(
         "docs/pass2/" + process.env.RUN + "-" + api + ".json",
         JSON.stringify(
-          { chrome: browser.version(), startupBytes, results, transfers },
+          {
+            chrome: browser.version(),
+            hudMs,
+            startupBytes,
+            results,
+            transfers,
+          },
           null,
           2,
         ),

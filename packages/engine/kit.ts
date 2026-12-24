@@ -93,6 +93,7 @@ export function kit(scene: Scene, library: Library, base: TransformNode) {
         });
         const group = new TransformNode("fixture", scene);
         group.parent = base;
+        library.pin(path, group);
         for (const node of entries.rootNodes) node.parent = group;
         const buffer = new Float32Array(instances.length * 16);
         instances.forEach((v, i) => v.copyToArray(buffer, i * 16));

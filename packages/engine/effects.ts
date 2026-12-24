@@ -1,3 +1,4 @@
+import { touch } from "../shared/device";
 import {
   Scene,
   Engine,
@@ -13,8 +14,9 @@ import {
   PhysicsShapeType,
   PointLight,
 } from "./babylon";
+import { Quality } from "./quality";
 import { Game } from "../simulation";
-import { random, clamp } from "../shared";
+import { random } from "../shared";
 export function effects(
   scene: Scene,
   g: Game,
@@ -87,55 +89,48 @@ export function effects(
     m.setEnabled(false);
     return { m, body };
   });
-  // Allow high-density phone displays to sharpen after sustained smooth
-  // frames. Cap resolution so tablets don't allocate an oversized buffer.
-  const detailFloor = () =>
-    navigator.maxTouchPoints
-      ? Math.max(
-          1 / Math.min(1.55, devicePixelRatio),
-          Math.min(1, Math.sqrt((innerWidth * innerHeight) / 960000)),
-        )
-      : 1;
+  const adaptive = new Quality(touch, software);
   let casting = true,
     priorRoom = -2,
     last = -1,
     flash = -2,
     previous = "",
-    scale = software ? 1.85 : 1,
-    frames = 0,
-    elapsed = 0,
     angle = g.p.yaw;
   let moisture = 0;
   return () => {
     const { p, config } = g;
     const dt = Math.min(100, engine.getDeltaTime());
-    elapsed += dt;
-    frames++;
-    if (elapsed >= 650) {
-      const fps = (1000 * frames) / elapsed;
-      scale = clamp(
-        scale + (fps < 25 ? 0.35 : fps < 36 ? 0.16 : fps > 54 ? -0.08 : 0),
-        detailFloor(),
-        1.85,
-      );
-      frames = elapsed = 0;
-    }
-    const res = Math.max(
-      detailFloor() / config.quality,
-      scale,
-      config.quality < 1 ? 1 : 0,
+    const {
+      detail,
+      resolution: res,
+      power,
+    } = adaptive.sample(
+      dt,
+      config.quality,
+      innerWidth * innerHeight,
+      devicePixelRatio,
     );
+    g.metrics.quality = detail;
     if (Math.abs(engine.getHardwareScalingLevel() - res) > 0.02)
       engine.setHardwareScalingLevel(res);
     const canvas = engine.getRenderingCanvas()!;
     canvas.style.filter =
-      config.blur && Math.abs(angle - p.yaw) > 0.05 ? "blur(1.4px)" : "";
+      config.blur && !power && Math.abs(angle - p.yaw) > 0.05
+        ? "blur(1.4px)"
+        : "";
     angle = p.yaw;
     const wet = g.weather === "雨" && !g.room;
     drops.setEnabled(wet);
     if (wet) {
+      drops.thinInstanceCount = power
+        ? 108
+        : detail < 0.7
+          ? 180
+          : detail < 1
+            ? 300
+            : 420;
       drops.position.set(p.x, 0, p.z);
-      for (let i = 13; i < rain.length; i += 16)
+      for (let i = 13; i < drops.thinInstanceCount * 16; i += 16)
         rain[i] = (rain[i] + 15 - Math.min(dt, 100) * 0.012) % 15;
       drops.thinInstanceBufferUpdated("matrix");
     }
@@ -147,7 +142,7 @@ export function effects(
     // Keep the depth sampler bound while Babylon swaps material variants.
     // Toggling scene.shadowsEnabled while PCF shaders are still live makes
     // WebGL sample a regular colour texture through a sampler2DShadow.
-    const useShadows = config.quality >= 0.7 && (scale < 1.2 || !!g.room);
+    const useShadows = detail >= 0.7 && (res <= 1.26 || !!g.room);
     if (casting !== useShadows) {
       casting = useShadows;
       shadows.setDarkness(casting ? 0.19 : 1);
@@ -164,13 +159,13 @@ export function effects(
       previous = "";
       priorRoom = g.local;
     }
-    sun.shadowFrustumSize = g.room ? 16 : 14 + config.quality * 21;
+    sun.shadowFrustumSize = g.room ? 16 : 14 + detail * 21;
     sun.position.copyFrom(sun.direction).normalize().scaleInPlace(-42);
     sun.position.x += g.room ? 0 : p.x;
     sun.position.z += g.room ? 0 : p.z;
     if (casting && g.tick - last >= (g.room ? 3 : 12)) {
       const map = shadows.getShadowMap();
-      if (map) map.refreshRate = config.quality < 1 ? 4 : g.room ? 1 : 2;
+      if (map) map.refreshRate = detail < 1 ? 4 : g.room ? 1 : 2;
       if (map)
         map.renderList = scene.meshes.filter(
           (m) =>
@@ -196,7 +191,7 @@ export function effects(
               .getBoundingInfo()
               .boundingSphere.centerWorld.subtract(scene.activeCamera!.position)
               .length() <
-              config.quality * 29,
+              detail * 29,
         );
       last = g.tick;
     }
@@ -206,7 +201,11 @@ export function effects(
     if (point && event !== previous) {
       flash = g.time;
       light.position.set(point.x, 0.48 * point.scale, point.z);
-      for (const { m, body } of shards) {
+      for (const [i, { m, body }] of shards.entries()) {
+        if (detail < 0.7 && i >= 6) {
+          m.setEnabled(false);
+          continue;
+        }
         m.setEnabled(true);
         m.position.copyFrom(light.position);
         body.body.setAngularVelocity(

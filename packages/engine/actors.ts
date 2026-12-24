@@ -48,9 +48,7 @@ export async function actors(scene: Scene, g: Game) {
   // Use the same distance bands for first visibility, spawning and quality changes.
   const select = (d: number, previous?: number) =>
     Number(
-      d >
-        13 * g.config.quality +
-          (previous === undefined ? 0 : previous % 2 ? -1 : 1),
+      d > 13 * g.detail + (previous === undefined ? 0 : previous % 2 ? -1 : 1),
     );
   await Promise.all(
     g.near.map((a) =>
@@ -59,7 +57,13 @@ export async function actors(scene: Scene, g: Game) {
   );
   const live = new Map<
     number,
-    { pet: ReturnType<typeof puppet>; key: number; room: number }
+    {
+      pet: ReturnType<typeof puppet>;
+      key: number;
+      room: number;
+      travelled: number;
+      turn: number;
+    }
   >();
   scene.onDisposeObservable.addOnce(() => {
     live.clear();
@@ -104,12 +108,19 @@ export async function actors(scene: Scene, g: Game) {
             registry[a.breed],
             actor && actor.key >> 1 === a.breed ? actor.pet.clock : undefined,
           );
+          assets.pin(paths[chosen], next.root);
           if (actor) {
             next.root.position.copyFrom(actor.pet.root.position);
             next.root.rotation.copyFrom(actor.pet.root.rotation);
           } else next.root.rotation.y = a.yaw;
           actor?.pet.dispose();
-          actor = { pet: next, key: chosen, room: g.local };
+          actor = {
+            pet: next,
+            key: chosen,
+            room: g.local,
+            travelled: 0,
+            turn: 0,
+          };
           live.set(a.id, actor);
         }
       }
@@ -123,6 +134,7 @@ export async function actors(scene: Scene, g: Game) {
         pet.root.rotation.y = a.yaw;
         pet.clock.anchors.fill(null);
         pet.clock.last = -1;
+        actor.travelled = actor.turn = 0;
         pet.clock.speed = a.speed;
       }
       pet.root.metadata ??= { animalId: a.id };
@@ -143,6 +155,18 @@ export async function actors(scene: Scene, g: Game) {
         ) *
         (1 - Math.exp(-scene.getEngine().getDeltaTime() / 90));
       pet.root.scaling.setAll(a.scale);
+      // Reduce pose sampling cost at distance. Keep interpolating the root.
+      actor.travelled += Math.hypot(pos.x - oldX, pos.z - oldZ);
+      actor.turn += pet.root.rotation.y - oldYaw;
+      const far =
+        g.detail < 1 && distance(a, g.p) > 8 && !a.hit && !g.change(a);
+      if (
+        far &&
+        pet.clock.last >= 0 &&
+        g.time - pet.clock.last >= 0 &&
+        g.time - pet.clock.last < (g.detail < 0.7 ? 1 / 15 : 1 / 30)
+      )
+        continue;
       pet.pose(
         g.time,
         a.goal,
@@ -155,12 +179,13 @@ export async function actors(scene: Scene, g: Game) {
         a.tint,
         groundHeight(pos.x, pos.z, g.room),
         (x, z) => groundHeight(x, z, g.room),
-        Math.hypot(pos.x - oldX, pos.z - oldZ),
-        pet.root.rotation.y - oldYaw,
+        actor.travelled,
+        actor.turn,
         a.intent === "嗅聞" && a.goal === "Look",
         a.hit ? Math.max(0, 1 - (a.hit - g.time) / 0.66) : 0,
         a.stage === "Symptomatic" ? 1 : a.stage === "Incubating" ? 0.26 : 0,
       );
+      actor.travelled = actor.turn = 0;
     }
   };
 }

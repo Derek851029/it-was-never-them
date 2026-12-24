@@ -29,6 +29,7 @@ import { clamp } from "../shared";
 import { effects } from "./effects";
 import { audio } from "./sound";
 import { city } from "./city";
+import { library } from "./library";
 import { actors } from "./actors";
 // Shader includes are expensive to rebuild when the last visible mesh
 // using a variant streams out. Babylon keeps compiled effects per engine
@@ -74,6 +75,7 @@ export async function start(
   g: Game,
   refresh: () => void,
   signal: AbortSignal,
+  onLost: () => void,
 ) {
   const engine = await graphics(canvas);
   if (signal.aborted) {
@@ -88,6 +90,13 @@ export async function start(
     engine.dispose();
     if (document.pointerLockElement === canvas) document.exitPointerLock();
   };
+  engine.onContextLostObservable.addOnce(() => {
+    if (!signal.aborted && !g.end) {
+      g.resetInput();
+      g.onCheckpoint?.();
+      onLost();
+    }
+  });
   try {
     const physics = await Havok({ locateFile: () => wasm });
     if (signal.aborted) {
@@ -139,9 +148,11 @@ export async function start(
     floor.receiveShadows = true;
     new PhysicsAggregate(floor, PhysicsShapeType.BOX, { mass: 0 }, scene);
     const skybox = atmosphere(scene);
+    // Warm up the road material alongside the first visible GLBs.
     const [sync, animate] = await Promise.all([
       city(scene, g),
       actors(scene, g),
+      road.forceCompilationAsync(floor),
     ]);
     if (signal.aborted) {
       clean();
@@ -152,7 +163,9 @@ export async function start(
       scene.onBeforeAnimationsObservable.add(() =>
         engine._drawCalls.fetchNewFrame(),
       );
-      Object.assign(window, { fog: { g, scene, engine, refresh } });
+      Object.assign(window, {
+        fog: { g, scene, engine, refresh, assets: library(scene).stats },
+      });
       signal.addEventListener(
         "abort",
         () => {
@@ -261,7 +274,7 @@ export async function start(
     const viewfinder = document.createElement("canvas");
     engine.runRenderLoop(() => {
       sounds();
-      if (g.panel || g.end) {
+      if (g.panel || g.end || document.hidden) {
         g.resetInput();
         if (document.pointerLockElement === canvas) document.exitPointerLock();
         return;
@@ -390,7 +403,11 @@ export async function start(
             );
           }
         });
-      if (g.time - last > 0.1 || g.time < last || g.end) {
+      if (
+        g.time - last > (g.detail < 0.7 ? 0.16 : 0.1) ||
+        g.time < last ||
+        g.end
+      ) {
         g.metrics.fps = Math.round(engine.getFps());
         g.metrics.frameMs = +engine.getDeltaTime().toFixed(2);
         g.metrics.meshes = scene.getActiveMeshes().length;

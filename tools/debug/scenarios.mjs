@@ -122,6 +122,8 @@ try {
         scene.textures.map((t) => t.getInternalTexture()).filter(Boolean),
       );
       return {
+        assets: window.fog.assets?.(),
+        saveChars: localStorage.getItem("fog.trip.1")?.length,
         shaderVariants: Object.keys(engine._compiledEffects).length,
         ...(cache ? { peakGroups, groupDrops } : {}),
         bindGroups:
@@ -414,6 +416,11 @@ try {
   }
   for (let i = 1; i <= 3; i++) {
     await p.keyboard.press("Escape");
+    if (i === 3)
+      p.once("dialog", async (dialog) => {
+        assert.match(dialog.message(), /覆蓋/);
+        await dialog.accept();
+      });
     await p.getByRole("button", { name: "重新開始" }).click();
     await p.locator(".hud").waitFor({ timeout: 60000 });
     await p.waitForTimeout(1250);
