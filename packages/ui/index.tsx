@@ -1,3 +1,4 @@
+import { profiles, downloadProfile } from "../shared/field-meter";
 import { lazy, Suspense } from "react";
 import { useState, useRef, useEffect } from "react";
 import { create } from "zustand";
@@ -510,6 +511,11 @@ export function App() {
                   <button onClick={() => download(archive, game)}>
                     匯出旅程
                   </button>
+                  {import.meta.env.DEV && profiles.has(game) && (
+                    <button onClick={() => downloadProfile(game)}>
+                      匯出效能取樣
+                    </button>
+                  )}
                 </div>
               </>
             )}

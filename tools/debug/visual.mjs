@@ -118,7 +118,7 @@ try {
               speed: 0,
               scale: 1,
               tint: 1,
-              stage: "Healthy",
+              stage: dog.immune ? "Immune" : "Healthy",
               room: -1,
             });
           Object.assign(g.p, { x: 0, z: -4.65, y: -0.45, yaw: 0, pitch: 0.14 });

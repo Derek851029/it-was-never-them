@@ -83,6 +83,9 @@ for (const [platform, engine, device] of [
       JSON.stringify({
         platform,
         device,
+        desktopEmulation: true,
+        portrait: { width, height },
+        landscape: p.viewportSize(),
         load,
         ...data,
         errors,

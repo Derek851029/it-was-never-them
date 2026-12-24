@@ -1,3 +1,4 @@
+import { FieldMeter, profiles } from "../shared/field-meter";
 import { environment, finish } from "./materials";
 import { atmosphere } from "./surfaces";
 import {
@@ -77,6 +78,7 @@ export async function start(
   signal: AbortSignal,
   onLost: () => void,
 ) {
+  const started = import.meta.env.DEV ? performance.now() : 0;
   const engine = await graphics(canvas);
   if (signal.aborted) {
     engine.dispose();
@@ -159,7 +161,47 @@ export async function start(
       return;
     }
     signal.addEventListener("abort", clean, { once: true });
+    let meter: FieldMeter | undefined;
     if (import.meta.env.DEV) {
+      if (new URLSearchParams(location.search).get("measure") === "1") {
+        meter = new FieldMeter(started, () => ({
+          backend: engine.name,
+          viewport: [innerWidth, innerHeight],
+          canvas: [engine.getRenderWidth(), engine.getRenderHeight()],
+          quality: g.detail,
+          mode: g.config.quality,
+          meshes: scene.meshes.length,
+          textures: scene.textures.length,
+          materials: scene.materials.length,
+          rigs: scene.skeletons.length,
+          assets: library(scene).stats(),
+          chunks: g.loaded,
+          chapter: g.trip.chapter,
+          room: g.room?.kind ?? "街道",
+          hour: g.hour,
+          weather: g.weather,
+          heapBytes:
+            (
+              performance as Performance & {
+                memory?: { usedJSHeapSize: number };
+              }
+            ).memory?.usedJSHeapSize ?? null,
+        }));
+        profiles.set(g, () => meter?.report());
+        const suspend = () => meter?.interrupt();
+        document.addEventListener("visibilitychange", suspend, { signal });
+        window.addEventListener("blur", suspend, { signal });
+        signal.addEventListener("abort", () => profiles.delete(g), {
+          once: true,
+        });
+        scene.onAfterRenderObservable.add(() =>
+          meter?.frame(
+            performance.now(),
+            engine._drawCalls.current,
+            scene.getActiveIndices() / 3,
+          ),
+        );
+      }
       scene.onBeforeAnimationsObservable.add(() =>
         engine._drawCalls.fetchNewFrame(),
       );
@@ -278,6 +320,7 @@ export async function start(
       if (g.panel && !document.hidden && document.hasFocus())
         g.trip.read(g, engine.getDeltaTime() / 1000);
       if (g.panel || g.end || document.hidden) {
+        if (import.meta.env.DEV) meter?.interrupt();
         g.resetInput();
         if (document.pointerLockElement === canvas) document.exitPointerLock();
         return;

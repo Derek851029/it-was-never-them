@@ -356,7 +356,7 @@ try {
           anchor: { x, z: 1 },
           breed: i,
           level: 0,
-          stage: "Healthy",
+          stage: a.immune ? "Immune" : "Healthy",
           yaw: Math.PI,
         });
       });
@@ -372,8 +372,13 @@ try {
       await p.evaluate((q) => (window.fog.g.config.quality = q), quality);
       await sample("quality" + quality, 1.2);
     }
+    // A movement stress fixture starts before story discovery. Reproduce a
+    // post-warning encounter here. No such edits are used by walk or soak.
+    report.chaseFixture = "chapter 3 after warning";
     await p.evaluate(() => {
       const { g } = window.fog;
+      g.trip.book.decision = "warn";
+      g.trip.book.chapter = 3;
       for (const [k, a] of g.pets.slice(1, 4).entries()) {
         Object.assign(a, {
           immune: false,
@@ -416,6 +421,7 @@ try {
   }
   for (let i = 1; i <= 3; i++) {
     await p.keyboard.press("Escape");
+    assert.match(await p.getByRole("status").innerText(), /自動存檔完成/);
     if (i === 3)
       p.once("dialog", async (dialog) => {
         assert.match(dialog.message(), /覆蓋/);

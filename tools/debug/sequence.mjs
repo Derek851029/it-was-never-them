@@ -44,7 +44,7 @@ try {
       x: 0,
       z: 0,
       yaw: Math.PI / 2,
-      stage: "Healthy",
+      stage: a.immune ? "Immune" : "Healthy",
       scale: 1,
       tint: 1,
       speed: 0,
