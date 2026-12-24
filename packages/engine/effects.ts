@@ -1,3 +1,4 @@
+import { worldMaterial } from "./materials";
 import { touch } from "../shared/device";
 import {
   Scene,
@@ -14,7 +15,7 @@ import {
   PhysicsShapeType,
   PointLight,
 } from "./babylon";
-import { Quality } from "./quality";
+import { Quality, castShadows } from "./quality";
 import { Game } from "../simulation";
 import { random } from "../shared";
 export function effects(
@@ -45,7 +46,7 @@ export function effects(
     { width: 0.013, height: 0.27, depth: 0.012 },
     scene,
   );
-  const rainMat = new StandardMaterial("rain", scene);
+  const rainMat = worldMaterial(new StandardMaterial("rain", scene));
   rainMat.emissiveColor = new Color3(0.58, 0.76, 0.86);
   rainMat.alpha = 0.38;
   drops.material = rainMat;
@@ -61,7 +62,7 @@ export function effects(
   const light = new PointLight("pulse", Vector3.Zero(), scene);
   light.range = 6;
   light.diffuse = new Color3(0.44, 0.86, 1);
-  const husk = new PBRMaterial("shed coat", scene);
+  const husk = worldMaterial(new PBRMaterial("shed coat", scene));
   husk.albedoColor = new Color3(0.095, 0.036, 0.021);
   husk.roughness = 0.47;
   husk.metallic = 0;
@@ -142,7 +143,7 @@ export function effects(
     // Keep the depth sampler bound while Babylon swaps material variants.
     // Toggling scene.shadowsEnabled while PCF shaders are still live makes
     // WebGL sample a regular colour texture through a sampler2DShadow.
-    const useShadows = detail >= 0.7 && (res <= 1.26 || !!g.room);
+    const useShadows = castShadows(casting, detail, res, !!g.room);
     if (casting !== useShadows) {
       casting = useShadows;
       shadows.setDarkness(casting ? 0.19 : 1);

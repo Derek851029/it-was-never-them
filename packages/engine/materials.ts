@@ -1,4 +1,18 @@
-import { PBRMaterial, Scene, Texture, HDRCubeTexture } from "./babylon";
+import {
+  PBRMaterial,
+  type StandardMaterial,
+  Scene,
+  Texture,
+  HDRCubeTexture,
+} from "./babylon";
+
+// The glTF loader raises every scene material's light limit on each
+// import. Use the full sky, sun, interior, torch and pulse budget before
+// the first draw. This avoids recompiling unchanged streets mid-walk.
+export function worldMaterial<T extends PBRMaterial | StandardMaterial>(m: T) {
+  m.maxSimultaneousLights = 5;
+  return m;
+}
 
 export function environment(scene: Scene) {
   const map = new HDRCubeTexture(
@@ -27,7 +41,7 @@ export function finish(
   v: number,
   albedo = id + "_Diffuse",
 ) {
-  const mat = new PBRMaterial("district/" + id, scene);
+  const mat = worldMaterial(new PBRMaterial("district/" + id, scene));
   function map(name: string, color = false) {
     const tex = new Texture("/" + name + ".jpg", scene);
     tex.gammaSpace = color;

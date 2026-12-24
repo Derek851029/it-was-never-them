@@ -1,3 +1,4 @@
+import { worldMaterial } from "./materials";
 import {
   DynamicTexture,
   Matrix,
@@ -14,7 +15,7 @@ function packaging(scene: Scene, variant: number) {
   const id = "food" + variant,
     existing = scene.getMaterialByName(id);
   if (existing) return existing;
-  const mat = new PBRMaterial(id, scene);
+  const mat = worldMaterial(new PBRMaterial(id, scene));
   const tex = new DynamicTexture(id, { width: 256, height: 384 }, scene, true);
   const c = tex.getContext() as CanvasRenderingContext2D;
   const color = ["#186765", "#a54825", "#45527e", "#986322"][variant];

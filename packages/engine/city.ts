@@ -1,3 +1,4 @@
+import { worldMaterial } from "./materials";
 import { homes } from "../content/streets";
 import { library, type Library } from "./library";
 import { kit } from "./kit";
@@ -88,7 +89,7 @@ function construct(
     m.position.set(x, y, z);
     if (vertical) m.rotation.y = Math.PI / 2;
     m.parent = base;
-    const mat = new StandardMaterial("lettering", scene),
+    const mat = worldMaterial(new StandardMaterial("lettering", scene)),
       tx = new DynamicTexture(
         "text",
         vertical ? { width: 128, height: 512 } : { width: 512, height: 128 },

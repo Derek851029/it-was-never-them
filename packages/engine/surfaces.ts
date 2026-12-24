@@ -1,4 +1,4 @@
-import { finish } from "./materials";
+import { finish, worldMaterial } from "./materials";
 import {
   Scene,
   StandardMaterial,
@@ -52,13 +52,13 @@ export function surface(scene: Scene, key: string) {
     return mat;
   }
   if (key === "alloy" || key === "light") {
-    const mat = new PBRMaterial(name, scene);
+    const mat = worldMaterial(new PBRMaterial(name, scene));
     mat.metallic = key === "alloy" ? 0.78 : 0;
     mat.roughness = 0.36;
     if (key === "light") mat.emissiveColor.set(2, 1.93, 1.82);
     return mat;
   }
-  const mat = new StandardMaterial(name, scene);
+  const mat = worldMaterial(new StandardMaterial(name, scene));
   mat.specularColor = Color3.Black();
   if (
     ![
@@ -365,7 +365,7 @@ export function surface(scene: Scene, key: string) {
   tx.update(key !== "sky");
   if (key === "pane" || key === "shop") {
     mat.dispose();
-    const window = new PBRMaterial(name, scene);
+    const window = worldMaterial(new PBRMaterial(name, scene));
     window.albedoTexture = tx;
     window.metallic = 0.12;
     window.roughness = 0.19;

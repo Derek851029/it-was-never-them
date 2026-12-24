@@ -1,5 +1,5 @@
 import { test, expect } from "vitest";
-import { Quality } from "../packages/engine/quality";
+import { Quality, castShadows } from "../packages/engine/quality";
 import { Game } from "../packages/simulation";
 import { reveal } from "../packages/simulation/outbreak";
 import { snapshot } from "../packages/simulation/snapshot";
@@ -30,4 +30,19 @@ test("graphics tier does not affect offscreen infection, survival or movement", 
   const high = branch(1);
   expect(high.events.length).toBeGreaterThan(3);
   for (const mode of [0, -1, 0.55]) expect(branch(mode)).toEqual(high);
+});
+
+test("one adaptive scale step does not rebuild shadows and low power still stops casting", () => {
+  const high = new Quality(false);
+  let scale = 1;
+  for (let i = 0; i < 9; i++)
+    scale = high.sample(100, 1, 1024000, 1).resolution;
+  expect(scale).toBeCloseTo(1.28);
+  expect(castShadows(true, 1, scale, false)).toBe(true);
+  expect(castShadows(false, 1, scale, false)).toBe(false);
+  expect(castShadows(false, 0.8, 1.25, false)).toBe(true);
+  expect(castShadows(true, 1, 1.4, false)).toBe(false);
+  expect(castShadows(false, 1, 1.4, true)).toBe(true);
+  expect(castShadows(true, 0.55, 1, true)).toBe(false);
+  expect(castShadows(true, 0.55, 1, false)).toBe(false);
 });

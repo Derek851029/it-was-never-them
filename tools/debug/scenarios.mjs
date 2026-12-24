@@ -89,16 +89,45 @@ try {
       if (releaseUnused) type.PersistentMode = false;
       const ids = new Set(),
         keys = new Set();
+      // Measure synchronous effect creation, not asynchronous GPU work.
+      // Existing startup effects must not count as new on a cache hit.
+      const known = new Set(
+        Object.values(engine._compiledEffects).map((e) => e.uniqueId),
+      );
+      let added = 0,
+        cost = 0,
+        peak = 0,
+        peakMs = 0;
+      engine.onEndFrameObservable.add(() => {
+        peak = Math.max(peak, added);
+        peakMs = Math.max(peakMs, cost);
+        cost = added = 0;
+      });
       const create = engine.createEffect;
       engine.createEffect = function (...args) {
+        const at = performance.now();
         const entry = create.apply(this, args);
+        cost += performance.now() - at;
+        if (!known.has(entry.uniqueId)) {
+          known.add(entry.uniqueId);
+          added++;
+        }
         ids.add(entry.uniqueId);
         keys.add(entry.key);
         return entry;
       };
+      window.resetEffectPeaks = () => {
+        peak = peakMs = cost = added = 0;
+      };
       window.effectSample = () => ({
+        maxNewEffectsPerFrame: peak,
+        maxCreateEffectMsPerFrame: +peakMs.toFixed(2),
         observedKeys: keys.size,
         rebuilds: ids.size - keys.size,
+      });
+      engine.onDisposeObservable.addOnce(() => {
+        delete window.effectSample;
+        delete window.resetEffectPeaks;
       });
       return type.PersistentMode ? "session" : "reference";
     }, process.argv.includes("--release-unused"));
@@ -209,6 +238,7 @@ try {
         ? +v.sort((a, b) => a - b)[Math.ceil(v.length * x) - 1].toFixed(3)
         : null;
     window.sample = async (name, duration, act) => {
+      window.resetEffectPeaks?.();
       const data = [],
         start = performance.now(),
         t0 = g.time,

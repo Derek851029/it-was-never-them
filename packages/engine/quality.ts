@@ -52,3 +52,14 @@ export class Quality {
     return { detail, resolution, power };
   }
 }
+
+// A single 0.28 resolution adjustment on the first busy frames should
+// not invalidate all PCF materials. Keep a separate recovery threshold.
+export function castShadows(
+  active: boolean,
+  detail: number,
+  scale: number,
+  indoor: boolean,
+) {
+  return detail >= 0.7 && (indoor || scale <= (active ? 1.39 : 1.26));
+}

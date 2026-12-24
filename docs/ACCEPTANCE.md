@@ -206,3 +206,7 @@ M2 Pro 上 [WebGPU](phase7/soak-WebGPU.json) 及 [WebGL 2](phase7/soak-WebGL.jso
 ### 持續生存 8 · 觸控配置回歸
 
 整合測試發現第二隻動物靠近時，觸控「觀察」會誤出門。新增 [812 橫向](expansion/two-pets-812.jpg) 和 [390 直向](expansion/two-pets-390.jpg) 座標回歸，修正前都失敗。把常用按鈕排在切換和邀請之前，兩個尺寸與鍵鼠、觸控完整短篇共四項重測通過，另核對餵食目標與變形。接著重跑全套驗證。
+
+### 持續生存 8 · 串流及陰影
+
+修正模型抵達時整條街改用另一組材質，以及初次降解析度反覆切換投影的問題。WebGPU 同路線單幀新增效果峰值由 [23](expansion/street-before-WebGPU.json) 降至 [13](expansion/street-after-WebGPU.json)，最大幀 399.4 → 267.7 ms。群犬最大幀仍有波動。[WebGL 2](expansion/lighting-WebGL.json) 跨里最大 127.4 ms。兩後端三次重開、追擊和接觸通過，77 項規則及四項針對性瀏覽器測試通過。接續正式包及全套回歸。

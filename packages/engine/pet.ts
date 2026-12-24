@@ -1,3 +1,4 @@
+import { worldMaterial } from "./materials";
 import { stance } from "./stance";
 import { mixer, playback } from "./mixer";
 import {
@@ -71,7 +72,7 @@ export function puppet(
   texture.update();
   shadow.isPickable = false;
   shadow.scaling.set(height * 1.28, height * 2.24, 1);
-  const mat = new PBRMaterial("shade", scene);
+  const mat = worldMaterial(new PBRMaterial("shade", scene));
   mat.albedoColor = Color3.Black();
   mat.albedoTexture = texture;
   mat.useAlphaFromAlbedoTexture = true;
