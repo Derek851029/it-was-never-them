@@ -233,16 +233,21 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
         {items[g.pack.selected][0]} × {g.pack.bag[g.pack.selected]}
       </button>
       <div className="actions">
-        {g.trip.field(g) &&
-          button("b", g.trip.book.below ? "泵房" : "調查", true)}
-        {g.streets.field(g) && button("n", "委託")}
-        {g.choices.length > 1 && button("z", "切換")}
-        {a && a.trust >= 55 && !a.command && button("t", "邀請")}
-        {a && !threat && button("h", "撫摸")}
+        {/* The grid fills from the bottom right. A second animal must never move Leave under Observe. */}
+        {button("r", sample ? "採樣" : "觀察", !!a && !a.visits)}
+        {g.room && button("q", "離開")}
+        {(b || g.neighbor) && button("e", interact, true)}
         {a &&
           a.stage !== "Transformed" &&
           a.stage !== "Changing" &&
           button("g", "餵食")}
+        {(threat || g.pack.bag[11] > 0) && button("x", "脈衝", true)}
+        {a && !threat && button("h", "撫摸")}
+        {g.choices.length > 1 && button("z", "切換")}
+        {a && a.trust >= 55 && !a.command && button("t", "邀請")}
+        {g.trip.field(g) &&
+          button("b", g.trip.book.below ? "泵房" : "調查", true)}
+        {g.streets.field(g) && button("n", "委託")}
         {b &&
           (!b.house ||
             !!(
@@ -254,10 +259,6 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
           b.kind !== "住所" &&
           (g.discovered.size > 0 || b.kind === "公園") &&
           button("l", "搜集")}
-        {(threat || g.pack.bag[11] > 0) && button("x", "脈衝", true)}
-        {g.room && button("q", "離開")}
-        {button("r", sample ? "採樣" : "觀察", !!a && !a.visits)}
-        {(b || g.neighbor) && button("e", interact, true)}
       </div>
       {hint && <div className="tip">{hint}</div>}
     </>

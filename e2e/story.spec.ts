@@ -101,13 +101,23 @@ for (const mobile of [false, true])
       await visit("現場");
       await page.evaluate(() => {
         window.fog.g.p.x = -1;
+        window.fog.refresh();
       });
       await key("r");
       await key("r");
       await key("f");
       await key("r");
       await key("f");
+      expect(
+        await page.evaluate(() => {
+          const { g } = window.fog;
+          return [g.local === g.pets[1].room, g.target?.id, g.pets[1].oddSeen];
+        }),
+      ).toEqual([true, 1, true]);
       await key("g");
+      expect(await page.evaluate(() => window.fog.g.pets[1].stage)).toBe(
+        "Changing",
+      );
       await key("q");
       await visit("住所");
       await key("e");
