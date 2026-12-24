@@ -1,6 +1,6 @@
 import { Relay } from "./relay";
 import type { Game } from "./index";
-import { companion } from "./companions";
+import { companion, berth } from "./companions";
 import { Animal, remember } from "../ai";
 import { clamp, distance } from "../shared";
 import { empty } from "../gameplay";
@@ -21,7 +21,7 @@ export class Story {
     return (
       this.phase(g) === 5 &&
       !!(this.kills || this.relay.traced) &&
-      this.getAllies(g).some((a) => a.command === "home" && a.room === 0)
+      this.sheltered(g).length > 0
     );
   }
 
@@ -32,6 +32,24 @@ export class Story {
   builtAt = 0;
   getAllies(g: Game) {
     return g.pets.filter((a) => a.command && !changing(a) && a.hp > 0);
+  }
+  sheltered(g: Game) {
+    return this.getAllies(g).filter(
+      (a) => a.command === "home" && a.room === 0,
+    );
+  }
+  epilogue(g: Game) {
+    const animal = this.sheltered(g)[0];
+    if (g.end !== "天亮以前" || !animal) return "";
+    const silence = this.kills
+      ? "最後一道脈衝散去。你拔掉傳聲器，整座港口第一次安靜下來。"
+      : "你把錄下的叫聲送回天線。傳聲器一支接一支地靜了，巷子裡的回音終於斷了。";
+    return (
+      silence +
+      "天快亮時，你剛走到住所門口，" +
+      animal.name +
+      "就認出了你的腳步。"
+    );
   }
   phase(g: Game) {
     if (this.records.size === 3 && this.level >= 2) return 5;
@@ -55,7 +73,10 @@ export class Story {
       return "海棠里傳來回音。觀察後改變光線或腳步，再比對反應";
     if (!crew.length) return "找超市旁的狗。餵食與撫摸至信任 55，按 T 邀請";
     if (!this.level) return "到海棠里住所按 E，將住所改建成據點";
-    if (!crew.some((a) => a.command === "home" || a.command === "returning"))
+    if (
+      !this.sheltered(g).length &&
+      !crew.some((a) => a.command === "returning")
+    )
       return "K 夥伴 → 返回據點，讓牠留在安全區";
     if (this.level < 2) return "到五金行按 L 搜集工具和鋁材，回住所升級接收器";
     const next = this.relay.missing;
@@ -70,8 +91,7 @@ export class Story {
       );
     if (!this.kills && !this.relay.traced)
       return "面向已變形的生物，按 R 錄音或用 X 脈衝反擊";
-    if (!crew.some((a) => a.command === "home"))
-      return "夥伴正在返家。K 查看位置";
+    if (!this.sheltered(g).length) return "夥伴正在返家。K 查看位置";
     return "前往南港里倉庫按 E 切斷訊號";
   }
   command(g: Game, a: Animal, order: string) {
@@ -82,6 +102,7 @@ export class Story {
     if (order === "home" && a.command === "home") return;
     if (order === "follow" && a.room !== g.local)
       return g.say("回到牠身邊才能召回");
+    a.berth = order === "home" ? berth(g, a) : undefined;
     a.command = order === "home" ? "returning" : order;
     g.say(
       a.name +

@@ -1501,6 +1501,7 @@ export async function city(scene: Scene, g: Game) {
         : []),
     ].map((key) => assets.request("/" + key + ".glb")),
   );
+  let indoor: { key: string; block: Building; node: TransformNode } | undefined;
   let prior = "",
     lastX = -100,
     lastZ = -100;
@@ -1513,6 +1514,7 @@ export async function city(scene: Scene, g: Game) {
       g.local +
       ":" +
       g.evacuated;
+    if (g.room && prior === state) return;
     if (
       prior === state &&
       Math.abs(lastX - g.p.x) + Math.abs(lastZ - g.p.z) < 0.18
@@ -1522,31 +1524,51 @@ export async function city(scene: Scene, g: Game) {
     lastZ = g.p.z;
     prior = state;
     street.setEnabled(!g.room);
-    const wanted = new Set<string>();
-    for (const b of visible(g.p, g.blocks, g.room)) {
-      const close = distance(g.p, b) < 10 + 16 * g.config.quality,
-        key =
-          g.story.level +
-          ":" +
-          b.id +
-          ":" +
-          (g.room ? "inside" : close) +
-          ":" +
-          g.evacuated;
-      wanted.add(key);
-      if (!chunks.has(key))
-        chunks.set(
+    // Keep the doorway view intact while inside. Only one fully batched
+    // interior can be dormant, and only while its door is still nearby.
+    // No actors, colliders or other simulation state live in this cache.
+    if (g.room) {
+      const b = g.room;
+      for (const node of chunks.values()) node.setEnabled(false);
+      const key = b.id + "/" + g.story.level + "/" + g.evacuated;
+      if (indoor?.key !== key) {
+        indoor?.node.dispose(false, false);
+        indoor = {
           key,
-          construct(
+          block: b,
+          node: construct(
             scene,
             assets,
             b,
-            !!g.room,
-            close,
+            true,
+            true,
             g.evacuated,
             g.story.level,
           ),
+        };
+      }
+      indoor.node.setEnabled(true);
+      g.loaded = 1;
+      return;
+    }
+    if (indoor) {
+      if (distance(g.p, indoor.block.door) > 12) {
+        indoor.node.dispose(false, false);
+        indoor = undefined;
+      } else indoor.node.setEnabled(false);
+    }
+    const wanted = new Set<string>();
+    for (const b of visible(g.p, g.blocks, undefined)) {
+      const close = distance(g.p, b) < 10 + 16 * g.config.quality;
+      const key = b.id + "/" + close + "/" + g.evacuated;
+      wanted.add(key);
+      const old = chunks.get(key);
+      if (!old)
+        chunks.set(
+          key,
+          construct(scene, assets, b, false, close, g.evacuated, g.story.level),
         );
+      else if (!old.isEnabled()) old.setEnabled(true);
     }
     for (const [id, m] of chunks)
       if (!wanted.has(id)) {

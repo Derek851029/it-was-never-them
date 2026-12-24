@@ -1,0 +1,606 @@
+{
+  "measuredAt": "2026-12-24T03:14:36.974Z",
+  "platform": "darwin",
+  "release": "24.6.0",
+  "cpu": "Apple M2 Pro",
+  "chrome": "159.0.8154.113",
+  "api": "WebGPU",
+  "viewport": [
+    1280,
+    800
+  ],
+  "seconds": 120,
+  "events": [
+    {
+      "name": "play",
+      "frames": 1745,
+      "wallMs": 30064.39999999851,
+      "sim": 33.53333333333271,
+      "fps": 58.04,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 2,
+      "goals": [
+        "Look",
+        "Bark",
+        "Eat",
+        "Walk",
+        "Idle"
+      ],
+      "shaderVariants": 117,
+      "bindGroups": 13788,
+      "observedKeys": 67,
+      "rebuilds": 0,
+      "meshes": 406,
+      "materials": 127,
+      "textures": 87,
+      "textureRGBA8MiB": 138.47579701741535,
+      "internal": 214,
+      "rigs": 6,
+      "groups": 48,
+      "morphs": 5,
+      "chunks": 22,
+      "heapMiB": 241.10657024383545,
+      "disposed": 0,
+      "frame": {
+        "mean": 17.229,
+        "p95": 19.4,
+        "p99": 48.7,
+        "max": 163.2
+      },
+      "cpu": {
+        "mean": 6.116,
+        "p95": 9.6,
+        "p99": 23.6,
+        "max": 129
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 164.202,
+        "p95": 353,
+        "p99": 395,
+        "max": 412
+      },
+      "activeTriangles": {
+        "mean": 176852.808,
+        "p95": 399474,
+        "p99": 418124,
+        "max": 472922
+      },
+      "ai": {
+        "mean": 0.029,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "anim": {
+        "mean": 0.172,
+        "p95": 0.3,
+        "p99": 0.5,
+        "max": 15.4
+      },
+      "city": {
+        "mean": 0.05,
+        "p95": 0.1,
+        "p99": 1,
+        "max": 9.1
+      },
+      "simStep": {
+        "mean": 0.014,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.3
+      },
+      "gpuMainPass": {
+        "mean": 1.442,
+        "p95": 2.026,
+        "p99": 2.361,
+        "max": 2.668
+      },
+      "navigation": {
+        "searches": 0,
+        "ms": 0,
+        "hits": 0
+      },
+      "visits": 2,
+      "metres": 119.94,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "晴",
+      "room": -1,
+      "x": -29.798310437032455,
+      "z": 0.20803137759796633,
+      "hp": 100,
+      "retainedMiB": 156.64707565307617,
+      "backingMiB": 54.005821228027344,
+      "elapsed": 30.173
+    },
+    {
+      "name": "play",
+      "frames": 1786,
+      "wallMs": 30008.5,
+      "sim": 63.64999999999767,
+      "fps": 59.52,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 2,
+      "goals": [
+        "Look",
+        "Interact",
+        "Walk",
+        "Idle",
+        "Bark"
+      ],
+      "shaderVariants": 124,
+      "bindGroups": 30410,
+      "observedKeys": 74,
+      "rebuilds": 0,
+      "meshes": 336,
+      "materials": 133,
+      "textures": 84,
+      "textureRGBA8MiB": 139.8034515380859,
+      "internal": 215,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 301.05809211730957,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.802,
+        "p95": 19,
+        "p99": 23.8,
+        "max": 140.3
+      },
+      "cpu": {
+        "mean": 7.174,
+        "p95": 9.9,
+        "p99": 15.3,
+        "max": 114.2
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 169.922,
+        "p95": 351,
+        "p99": 398,
+        "max": 429
+      },
+      "activeTriangles": {
+        "mean": 173125.532,
+        "p95": 382839,
+        "p99": 438197,
+        "max": 441839
+      },
+      "ai": {
+        "mean": 0.021,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "anim": {
+        "mean": 0.154,
+        "p95": 0.3,
+        "p99": 0.4,
+        "max": 13.3
+      },
+      "city": {
+        "mean": 0.041,
+        "p95": 0.1,
+        "p99": 0.9,
+        "max": 5.1
+      },
+      "simStep": {
+        "mean": 0.01,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "gpuMainPass": {
+        "mean": 1.422,
+        "p95": 1.981,
+        "p99": 2.418,
+        "max": 3.034
+      },
+      "navigation": {
+        "searches": 0,
+        "ms": 0,
+        "hits": 0
+      },
+      "visits": 3,
+      "metres": 248.2799999999981,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "晴",
+      "room": -1,
+      "x": 10.897574043571721,
+      "z": 0.0021943658253085977,
+      "hp": 100,
+      "retainedMiB": 168.96609115600586,
+      "backingMiB": 47.74124526977539,
+      "elapsed": 60.327
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30028.5,
+      "sim": 93.7833333333293,
+      "fps": 59.94,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 2,
+      "goals": [
+        "Look",
+        "Bark",
+        "Walk",
+        "Eat",
+        "Idle",
+        "Run",
+        "Interact"
+      ],
+      "shaderVariants": 126,
+      "bindGroups": 44668,
+      "observedKeys": 76,
+      "rebuilds": 0,
+      "meshes": 419,
+      "materials": 144,
+      "textures": 98,
+      "textureRGBA8MiB": 142.57389831542966,
+      "internal": 231,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 323.18658924102783,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.683,
+        "p95": 19.7,
+        "p99": 25.4,
+        "max": 54.2
+      },
+      "cpu": {
+        "mean": 7.147,
+        "p95": 10.8,
+        "p99": 16.5,
+        "max": 44.2
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 204.281,
+        "p95": 417,
+        "p99": 443,
+        "max": 456
+      },
+      "activeTriangles": {
+        "mean": 235438.909,
+        "p95": 446831.667,
+        "p99": 470045,
+        "max": 493641
+      },
+      "ai": {
+        "mean": 0.02,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "anim": {
+        "mean": 0.19,
+        "p95": 0.3,
+        "p99": 3.4,
+        "max": 15.2
+      },
+      "city": {
+        "mean": 0.035,
+        "p95": 0.1,
+        "p99": 0.7,
+        "max": 4.7
+      },
+      "simStep": {
+        "mean": 0.009,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.711,
+        "p95": 2.396,
+        "p99": 2.838,
+        "max": 3.269
+      },
+      "navigation": {
+        "searches": 0,
+        "ms": 0,
+        "hits": 0
+      },
+      "visits": 5,
+      "metres": 361.40000000001174,
+      "meals": 0,
+      "quality": 1,
+      "weather": "雨",
+      "room": -1,
+      "x": 10,
+      "z": 2.25,
+      "hp": 100,
+      "retainedMiB": 183.34368896484375,
+      "backingMiB": 50.33565711975098,
+      "elapsed": 90.543
+    },
+    {
+      "name": "play",
+      "frames": 1791,
+      "wallMs": 30009.10000000149,
+      "sim": 123.98333333332758,
+      "fps": 59.68,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 2,
+      "goals": [
+        "Walk",
+        "Bark",
+        "Look",
+        "Eat",
+        "Drink",
+        "Run",
+        "Interact",
+        "Idle"
+      ],
+      "shaderVariants": 129,
+      "bindGroups": 59097,
+      "observedKeys": 79,
+      "rebuilds": 0,
+      "meshes": 324,
+      "materials": 124,
+      "textures": 81,
+      "textureRGBA8MiB": 132.43532053629556,
+      "internal": 212,
+      "rigs": 2,
+      "groups": 26,
+      "morphs": 4,
+      "chunks": 22,
+      "heapMiB": 277.1871852874756,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.755,
+        "p95": 19.1,
+        "p99": 24.5,
+        "max": 114.7
+      },
+      "cpu": {
+        "mean": 7.939,
+        "p95": 11.5,
+        "p99": 17.4,
+        "max": 103.6
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 230.2,
+        "p95": 411,
+        "p99": 442,
+        "max": 450
+      },
+      "activeTriangles": {
+        "mean": 202046.617,
+        "p95": 314274,
+        "p99": 328560,
+        "max": 356914
+      },
+      "ai": {
+        "mean": 0.018,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.102,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 19
+      },
+      "city": {
+        "mean": 0.036,
+        "p95": 0.1,
+        "p99": 0.9,
+        "max": 5.3
+      },
+      "simStep": {
+        "mean": 0.011,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.913,
+        "p95": 2.904,
+        "p99": 3.3,
+        "max": 4.876
+      },
+      "navigation": {
+        "searches": 0,
+        "ms": 0,
+        "hits": 0
+      },
+      "visits": 6,
+      "metres": 492.02000000003136,
+      "meals": 0,
+      "quality": 1,
+      "weather": "雨",
+      "room": -1,
+      "x": -30.23644166595689,
+      "z": 0.005365076459007986,
+      "hp": 100,
+      "retainedMiB": 198.09215927124023,
+      "backingMiB": 52.26931190490723,
+      "elapsed": 120.688
+    },
+    {
+      "name": "reset",
+      "shaderVariants": 28,
+      "bindGroups": 359,
+      "observedKeys": 79,
+      "rebuilds": 0,
+      "meshes": 347,
+      "materials": 74,
+      "textures": 60,
+      "textureRGBA8MiB": 75.89674377441408,
+      "internal": 89,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 32,
+      "heapMiB": 97.11433696746826,
+      "disposed": 1,
+      "previousShaders": [
+        0
+      ],
+      "retainedMiB": 52.4044303894043
+    },
+    {
+      "name": "reset",
+      "shaderVariants": 28,
+      "bindGroups": 359,
+      "observedKeys": 79,
+      "rebuilds": 0,
+      "meshes": 347,
+      "materials": 74,
+      "textures": 60,
+      "textureRGBA8MiB": 75.89674377441408,
+      "internal": 89,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 32,
+      "heapMiB": 102.4896354675293,
+      "disposed": 2,
+      "previousShaders": [
+        0,
+        0
+      ],
+      "retainedMiB": 53.83570861816406
+    },
+    {
+      "name": "reset",
+      "shaderVariants": 28,
+      "bindGroups": 359,
+      "observedKeys": 79,
+      "rebuilds": 0,
+      "meshes": 347,
+      "materials": 74,
+      "textures": 60,
+      "textureRGBA8MiB": 75.89674377441408,
+      "internal": 89,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 32,
+      "heapMiB": 120.57828044891357,
+      "disposed": 3,
+      "previousShaders": [
+        0,
+        0,
+        0
+      ],
+      "retainedMiB": 53.914390563964844
+    }
+  ],
+  "errors": [],
+  "hudMs": 1201,
+  "effectPolicy": "session",
+  "info": {
+    "name": "WebGPU",
+    "timingSupported": true,
+    "renderer": "metal-3",
+    "hour": 14.05861111111111,
+    "seed": 77,
+    "shaderVariants": 80,
+    "bindGroups": 826,
+    "observedKeys": 0,
+    "rebuilds": 0,
+    "meshes": 358,
+    "materials": 76,
+    "textures": 62,
+    "textureRGBA8MiB": 75.89918518066408,
+    "internal": 93,
+    "rigs": 2,
+    "groups": 16,
+    "morphs": 2,
+    "chunks": 32,
+    "heapMiB": 134.81315898895264,
+    "disposed": 0
+  },
+  "activeSeconds": 120.46666666666091,
+  "wallSeconds": 120.689,
+  "beforeTrim": 59097,
+  "afterTrimMiB": 155.2443733215332,
+  "afterTrimBackingMiB": 52.26927185058594,
+  "assets": {
+    "count": 89,
+    "bytes": 58676978,
+    "slowest": [
+      [
+        "pet5.glb",
+        74.39999999850988,
+        2498712
+      ],
+      [
+        "plant.glb",
+        73.70000000298023,
+        822688
+      ],
+      [
+        "desk.glb",
+        68.60000000149012,
+        1615184
+      ],
+      [
+        "shelves.glb",
+        65.80000000447035,
+        1313396
+      ],
+      [
+        "bowl.glb",
+        60,
+        241684
+      ],
+      [
+        "sofa.glb",
+        57.900000005960464,
+        647408
+      ],
+      [
+        "bed.glb",
+        57.100000001490116,
+        555560
+      ],
+      [
+        "pet0.glb",
+        49.79999999701977,
+        300
+      ]
+    ]
+  },
+  "complete": true
+}

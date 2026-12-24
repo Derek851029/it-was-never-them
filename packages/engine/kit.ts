@@ -80,7 +80,7 @@ export function kit(scene: Scene, library: Library, base: TransformNode) {
   function mount() {
     if (!batches.size) return;
     const observer = scene.onBeforeRenderObservable.add(() => {
-      if (base.isDisposed()) return;
+      if (base.isDisposed() || !base.isEnabled()) return;
       for (const [key, instances] of batches) {
         const path = "/" + key.split(":")[0] + ".glb";
         const asset = library.get(path);

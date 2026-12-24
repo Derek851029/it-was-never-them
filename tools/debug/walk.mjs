@@ -192,11 +192,22 @@ try {
   await button(evidence.includes("頂樓") ? "屋頂" : "地下");
   await button(evidence.includes("紅色") ? "白線" : "紅線");
   await page.screenshot({ path: prefix + "relay.jpg" });
+  const rescued = await page.evaluate(() => window.fog.g.pets[0].name);
   await button("切斷訊號");
   await page
     .getByRole("heading", { name: "天亮以前" })
     .waitFor({ timeout: 5000 });
-  console.log(await page.locator("article").innerText());
+  const ending = await page.locator("article").innerText();
+  console.log(ending);
+  assert.match(ending, trace ? /錄下的叫聲/ : /最後一道脈衝/);
+  assert(ending.includes(rescued));
+  await page.waitForFunction(() => !Reflect.has(window, "fog"), null, {
+    timeout: 5000,
+  });
+  assert.match(
+    ending,
+    trace ? /安置 1\s+擊退 0\s+回音 3 \/ 3/ : /安置 1\s+擊退 1\s+回音 3 \/ 3/,
+  );
   await page.screenshot({ path: prefix + "walk.jpg" });
   assert.deepEqual(errors, []);
 } catch (e) {

@@ -1,3 +1,5 @@
+export { WebGPUCacheBindGroups } from "@babylonjs/core/Engines/WebGPU/webgpuCacheBindGroups";
+export { Effect } from "@babylonjs/core/Materials/effect";
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
 export { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
 export { PointLight } from "@babylonjs/core/Lights/pointLight";

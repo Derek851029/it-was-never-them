@@ -194,11 +194,7 @@ export function App() {
               </button>
             )}
             <h2>{game?.end || panel}</h2>
-            {game?.end === "天亮以前" && (
-              <p>
-                你拔掉港口最後一支傳聲器。仿聲實驗的電流停了，巷口終於只剩下真正的叫聲。
-              </p>
-            )}
+            {game?.end === "天亮以前" && <p>{game.story.epilogue(game)}</p>}
             {game?.end && (
               <p>
                 生存 {Math.floor(game.time)} 秒　探索 {game.zones.size} 里　住宅{" "}
@@ -208,12 +204,9 @@ export function App() {
                 {game.pets.filter((a) => a.trust >= 55).length}　發現異常{" "}
                 {game.discovered.size}
                 <br />
-                安置{" "}
-                {
-                  game.story.getAllies(game).filter((a) => a.command === "home")
-                    .length
-                }
-                　擊退 {game.story.kills}　回音 {game.story.records.size} / 3
+                安置 {game.story.sheltered(game).length}
+                {"　"}擊退 {game.story.kills}
+                {"　"}回音 {game.story.records.size} / 3
               </p>
             )}
             {Debug && panel === "Debug" && game && (

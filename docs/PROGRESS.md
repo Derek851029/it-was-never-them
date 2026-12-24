@@ -86,3 +86,10 @@ Phase 5 · 5 種子規則整合測試走到正常結局，含倉儲與夥伴位�
 已整合情境教學、提示三級設定、觀察狀態、當局實景相簿、足跡與地圖縮放、補給分類和批次交易、鏡頭與觸控調整。先證實非法數量會扣款，再以餘額、負重和庫存的原子操作修復。[WebGPU 照片](screens/phase7-after/film.jpg)及 [WebGL 照片](screens/phase7-after/film-gl.jpg)均檢查實際像素和重開清空。觸控模擬涵蓋拖曳中轉屏、死區、拍照、地圖與重新開始。
 
 本次驗證為 lint、typecheck、35 項 Vitest、assets:validate、build（29.22s）、22 項 Chrome E2E、test:production 通過。未驗項目與問題包含實體手機、獨立新玩家和長時遊玩。接續工作為7E 量測轉場及資源壓力。
+
+
+## Phase 7E · 轉場、資源及正式包
+
+已整合門口批次與角色重用、離屏跟隨和分床、統一安置與結算、WebGPU 著色器存續與綁定組上限、軟體光柵器起始縮放。M2 Pro 上 [WebGPU](phase7/soak-WebGPU.json) 及 [WebGL 2](phase7/soak-WebGL.json) 各連續控制遊戲超過 30 分鐘，帶夥伴各進入 86 次、進食兩次、另重開三次，無瀏覽器錯誤。兩條鍵盤路線已重跑，見 [效能比較與限制](PERFORMANCE_REPORT.md)。
+
+本次驗證為 lint、typecheck、37 項 Vitest、assets:validate、build（41.03s）、24 項 Chrome E2E、test:production 通過。未驗項目與問題包含冷啟動停頓、群體 P99、長期 GPU 記憶體及實體手機。接續工作為7F 全面回歸及發行評估。

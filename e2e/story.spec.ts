@@ -155,6 +155,10 @@ for (const mobile of [false, true])
       await click(evidence.includes("紅色") ? "白線" : "紅線");
       await click("切斷訊號");
       await expect(page.locator("h2")).toHaveText("天亮以前");
+      await expect(page.locator("article")).toContainText(
+        /安置 1\s+擊退 1\s+回音 3 \/ 3/,
+      );
+      await expect(page.locator("article")).toContainText("最後一道脈衝");
       await page.screenshot({
         path: mobile
           ? "test-results/mobile-ending.jpg"

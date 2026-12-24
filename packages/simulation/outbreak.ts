@@ -169,7 +169,7 @@ export function spread(g: Game) {
     if (a.level && a.stage === "Changing" && a.next <= g.time)
       transition(g, a, "Transformed", 0);
 }
-export function hunt(g: Game, a: Animal) {
+export function hunt(g: Game, a: Animal, near = g.near) {
   const t = g.time,
     d = distance(a, g.p),
     clear = g.clear(a, g.p);
@@ -185,7 +185,7 @@ export function hunt(g: Game, a: Animal) {
       a.yaw = Math.atan2(g.p.x - a.x, g.p.z - a.z);
       return true;
     }
-    if (g.near.some((b) => changing(b) && distance(a, b) < 4 && g.clear(a, b)))
+    if (near.some((b) => changing(b) && distance(a, b) < 4 && g.clear(a, b)))
       a.fear = 60;
     return false;
   }

@@ -66,6 +66,10 @@ test("alternate investigations converge without weapon use, wrong switches are r
     g.key("t");
     expect(a.command).toBe("follow");
     g.travel(g.blocks[0]);
+    expect(a.room).toBe(-1);
+    advance(g, 5);
+    expect(a.room).toBe(0);
+    expect(g.freeAt(a, 0)).toBe(true);
     s.command(g, a, "wait");
     g.travel(g.blocks[m.room]);
     g.p.x = -1;
@@ -103,6 +107,8 @@ test("alternate investigations converge without weapon use, wrong switches are r
     s.relay.code.forEach((v, i) => s.relay.choose(g, i, v));
     s.relay.cut(g);
     expect(g.end).toBe("天亮以前");
+    expect(s.epilogue(g)).toContain(a.name);
+    expect(s.epilogue(g)).toContain("錄下的叫聲");
   }
   expect(codes.size).toBeGreaterThan(2);
 });
@@ -122,4 +128,17 @@ test("bandages cost water, depleted industrial crates do not refill", () => {
   g.time += 600;
   g.key("l");
   expect(g.pack.bag[11]).toBe(2);
+});
+
+test("ending and shelter count only living arrivals, not orders or absent actors", () => {
+  const g = new Game(77),
+    a = g.pets[0];
+  a.command = "home";
+  expect(g.story.sheltered(g)).toEqual([]);
+  a.room = 0;
+  expect(g.story.sheltered(g)).toEqual([a]);
+  g.end = "迷失霧港";
+  expect(g.story.epilogue(g)).toBe("");
+  a.hp = 0;
+  expect(g.story.sheltered(g)).toEqual([]);
 });

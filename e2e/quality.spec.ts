@@ -92,12 +92,29 @@ test("real input, rig, rain and disposal", async ({ page }) => {
   const old = await page.evaluateHandle(
     () => (window.fog as typeof window.fog & { scene: Scene }).scene,
   );
+  const shaders = await old.evaluateHandle((s) =>
+    Object.values(
+      Reflect.get(s.getEngine(), "_compiledEffects") as Record<
+        string,
+        { isDisposed: boolean }
+      >,
+    ),
+  );
+  expect(
+    await shaders.evaluate(
+      (effects) => effects.filter((e) => !e.isDisposed).length,
+    ),
+  ).toBeGreaterThan(0);
   await page.keyboard.press("Escape");
   await page.getByText("重新開始").click();
   await expect(page.locator(".hud")).toBeVisible({ timeout: 60000 });
   expect(await old.evaluate((s) => s.isDisposed && s.meshes.length === 0)).toBe(
     true,
   );
+  expect(
+    await shaders.evaluate((effects) => effects.every((e) => e.isDisposed)),
+  ).toBe(true);
+  await shaders.dispose();
   await old.dispose();
   expect(await page.evaluate(() => window.fog.g.seed)).not.toBe(seed);
   expect(await page.evaluate(() => window.fog.g.fed.size)).toBe(0);

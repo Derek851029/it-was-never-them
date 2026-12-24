@@ -94,6 +94,8 @@ function figure(scene: Scene, asset: AssetContainer, g: Game, id: number) {
   let relation = g.people.find((n) => n.id === id)!.relation,
     talking = -1;
   return {
+    anchor,
+    room: g.local,
     dispose() {
       entries.dispose();
       anchor.dispose();
@@ -152,10 +154,18 @@ export function neighbors(scene: Scene, g: Game, library: Library) {
     ready: Promise.all(
       g.visiblePeople.map(({ n }) => library.request(model(n.id))),
     ),
-    render() {
+    render(adjacent: number) {
       const all = g.visiblePeople;
       for (const [id, actor] of live)
         if (!all.some(({ n }) => n.id === id)) {
+          if (
+            (g.room || adjacent >= 0) &&
+            actor.room === adjacent &&
+            !g.evacuated
+          ) {
+            if (actor.anchor.isEnabled()) actor.anchor.setEnabled(false);
+            continue;
+          }
           actor.dispose();
           live.delete(id);
         }
@@ -166,7 +176,10 @@ export function neighbors(scene: Scene, g: Game, library: Library) {
           if (!asset) continue;
           live.set(id, figure(scene, asset, g, id));
         }
-        live.get(id)!.draw(person);
+        const actor = live.get(id)!;
+        if (!actor.anchor.isEnabled()) actor.anchor.setEnabled(true);
+        actor.room = g.local;
+        actor.draw(person);
       }
     },
   };

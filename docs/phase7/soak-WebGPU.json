@@ -1,0 +1,7159 @@
+{
+  "measuredAt": "2026-12-24T03:19:05.220Z",
+  "platform": "darwin",
+  "release": "24.6.0",
+  "cpu": "Apple M2 Pro",
+  "chrome": "159.0.8154.113",
+  "api": "WebGPU",
+  "viewport": [
+    1280,
+    800
+  ],
+  "seconds": 1800,
+  "events": [
+    {
+      "name": "play",
+      "frames": 1715,
+      "wallMs": 30156,
+      "sim": 43.333333333332156,
+      "fps": 56.87,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Eat",
+        "Interact",
+        "Follow",
+        "Run",
+        "Look"
+      ],
+      "shaderVariants": 125,
+      "peakGroups": 8179,
+      "groupDrops": 2,
+      "bindGroups": 6225,
+      "meshes": 313,
+      "materials": 123,
+      "textures": 83,
+      "textureRGBA8MiB": 136.86390686035153,
+      "internal": 210,
+      "rigs": 6,
+      "groups": 48,
+      "morphs": 6,
+      "chunks": 22,
+      "heapMiB": 256.2425260543823,
+      "disposed": 0,
+      "frame": {
+        "mean": 17.584,
+        "p95": 20.5,
+        "p99": 54.4,
+        "max": 225.3
+      },
+      "cpu": {
+        "mean": 8.35,
+        "p95": 12.4,
+        "p99": 37.7,
+        "max": 209.2
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 163.78,
+        "p95": 354,
+        "p99": 392,
+        "max": 409
+      },
+      "activeTriangles": {
+        "mean": 181656.75,
+        "p95": 416682.667,
+        "p99": 425964,
+        "max": 445072
+      },
+      "ai": {
+        "mean": 0.049,
+        "p95": 0.1,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "anim": {
+        "mean": 0.216,
+        "p95": 0.3,
+        "p99": 0.7,
+        "max": 22.8
+      },
+      "city": {
+        "mean": 0.074,
+        "p95": 0.1,
+        "p99": 2.1,
+        "max": 12.3
+      },
+      "simStep": {
+        "mean": 0.02,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "gpuMainPass": {
+        "mean": 1.293,
+        "p95": 2.072,
+        "p99": 2.515,
+        "max": 2.752
+      },
+      "navigation": {
+        "searches": 0,
+        "ms": 0,
+        "hits": 0
+      },
+      "companion": {
+        "together": 1662,
+        "inside": 205,
+        "apart": 53,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 2,
+      "metres": 120.1399999999998,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "晴",
+      "room": -1,
+      "x": -32.3978621856329,
+      "z": 0.15975398798110138,
+      "hp": 100,
+      "elapsed": 30.168
+    },
+    {
+      "name": "play",
+      "frames": 1783,
+      "wallMs": 29987.10000000149,
+      "sim": 73.36666666666379,
+      "fps": 59.46,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Eat",
+        "Interact",
+        "Idle",
+        "Run"
+      ],
+      "shaderVariants": 131,
+      "peakGroups": 8190,
+      "groupDrops": 5,
+      "bindGroups": 7074,
+      "meshes": 338,
+      "materials": 134,
+      "textures": 85,
+      "textureRGBA8MiB": 140.0534515380859,
+      "internal": 216,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 242.56351947784424,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.818,
+        "p95": 19.4,
+        "p99": 26.3,
+        "max": 113.9
+      },
+      "cpu": {
+        "mean": 8.415,
+        "p95": 11.9,
+        "p99": 19.7,
+        "max": 98.5
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 170.108,
+        "p95": 360,
+        "p99": 396,
+        "max": 427
+      },
+      "activeTriangles": {
+        "mean": 174705.115,
+        "p95": 402436,
+        "p99": 462045,
+        "max": 529487
+      },
+      "ai": {
+        "mean": 0.044,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "anim": {
+        "mean": 0.179,
+        "p95": 0.3,
+        "p99": 0.5,
+        "max": 15.1
+      },
+      "city": {
+        "mean": 0.076,
+        "p95": 0.1,
+        "p99": 1.8,
+        "max": 16.7
+      },
+      "simStep": {
+        "mean": 0.015,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.4
+      },
+      "gpuMainPass": {
+        "mean": 1.324,
+        "p95": 2.011,
+        "p99": 2.462,
+        "max": 3.282
+      },
+      "navigation": {
+        "searches": 0,
+        "ms": 0,
+        "hits": 0
+      },
+      "companion": {
+        "together": 3407,
+        "inside": 305,
+        "apart": 91,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 3,
+      "metres": 247.45999999999805,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "晴",
+      "room": -1,
+      "x": 9.317574047556436,
+      "z": 0.0020821531968881744,
+      "hp": 100,
+      "elapsed": 60.205
+    },
+    {
+      "name": "play",
+      "frames": 1787,
+      "wallMs": 30014.09999999404,
+      "sim": 103.39999999999542,
+      "fps": 59.54,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Eat",
+        "Walk",
+        "Look",
+        "Run",
+        "Interact",
+        "Idle",
+        "Drink"
+      ],
+      "shaderVariants": 134,
+      "peakGroups": 8190,
+      "groupDrops": 8,
+      "bindGroups": 5654,
+      "meshes": 419,
+      "materials": 144,
+      "textures": 98,
+      "textureRGBA8MiB": 142.57389831542966,
+      "internal": 231,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 288.99163341522217,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.796,
+        "p95": 19.2,
+        "p99": 26.9,
+        "max": 81.5
+      },
+      "cpu": {
+        "mean": 8.689,
+        "p95": 12.7,
+        "p99": 20.6,
+        "max": 71.7
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 220.922,
+        "p95": 418,
+        "p99": 454,
+        "max": 461
+      },
+      "activeTriangles": {
+        "mean": 244475.22,
+        "p95": 452308.667,
+        "p99": 490461,
+        "max": 517169
+      },
+      "ai": {
+        "mean": 0.047,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 2.9
+      },
+      "anim": {
+        "mean": 0.206,
+        "p95": 0.3,
+        "p99": 0.8,
+        "max": 21.3
+      },
+      "city": {
+        "mean": 0.042,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 8.1
+      },
+      "simStep": {
+        "mean": 0.018,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 2.9
+      },
+      "gpuMainPass": {
+        "mean": 1.64,
+        "p95": 2.712,
+        "p99": 3.253,
+        "max": 5.033
+      },
+      "navigation": {
+        "searches": 0,
+        "ms": 0,
+        "hits": 0
+      },
+      "companion": {
+        "together": 5114,
+        "inside": 510,
+        "apart": 171,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 5,
+      "metres": 359.9000000000116,
+      "meals": 0,
+      "quality": 1,
+      "weather": "雨",
+      "room": -1,
+      "x": 10,
+      "z": 1.3499999999999992,
+      "hp": 100,
+      "elapsed": 90.245
+    },
+    {
+      "name": "play",
+      "frames": 1788,
+      "wallMs": 29994.5,
+      "sim": 133.41666666666498,
+      "fps": 59.61,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Interact",
+        "Walk",
+        "Eat",
+        "Look",
+        "Run",
+        "Idle"
+      ],
+      "shaderVariants": 135,
+      "peakGroups": 8191,
+      "groupDrops": 11,
+      "bindGroups": 4453,
+      "meshes": 328,
+      "materials": 127,
+      "textures": 87,
+      "textureRGBA8MiB": 137.88108825683594,
+      "internal": 216,
+      "rigs": 3,
+      "groups": 39,
+      "morphs": 6,
+      "chunks": 22,
+      "heapMiB": 274.9932870864868,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.775,
+        "p95": 19.5,
+        "p99": 25.3,
+        "max": 114.9
+      },
+      "cpu": {
+        "mean": 8.927,
+        "p95": 12.5,
+        "p99": 18.5,
+        "max": 104.6
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 230.678,
+        "p95": 411,
+        "p99": 444,
+        "max": 452
+      },
+      "activeTriangles": {
+        "mean": 209623.254,
+        "p95": 328512,
+        "p99": 350163,
+        "max": 375476
+      },
+      "ai": {
+        "mean": 0.034,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "anim": {
+        "mean": 0.125,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 22.4
+      },
+      "city": {
+        "mean": 0.059,
+        "p95": 0.1,
+        "p99": 1.6,
+        "max": 9.6
+      },
+      "simStep": {
+        "mean": 0.015,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.3
+      },
+      "gpuMainPass": {
+        "mean": 1.619,
+        "p95": 2.546,
+        "p99": 3.219,
+        "max": 3.69
+      },
+      "navigation": {
+        "searches": 0,
+        "ms": 0,
+        "hits": 0
+      },
+      "companion": {
+        "together": 6866,
+        "inside": 615,
+        "apart": 207,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 6,
+      "metres": 489.90000000003096,
+      "meals": 0,
+      "quality": 1,
+      "weather": "雨",
+      "room": -1,
+      "x": -29.956441668445983,
+      "z": 0.005327741611964622,
+      "hp": 100,
+      "elapsed": 120.254
+    },
+    {
+      "name": "play",
+      "frames": 1778,
+      "wallMs": 30062.10000000149,
+      "sim": 163.43333333335553,
+      "fps": 59.14,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Look",
+        "Walk",
+        "Run",
+        "Interact"
+      ],
+      "shaderVariants": 154,
+      "peakGroups": 8191,
+      "groupDrops": 13,
+      "bindGroups": 3664,
+      "meshes": 284,
+      "materials": 118,
+      "textures": 72,
+      "textureRGBA8MiB": 136.07389831542966,
+      "internal": 205,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 251.79983234405518,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.908,
+        "p95": 18.7,
+        "p99": 22.7,
+        "max": 217.1
+      },
+      "cpu": {
+        "mean": 8.018,
+        "p95": 11.6,
+        "p99": 15.8,
+        "max": 205.8
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 181.382,
+        "p95": 403,
+        "p99": 420,
+        "max": 428
+      },
+      "activeTriangles": {
+        "mean": 167623.296,
+        "p95": 425964,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.034,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.067,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "city": {
+        "mean": 0.061,
+        "p95": 0.1,
+        "p99": 1.8,
+        "max": 8.2
+      },
+      "simStep": {
+        "mean": 0.014,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.242,
+        "p95": 2.25,
+        "p99": 2.408,
+        "max": 2.818
+      },
+      "navigation": {
+        "searches": 0,
+        "ms": 0,
+        "hits": 0
+      },
+      "companion": {
+        "together": 8596,
+        "inside": 714,
+        "apart": 255,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 7,
+      "metres": 615.6400000000071,
+      "meals": 0,
+      "quality": 0.55,
+      "weather": "雨",
+      "room": -1,
+      "x": -8.062425908611806,
+      "z": 0.0008478142842635711,
+      "hp": 100,
+      "elapsed": 150.332
+    },
+    {
+      "name": "play",
+      "frames": 1764,
+      "wallMs": 30162.89999999851,
+      "sim": 193.4500000000461,
+      "fps": 58.48,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Look",
+        "Walk",
+        "Run",
+        "Interact",
+        "Idle"
+      ],
+      "shaderVariants": 170,
+      "peakGroups": 8191,
+      "groupDrops": 15,
+      "bindGroups": 1482,
+      "meshes": 295,
+      "materials": 123,
+      "textures": 77,
+      "textureRGBA8MiB": 137.32389831542966,
+      "internal": 210,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 22,
+      "heapMiB": 330.79545307159424,
+      "disposed": 0,
+      "frame": {
+        "mean": 17.099,
+        "p95": 19.8,
+        "p99": 31.7,
+        "max": 267.1
+      },
+      "cpu": {
+        "mean": 7.586,
+        "p95": 12.1,
+        "p99": 21.5,
+        "max": 260.1
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 105.502,
+        "p95": 163,
+        "p99": 171,
+        "max": 173
+      },
+      "activeTriangles": {
+        "mean": 106744.264,
+        "p95": 203326,
+        "p99": 203326,
+        "max": 203326
+      },
+      "ai": {
+        "mean": 0.054,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 1.3
+      },
+      "anim": {
+        "mean": 0.14,
+        "p95": 0.3,
+        "p99": 0.4,
+        "max": 20.2
+      },
+      "city": {
+        "mean": 0.086,
+        "p95": 0.1,
+        "p99": 2.4,
+        "max": 16.8
+      },
+      "simStep": {
+        "mean": 0.018,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 1.3
+      },
+      "gpuMainPass": {
+        "mean": 0.725,
+        "p95": 0.901,
+        "p99": 1.013,
+        "max": 1.143
+      },
+      "navigation": {
+        "searches": 0,
+        "ms": 0,
+        "hits": 0
+      },
+      "companion": {
+        "together": 10298,
+        "inside": 922,
+        "apart": 317,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 9,
+      "metres": 732.5199999999804,
+      "meals": 0,
+      "quality": 0.55,
+      "weather": "霧",
+      "room": -1,
+      "x": 30.838350994909298,
+      "z": 0.12784010038662538,
+      "hp": 100,
+      "elapsed": 180.518
+    },
+    {
+      "name": "play",
+      "frames": 1780,
+      "wallMs": 29997,
+      "sim": 223.46666666673664,
+      "fps": 59.34,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Interact",
+        "Look",
+        "Walk",
+        "Run",
+        "Eat",
+        "Drink",
+        "Idle"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 17,
+      "bindGroups": 3498,
+      "meshes": 284,
+      "materials": 118,
+      "textures": 72,
+      "textureRGBA8MiB": 136.07389831542966,
+      "internal": 205,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 410.2593021392822,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.852,
+        "p95": 20.1,
+        "p99": 27.5,
+        "max": 124.4
+      },
+      "cpu": {
+        "mean": 7.654,
+        "p95": 11.9,
+        "p99": 22.2,
+        "max": 115.3
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 112.419,
+        "p95": 167,
+        "p99": 172,
+        "max": 174
+      },
+      "activeTriangles": {
+        "mean": 100286.481,
+        "p95": 134326,
+        "p99": 146388,
+        "max": 146724
+      },
+      "ai": {
+        "mean": 0.095,
+        "p95": 0.4,
+        "p99": 1,
+        "max": 2.7
+      },
+      "anim": {
+        "mean": 0.162,
+        "p95": 0.3,
+        "p99": 0.6,
+        "max": 39.4
+      },
+      "city": {
+        "mean": 0.071,
+        "p95": 0.1,
+        "p99": 1.9,
+        "max": 8
+      },
+      "simStep": {
+        "mean": 0.027,
+        "p95": 0.1,
+        "p99": 0.5,
+        "max": 2.7
+      },
+      "gpuMainPass": {
+        "mean": 0.706,
+        "p95": 0.914,
+        "p99": 1.112,
+        "max": 1.307
+      },
+      "navigation": {
+        "searches": 20,
+        "ms": 13.49999999254942,
+        "hits": 0
+      },
+      "companion": {
+        "together": 12046,
+        "inside": 1024,
+        "apart": 349,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 10,
+      "metres": 858.1999999999506,
+      "meals": 0,
+      "quality": 0.55,
+      "weather": "霧",
+      "room": -1,
+      "x": -12.476441823836534,
+      "z": 0.0029969804465426768,
+      "hp": 100,
+      "elapsed": 210.527
+    },
+    {
+      "name": "play",
+      "frames": 1781,
+      "wallMs": 30010.5,
+      "sim": 253.4833333334272,
+      "fps": 59.35,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 2,
+      "goals": [
+        "Follow",
+        "Run",
+        "Interact",
+        "Look",
+        "Walk"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 19,
+      "bindGroups": 5603,
+      "meshes": 374,
+      "materials": 126,
+      "textures": 87,
+      "textureRGBA8MiB": 143.32024129231772,
+      "internal": 216,
+      "rigs": 4,
+      "groups": 42,
+      "morphs": 5,
+      "chunks": 1,
+      "heapMiB": 259.6989097595215,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.85,
+        "p95": 19.7,
+        "p99": 30.3,
+        "max": 94
+      },
+      "cpu": {
+        "mean": 8.322,
+        "p95": 12.6,
+        "p99": 21.9,
+        "max": 84.5
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 163.526,
+        "p95": 334,
+        "p99": 386,
+        "max": 414
+      },
+      "activeTriangles": {
+        "mean": 146292.172,
+        "p95": 285502,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.039,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.095,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 30.5
+      },
+      "city": {
+        "mean": 0.08,
+        "p95": 0.1,
+        "p99": 2,
+        "max": 13.5
+      },
+      "simStep": {
+        "mean": 0.015,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.6
+      },
+      "gpuMainPass": {
+        "mean": 1.143,
+        "p95": 1.725,
+        "p99": 2.14,
+        "max": 2.557
+      },
+      "navigation": {
+        "searches": 20,
+        "ms": 13.49999999254942,
+        "hits": 0
+      },
+      "companion": {
+        "together": 13770,
+        "inside": 1127,
+        "apart": 406,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 12,
+      "metres": 980.9199999999153,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "霧",
+      "room": 1,
+      "x": 0,
+      "z": -4,
+      "hp": 100,
+      "elapsed": 240.623
+    },
+    {
+      "name": "play",
+      "frames": 1782,
+      "wallMs": 30021.10000000149,
+      "sim": 283.5833333334041,
+      "fps": 59.36,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Look",
+        "Run",
+        "Interact",
+        "Idle",
+        "Walk",
+        "Follow",
+        "Eat"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 22,
+      "bindGroups": 3592,
+      "meshes": 300,
+      "materials": 125,
+      "textures": 79,
+      "textureRGBA8MiB": 137.32624816894528,
+      "internal": 216,
+      "rigs": 2,
+      "groups": 16,
+      "morphs": 2,
+      "chunks": 22,
+      "heapMiB": 291.53120136260986,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.847,
+        "p95": 20.7,
+        "p99": 32.7,
+        "max": 54.5
+      },
+      "cpu": {
+        "mean": 8.505,
+        "p95": 14,
+        "p99": 24.5,
+        "max": 49.4
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 150.696,
+        "p95": 335,
+        "p99": 355,
+        "max": 373
+      },
+      "activeTriangles": {
+        "mean": 152616.577,
+        "p95": 289057,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.058,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 1.5
+      },
+      "anim": {
+        "mean": 0.201,
+        "p95": 0.4,
+        "p99": 0.9,
+        "max": 31.9
+      },
+      "city": {
+        "mean": 0.082,
+        "p95": 0.1,
+        "p99": 2,
+        "max": 13
+      },
+      "simStep": {
+        "mean": 0.018,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 1.6
+      },
+      "gpuMainPass": {
+        "mean": 1.253,
+        "p95": 1.867,
+        "p99": 2.263,
+        "max": 2.798
+      },
+      "navigation": {
+        "searches": 20,
+        "ms": 13.49999999254942,
+        "hits": 0
+      },
+      "companion": {
+        "together": 15496,
+        "inside": 1336,
+        "apart": 462,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 13,
+      "metres": 1101.0399999998458,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "晴",
+      "room": -1,
+      "x": 32.73757398849202,
+      "z": 0.003745456840942731,
+      "hp": 100,
+      "elapsed": 270.674
+    },
+    {
+      "name": "play",
+      "frames": 1779,
+      "wallMs": 30014.20000000298,
+      "sim": 313.63333333337675,
+      "fps": 59.27,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Idle",
+        "Walk",
+        "Look",
+        "Run",
+        "Interact",
+        "Eat"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 24,
+      "bindGroups": 8160,
+      "meshes": 405,
+      "materials": 139,
+      "textures": 92,
+      "textureRGBA8MiB": 140.82507324218747,
+      "internal": 229,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 32,
+      "heapMiB": 284.30695724487305,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.871,
+        "p95": 21.3,
+        "p99": 31.6,
+        "max": 115.1
+      },
+      "cpu": {
+        "mean": 9.752,
+        "p95": 15.7,
+        "p99": 25.1,
+        "max": 71.5
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 194.174,
+        "p95": 386,
+        "p99": 412,
+        "max": 422
+      },
+      "activeTriangles": {
+        "mean": 178140.357,
+        "p95": 318725,
+        "p99": 355592,
+        "max": 370436
+      },
+      "ai": {
+        "mean": 0.053,
+        "p95": 0.1,
+        "p99": 0.3,
+        "max": 0.6
+      },
+      "anim": {
+        "mean": 0.228,
+        "p95": 0.4,
+        "p99": 0.8,
+        "max": 25.6
+      },
+      "city": {
+        "mean": 0.08,
+        "p95": 0.1,
+        "p99": 1.8,
+        "max": 10.9
+      },
+      "simStep": {
+        "mean": 0.019,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.7
+      },
+      "gpuMainPass": {
+        "mean": 1.375,
+        "p95": 2.89,
+        "p99": 4.887,
+        "max": 6.607
+      },
+      "navigation": {
+        "searches": 20,
+        "ms": 13.49999999254942,
+        "hits": 0
+      },
+      "companion": {
+        "together": 17212,
+        "inside": 1502,
+        "apart": 525,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 15,
+      "metres": 1221.7199999997395,
+      "meals": 0,
+      "quality": 1,
+      "weather": "晴",
+      "room": -1,
+      "x": -0.6364419290895649,
+      "z": 0.0014182497715657973,
+      "hp": 100,
+      "elapsed": 300.735
+    },
+    {
+      "name": "play",
+      "frames": 1793,
+      "wallMs": 30011,
+      "sim": 343.7166666666827,
+      "fps": 59.74,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 2,
+      "goals": [
+        "Follow",
+        "Run",
+        "Interact",
+        "Look",
+        "Walk"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 27,
+      "bindGroups": 6605,
+      "meshes": 401,
+      "materials": 129,
+      "textures": 89,
+      "textureRGBA8MiB": 143.57141621907553,
+      "internal": 222,
+      "rigs": 4,
+      "groups": 42,
+      "morphs": 5,
+      "chunks": 26,
+      "heapMiB": 361.18621730804443,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.738,
+        "p95": 19.9,
+        "p99": 23.8,
+        "max": 65.7
+      },
+      "cpu": {
+        "mean": 8.734,
+        "p95": 13.5,
+        "p99": 18.6,
+        "max": 56.8
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 225.326,
+        "p95": 413,
+        "p99": 443,
+        "max": 451
+      },
+      "activeTriangles": {
+        "mean": 219070.349,
+        "p95": 425964,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.036,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.4
+      },
+      "anim": {
+        "mean": 0.083,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 19
+      },
+      "city": {
+        "mean": 0.057,
+        "p95": 0.1,
+        "p99": 1.7,
+        "max": 7
+      },
+      "simStep": {
+        "mean": 0.014,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.4
+      },
+      "gpuMainPass": {
+        "mean": 1.504,
+        "p95": 2.841,
+        "p99": 4.21,
+        "max": 6.009
+      },
+      "navigation": {
+        "searches": 20,
+        "ms": 13.49999999254942,
+        "hits": 0
+      },
+      "companion": {
+        "together": 18921,
+        "inside": 1711,
+        "apart": 609,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 17,
+      "metres": 1334.6199999996377,
+      "meals": 0,
+      "quality": 1,
+      "weather": "晴",
+      "room": -1,
+      "x": -20,
+      "z": 2.25,
+      "hp": 100,
+      "elapsed": 330.792
+    },
+    {
+      "name": "play",
+      "frames": 1801,
+      "wallMs": 30015.5,
+      "sim": 373.74999999998875,
+      "fps": 60,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Interact",
+        "Walk",
+        "Follow",
+        "Idle",
+        "Eat",
+        "Look",
+        "Run"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 30,
+      "bindGroups": 5545,
+      "meshes": 368,
+      "materials": 136,
+      "textures": 89,
+      "textureRGBA8MiB": 140.07507324218747,
+      "internal": 226,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 26,
+      "heapMiB": 327.8622751235962,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.666,
+        "p95": 18.6,
+        "p99": 20.9,
+        "max": 31.6
+      },
+      "cpu": {
+        "mean": 7.939,
+        "p95": 11.1,
+        "p99": 13.5,
+        "max": 25.3
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 226.283,
+        "p95": 411,
+        "p99": 443,
+        "max": 451
+      },
+      "activeTriangles": {
+        "mean": 206853.82,
+        "p95": 425964,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.035,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.095,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 7.4
+      },
+      "city": {
+        "mean": 0.035,
+        "p95": 0.1,
+        "p99": 0.7,
+        "max": 4.1
+      },
+      "simStep": {
+        "mean": 0.015,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 1
+      },
+      "gpuMainPass": {
+        "mean": 1.43,
+        "p95": 2.614,
+        "p99": 3.66,
+        "max": 5.932
+      },
+      "navigation": {
+        "searches": 20,
+        "ms": 13.49999999254942,
+        "hits": 0
+      },
+      "companion": {
+        "together": 20679,
+        "inside": 1816,
+        "apart": 652,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 18,
+      "metres": 1464.4799999995198,
+      "meals": 0,
+      "quality": 1,
+      "weather": "陰",
+      "room": -1,
+      "x": 20.997574018099847,
+      "z": 0.002911674399388485,
+      "hp": 100,
+      "elapsed": 360.821
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30001.69999999553,
+      "sim": 403.7666666666281,
+      "fps": 60,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Look",
+        "Walk",
+        "Run",
+        "Interact",
+        "Eat"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 32,
+      "bindGroups": 3691,
+      "meshes": 325,
+      "materials": 139,
+      "textures": 92,
+      "textureRGBA8MiB": 140.82507324218747,
+      "internal": 229,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 1,
+      "heapMiB": 332.8249521255493,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.668,
+        "p95": 17.9,
+        "p99": 19.9,
+        "max": 55.4
+      },
+      "cpu": {
+        "mean": 6.492,
+        "p95": 8.8,
+        "p99": 12.3,
+        "max": 44.6
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 116.167,
+        "p95": 167,
+        "p99": 360,
+        "max": 392
+      },
+      "activeTriangles": {
+        "mean": 100701.977,
+        "p95": 146388,
+        "p99": 279336,
+        "max": 289790
+      },
+      "ai": {
+        "mean": 0.044,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.4
+      },
+      "anim": {
+        "mean": 0.1,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 14.5
+      },
+      "city": {
+        "mean": 0.04,
+        "p95": 0.1,
+        "p99": 1.2,
+        "max": 3.6
+      },
+      "simStep": {
+        "mean": 0.014,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.4
+      },
+      "gpuMainPass": {
+        "mean": 0.724,
+        "p95": 1.655,
+        "p99": 2.617,
+        "max": 4.568
+      },
+      "navigation": {
+        "searches": 28,
+        "ms": 14.899999968707561,
+        "hits": 0
+      },
+      "companion": {
+        "together": 22397,
+        "inside": 1920,
+        "apart": 734,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 20,
+      "metres": 1585.6599999994096,
+      "meals": 0,
+      "quality": 0.55,
+      "weather": "陰",
+      "room": 8,
+      "x": 0,
+      "z": -4,
+      "hp": 100,
+      "elapsed": 390.833
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30006.60000000149,
+      "sim": 433.7833333332675,
+      "fps": 59.99,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Run",
+        "Interact",
+        "Follow",
+        "Look",
+        "Walk"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 33,
+      "bindGroups": 7101,
+      "meshes": 201,
+      "materials": 122,
+      "textures": 81,
+      "textureRGBA8MiB": 136.13226318359375,
+      "internal": 214,
+      "rigs": 3,
+      "groups": 39,
+      "morphs": 6,
+      "chunks": 18,
+      "heapMiB": 247.90465641021729,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.67,
+        "p95": 17.8,
+        "p99": 21.4,
+        "max": 60.4
+      },
+      "cpu": {
+        "mean": 4.814,
+        "p95": 8.2,
+        "p99": 10.2,
+        "max": 46.1
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 104.804,
+        "p95": 166,
+        "p99": 171,
+        "max": 174
+      },
+      "activeTriangles": {
+        "mean": 105770.67,
+        "p95": 203326,
+        "p99": 203326,
+        "max": 203326
+      },
+      "ai": {
+        "mean": 0.034,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.4
+      },
+      "anim": {
+        "mean": 0.091,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 14.5
+      },
+      "city": {
+        "mean": 0.036,
+        "p95": 0.1,
+        "p99": 0.9,
+        "max": 4
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.4
+      },
+      "gpuMainPass": {
+        "mean": 0.922,
+        "p95": 2.197,
+        "p99": 3.411,
+        "max": 5.458
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 24150,
+        "inside": 2130,
+        "apart": 781,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 21,
+      "metres": 1706.0799999993,
+      "meals": 0,
+      "quality": 0.55,
+      "weather": "陰",
+      "room": -1,
+      "x": -38.776762245660194,
+      "z": 0.041288701152024695,
+      "hp": 100,
+      "elapsed": 420.847
+    },
+    {
+      "name": "play",
+      "frames": 1802,
+      "wallMs": 30026.79999999702,
+      "sim": 463.79999999990685,
+      "fps": 60.01,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Walk",
+        "Sleep",
+        "Interact",
+        "Sit",
+        "Run"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 34,
+      "bindGroups": 308,
+      "meshes": 347,
+      "materials": 136,
+      "textures": 89,
+      "textureRGBA8MiB": 140.07507324218747,
+      "internal": 226,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 32,
+      "heapMiB": 287.42323780059814,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.663,
+        "p95": 18.3,
+        "p99": 20.4,
+        "max": 41.4
+      },
+      "cpu": {
+        "mean": 3.163,
+        "p95": 4.6,
+        "p99": 8.5,
+        "max": 26.7
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 141.059,
+        "p95": 321,
+        "p99": 386,
+        "max": 423
+      },
+      "activeTriangles": {
+        "mean": 122467.762,
+        "p95": 247150,
+        "p99": 281680,
+        "max": 293760.667
+      },
+      "ai": {
+        "mean": 0.034,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.076,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 0.9
+      },
+      "city": {
+        "mean": 0.047,
+        "p95": 0.1,
+        "p99": 1.2,
+        "max": 4.6
+      },
+      "simStep": {
+        "mean": 0.014,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.134,
+        "p95": 1.837,
+        "p99": 2.464,
+        "max": 4.592
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 25905,
+        "inside": 2230,
+        "apart": 828,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 22,
+      "metres": 1832.4999999991858,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "雨",
+      "room": -1,
+      "x": 3.717575655429936,
+      "z": 0.0017834004269877766,
+      "hp": 100,
+      "elapsed": 450.882
+    },
+    {
+      "name": "play",
+      "frames": 1799,
+      "wallMs": 30004.69999999553,
+      "sim": 493.8166666665462,
+      "fps": 59.96,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Sit",
+        "Walk",
+        "Look",
+        "Run",
+        "Interact",
+        "Sleep"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 34,
+      "bindGroups": 1908,
+      "meshes": 350,
+      "materials": 140,
+      "textures": 93,
+      "textureRGBA8MiB": 141.07507324218747,
+      "internal": 230,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 27,
+      "heapMiB": 255.30252838134766,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.679,
+        "p95": 18.2,
+        "p99": 20.5,
+        "max": 63.3
+      },
+      "cpu": {
+        "mean": 3.161,
+        "p95": 4.4,
+        "p99": 8.5,
+        "max": 50
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 154.948,
+        "p95": 328,
+        "p99": 352,
+        "max": 376
+      },
+      "activeTriangles": {
+        "mean": 156437.779,
+        "p95": 292897,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.032,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.094,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 16.4
+      },
+      "city": {
+        "mean": 0.036,
+        "p95": 0.1,
+        "p99": 0.7,
+        "max": 5.1
+      },
+      "simStep": {
+        "mean": 0.014,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.216,
+        "p95": 1.635,
+        "p99": 1.868,
+        "max": 4.034
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 27616,
+        "inside": 2435,
+        "apart": 916,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 24,
+      "metres": 1945.939999999083,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "雨",
+      "room": -1,
+      "x": 15.599556889227074,
+      "z": 0.3195539617161752,
+      "hp": 100,
+      "elapsed": 480.894
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30008.39999999851,
+      "sim": 523.8333333331856,
+      "fps": 59.98,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Interact",
+        "Walk",
+        "Look",
+        "Eat",
+        "Run"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 34,
+      "bindGroups": 7973,
+      "meshes": 336,
+      "materials": 129,
+      "textures": 88,
+      "textureRGBA8MiB": 137.88226318359375,
+      "internal": 221,
+      "rigs": 3,
+      "groups": 39,
+      "morphs": 6,
+      "chunks": 24,
+      "heapMiB": 308.5265083312988,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.671,
+        "p95": 18.2,
+        "p99": 20.7,
+        "max": 57.4
+      },
+      "cpu": {
+        "mean": 3.662,
+        "p95": 7.6,
+        "p99": 9.7,
+        "max": 44.2
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 164.944,
+        "p95": 333,
+        "p99": 387,
+        "max": 416
+      },
+      "activeTriangles": {
+        "mean": 153131.424,
+        "p95": 289447,
+        "p99": 295255,
+        "max": 320181
+      },
+      "ai": {
+        "mean": 0.031,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "anim": {
+        "mean": 0.094,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 14.3
+      },
+      "city": {
+        "mean": 0.036,
+        "p95": 0.1,
+        "p99": 0.7,
+        "max": 5.5
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.93,
+        "p95": 4.453,
+        "p99": 5.344,
+        "max": 6.25
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 29374,
+        "inside": 2540,
+        "apart": 958,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 25,
+      "metres": 2074.879999998966,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "雨",
+      "room": -1,
+      "x": -24.4564417173389,
+      "z": 0.004594378545041247,
+      "hp": 100,
+      "elapsed": 510.91
+    },
+    {
+      "name": "play",
+      "frames": 1801,
+      "wallMs": 30009.20000000298,
+      "sim": 553.849999999825,
+      "fps": 60.01,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Look",
+        "Walk",
+        "Run",
+        "Interact"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 35,
+      "bindGroups": 1275,
+      "meshes": 387,
+      "materials": 133,
+      "textures": 86,
+      "textureRGBA8MiB": 139.32507324218747,
+      "internal": 223,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 344.65128326416016,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.663,
+        "p95": 18.4,
+        "p99": 20.5,
+        "max": 33.7
+      },
+      "cpu": {
+        "mean": 3.153,
+        "p95": 4.6,
+        "p99": 7.9,
+        "max": 19.7
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 237.371,
+        "p95": 414,
+        "p99": 443,
+        "max": 451
+      },
+      "activeTriangles": {
+        "mean": 204929.238,
+        "p95": 425964,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.028,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.055,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "city": {
+        "mean": 0.039,
+        "p95": 0.1,
+        "p99": 1.2,
+        "max": 4
+      },
+      "simStep": {
+        "mean": 0.01,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 2.27,
+        "p95": 4.934,
+        "p99": 5.796,
+        "max": 6.605
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 31128,
+        "inside": 2640,
+        "apart": 1005,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 26,
+      "metres": 2200.5599999988517,
+      "meals": 0,
+      "quality": 1,
+      "weather": "霧",
+      "room": -1,
+      "x": -13.46242589499315,
+      "z": 0.0004643027694089835,
+      "hp": 100,
+      "elapsed": 540.926
+    },
+    {
+      "name": "play",
+      "frames": 1796,
+      "wallMs": 30011.30000000447,
+      "sim": 583.8666666664643,
+      "fps": 59.84,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Walk",
+        "Look",
+        "Run",
+        "Interact",
+        "Eat",
+        "Drink",
+        "Sit"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 35,
+      "bindGroups": 2677,
+      "meshes": 273,
+      "materials": 125,
+      "textures": 78,
+      "textureRGBA8MiB": 137.32507324218747,
+      "internal": 215,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 18,
+      "heapMiB": 300.99720764160156,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.71,
+        "p95": 18.5,
+        "p99": 21.8,
+        "max": 80.2
+      },
+      "cpu": {
+        "mean": 3.551,
+        "p95": 5.2,
+        "p99": 9.7,
+        "max": 68.8
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 211.523,
+        "p95": 408,
+        "p99": 419,
+        "max": 427
+      },
+      "activeTriangles": {
+        "mean": 216756.028,
+        "p95": 425964,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.033,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.112,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 14.4
+      },
+      "city": {
+        "mean": 0.048,
+        "p95": 0.1,
+        "p99": 1,
+        "max": 14.9
+      },
+      "simStep": {
+        "mean": 0.013,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.75,
+        "p95": 2.132,
+        "p99": 2.395,
+        "max": 3.259
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 32839,
+        "inside": 2845,
+        "apart": 1090,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 28,
+      "metres": 2317.3199999987455,
+      "meals": 0,
+      "quality": 1,
+      "weather": "霧",
+      "room": -1,
+      "x": 36.17792845713648,
+      "z": 0.06066477102312177,
+      "hp": 100,
+      "elapsed": 570.949
+    },
+    {
+      "name": "play",
+      "frames": 1799,
+      "wallMs": 30015.10000000149,
+      "sim": 613.8999999997703,
+      "fps": 59.94,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Interact",
+        "Look",
+        "Walk",
+        "Drink",
+        "Run",
+        "Eat"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 35,
+      "bindGroups": 3924,
+      "meshes": 284,
+      "materials": 120,
+      "textures": 73,
+      "textureRGBA8MiB": 136.07507324218747,
+      "internal": 210,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 343.5878715515137,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.684,
+        "p95": 18.7,
+        "p99": 21.9,
+        "max": 69.9
+      },
+      "cpu": {
+        "mean": 3.636,
+        "p95": 5.2,
+        "p99": 9.4,
+        "max": 56
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 182.615,
+        "p95": 406,
+        "p99": 443,
+        "max": 451
+      },
+      "activeTriangles": {
+        "mean": 152200.957,
+        "p95": 316156,
+        "p99": 332585,
+        "max": 333062
+      },
+      "ai": {
+        "mean": 0.034,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.8
+      },
+      "anim": {
+        "mean": 0.115,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 18.8
+      },
+      "city": {
+        "mean": 0.051,
+        "p95": 0.1,
+        "p99": 1.7,
+        "max": 4.6
+      },
+      "simStep": {
+        "mean": 0.015,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.8
+      },
+      "gpuMainPass": {
+        "mean": 1.231,
+        "p95": 2.116,
+        "p99": 2.36,
+        "max": 3.498
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 34597,
+        "inside": 2950,
+        "apart": 1131,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 29,
+      "metres": 2442.999999998631,
+      "meals": 0,
+      "quality": 0.55,
+      "weather": "霧",
+      "room": -1,
+      "x": -7.136441871307065,
+      "z": 0.0022849515779298055,
+      "hp": 100,
+      "elapsed": 600.983
+    },
+    {
+      "name": "play",
+      "frames": 1795,
+      "wallMs": 30014.39999999851,
+      "sim": 643.949999999743,
+      "fps": 59.8,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 2,
+      "goals": [
+        "Follow",
+        "Run",
+        "Interact",
+        "Look",
+        "Drink"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 35,
+      "bindGroups": 5013,
+      "meshes": 370,
+      "materials": 125,
+      "textures": 82,
+      "textureRGBA8MiB": 142.63375345865884,
+      "internal": 217,
+      "rigs": 3,
+      "groups": 29,
+      "morphs": 3,
+      "chunks": 1,
+      "heapMiB": 274.7649803161621,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.721,
+        "p95": 18.1,
+        "p99": 25.7,
+        "max": 114.8
+      },
+      "cpu": {
+        "mean": 3.077,
+        "p95": 4.2,
+        "p99": 13.9,
+        "max": 101.5
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 110.407,
+        "p95": 166,
+        "p99": 171,
+        "max": 174
+      },
+      "activeTriangles": {
+        "mean": 104736.11,
+        "p95": 203326,
+        "p99": 203326,
+        "max": 203326
+      },
+      "ai": {
+        "mean": 0.031,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.093,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 30.1
+      },
+      "city": {
+        "mean": 0.056,
+        "p95": 0.1,
+        "p99": 1.4,
+        "max": 8.3
+      },
+      "simStep": {
+        "mean": 0.015,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 0.728,
+        "p95": 1.177,
+        "p99": 1.696,
+        "max": 3.141
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 36310,
+        "inside": 3101,
+        "apart": 1213,
+        "room": 1,
+        "hp": 100
+      },
+      "visits": 31,
+      "metres": 2560.399999998525,
+      "meals": 0,
+      "quality": 0.55,
+      "weather": "晴",
+      "room": 1,
+      "x": 0,
+      "z": -4,
+      "hp": 100,
+      "elapsed": 631.032
+    },
+    {
+      "name": "play",
+      "frames": 1790,
+      "wallMs": 30003.29999999702,
+      "sim": 673.983333333049,
+      "fps": 59.66,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Interact",
+        "Look",
+        "Eat",
+        "Walk",
+        "Follow",
+        "Run"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 35,
+      "bindGroups": 6059,
+      "meshes": 295,
+      "materials": 125,
+      "textures": 78,
+      "textureRGBA8MiB": 137.32507324218747,
+      "internal": 215,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 22,
+      "heapMiB": 307.8756294250488,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.762,
+        "p95": 18.7,
+        "p99": 24,
+        "max": 85.5
+      },
+      "cpu": {
+        "mean": 3.402,
+        "p95": 5.4,
+        "p99": 13.6,
+        "max": 73.4
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 105.159,
+        "p95": 164,
+        "p99": 170,
+        "max": 172
+      },
+      "activeTriangles": {
+        "mean": 101503.293,
+        "p95": 203326,
+        "p99": 203326,
+        "max": 203326
+      },
+      "ai": {
+        "mean": 0.048,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "anim": {
+        "mean": 0.121,
+        "p95": 0.2,
+        "p99": 0.4,
+        "max": 20.1
+      },
+      "city": {
+        "mean": 0.094,
+        "p95": 0.1,
+        "p99": 1.8,
+        "max": 25.2
+      },
+      "simStep": {
+        "mean": 0.016,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "gpuMainPass": {
+        "mean": 0.674,
+        "p95": 1.022,
+        "p99": 1.536,
+        "max": 4.434
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 38054,
+        "inside": 3254,
+        "apart": 1259,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 32,
+      "metres": 2685.599999998412,
+      "meals": 0,
+      "quality": 0.55,
+      "weather": "晴",
+      "room": -1,
+      "x": 27.657574001303573,
+      "z": 0.0033846719343758234,
+      "hp": 100,
+      "elapsed": 661.063
+    },
+    {
+      "name": "play",
+      "frames": 1775,
+      "wallMs": 30031.5,
+      "sim": 704.016666666355,
+      "fps": 59.1,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Eat",
+        "Drink",
+        "Look",
+        "Run",
+        "Interact",
+        "Sit",
+        "Walk"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 36,
+      "bindGroups": 4579,
+      "meshes": 338,
+      "materials": 136,
+      "textures": 89,
+      "textureRGBA8MiB": 140.07507324218747,
+      "internal": 226,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 357.5990676879883,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.919,
+        "p95": 20.9,
+        "p99": 30.5,
+        "max": 117.3
+      },
+      "cpu": {
+        "mean": 5.328,
+        "p95": 11.1,
+        "p99": 22.7,
+        "max": 117.1
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 166.523,
+        "p95": 329,
+        "p99": 355,
+        "max": 380
+      },
+      "activeTriangles": {
+        "mean": 140117.14,
+        "p95": 287342,
+        "p99": 290718,
+        "max": 317369
+      },
+      "ai": {
+        "mean": 0.055,
+        "p95": 0.2,
+        "p99": 0.4,
+        "max": 0.8
+      },
+      "anim": {
+        "mean": 0.165,
+        "p95": 0.3,
+        "p99": 0.7,
+        "max": 25.7
+      },
+      "city": {
+        "mean": 0.111,
+        "p95": 0.1,
+        "p99": 3.2,
+        "max": 23.7
+      },
+      "simStep": {
+        "mean": 0.019,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.8
+      },
+      "gpuMainPass": {
+        "mean": 1.154,
+        "p95": 1.816,
+        "p99": 3.563,
+        "max": 5.751
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 39794,
+        "inside": 3360,
+        "apart": 1294,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 33,
+      "metres": 2810.4999999983,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "晴",
+      "room": -1,
+      "x": 9.503557980769823,
+      "z": 0.00006619495363795452,
+      "hp": 100,
+      "elapsed": 691.13
+    },
+    {
+      "name": "play",
+      "frames": 1788,
+      "wallMs": 30005.39999999851,
+      "sim": 734.0833333329944,
+      "fps": 59.59,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Run",
+        "Interact",
+        "Look",
+        "Walk",
+        "Drink",
+        "Sleep",
+        "Eat",
+        "Sit"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 36,
+      "bindGroups": 6283,
+      "meshes": 326,
+      "materials": 126,
+      "textures": 85,
+      "textureRGBA8MiB": 137.13226318359375,
+      "internal": 218,
+      "rigs": 3,
+      "groups": 39,
+      "morphs": 6,
+      "chunks": 22,
+      "heapMiB": 305.2937927246094,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.782,
+        "p95": 19.2,
+        "p99": 24.9,
+        "max": 102
+      },
+      "cpu": {
+        "mean": 3.892,
+        "p95": 5.8,
+        "p99": 14.5,
+        "max": 71.3
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 155.957,
+        "p95": 329,
+        "p99": 386,
+        "max": 415
+      },
+      "activeTriangles": {
+        "mean": 155769.929,
+        "p95": 287970,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.05,
+        "p95": 0.1,
+        "p99": 0.5,
+        "max": 2.1
+      },
+      "anim": {
+        "mean": 0.118,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 22.6
+      },
+      "city": {
+        "mean": 0.078,
+        "p95": 0.1,
+        "p99": 1.9,
+        "max": 13.3
+      },
+      "simStep": {
+        "mean": 0.017,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 2.1
+      },
+      "gpuMainPass": {
+        "mean": 1.262,
+        "p95": 1.636,
+        "p99": 1.695,
+        "max": 3.528
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 41511,
+        "inside": 3569,
+        "apart": 1365,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 35,
+      "metres": 2926.439999998195,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "陰",
+      "room": -1,
+      "x": -31.29805183045579,
+      "z": 0.1801790374343904,
+      "hp": 100,
+      "elapsed": 721.177
+    },
+    {
+      "name": "play",
+      "frames": 1798,
+      "wallMs": 30016.19999999553,
+      "sim": 764.1166666663004,
+      "fps": 59.9,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Eat",
+        "Sit",
+        "Interact",
+        "Walk",
+        "Run"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 36,
+      "bindGroups": 7749,
+      "meshes": 384,
+      "materials": 139,
+      "textures": 92,
+      "textureRGBA8MiB": 140.82507324218747,
+      "internal": 229,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 330.32321548461914,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.694,
+        "p95": 18.6,
+        "p99": 21.4,
+        "max": 46.4
+      },
+      "cpu": {
+        "mean": 3.699,
+        "p95": 5.3,
+        "p99": 10,
+        "max": 37.9
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 195.473,
+        "p95": 402,
+        "p99": 443,
+        "max": 451
+      },
+      "activeTriangles": {
+        "mean": 170688.686,
+        "p95": 318712,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.031,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.078,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 0.5
+      },
+      "city": {
+        "mean": 0.05,
+        "p95": 0.1,
+        "p99": 1.2,
+        "max": 5.8
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.372,
+        "p95": 2.281,
+        "p99": 2.984,
+        "max": 5.455
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 43266,
+        "inside": 3671,
+        "apart": 1408,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 36,
+      "metres": 3054.0399999980796,
+      "meals": 0,
+      "quality": 1,
+      "weather": "陰",
+      "room": -1,
+      "x": 10.097575637393646,
+      "z": 0.002263133046262102,
+      "hp": 100,
+      "elapsed": 751.217
+    },
+    {
+      "name": "play",
+      "frames": 1799,
+      "wallMs": 30020.10000000149,
+      "sim": 794.1499999996064,
+      "fps": 59.93,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Sit",
+        "Walk",
+        "Look",
+        "Drink",
+        "Run",
+        "Interact",
+        "Eat",
+        "Sleep"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 38,
+      "bindGroups": 6210,
+      "meshes": 419,
+      "materials": 146,
+      "textures": 99,
+      "textureRGBA8MiB": 142.57507324218747,
+      "internal": 236,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 311.9944076538086,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.687,
+        "p95": 18.9,
+        "p99": 23,
+        "max": 64.7
+      },
+      "cpu": {
+        "mean": 6.12,
+        "p95": 11.3,
+        "p99": 13.9,
+        "max": 51.5
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 217.822,
+        "p95": 409,
+        "p99": 424,
+        "max": 431
+      },
+      "activeTriangles": {
+        "mean": 218581.139,
+        "p95": 425964,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.034,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.119,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 17.8
+      },
+      "city": {
+        "mean": 0.035,
+        "p95": 0.1,
+        "p99": 0.7,
+        "max": 4.6
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.798,
+        "p95": 2.35,
+        "p99": 2.636,
+        "max": 3.688
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 44985,
+        "inside": 3880,
+        "apart": 1488,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 38,
+      "metres": 3166.639999997977,
+      "meals": 0,
+      "quality": 1,
+      "weather": "陰",
+      "room": -1,
+      "x": 10,
+      "z": 2.01,
+      "hp": 100,
+      "elapsed": 781.256
+    },
+    {
+      "name": "play",
+      "frames": 1798,
+      "wallMs": 30017.39999999851,
+      "sim": 824.1833333329124,
+      "fps": 59.9,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Interact",
+        "Follow",
+        "Sleep",
+        "Sit",
+        "Look",
+        "Drink",
+        "Run",
+        "Walk"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 41,
+      "bindGroups": 4385,
+      "meshes": 328,
+      "materials": 129,
+      "textures": 88,
+      "textureRGBA8MiB": 147.64024607340494,
+      "internal": 221,
+      "rigs": 3,
+      "groups": 39,
+      "morphs": 6,
+      "chunks": 22,
+      "heapMiB": 315.7776412963867,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.695,
+        "p95": 19.2,
+        "p99": 22.5,
+        "max": 60.1
+      },
+      "cpu": {
+        "mean": 8.42,
+        "p95": 11.9,
+        "p99": 15,
+        "max": 49.8
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 229.362,
+        "p95": 412,
+        "p99": 443,
+        "max": 451
+      },
+      "activeTriangles": {
+        "mean": 206814.257,
+        "p95": 323753,
+        "p99": 350163,
+        "max": 375476
+      },
+      "ai": {
+        "mean": 0.03,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.107,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 16.3
+      },
+      "city": {
+        "mean": 0.035,
+        "p95": 0.1,
+        "p99": 0.9,
+        "max": 4.3
+      },
+      "simStep": {
+        "mean": 0.011,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.742,
+        "p95": 2.462,
+        "p99": 2.732,
+        "max": 3.138
+      },
+      "navigation": {
+        "searches": 29,
+        "ms": 15.299999967217445,
+        "hits": 0
+      },
+      "companion": {
+        "together": 46746,
+        "inside": 3987,
+        "apart": 1525,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 39,
+      "metres": 3296.579999997859,
+      "meals": 0,
+      "quality": 1,
+      "weather": "雨",
+      "room": -1,
+      "x": -30.676441662045455,
+      "z": 0.005423745504361862,
+      "hp": 100,
+      "elapsed": 811.292
+    },
+    {
+      "name": "play",
+      "frames": 1801,
+      "wallMs": 30012.39999999851,
+      "sim": 854.2166666662184,
+      "fps": 60.01,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Look",
+        "Walk",
+        "Sit",
+        "Run",
+        "Interact"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 43,
+      "bindGroups": 6151,
+      "meshes": 284,
+      "materials": 120,
+      "textures": 73,
+      "textureRGBA8MiB": 136.07507324218747,
+      "internal": 210,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 381.97559356689453,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.664,
+        "p95": 18.2,
+        "p99": 21.3,
+        "max": 33.8
+      },
+      "cpu": {
+        "mean": 6.983,
+        "p95": 9.6,
+        "p99": 13.7,
+        "max": 23.2
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 119.201,
+        "p95": 170,
+        "p99": 375,
+        "max": 412
+      },
+      "activeTriangles": {
+        "mean": 105753.797,
+        "p95": 203326,
+        "p99": 294637,
+        "max": 349643
+      },
+      "ai": {
+        "mean": 0.033,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.3
+      },
+      "anim": {
+        "mean": 0.071,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 4.5
+      },
+      "city": {
+        "mean": 0.043,
+        "p95": 0.1,
+        "p99": 1.2,
+        "max": 4.8
+      },
+      "simStep": {
+        "mean": 0.013,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.3
+      },
+      "gpuMainPass": {
+        "mean": 0.747,
+        "p95": 1.073,
+        "p99": 1.698,
+        "max": 2.637
+      },
+      "navigation": {
+        "searches": 30,
+        "ms": 15.299999967217445,
+        "hits": 15
+      },
+      "companion": {
+        "together": 48504,
+        "inside": 4089,
+        "apart": 1568,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 40,
+      "metres": 3422.2799999977447,
+      "meals": 0,
+      "quality": 0.55,
+      "weather": "雨",
+      "room": -1,
+      "x": -7.34242591042761,
+      "z": 0.0008989491529108606,
+      "hp": 100,
+      "elapsed": 841.322
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30013,
+      "sim": 884.2499999995244,
+      "fps": 59.97,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Sit",
+        "Walk",
+        "Look",
+        "Drink",
+        "Run",
+        "Interact",
+        "Eat"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 45,
+      "bindGroups": 6374,
+      "meshes": 295,
+      "materials": 125,
+      "textures": 78,
+      "textureRGBA8MiB": 137.32507324218747,
+      "internal": 215,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 22,
+      "heapMiB": 304.7060241699219,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.674,
+        "p95": 18.1,
+        "p99": 21.4,
+        "max": 56.3
+      },
+      "cpu": {
+        "mean": 6.483,
+        "p95": 9.1,
+        "p99": 12.7,
+        "max": 45.2
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 105.516,
+        "p95": 164,
+        "p99": 170,
+        "max": 173
+      },
+      "activeTriangles": {
+        "mean": 109451.704,
+        "p95": 203326,
+        "p99": 203326,
+        "max": 203326
+      },
+      "ai": {
+        "mean": 0.037,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.103,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 14.4
+      },
+      "city": {
+        "mean": 0.036,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 4.6
+      },
+      "simStep": {
+        "mean": 0.013,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 0.742,
+        "p95": 0.954,
+        "p99": 1.092,
+        "max": 1.597
+      },
+      "navigation": {
+        "searches": 30,
+        "ms": 15.299999967217445,
+        "hits": 15
+      },
+      "companion": {
+        "together": 50223,
+        "inside": 4298,
+        "apart": 1649,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 42,
+      "metres": 3539.1399999976384,
+      "meals": 0,
+      "quality": 0.55,
+      "weather": "雨",
+      "room": -1,
+      "x": 30.1184079662944,
+      "z": 0.13689744816597418,
+      "hp": 100,
+      "elapsed": 871.356
+    },
+    {
+      "name": "play",
+      "frames": 1799,
+      "wallMs": 30016.10000000149,
+      "sim": 914.2833333328305,
+      "fps": 59.93,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Interact",
+        "Eat",
+        "Sit",
+        "Look",
+        "Drink",
+        "Run",
+        "Walk"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 48,
+      "bindGroups": 3592,
+      "meshes": 331,
+      "materials": 122,
+      "textures": 75,
+      "textureRGBA8MiB": 136.57507324218747,
+      "internal": 212,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 314.15778732299805,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.685,
+        "p95": 18.5,
+        "p99": 21.8,
+        "max": 58.2
+      },
+      "cpu": {
+        "mean": 7.216,
+        "p95": 10,
+        "p99": 14.3,
+        "max": 47.4
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 133.394,
+        "p95": 296,
+        "p99": 351,
+        "max": 377
+      },
+      "activeTriangles": {
+        "mean": 124943.403,
+        "p95": 272440,
+        "p99": 289947,
+        "max": 316221
+      },
+      "ai": {
+        "mean": 0.034,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.104,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 15.6
+      },
+      "city": {
+        "mean": 0.04,
+        "p95": 0.1,
+        "p99": 1.2,
+        "max": 4.8
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 0.938,
+        "p95": 1.551,
+        "p99": 1.795,
+        "max": 2.154
+      },
+      "navigation": {
+        "searches": 31,
+        "ms": 15.299999967217445,
+        "hits": 15
+      },
+      "companion": {
+        "together": 51984,
+        "inside": 4405,
+        "apart": 1687,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 43,
+      "metres": 3664.819999997524,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "霧",
+      "room": -1,
+      "x": -13.196441817436014,
+      "z": 0.0030929843389399313,
+      "hp": 100,
+      "elapsed": 901.387
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30009.30000000447,
+      "sim": 944.3166666661365,
+      "fps": 59.98,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 2,
+      "goals": [
+        "Follow",
+        "Run",
+        "Interact",
+        "Look",
+        "Walk",
+        "Drink"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 51,
+      "bindGroups": 1151,
+      "meshes": 374,
+      "materials": 128,
+      "textures": 88,
+      "textureRGBA8MiB": 143.32141621907553,
+      "internal": 221,
+      "rigs": 4,
+      "groups": 42,
+      "morphs": 5,
+      "chunks": 1,
+      "heapMiB": 296.4229965209961,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.672,
+        "p95": 18.7,
+        "p99": 22.4,
+        "max": 55.5
+      },
+      "cpu": {
+        "mean": 7.857,
+        "p95": 10.9,
+        "p99": 14.3,
+        "max": 45.3
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 167.394,
+        "p95": 333,
+        "p99": 385,
+        "max": 422
+      },
+      "activeTriangles": {
+        "mean": 148581.758,
+        "p95": 285516,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.028,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.073,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 14.9
+      },
+      "city": {
+        "mean": 0.041,
+        "p95": 0.1,
+        "p99": 1.3,
+        "max": 4.9
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.224,
+        "p95": 1.638,
+        "p99": 1.863,
+        "max": 2.499
+      },
+      "navigation": {
+        "searches": 31,
+        "ms": 15.299999967217445,
+        "hits": 15
+      },
+      "companion": {
+        "together": 53734,
+        "inside": 4507,
+        "apart": 1737,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 45,
+      "metres": 3788.2999999974118,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "霧",
+      "room": 1,
+      "x": 0,
+      "z": -4,
+      "hp": 100,
+      "elapsed": 931.416
+    },
+    {
+      "name": "play",
+      "frames": 1802,
+      "wallMs": 30029.5,
+      "sim": 974.3333333327759,
+      "fps": 60.01,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Drink",
+        "Look",
+        "Run",
+        "Interact",
+        "Walk",
+        "Follow"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 53,
+      "bindGroups": 6574,
+      "meshes": 285,
+      "materials": 125,
+      "textures": 78,
+      "textureRGBA8MiB": 137.32507324218747,
+      "internal": 215,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 20,
+      "heapMiB": 284.415771484375,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.665,
+        "p95": 23.3,
+        "p99": 25.3,
+        "max": 37.4
+      },
+      "cpu": {
+        "mean": 6.44,
+        "p95": 10.3,
+        "p99": 14.1,
+        "max": 24
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 150.394,
+        "p95": 327,
+        "p99": 354,
+        "max": 376
+      },
+      "activeTriangles": {
+        "mean": 150659.196,
+        "p95": 287970,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.031,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.092,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 5
+      },
+      "city": {
+        "mean": 0.036,
+        "p95": 0.1,
+        "p99": 0.9,
+        "max": 4.9
+      },
+      "simStep": {
+        "mean": 0.011,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.3,
+        "p95": 1.885,
+        "p99": 2.302,
+        "max": 3.277
+      },
+      "navigation": {
+        "searches": 32,
+        "ms": 15.399999968707561,
+        "hits": 26
+      },
+      "companion": {
+        "together": 55460,
+        "inside": 4718,
+        "apart": 1813,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 46,
+      "metres": 3907.2999999973035,
+      "meals": 0,
+      "quality": 0.8,
+      "weather": "霧",
+      "room": -1,
+      "x": 33.937573985465676,
+      "z": 0.003830681622021537,
+      "hp": 100,
+      "elapsed": 961.462
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30014.89999999851,
+      "sim": 1004.3666666660819,
+      "fps": 59.97,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Look",
+        "Walk",
+        "Drink",
+        "Run",
+        "Interact",
+        "Eat"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 56,
+      "bindGroups": 6452,
+      "meshes": 347,
+      "materials": 136,
+      "textures": 89,
+      "textureRGBA8MiB": 140.07507324218747,
+      "internal": 226,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 32,
+      "heapMiB": 301.44708251953125,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.675,
+        "p95": 19.4,
+        "p99": 22.4,
+        "max": 57.9
+      },
+      "cpu": {
+        "mean": 8.631,
+        "p95": 11.9,
+        "p99": 14.7,
+        "max": 47.7
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 234.878,
+        "p95": 409,
+        "p99": 423,
+        "max": 440
+      },
+      "activeTriangles": {
+        "mean": 201538.948,
+        "p95": 323328,
+        "p99": 344855,
+        "max": 370436
+      },
+      "ai": {
+        "mean": 0.037,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.116,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 16
+      },
+      "city": {
+        "mean": 0.038,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 4.3
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.642,
+        "p95": 2.163,
+        "p99": 2.435,
+        "max": 2.771
+      },
+      "navigation": {
+        "searches": 32,
+        "ms": 15.399999968707561,
+        "hits": 26
+      },
+      "companion": {
+        "together": 57224,
+        "inside": 4826,
+        "apart": 1849,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 47,
+      "metres": 4033.039999997189,
+      "meals": 0,
+      "quality": 1,
+      "weather": "晴",
+      "room": -1,
+      "x": 4.123558028595939,
+      "z": 0.0007835573718284654,
+      "hp": 100,
+      "elapsed": 991.493
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30014.10000000149,
+      "sim": 1034.399999999388,
+      "fps": 59.97,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Run",
+        "Interact",
+        "Look",
+        "Drink",
+        "Walk"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 59,
+      "bindGroups": 5357,
+      "meshes": 405,
+      "materials": 132,
+      "textures": 95,
+      "textureRGBA8MiB": 143.94094340006512,
+      "internal": 226,
+      "rigs": 5,
+      "groups": 55,
+      "morphs": 7,
+      "chunks": 26,
+      "heapMiB": 273.83595275878906,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.675,
+        "p95": 18.4,
+        "p99": 21.5,
+        "max": 55.3
+      },
+      "cpu": {
+        "mean": 7.679,
+        "p95": 11.1,
+        "p99": 13.7,
+        "max": 45.5
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 223.088,
+        "p95": 413,
+        "p99": 443,
+        "max": 451
+      },
+      "activeTriangles": {
+        "mean": 219632.205,
+        "p95": 425964,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.03,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "anim": {
+        "mean": 0.083,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 14.5
+      },
+      "city": {
+        "mean": 0.032,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 3.3
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.769,
+        "p95": 2.158,
+        "p99": 2.473,
+        "max": 2.901
+      },
+      "navigation": {
+        "searches": 32,
+        "ms": 15.399999968707561,
+        "hits": 26
+      },
+      "companion": {
+        "together": 58931,
+        "inside": 5032,
+        "apart": 1942,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 49,
+      "metres": 4145.8199999973995,
+      "meals": 1,
+      "quality": 1,
+      "weather": "晴",
+      "room": -1,
+      "x": -22.79951726772356,
+      "z": 0.33800896502798927,
+      "hp": 100,
+      "elapsed": 1021.517
+    },
+    {
+      "name": "play",
+      "frames": 1801,
+      "wallMs": 30007.5,
+      "sim": 1064.4166666660274,
+      "fps": 60.02,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Walk",
+        "Interact",
+        "Drink",
+        "Look",
+        "Idle",
+        "Run"
+      ],
+      "shaderVariants": 171,
+      "peakGroups": 8191,
+      "groupDrops": 62,
+      "bindGroups": 5303,
+      "meshes": 309,
+      "materials": 133,
+      "textures": 86,
+      "textureRGBA8MiB": 139.32507324218747,
+      "internal": 223,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 26,
+      "heapMiB": 359.041561126709,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.662,
+        "p95": 18.4,
+        "p99": 19.9,
+        "max": 31.9
+      },
+      "cpu": {
+        "mean": 7.217,
+        "p95": 10.6,
+        "p99": 12.5,
+        "max": 21.4
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 172.464,
+        "p95": 401,
+        "p99": 417,
+        "max": 427
+      },
+      "activeTriangles": {
+        "mean": 152928.237,
+        "p95": 312968,
+        "p99": 366273.667,
+        "max": 402436
+      },
+      "ai": {
+        "mean": 0.027,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.085,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 6.7
+      },
+      "city": {
+        "mean": 0.039,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 4.2
+      },
+      "simStep": {
+        "mean": 0.011,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.25,
+        "p95": 2.072,
+        "p99": 2.535,
+        "max": 2.843
+      },
+      "navigation": {
+        "searches": 32,
+        "ms": 15.399999968707561,
+        "hits": 26
+      },
+      "companion": {
+        "together": 60687,
+        "inside": 5136,
+        "apart": 1987,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 50,
+      "metres": 4275.479999998032,
+      "meals": 1,
+      "quality": 0.55,
+      "weather": "晴",
+      "room": -1,
+      "x": 16.537575619187727,
+      "z": 0.002747377257567215,
+      "hp": 100,
+      "elapsed": 1051.53
+    },
+    {
+      "name": "play",
+      "frames": 1797,
+      "wallMs": 30004.10000000149,
+      "sim": 1094.4333333326667,
+      "fps": 59.89,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Look",
+        "Walk",
+        "Drink",
+        "Run",
+        "Interact",
+        "Eat",
+        "Idle"
+      ],
+      "shaderVariants": 173,
+      "peakGroups": 8191,
+      "groupDrops": 64,
+      "bindGroups": 6397,
+      "meshes": 325,
+      "materials": 139,
+      "textures": 92,
+      "textureRGBA8MiB": 140.82507324218747,
+      "internal": 229,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 1,
+      "heapMiB": 321.6341247558594,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.697,
+        "p95": 17.9,
+        "p99": 20.7,
+        "max": 81
+      },
+      "cpu": {
+        "mean": 6.462,
+        "p95": 8.8,
+        "p99": 13.5,
+        "max": 68.2
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 108.092,
+        "p95": 164,
+        "p99": 171,
+        "max": 172
+      },
+      "activeTriangles": {
+        "mean": 101105.8,
+        "p95": 203326,
+        "p99": 203326,
+        "max": 203326
+      },
+      "ai": {
+        "mean": 0.045,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 0.5
+      },
+      "anim": {
+        "mean": 0.122,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 16.5
+      },
+      "city": {
+        "mean": 0.039,
+        "p95": 0.1,
+        "p99": 1.1,
+        "max": 4.4
+      },
+      "simStep": {
+        "mean": 0.015,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.5
+      },
+      "gpuMainPass": {
+        "mean": 0.694,
+        "p95": 0.89,
+        "p99": 1.027,
+        "max": 1.173
+      },
+      "navigation": {
+        "searches": 53,
+        "ms": 18.799999997019768,
+        "hits": 26
+      },
+      "companion": {
+        "together": 62397,
+        "inside": 5295,
+        "apart": 2074,
+        "room": 8,
+        "hp": 100
+      },
+      "visits": 52,
+      "metres": 4392.239999998631,
+      "meals": 1,
+      "quality": 0.55,
+      "weather": "陰",
+      "room": 8,
+      "x": 0,
+      "z": -4,
+      "hp": 100,
+      "elapsed": 1081.544
+    },
+    {
+      "name": "play",
+      "frames": 1797,
+      "wallMs": 30009.79999999702,
+      "sim": 1124.449999999306,
+      "fps": 59.88,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Interact",
+        "Follow",
+        "Walk",
+        "Drink",
+        "Look",
+        "Run",
+        "Eat",
+        "Idle"
+      ],
+      "shaderVariants": 175,
+      "peakGroups": 8191,
+      "groupDrops": 66,
+      "bindGroups": 7748,
+      "meshes": 212,
+      "materials": 122,
+      "textures": 82,
+      "textureRGBA8MiB": 136.13328552246094,
+      "internal": 215,
+      "rigs": 4,
+      "groups": 42,
+      "morphs": 6,
+      "chunks": 18,
+      "heapMiB": 327.6979789733887,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.7,
+        "p95": 18.2,
+        "p99": 22.4,
+        "max": 62.9
+      },
+      "cpu": {
+        "mean": 6.16,
+        "p95": 8.5,
+        "p99": 15.5,
+        "max": 52.4
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 108.432,
+        "p95": 166,
+        "p99": 172,
+        "max": 176
+      },
+      "activeTriangles": {
+        "mean": 112892.126,
+        "p95": 177251,
+        "p99": 203326,
+        "max": 203326
+      },
+      "ai": {
+        "mean": 0.03,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "anim": {
+        "mean": 0.147,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 16
+      },
+      "city": {
+        "mean": 0.033,
+        "p95": 0.1,
+        "p99": 1,
+        "max": 3.5
+      },
+      "simStep": {
+        "mean": 0.009,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.3
+      },
+      "gpuMainPass": {
+        "mean": 0.75,
+        "p95": 1.011,
+        "p99": 1.209,
+        "max": 1.871
+      },
+      "navigation": {
+        "searches": 53,
+        "ms": 18.799999997019768,
+        "hits": 26
+      },
+      "companion": {
+        "together": 64144,
+        "inside": 5446,
+        "apart": 2124,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 53,
+      "metres": 4517.2599999992435,
+      "meals": 1,
+      "quality": 0.55,
+      "weather": "陰",
+      "room": -1,
+      "x": -37.836441598396014,
+      "z": 0.006378450878756322,
+      "hp": 100,
+      "elapsed": 1111.562
+    },
+    {
+      "name": "play",
+      "frames": 1801,
+      "wallMs": 30013,
+      "sim": 1154.4666666659455,
+      "fps": 60.01,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Interact",
+        "Look",
+        "Idle",
+        "Follow",
+        "Walk",
+        "Run"
+      ],
+      "shaderVariants": 175,
+      "peakGroups": 8191,
+      "groupDrops": 69,
+      "bindGroups": 5843,
+      "meshes": 349,
+      "materials": 131,
+      "textures": 84,
+      "textureRGBA8MiB": 138.82507324218747,
+      "internal": 221,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 32,
+      "heapMiB": 321.8877296447754,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.665,
+        "p95": 18.3,
+        "p99": 21.6,
+        "max": 33.7
+      },
+      "cpu": {
+        "mean": 7.145,
+        "p95": 9.7,
+        "p99": 14,
+        "max": 24
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 169.73,
+        "p95": 350,
+        "p99": 394,
+        "max": 431
+      },
+      "activeTriangles": {
+        "mean": 156657.406,
+        "p95": 341114,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.032,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "anim": {
+        "mean": 0.106,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 12.3
+      },
+      "city": {
+        "mean": 0.04,
+        "p95": 0.1,
+        "p99": 0.9,
+        "max": 4.2
+      },
+      "simStep": {
+        "mean": 0.01,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.249,
+        "p95": 1.809,
+        "p99": 2.3,
+        "max": 2.801
+      },
+      "navigation": {
+        "searches": 53,
+        "ms": 18.799999997019768,
+        "hits": 26
+      },
+      "companion": {
+        "together": 65900,
+        "inside": 5550,
+        "apart": 2169,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 54,
+      "metres": 4643.53999999988,
+      "meals": 1,
+      "quality": 0.8,
+      "weather": "陰",
+      "room": -1,
+      "x": -0.6824259272238994,
+      "z": 0.001371946687898192,
+      "hp": 100,
+      "elapsed": 1141.583
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30014.29999999702,
+      "sim": 1184.5499999992514,
+      "fps": 59.97,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Walk",
+        "Drink",
+        "Look",
+        "Run",
+        "Interact"
+      ],
+      "shaderVariants": 175,
+      "peakGroups": 8191,
+      "groupDrops": 72,
+      "bindGroups": 2377,
+      "meshes": 355,
+      "materials": 140,
+      "textures": 93,
+      "textureRGBA8MiB": 141.07507324218747,
+      "internal": 230,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 28,
+      "heapMiB": 298.0211067199707,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.675,
+        "p95": 22.6,
+        "p99": 24.3,
+        "max": 57.3
+      },
+      "cpu": {
+        "mean": 6.149,
+        "p95": 9.4,
+        "p99": 12.2,
+        "max": 45.6
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 151.151,
+        "p95": 328,
+        "p99": 352,
+        "max": 387
+      },
+      "activeTriangles": {
+        "mean": 162672.63,
+        "p95": 319237,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.039,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.106,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 15.3
+      },
+      "city": {
+        "mean": 0.029,
+        "p95": 0.1,
+        "p99": 0.6,
+        "max": 3.8
+      },
+      "simStep": {
+        "mean": 0.011,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.262,
+        "p95": 1.888,
+        "p99": 2.283,
+        "max": 3.273
+      },
+      "navigation": {
+        "searches": 53,
+        "ms": 18.799999997019768,
+        "hits": 26
+      },
+      "companion": {
+        "together": 67578,
+        "inside": 5804,
+        "apart": 2291,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 57,
+      "metres": 4752.340000000317,
+      "meals": 1,
+      "quality": 0.8,
+      "weather": "雨",
+      "room": -1,
+      "x": 14.59963601615081,
+      "z": 0.3321336114097151,
+      "hp": 100,
+      "elapsed": 1171.663
+    },
+    {
+      "name": "play",
+      "frames": 1801,
+      "wallMs": 30018.39999999851,
+      "sim": 1214.5666666658908,
+      "fps": 60,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Interact",
+        "Look",
+        "Walk",
+        "Drink",
+        "Run",
+        "Idle"
+      ],
+      "shaderVariants": 175,
+      "peakGroups": 8191,
+      "groupDrops": 72,
+      "bindGroups": 4803,
+      "meshes": 336,
+      "materials": 129,
+      "textures": 88,
+      "textureRGBA8MiB": 137.88226318359375,
+      "internal": 221,
+      "rigs": 3,
+      "groups": 39,
+      "morphs": 6,
+      "chunks": 24,
+      "heapMiB": 358.84420013427734,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.668,
+        "p95": 18.8,
+        "p99": 23.3,
+        "max": 57.5
+      },
+      "cpu": {
+        "mean": 3.274,
+        "p95": 7.6,
+        "p99": 9.6,
+        "max": 42.9
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 193.495,
+        "p95": 383,
+        "p99": 420,
+        "max": 435
+      },
+      "activeTriangles": {
+        "mean": 184282.001,
+        "p95": 322810,
+        "p99": 349895,
+        "max": 375476
+      },
+      "ai": {
+        "mean": 0.027,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.095,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 15.1
+      },
+      "city": {
+        "mean": 0.031,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 3.3
+      },
+      "simStep": {
+        "mean": 0.01,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.495,
+        "p95": 2.136,
+        "p99": 2.348,
+        "max": 3.041
+      },
+      "navigation": {
+        "searches": 53,
+        "ms": 18.799999997019768,
+        "hits": 26
+      },
+      "companion": {
+        "together": 69337,
+        "inside": 5909,
+        "apart": 2333,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 58,
+      "metres": 4881.520000000864,
+      "meals": 1,
+      "quality": 1,
+      "weather": "雨",
+      "room": -1,
+      "x": -25.256441710227204,
+      "z": 0.004701049536593736,
+      "hp": 100,
+      "elapsed": 1201.689
+    },
+    {
+      "name": "play",
+      "frames": 1801,
+      "wallMs": 30010.5,
+      "sim": 1244.5833333325302,
+      "fps": 60.01,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Look",
+        "Run",
+        "Interact"
+      ],
+      "shaderVariants": 175,
+      "peakGroups": 8191,
+      "groupDrops": 72,
+      "bindGroups": 6190,
+      "meshes": 387,
+      "materials": 133,
+      "textures": 86,
+      "textureRGBA8MiB": 139.32507324218747,
+      "internal": 223,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 282.3728790283203,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.663,
+        "p95": 18.4,
+        "p99": 19.4,
+        "max": 37.1
+      },
+      "cpu": {
+        "mean": 3.518,
+        "p95": 4.7,
+        "p99": 8.5,
+        "max": 24.7
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 240.455,
+        "p95": 415,
+        "p99": 444,
+        "max": 452
+      },
+      "activeTriangles": {
+        "mean": 209982.611,
+        "p95": 425964,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.03,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.056,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "city": {
+        "mean": 0.039,
+        "p95": 0.1,
+        "p99": 1,
+        "max": 7.1
+      },
+      "simStep": {
+        "mean": 0.011,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.78,
+        "p95": 2.277,
+        "p99": 2.677,
+        "max": 3.131
+      },
+      "navigation": {
+        "searches": 53,
+        "ms": 18.799999997019768,
+        "hits": 26
+      },
+      "companion": {
+        "together": 71091,
+        "inside": 6009,
+        "apart": 2380,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 59,
+      "metres": 5007.200000001498,
+      "meals": 1,
+      "quality": 1,
+      "weather": "雨",
+      "room": -1,
+      "x": -12.702425896909855,
+      "z": 0.0005182784640922205,
+      "hp": 100,
+      "elapsed": 1231.709
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30004.70000000298,
+      "sim": 1274.5999999991695,
+      "fps": 59.99,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Look",
+        "Walk",
+        "Drink",
+        "Run",
+        "Interact",
+        "Eat"
+      ],
+      "shaderVariants": 175,
+      "peakGroups": 8191,
+      "groupDrops": 72,
+      "bindGroups": 7613,
+      "meshes": 285,
+      "materials": 125,
+      "textures": 78,
+      "textureRGBA8MiB": 137.32507324218747,
+      "internal": 215,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 20,
+      "heapMiB": 277.13224029541016,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.669,
+        "p95": 18.3,
+        "p99": 19.7,
+        "max": 59.4
+      },
+      "cpu": {
+        "mean": 3.289,
+        "p95": 4.5,
+        "p99": 7.7,
+        "max": 45
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 212.222,
+        "p95": 407,
+        "p99": 420,
+        "max": 427
+      },
+      "activeTriangles": {
+        "mean": 219722.245,
+        "p95": 425964,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.029,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.4
+      },
+      "anim": {
+        "mean": 0.106,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 14.6
+      },
+      "city": {
+        "mean": 0.028,
+        "p95": 0.1,
+        "p99": 0.6,
+        "max": 3.5
+      },
+      "simStep": {
+        "mean": 0.011,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.4
+      },
+      "gpuMainPass": {
+        "mean": 1.859,
+        "p95": 2.373,
+        "p99": 2.571,
+        "max": 2.92
+      },
+      "navigation": {
+        "searches": 54,
+        "ms": 19.19999999552965,
+        "hits": 26
+      },
+      "companion": {
+        "together": 72802,
+        "inside": 6214,
+        "apart": 2469,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 61,
+      "metres": 5123.960000002075,
+      "meals": 1,
+      "quality": 1,
+      "weather": "霧",
+      "room": -1,
+      "x": 35.41798859359853,
+      "z": 0.07022530479021218,
+      "hp": 100,
+      "elapsed": 1261.721
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30007.5,
+      "sim": 1304.616666665809,
+      "fps": 59.99,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Interact",
+        "Look",
+        "Walk",
+        "Drink",
+        "Run",
+        "Eat",
+        "Idle"
+      ],
+      "shaderVariants": 175,
+      "peakGroups": 8191,
+      "groupDrops": 73,
+      "bindGroups": 312,
+      "meshes": 284,
+      "materials": 120,
+      "textures": 73,
+      "textureRGBA8MiB": 136.07507324218747,
+      "internal": 210,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 255.82377243041992,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.671,
+        "p95": 17.7,
+        "p99": 19.2,
+        "max": 59.2
+      },
+      "cpu": {
+        "mean": 2.536,
+        "p95": 3,
+        "p99": 7.4,
+        "max": 45.1
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 114.563,
+        "p95": 169,
+        "p99": 173,
+        "max": 248
+      },
+      "activeTriangles": {
+        "mean": 99828.572,
+        "p95": 134522,
+        "p99": 146724,
+        "max": 237775
+      },
+      "ai": {
+        "mean": 0.047,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 0.4
+      },
+      "anim": {
+        "mean": 0.094,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 14.2
+      },
+      "city": {
+        "mean": 0.033,
+        "p95": 0.1,
+        "p99": 0.9,
+        "max": 3.4
+      },
+      "simStep": {
+        "mean": 0.013,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.4
+      },
+      "gpuMainPass": {
+        "mean": 0.882,
+        "p95": 1.254,
+        "p99": 1.709,
+        "max": 2.649
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 74562,
+        "inside": 6320,
+        "apart": 2509,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 62,
+      "metres": 5249.58000000271,
+      "meals": 1,
+      "quality": 0.55,
+      "weather": "霧",
+      "room": -1,
+      "x": -8.01644186348421,
+      "z": 0.002402289668637537,
+      "hp": 100,
+      "elapsed": 1291.737
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30006.39999999851,
+      "sim": 1334.6333333324483,
+      "fps": 59.99,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 2,
+      "goals": [
+        "Follow",
+        "Run",
+        "Interact",
+        "Idle",
+        "Walk",
+        "Look",
+        "Drink"
+      ],
+      "shaderVariants": 175,
+      "peakGroups": 8191,
+      "groupDrops": 73,
+      "bindGroups": 1247,
+      "meshes": 374,
+      "materials": 128,
+      "textures": 88,
+      "textureRGBA8MiB": 143.32141621907553,
+      "internal": 221,
+      "rigs": 4,
+      "groups": 42,
+      "morphs": 5,
+      "chunks": 1,
+      "heapMiB": 307.75768280029297,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.67,
+        "p95": 17.9,
+        "p99": 19.2,
+        "max": 59.1
+      },
+      "cpu": {
+        "mean": 2.172,
+        "p95": 2.7,
+        "p99": 7.2,
+        "max": 45.2
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 110.646,
+        "p95": 166,
+        "p99": 171,
+        "max": 174
+      },
+      "activeTriangles": {
+        "mean": 104285.142,
+        "p95": 203326,
+        "p99": 203326,
+        "max": 203326
+      },
+      "ai": {
+        "mean": 0.028,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "anim": {
+        "mean": 0.065,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 15
+      },
+      "city": {
+        "mean": 0.036,
+        "p95": 0.1,
+        "p99": 1.2,
+        "max": 4.5
+      },
+      "simStep": {
+        "mean": 0.009,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 0.865,
+        "p95": 1.19,
+        "p99": 1.309,
+        "max": 1.633
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 76279,
+        "inside": 6459,
+        "apart": 2592,
+        "room": 1,
+        "hp": 100
+      },
+      "visits": 64,
+      "metres": 5367.8200000033185,
+      "meals": 1,
+      "quality": 0.55,
+      "weather": "霧",
+      "room": 1,
+      "x": 0,
+      "z": -4,
+      "hp": 100,
+      "elapsed": 1321.75
+    },
+    {
+      "name": "play",
+      "frames": 1801,
+      "wallMs": 30012.10000000149,
+      "sim": 1364.6499999990876,
+      "fps": 60.01,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Interact",
+        "Look",
+        "Walk",
+        "Follow",
+        "Run"
+      ],
+      "shaderVariants": 175,
+      "peakGroups": 8191,
+      "groupDrops": 73,
+      "bindGroups": 2965,
+      "meshes": 367,
+      "materials": 136,
+      "textures": 91,
+      "textureRGBA8MiB": 140.07711791992185,
+      "internal": 228,
+      "rigs": 3,
+      "groups": 19,
+      "morphs": 2,
+      "chunks": 22,
+      "heapMiB": 297.7328567504883,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.664,
+        "p95": 18.1,
+        "p99": 21.3,
+        "max": 37.9
+      },
+      "cpu": {
+        "mean": 3.109,
+        "p95": 4.4,
+        "p99": 10.2,
+        "max": 22.8
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 129.946,
+        "p95": 321,
+        "p99": 357,
+        "max": 431
+      },
+      "activeTriangles": {
+        "mean": 134433.116,
+        "p95": 326509.667,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.036,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.5
+      },
+      "anim": {
+        "mean": 0.127,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 13.6
+      },
+      "city": {
+        "mean": 0.047,
+        "p95": 0.1,
+        "p99": 1.2,
+        "max": 7.2
+      },
+      "simStep": {
+        "mean": 0.013,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.5
+      },
+      "gpuMainPass": {
+        "mean": 1.062,
+        "p95": 1.616,
+        "p99": 1.721,
+        "max": 2.285
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 78033,
+        "inside": 6628,
+        "apart": 2639,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 65,
+      "metres": 5491.9600000039245,
+      "meals": 1,
+      "quality": 0.8,
+      "weather": "晴",
+      "room": -1,
+      "x": 28.757573998529423,
+      "z": 0.0034627946503647164,
+      "hp": 100,
+      "elapsed": 1351.772
+    },
+    {
+      "name": "play",
+      "frames": 1799,
+      "wallMs": 30005.20000000298,
+      "sim": 1394.666666665727,
+      "fps": 59.96,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Interact",
+        "Walk",
+        "Look",
+        "Run",
+        "Drink"
+      ],
+      "shaderVariants": 176,
+      "peakGroups": 8191,
+      "groupDrops": 73,
+      "bindGroups": 4445,
+      "meshes": 338,
+      "materials": 136,
+      "textures": 89,
+      "textureRGBA8MiB": 140.07507324218747,
+      "internal": 226,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 358.2107810974121,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.679,
+        "p95": 18.3,
+        "p99": 22.4,
+        "max": 52.6
+      },
+      "cpu": {
+        "mean": 3.762,
+        "p95": 5,
+        "p99": 11.8,
+        "max": 38.9
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 177.393,
+        "p95": 356,
+        "p99": 396,
+        "max": 413
+      },
+      "activeTriangles": {
+        "mean": 180504.891,
+        "p95": 417732,
+        "p99": 461973,
+        "max": 473725
+      },
+      "ai": {
+        "mean": 0.034,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.216,
+        "p95": 0.3,
+        "p99": 0.4,
+        "max": 16.5
+      },
+      "city": {
+        "mean": 0.04,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 5.9
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.419,
+        "p95": 2.121,
+        "p99": 2.701,
+        "max": 3.252
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 79793,
+        "inside": 6734,
+        "apart": 2678,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 66,
+      "metres": 5617.000000004562,
+      "meals": 1,
+      "quality": 0.8,
+      "weather": "晴",
+      "room": -1,
+      "x": 8.603557988770486,
+      "z": 0.00018619981913450397,
+      "hp": 100,
+      "elapsed": 1381.788
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30016.5,
+      "sim": 1424.7166666656997,
+      "fps": 59.97,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Run",
+        "Interact",
+        "Walk",
+        "Eat",
+        "Look",
+        "Drink"
+      ],
+      "shaderVariants": 176,
+      "peakGroups": 8191,
+      "groupDrops": 73,
+      "bindGroups": 6098,
+      "meshes": 410,
+      "materials": 132,
+      "textures": 97,
+      "textureRGBA8MiB": 143.9431864420573,
+      "internal": 228,
+      "rigs": 7,
+      "groups": 61,
+      "morphs": 7,
+      "chunks": 22,
+      "heapMiB": 322.5383071899414,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.676,
+        "p95": 18.4,
+        "p99": 22.7,
+        "max": 48.7
+      },
+      "cpu": {
+        "mean": 3.555,
+        "p95": 5,
+        "p99": 10.2,
+        "max": 35.3
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 162.775,
+        "p95": 353,
+        "p99": 394,
+        "max": 431
+      },
+      "activeTriangles": {
+        "mean": 186387.024,
+        "p95": 416240,
+        "p99": 425964,
+        "max": 446884
+      },
+      "ai": {
+        "mean": 0.03,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.18,
+        "p95": 0.3,
+        "p99": 0.5,
+        "max": 14.4
+      },
+      "city": {
+        "mean": 0.036,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 4.4
+      },
+      "simStep": {
+        "mean": 0.013,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.447,
+        "p95": 1.833,
+        "p99": 1.984,
+        "max": 2.635
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 81508,
+        "inside": 6941,
+        "apart": 2763,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 68,
+      "metres": 5732.280000005141,
+      "meals": 1,
+      "quality": 0.8,
+      "weather": "晴",
+      "room": -1,
+      "x": -29.798310437032455,
+      "z": 0.20803137759796633,
+      "hp": 100,
+      "elapsed": 1411.835
+    },
+    {
+      "name": "play",
+      "frames": 1802,
+      "wallMs": 30030.70000000298,
+      "sim": 1454.733333332339,
+      "fps": 60.01,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Look",
+        "Eat",
+        "Idle",
+        "Walk",
+        "Drink",
+        "Interact",
+        "Run"
+      ],
+      "shaderVariants": 176,
+      "peakGroups": 8191,
+      "groupDrops": 74,
+      "bindGroups": 3827,
+      "meshes": 384,
+      "materials": 139,
+      "textures": 92,
+      "textureRGBA8MiB": 140.82507324218747,
+      "internal": 229,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 273.88022232055664,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.665,
+        "p95": 19.5,
+        "p99": 22.5,
+        "max": 38
+      },
+      "cpu": {
+        "mean": 4.498,
+        "p95": 9.3,
+        "p99": 12,
+        "max": 23.9
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 236.532,
+        "p95": 420,
+        "p99": 452,
+        "max": 460
+      },
+      "activeTriangles": {
+        "mean": 245451.602,
+        "p95": 462963,
+        "p99": 498783,
+        "max": 517169
+      },
+      "ai": {
+        "mean": 0.029,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "anim": {
+        "mean": 0.178,
+        "p95": 0.3,
+        "p99": 0.4,
+        "max": 13.2
+      },
+      "city": {
+        "mean": 0.038,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 3.8
+      },
+      "simStep": {
+        "mean": 0.014,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.849,
+        "p95": 2.373,
+        "p99": 2.529,
+        "max": 3.927
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 83265,
+        "inside": 7042,
+        "apart": 2808,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 69,
+      "metres": 5860.140000005773,
+      "meals": 1,
+      "quality": 1,
+      "weather": "陰",
+      "room": -1,
+      "x": 11.37757404236117,
+      "z": 0.0022284557377401197,
+      "hp": 100,
+      "elapsed": 1441.874
+    },
+    {
+      "name": "play",
+      "frames": 1799,
+      "wallMs": 30011.30000000447,
+      "sim": 1484.766666665645,
+      "fps": 59.94,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Walk",
+        "Look",
+        "Drink",
+        "Run",
+        "Interact",
+        "Eat"
+      ],
+      "shaderVariants": 176,
+      "peakGroups": 8191,
+      "groupDrops": 77,
+      "bindGroups": 1305,
+      "meshes": 419,
+      "materials": 146,
+      "textures": 99,
+      "textureRGBA8MiB": 142.57507324218747,
+      "internal": 236,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 371.04836654663086,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.682,
+        "p95": 19.4,
+        "p99": 25.2,
+        "max": 51.1
+      },
+      "cpu": {
+        "mean": 8.669,
+        "p95": 12.9,
+        "p99": 19.1,
+        "max": 40.3
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 228.591,
+        "p95": 425,
+        "p99": 454,
+        "max": 461
+      },
+      "activeTriangles": {
+        "mean": 266026.536,
+        "p95": 462375,
+        "p99": 516719,
+        "max": 554729
+      },
+      "ai": {
+        "mean": 0.032,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.232,
+        "p95": 0.4,
+        "p99": 0.7,
+        "max": 16.4
+      },
+      "city": {
+        "mean": 0.035,
+        "p95": 0.1,
+        "p99": 0.7,
+        "max": 4.4
+      },
+      "simStep": {
+        "mean": 0.011,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.754,
+        "p95": 2.357,
+        "p99": 2.757,
+        "max": 3.038
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 84980,
+        "inside": 7249,
+        "apart": 2892,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 71,
+      "metres": 5973.020000006344,
+      "meals": 1,
+      "quality": 1,
+      "weather": "陰",
+      "room": -1,
+      "x": 10,
+      "z": 2.9700000000000006,
+      "hp": 100,
+      "elapsed": 1471.91
+    },
+    {
+      "name": "play",
+      "frames": 1794,
+      "wallMs": 30020,
+      "sim": 1514.799999998951,
+      "fps": 59.76,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Interact",
+        "Follow",
+        "Look",
+        "Drink",
+        "Run",
+        "Eat",
+        "Walk"
+      ],
+      "shaderVariants": 179,
+      "peakGroups": 8191,
+      "groupDrops": 79,
+      "bindGroups": 5570,
+      "meshes": 313,
+      "materials": 125,
+      "textures": 87,
+      "textureRGBA8MiB": 136.88552856445312,
+      "internal": 220,
+      "rigs": 6,
+      "groups": 48,
+      "morphs": 6,
+      "chunks": 22,
+      "heapMiB": 291.27032470703125,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.734,
+        "p95": 19.1,
+        "p99": 24.7,
+        "max": 77.8
+      },
+      "cpu": {
+        "mean": 8.219,
+        "p95": 11.9,
+        "p99": 17.9,
+        "max": 62.7
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 182.091,
+        "p95": 410,
+        "p99": 452,
+        "max": 460
+      },
+      "activeTriangles": {
+        "mean": 176593.417,
+        "p95": 366330,
+        "p99": 418162,
+        "max": 423154
+      },
+      "ai": {
+        "mean": 0.034,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "anim": {
+        "mean": 0.222,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 24.6
+      },
+      "city": {
+        "mean": 0.035,
+        "p95": 0.1,
+        "p99": 1.1,
+        "max": 4.1
+      },
+      "simStep": {
+        "mean": 0.014,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.286,
+        "p95": 2.167,
+        "p99": 2.52,
+        "max": 3.337
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 86736,
+        "inside": 7356,
+        "apart": 2930,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 72,
+      "metres": 6102.680000006966,
+      "meals": 1,
+      "quality": 0.55,
+      "weather": "陰",
+      "room": -1,
+      "x": -31.936441650844536,
+      "z": 0.005591752316057033,
+      "hp": 100,
+      "elapsed": 1501.949
+    },
+    {
+      "name": "play",
+      "frames": 1801,
+      "wallMs": 30011,
+      "sim": 1544.833333332257,
+      "fps": 60.01,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Look",
+        "Walk",
+        "Eat",
+        "Run",
+        "Interact"
+      ],
+      "shaderVariants": 179,
+      "peakGroups": 8191,
+      "groupDrops": 81,
+      "bindGroups": 7738,
+      "meshes": 284,
+      "materials": 120,
+      "textures": 73,
+      "textureRGBA8MiB": 136.07507324218747,
+      "internal": 210,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 30,
+      "heapMiB": 376.4120330810547,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.664,
+        "p95": 18.2,
+        "p99": 21.4,
+        "max": 33.4
+      },
+      "cpu": {
+        "mean": 7.042,
+        "p95": 9.5,
+        "p99": 15.1,
+        "max": 24.3
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 115.761,
+        "p95": 170,
+        "p99": 177,
+        "max": 181
+      },
+      "activeTriangles": {
+        "mean": 105121.044,
+        "p95": 203326,
+        "p99": 204958,
+        "max": 212318
+      },
+      "ai": {
+        "mean": 0.031,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.106,
+        "p95": 0.3,
+        "p99": 0.4,
+        "max": 12.5
+      },
+      "city": {
+        "mean": 0.043,
+        "p95": 0.1,
+        "p99": 1.2,
+        "max": 6.2
+      },
+      "simStep": {
+        "mean": 0.014,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 0.736,
+        "p95": 0.974,
+        "p99": 1.207,
+        "max": 2.066
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 88494,
+        "inside": 7458,
+        "apart": 2973,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 73,
+      "metres": 6228.420000007602,
+      "meals": 1,
+      "quality": 0.55,
+      "weather": "雨",
+      "room": -1,
+      "x": -6.122424316752301,
+      "z": 0.0010434993339377492,
+      "hp": 100,
+      "elapsed": 1531.971
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30014.30000000447,
+      "sim": 1574.8666666655631,
+      "fps": 59.97,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Eat",
+        "Idle",
+        "Look",
+        "Drink",
+        "Run",
+        "Interact",
+        "Walk"
+      ],
+      "shaderVariants": 179,
+      "peakGroups": 8191,
+      "groupDrops": 84,
+      "bindGroups": 2665,
+      "meshes": 295,
+      "materials": 125,
+      "textures": 78,
+      "textureRGBA8MiB": 137.32507324218747,
+      "internal": 215,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 22,
+      "heapMiB": 441.537296295166,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.675,
+        "p95": 18.2,
+        "p99": 21,
+        "max": 55.9
+      },
+      "cpu": {
+        "mean": 6.511,
+        "p95": 9.1,
+        "p99": 12.6,
+        "max": 45.9
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 106.036,
+        "p95": 164,
+        "p99": 170,
+        "max": 173
+      },
+      "activeTriangles": {
+        "mean": 109645.908,
+        "p95": 203326,
+        "p99": 203326,
+        "max": 203326
+      },
+      "ai": {
+        "mean": 0.027,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.101,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 15.8
+      },
+      "city": {
+        "mean": 0.035,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 4.2
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 0.743,
+        "p95": 0.956,
+        "p99": 1.114,
+        "max": 1.4
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 90213,
+        "inside": 7667,
+        "apart": 3054,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 75,
+      "metres": 6345.280000008178,
+      "meals": 1,
+      "quality": 0.55,
+      "weather": "雨",
+      "room": -1,
+      "x": 28.858507666218323,
+      "z": 0.15274780677983452,
+      "hp": 100,
+      "elapsed": 1562.004
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30032.69999999553,
+      "sim": 1604.8999999988691,
+      "fps": 59.93,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Interact",
+        "Walk",
+        "Look",
+        "Drink",
+        "Run",
+        "Eat",
+        "Idle"
+      ],
+      "shaderVariants": 179,
+      "peakGroups": 8191,
+      "groupDrops": 86,
+      "bindGroups": 5661,
+      "meshes": 321,
+      "materials": 122,
+      "textures": 75,
+      "textureRGBA8MiB": 136.57507324218747,
+      "internal": 212,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 28,
+      "heapMiB": 335.5185737609863,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.685,
+        "p95": 18.7,
+        "p99": 23.3,
+        "max": 54
+      },
+      "cpu": {
+        "mean": 7.663,
+        "p95": 10.6,
+        "p99": 13.6,
+        "max": 44.8
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 164.249,
+        "p95": 330,
+        "p99": 387,
+        "max": 414
+      },
+      "activeTriangles": {
+        "mean": 150613.597,
+        "p95": 289447,
+        "p99": 295255,
+        "max": 323029
+      },
+      "ai": {
+        "mean": 0.028,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.107,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 15.2
+      },
+      "city": {
+        "mean": 0.04,
+        "p95": 0.1,
+        "p99": 0.9,
+        "max": 4.1
+      },
+      "simStep": {
+        "mean": 0.013,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.211,
+        "p95": 1.611,
+        "p99": 2.008,
+        "max": 2.366
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 91975,
+        "inside": 7774,
+        "apart": 3092,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 76,
+      "metres": 6470.960000008803,
+      "meals": 1,
+      "quality": 0.8,
+      "weather": "雨",
+      "room": -1,
+      "x": -14.456441806235102,
+      "z": 0.003260991150635101,
+      "hp": 100,
+      "elapsed": 1592.052
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30014.10000000149,
+      "sim": 1634.9333333321752,
+      "fps": 59.97,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 2,
+      "goals": [
+        "Follow",
+        "Run",
+        "Interact",
+        "Eat",
+        "Walk"
+      ],
+      "shaderVariants": 179,
+      "peakGroups": 8191,
+      "groupDrops": 89,
+      "bindGroups": 5206,
+      "meshes": 314,
+      "materials": 125,
+      "textures": 81,
+      "textureRGBA8MiB": 137.26273600260416,
+      "internal": 216,
+      "rigs": 2,
+      "groups": 26,
+      "morphs": 4,
+      "chunks": 26,
+      "heapMiB": 289.6040954589844,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.675,
+        "p95": 18.3,
+        "p99": 22.4,
+        "max": 32.7
+      },
+      "cpu": {
+        "mean": 7.661,
+        "p95": 9.9,
+        "p99": 13.8,
+        "max": 25.2
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 168.427,
+        "p95": 334,
+        "p99": 386,
+        "max": 418
+      },
+      "activeTriangles": {
+        "mean": 150122.606,
+        "p95": 285516,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.029,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.06,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 3.7
+      },
+      "city": {
+        "mean": 0.039,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 4.9
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.209,
+        "p95": 1.61,
+        "p99": 1.73,
+        "max": 2.557
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 93732,
+        "inside": 7876,
+        "apart": 3135,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 77,
+      "metres": 6595.160000009435,
+      "meals": 1,
+      "quality": 0.8,
+      "weather": "霧",
+      "room": -1,
+      "x": -19.908059203545758,
+      "z": 2.382969031428824,
+      "hp": 100,
+      "elapsed": 1622.081
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30010.60000000149,
+      "sim": 1664.9499999988145,
+      "fps": 59.98,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Walk",
+        "Look",
+        "Drink",
+        "Run",
+        "Interact",
+        "Idle"
+      ],
+      "shaderVariants": 179,
+      "peakGroups": 8191,
+      "groupDrops": 92,
+      "bindGroups": 2969,
+      "meshes": 285,
+      "materials": 125,
+      "textures": 78,
+      "textureRGBA8MiB": 137.32507324218747,
+      "internal": 215,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 20,
+      "heapMiB": 306.1340522766113,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.673,
+        "p95": 18.4,
+        "p99": 21.2,
+        "max": 56.5
+      },
+      "cpu": {
+        "mean": 7.106,
+        "p95": 10.4,
+        "p99": 12.8,
+        "max": 46.1
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 178.973,
+        "p95": 400,
+        "p99": 419,
+        "max": 427
+      },
+      "activeTriangles": {
+        "mean": 181937.253,
+        "p95": 425964,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.029,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "anim": {
+        "mean": 0.095,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 14.8
+      },
+      "city": {
+        "mean": 0.031,
+        "p95": 0.1,
+        "p99": 0.7,
+        "max": 4.4
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.45,
+        "p95": 2.026,
+        "p99": 2.101,
+        "max": 2.343
+      },
+      "navigation": {
+        "searches": 78,
+        "ms": 23.400000005960464,
+        "hits": 26
+      },
+      "companion": {
+        "together": 95451,
+        "inside": 8085,
+        "apart": 3216,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 79,
+      "metres": 6713.400000010009,
+      "meals": 1,
+      "quality": 1,
+      "weather": "霧",
+      "room": -1,
+      "x": 35.137573982439335,
+      "z": 0.003915906403100341,
+      "hp": 100,
+      "elapsed": 1652.1
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30008.40000000596,
+      "sim": 1694.9666666654539,
+      "fps": 59.98,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Idle",
+        "Look",
+        "Drink",
+        "Run",
+        "Interact",
+        "Walk"
+      ],
+      "shaderVariants": 179,
+      "peakGroups": 8191,
+      "groupDrops": 95,
+      "bindGroups": 2217,
+      "meshes": 405,
+      "materials": 139,
+      "textures": 92,
+      "textureRGBA8MiB": 140.82507324218747,
+      "internal": 229,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 32,
+      "heapMiB": 290.25801849365234,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.671,
+        "p95": 18.6,
+        "p99": 20.4,
+        "max": 52.4
+      },
+      "cpu": {
+        "mean": 8.189,
+        "p95": 10.9,
+        "p99": 13.4,
+        "max": 42.8
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 237.312,
+        "p95": 410,
+        "p99": 443,
+        "max": 451
+      },
+      "activeTriangles": {
+        "mean": 202811.654,
+        "p95": 323328,
+        "p99": 344855,
+        "max": 370436
+      },
+      "ai": {
+        "mean": 0.03,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.112,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 14.1
+      },
+      "city": {
+        "mean": 0.034,
+        "p95": 0.1,
+        "p99": 0.7,
+        "max": 3.8
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.664,
+        "p95": 2.08,
+        "p99": 2.134,
+        "max": 2.456
+      },
+      "navigation": {
+        "searches": 79,
+        "ms": 23.400000005960464,
+        "hits": 29
+      },
+      "companion": {
+        "together": 97213,
+        "inside": 8192,
+        "apart": 3254,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 80,
+      "metres": 6839.040000010644,
+      "meals": 2,
+      "quality": 1,
+      "weather": "霧",
+      "room": -1,
+      "x": 2.863558039796843,
+      "z": 0.0009515641835236337,
+      "hp": 100,
+      "elapsed": 1682.116
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30007.20000000298,
+      "sim": 1724.9833333320933,
+      "fps": 59.99,
+      "size": [
+        1280,
+        800
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 2,
+      "goals": [
+        "Follow",
+        "Run",
+        "Interact",
+        "Idle",
+        "Eat",
+        "Look",
+        "Drink"
+      ],
+      "shaderVariants": 179,
+      "peakGroups": 8191,
+      "groupDrops": 97,
+      "bindGroups": 6743,
+      "meshes": 412,
+      "materials": 129,
+      "textures": 90,
+      "textureRGBA8MiB": 143.57243855794272,
+      "internal": 223,
+      "rigs": 5,
+      "groups": 45,
+      "morphs": 5,
+      "chunks": 26,
+      "heapMiB": 361.655216217041,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.671,
+        "p95": 18.8,
+        "p99": 21.9,
+        "max": 56.5
+      },
+      "cpu": {
+        "mean": 8.025,
+        "p95": 11.5,
+        "p99": 13.7,
+        "max": 47.6
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 226.881,
+        "p95": 422,
+        "p99": 443,
+        "max": 451
+      },
+      "activeTriangles": {
+        "mean": 232394.281,
+        "p95": 425964,
+        "p99": 425964,
+        "max": 425964
+      },
+      "ai": {
+        "mean": 0.032,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.4
+      },
+      "anim": {
+        "mean": 0.119,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 15.5
+      },
+      "city": {
+        "mean": 0.033,
+        "p95": 0.1,
+        "p99": 0.8,
+        "max": 3
+      },
+      "simStep": {
+        "mean": 0.013,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.4
+      },
+      "gpuMainPass": {
+        "mean": 1.739,
+        "p95": 2.41,
+        "p99": 3.387,
+        "max": 5.141
+      },
+      "navigation": {
+        "searches": 84,
+        "ms": 24.400000005960464,
+        "hits": 29
+      },
+      "companion": {
+        "together": 98934,
+        "inside": 8402,
+        "apart": 3333,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 82,
+      "metres": 6951.320000011225,
+      "meals": 2,
+      "quality": 1,
+      "weather": "晴",
+      "room": -1,
+      "x": -20.999827595615557,
+      "z": 0.3714317732242809,
+      "hp": 100,
+      "elapsed": 1712.139
+    },
+    {
+      "name": "play",
+      "frames": 1798,
+      "wallMs": 30009,
+      "sim": 1755.0166666653993,
+      "fps": 59.92,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Eat",
+        "Walk",
+        "Interact",
+        "Look",
+        "Run"
+      ],
+      "shaderVariants": 181,
+      "peakGroups": 8191,
+      "groupDrops": 99,
+      "bindGroups": 7658,
+      "meshes": 309,
+      "materials": 133,
+      "textures": 86,
+      "textureRGBA8MiB": 139.32507324218747,
+      "internal": 223,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 26,
+      "heapMiB": 319.3891410827637,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.69,
+        "p95": 17.8,
+        "p99": 22,
+        "max": 78.5
+      },
+      "cpu": {
+        "mean": 6.746,
+        "p95": 9,
+        "p99": 14.6,
+        "max": 67.7
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 110.684,
+        "p95": 170,
+        "p99": 174,
+        "max": 178
+      },
+      "activeTriangles": {
+        "mean": 107507.845,
+        "p95": 203326,
+        "p99": 203326,
+        "max": 203326
+      },
+      "ai": {
+        "mean": 0.031,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "anim": {
+        "mean": 0.129,
+        "p95": 0.3,
+        "p99": 0.4,
+        "max": 12
+      },
+      "city": {
+        "mean": 0.042,
+        "p95": 0.1,
+        "p99": 1.2,
+        "max": 4
+      },
+      "simStep": {
+        "mean": 0.012,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 0.812,
+        "p95": 1.264,
+        "p99": 1.83,
+        "max": 2.96
+      },
+      "navigation": {
+        "searches": 84,
+        "ms": 24.400000005960464,
+        "hits": 29
+      },
+      "companion": {
+        "together": 100685,
+        "inside": 8505,
+        "apart": 3380,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 83,
+      "metres": 7081.520000011855,
+      "meals": 2,
+      "quality": 0.55,
+      "weather": "晴",
+      "room": -1,
+      "x": 17.79757561562567,
+      "z": 0.0028421206902138553,
+      "hp": 100,
+      "elapsed": 1742.162
+    },
+    {
+      "name": "play",
+      "frames": 1800,
+      "wallMs": 30002.10000000149,
+      "sim": 1785.0333333320386,
+      "fps": 60,
+      "size": [
+        704,
+        440
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Follow",
+        "Eat",
+        "Walk",
+        "Look",
+        "Drink",
+        "Run",
+        "Interact",
+        "Idle"
+      ],
+      "shaderVariants": 181,
+      "peakGroups": 8191,
+      "groupDrops": 101,
+      "bindGroups": 8054,
+      "meshes": 325,
+      "materials": 139,
+      "textures": 92,
+      "textureRGBA8MiB": 140.82507324218747,
+      "internal": 229,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 1,
+      "heapMiB": 372.70097732543945,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.668,
+        "p95": 18.1,
+        "p99": 22.5,
+        "max": 55
+      },
+      "cpu": {
+        "mean": 6.124,
+        "p95": 8.4,
+        "p99": 11.8,
+        "max": 43.9
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 108.903,
+        "p95": 164,
+        "p99": 170,
+        "max": 172
+      },
+      "activeTriangles": {
+        "mean": 99692.611,
+        "p95": 146724,
+        "p99": 203326,
+        "max": 203326
+      },
+      "ai": {
+        "mean": 0.035,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.4
+      },
+      "anim": {
+        "mean": 0.097,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 14.2
+      },
+      "city": {
+        "mean": 0.038,
+        "p95": 0.1,
+        "p99": 1,
+        "max": 4.5
+      },
+      "simStep": {
+        "mean": 0.014,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.4
+      },
+      "gpuMainPass": {
+        "mean": 0.701,
+        "p95": 0.892,
+        "p99": 1.021,
+        "max": 1.224
+      },
+      "navigation": {
+        "searches": 87,
+        "ms": 24.80000000447035,
+        "hits": 32
+      },
+      "companion": {
+        "together": 102406,
+        "inside": 8651,
+        "apart": 3459,
+        "room": 8,
+        "hp": 100
+      },
+      "visits": 85,
+      "metres": 7199.540000012411,
+      "meals": 2,
+      "quality": 0.55,
+      "weather": "晴",
+      "room": 8,
+      "x": 0,
+      "z": -4,
+      "hp": 100,
+      "elapsed": 1772.175
+    },
+    {
+      "name": "play",
+      "frames": 1801,
+      "wallMs": 30030.10000000149,
+      "sim": 1815.049999998678,
+      "fps": 59.97,
+      "size": [
+        1024,
+        640
+      ],
+      "chunkRange": [
+        1,
+        32
+      ],
+      "maxPets": 3,
+      "goals": [
+        "Interact",
+        "Follow",
+        "Look",
+        "Walk",
+        "Drink",
+        "Run",
+        "Idle"
+      ],
+      "shaderVariants": 181,
+      "peakGroups": 8191,
+      "groupDrops": 104,
+      "bindGroups": 2256,
+      "meshes": 259,
+      "materials": 125,
+      "textures": 84,
+      "textureRGBA8MiB": 136.88226318359375,
+      "internal": 217,
+      "rigs": 3,
+      "groups": 39,
+      "morphs": 6,
+      "chunks": 18,
+      "heapMiB": 455.0784111022949,
+      "disposed": 0,
+      "frame": {
+        "mean": 16.674,
+        "p95": 18.1,
+        "p99": 22.6,
+        "max": 56.7
+      },
+      "cpu": {
+        "mean": 6.665,
+        "p95": 9.2,
+        "p99": 13.3,
+        "max": 46.4
+      },
+      "gpu": null,
+      "draws": {
+        "mean": 128.758,
+        "p95": 294,
+        "p99": 331,
+        "max": 349
+      },
+      "activeTriangles": {
+        "mean": 125841.652,
+        "p95": 275508,
+        "p99": 287970,
+        "max": 298878.667
+      },
+      "ai": {
+        "mean": 0.027,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "anim": {
+        "mean": 0.095,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 15.1
+      },
+      "city": {
+        "mean": 0.038,
+        "p95": 0.1,
+        "p99": 0.9,
+        "max": 4.4
+      },
+      "simStep": {
+        "mean": 0.013,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.2
+      },
+      "gpuMainPass": {
+        "mean": 1.005,
+        "p95": 1.577,
+        "p99": 1.707,
+        "max": 3.795
+      },
+      "navigation": {
+        "searches": 87,
+        "ms": 24.80000000447035,
+        "hits": 32
+      },
+      "companion": {
+        "together": 104169,
+        "inside": 8823,
+        "apart": 3497,
+        "room": -1,
+        "hp": 100
+      },
+      "visits": 86,
+      "metres": 7322.960000012995,
+      "meals": 2,
+      "quality": 0.8,
+      "weather": "陰",
+      "room": -1,
+      "x": -39.43644158417268,
+      "z": 0.006591792861861134,
+      "hp": 100,
+      "elapsed": 1802.214
+    },
+    {
+      "name": "reset",
+      "shaderVariants": 26,
+      "peakGroups": 8191,
+      "groupDrops": 104,
+      "bindGroups": 326,
+      "meshes": 347,
+      "materials": 74,
+      "textures": 60,
+      "textureRGBA8MiB": 75.89674377441408,
+      "internal": 89,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 32,
+      "heapMiB": 109.27083396911621,
+      "disposed": 1,
+      "previousShaders": [
+        0
+      ],
+      "retainedMiB": 54.52262496948242
+    },
+    {
+      "name": "reset",
+      "shaderVariants": 28,
+      "peakGroups": 8191,
+      "groupDrops": 104,
+      "bindGroups": 332,
+      "meshes": 347,
+      "materials": 74,
+      "textures": 60,
+      "textureRGBA8MiB": 75.89674377441408,
+      "internal": 89,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 32,
+      "heapMiB": 117.77422428131104,
+      "disposed": 2,
+      "previousShaders": [
+        0,
+        0
+      ],
+      "retainedMiB": 55.984127044677734
+    },
+    {
+      "name": "reset",
+      "shaderVariants": 28,
+      "peakGroups": 8191,
+      "groupDrops": 104,
+      "bindGroups": 332,
+      "meshes": 347,
+      "materials": 74,
+      "textures": 60,
+      "textureRGBA8MiB": 75.89674377441408,
+      "internal": 89,
+      "rigs": 1,
+      "groups": 13,
+      "morphs": 2,
+      "chunks": 32,
+      "heapMiB": 115.3704481124878,
+      "disposed": 3,
+      "previousShaders": [
+        0,
+        0,
+        0
+      ],
+      "retainedMiB": 56.25605010986328
+    }
+  ],
+  "errors": [],
+  "hudMs": 1396,
+  "info": {
+    "name": "WebGPU",
+    "timingSupported": true,
+    "renderer": "metal-3",
+    "hour": 14.052222222222222,
+    "seed": 77,
+    "shaderVariants": 61,
+    "peakGroups": 0,
+    "groupDrops": 0,
+    "bindGroups": 665,
+    "meshes": 347,
+    "materials": 74,
+    "textures": 60,
+    "textureRGBA8MiB": 75.89674377441408,
+    "internal": 89,
+    "rigs": 1,
+    "groups": 13,
+    "morphs": 2,
+    "chunks": 32,
+    "heapMiB": 123.03141498565674,
+    "disposed": 0
+  },
+  "activeSeconds": 1801.7333333320112,
+  "wallSeconds": 1802.216,
+  "retainedMiB": 202.58835983276367,
+  "backingMiB": 55.06559371948242,
+  "assets": {
+    "count": 90,
+    "bytes": 46104966,
+    "slowest": [
+      [
+        "pet5.glb",
+        55.20000000298023,
+        2498712
+      ],
+      [
+        "desk.glb",
+        52,
+        1615184
+      ],
+      [
+        "plant.glb",
+        51.899999998509884,
+        822688
+      ],
+      [
+        "foley.wav",
+        45.600000001490116,
+        2016344
+      ],
+      [
+        "shelves.glb",
+        38.400000005960464,
+        1313396
+      ],
+      [
+        "bowl.glb",
+        35,
+        241684
+      ],
+      [
+        "chair.glb",
+        30.100000001490116,
+        195164
+      ],
+      [
+        "dirty_carpet_nor_gl.jpg",
+        29.899999998509884,
+        1089597
+      ]
+    ]
+  },
+  "complete": true
+}

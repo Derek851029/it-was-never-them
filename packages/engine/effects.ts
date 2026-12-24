@@ -1,5 +1,6 @@
 import {
   Scene,
+  Engine,
   DirectionalLight,
   ShadowGenerator,
   MeshBuilder,
@@ -22,7 +23,15 @@ export function effects(
 ) {
   const engine = scene.getEngine(),
     rng = random(981);
-  const shadows = new ShadowGenerator(1024, sun);
+  // With software rasterization the first PCF frames can take seconds.
+  // Start at the adaptive floor and allow the usual controller to recover
+  // detail on fast machines. Keep the same materials and world simulation.
+  const software =
+    engine instanceof Engine &&
+    /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(
+      engine.getGlInfo().renderer,
+    );
+  const shadows = new ShadowGenerator(software ? 512 : 1024, sun);
   shadows.usePercentageCloserFiltering = true;
   shadows.setDarkness(0.19);
   shadows.bias = 0.0003;
@@ -92,7 +101,7 @@ export function effects(
     last = -1,
     flash = -2,
     previous = "",
-    scale = 1,
+    scale = software ? 1.85 : 1,
     frames = 0,
     elapsed = 0,
     angle = g.p.yaw;

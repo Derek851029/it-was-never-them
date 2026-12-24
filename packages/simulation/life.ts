@@ -2,7 +2,7 @@ import type { Game } from "./index";
 import { Animal, calm, approach, remember } from "../ai";
 import { distance, clamp } from "../shared";
 import { streetLife, talk } from "./residents";
-import { returning } from "./companions";
+import { journey } from "./companions";
 import { behavior, breeds } from "../content";
 export const bond = (a: Animal) =>
   a.trust >= 80
@@ -15,7 +15,11 @@ export const bond = (a: Animal) =>
 export function life(g: Game) {
   const { room, p, time: t, resident: n } = g;
   streetLife(g);
-  for (const a of g.pets) if (a.command === "returning") returning(g, a);
+  // Freeze the visibility list for this tick. A companion that crosses
+  // a threshold off-screen gets its next steering step on the next tick.
+  const near = g.near;
+  for (const a of g.pets)
+    if (a.command === "returning" || a.command === "follow") journey(g, a);
   const night = g.hour < 6 || g.hour >= 21;
   if (n) {
     n.away =
@@ -58,8 +62,9 @@ export function life(g: Game) {
       }
     }
   }
-  for (const a of g.near) {
-    if (g.special(a)) continue;
+  for (const a of near) {
+    if (a.room !== g.local) continue;
+    if (g.special(a, near)) continue;
     if (
       g.director.active?.target === a.id &&
       g.director.active.kind === "gaze" &&
@@ -79,7 +84,7 @@ export function life(g: Game) {
       night,
       g.blocks,
       room,
-      g.near.find(
+      near.find(
         (b) => a !== b && b.stage !== "Transformed" && b.stage !== "Changing",
       ),
     );

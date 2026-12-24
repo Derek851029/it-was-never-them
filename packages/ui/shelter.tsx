@@ -141,8 +141,7 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
         ) : (
           <>
             <p>
-              據點 Lv.{s.level}　安置{" "}
-              {crew.filter((a) => a.command === "home").length} 隻　工具耐久{" "}
+              據點 Lv.{s.level}　安置 {s.sheltered(g).length} 隻　工具耐久{" "}
               {g.pack.durability} / 6
             </p>
             <div className="goods">

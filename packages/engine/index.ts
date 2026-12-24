@@ -2,6 +2,8 @@ import { environment, finish } from "./materials";
 import { atmosphere } from "./surfaces";
 import {
   AbstractEngine,
+  Effect,
+  WebGPUCacheBindGroups,
   Engine,
   WebGPUEngine,
   Scene,
@@ -21,17 +23,44 @@ import {
 import "@babylonjs/loaders/glTF";
 import Havok from "@babylonjs/havok";
 import wasm from "@babylonjs/havok/lib/esm/HavokPhysics.wasm?url";
+import { navStats } from "../ai/navigation";
 import { Game } from "../simulation";
 import { clamp } from "../shared";
 import { effects } from "./effects";
 import { audio } from "./sound";
 import { city } from "./city";
 import { actors } from "./actors";
+// Shader includes are expensive to rebuild when the last visible mesh
+// using a variant streams out. Babylon keeps compiled effects per engine
+// and force-releases them on dispose. Only the policy switch is static.
+let webgpuUsers = 0;
+let priorMode = false;
+function retainVariants(engine: WebGPUEngine) {
+  if (webgpuUsers++ === 0) {
+    priorMode = Effect.PersistentMode;
+    Effect.PersistentMode = true;
+  }
+  // Babylon 9.40 stores every buffer/texture combination in a static
+  // lookup tree, even after the source chunk is disposed. Drop only that
+  // lookup tree after submission. Live draw contexts keep their bindings.
+  // The measured 59k groups retained ~43 MiB, so budget about 6 MiB.
+  engine.onEndFrameObservable.add(() => {
+    if (
+      webgpuUsers === 1 &&
+      WebGPUCacheBindGroups.NumBindGroupsCreatedTotal >= 8192
+    )
+      WebGPUCacheBindGroups.ResetCache();
+  });
+  engine.onDisposeObservable.addOnce(() => {
+    if (--webgpuUsers === 0) Effect.PersistentMode = priorMode;
+  });
+}
 async function graphics(canvas: HTMLCanvasElement): Promise<AbstractEngine> {
   if (await WebGPUEngine.IsSupportedAsync.catch(() => false)) {
     const engine = new WebGPUEngine(canvas);
     try {
       await engine.initAsync();
+      retainVariants(engine);
       return engine;
     } catch (error) {
       console.warn(error);
@@ -237,11 +266,13 @@ export async function start(
         if (document.pointerLockElement === canvas) document.exitPointerLock();
         return;
       }
+      const simStart = import.meta.env.DEV ? performance.now() : 0;
       debt += Math.min(0.15, engine.getDeltaTime() / 1000);
       while (debt >= 1 / 60) {
         g.step(1 / 60);
         debt -= 1 / 60;
       }
+      if (import.meta.env.DEV) g.metrics.simMs = performance.now() - simStart;
       camera.position.set(
         p.x,
         p.y +
@@ -284,8 +315,15 @@ export async function start(
         g.room?.store ? 0.93 : 0.66,
       );
       floor.setEnabled(!g.room);
+      const cityStart = import.meta.env.DEV ? performance.now() : 0;
       sync();
+      const animStart = import.meta.env.DEV ? performance.now() : 0;
       animate();
+      if (import.meta.env.DEV) {
+        g.metrics.animMs = performance.now() - animStart;
+        g.metrics.cityMs = animStart - cityStart;
+        g.metrics.nav = navStats(g.blocks);
+      }
       const light =
         clamp(0.53 + 0.56 * Math.sin(((g.hour - 6) * Math.PI) / 12), 0.13, 1) *
         (g.weather === "晴" ? 1 : 0.78);

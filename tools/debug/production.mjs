@@ -15,7 +15,11 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
-    if (m.type() === "error") errors.push(m.text());
+    if (
+      m.type() === "error" ||
+      /GPUValidationError|INVALID_OPERATION|uncaptured error/i.test(m.text())
+    )
+      errors.push(m.text());
   });
   page.on("response", (r) => {
     if (r.status() >= 400) errors.push(r.url());
@@ -30,12 +34,25 @@ try {
   mkdirSync("test-results", { recursive: true });
   await page.waitForTimeout(1300);
   await page.screenshot({ path: "test-results/production.jpg" });
+  const walking = Date.now();
   await page.keyboard.down("w");
-  await page
-    .locator(".tip")
-    .filter({ hasText: "E 青田里超市" })
-    .waitFor({ timeout: 8000 });
-  await page.keyboard.up("w");
+  try {
+    await page
+      .locator(".tip")
+      .filter({ hasText: "E 青田里超市" })
+      .waitFor({ timeout: 8000 });
+    console.log("Walking to the supermarket (ms)", Date.now() - walking);
+  } catch (error) {
+    console.error(
+      "Door prompt missing",
+      await page.locator("body").innerText(),
+      errors,
+    );
+    await page.screenshot({ path: "test-results/production-door-failure.jpg" });
+    throw error;
+  } finally {
+    await page.keyboard.up("w");
+  }
   await key("e");
   await key("e");
   await page.getByRole("button", { name: /狗飼料/ }).click();

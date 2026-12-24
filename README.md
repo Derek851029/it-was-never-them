@@ -2,9 +2,9 @@
 
 在霧港找一隻願意跟你回家的動物。先去青田里買飼料，留意門前的風鈴和屋裡的聲音。每次出發都會重建世界，重新整理會失去這一局。單機繁中網頁遊戲，支援桌面鍵鼠及手機橫直向觸控。
 
-![青田里街道](docs/screens/pass2-after/day.jpg)
+![青田里街道](docs/screens/phase7-after/day.jpg)
 
-[第二輪 400 張實拍與動作播放](docs/PASS2.html) · [視覺改造實拍與已知限制](docs/ASSET_QUALITY_REPORT.md) · [第三方素材及署名](docs/ASSET_LICENSES.md) · [實測效能](docs/PERFORMANCE_REPORT.md)
+[Phase 7 遊玩、實測與發行檢查](docs/PRODUCTION_POLISH_REPORT.md) · [第二輪 400 張實拍與動作播放](docs/PASS2.html) · [視覺改造實拍與已知限制](docs/ASSET_QUALITY_REPORT.md) · [第三方素材及署名](docs/ASSET_LICENSES.md) · [實測效能](docs/PERFORMANCE_REPORT.md)
 
 ## 啟動
 
@@ -32,14 +32,14 @@ pnpm dev
 
 1. 開始後按住 W 朝超市走。點畫面鎖定滑鼠，或用方向鍵看向店門。靠近後按 E 進門，再按 E 購物。建議先買四份狗飼料。
 2. Esc 關閉商店，按 Q 離開。回到街上找狗，按 R 觀察、1 選狗飼料、G 餵食。等牠吃完再互動，H 可以撫摸。信任達 55 時按 T 邀請。沒有錢時可到公園領取飼料。
-3. M 看各里位置，靠近住宅按 R 記錄門飾。進門後按住 C 慢走，Z 切換附近目標。用 J 記錄自己的推測。V 會隨旅程提示下一個目標。
+3. M 看各里位置，靠近住宅按 R 記錄門飾。進門後按住 C 慢走，Z 切換附近目標。先看牠在安靜時的反應，再試試改變光線、姿勢或腳步。用 P 拍照，J 整理線索。照片只保留在本局。V 可回顧旅程，設定可調低提示。
 
 |操作|按鍵|
 |---|---|
 |移動、看向、跑步|WASD、滑鼠或方向鍵、Shift|
 |蹲下、跳躍、照明|Ctrl 或 C、空白、F|
 |進入、交談、管理、離開室內|E、Q|
-|觀察、切換目標|R、Z 或對準動物點擊|
+|觀察、調查或錄音、切換目標、拍照|R、Z 或對準動物點擊、P|
 |選擇狗糧、狗罐頭、零食、貓糧、貓罐頭|1 至 5|
 |餵食、撫摸、邀請、夥伴|G、H、T、K|
 |背包、地圖、筆記與圖鑑、旅程|Tab、M、J、V|
@@ -91,9 +91,14 @@ node tools/debug/visual.mjs posture-local WebGPU '^pet[0-8](Sit|Sleep|Eat)$' --p
 node tools/debug/grounding.mjs
 node tools/debug/benchmark.mjs
 node tools/debug/benchmark.mjs --webgl
+RUN=local-route node tools/debug/benchmark.mjs --route
+RUN=local-route node tools/debug/benchmark.mjs --route --webgl
+RUN=local-soak node tools/debug/benchmark.mjs --soak --companion
 TEST_CHROME=1 pnpm test:e2e
 GAME_URL=http://127.0.0.1:5185 TEST_CHROME=1 node tools/debug/walk.mjs
 ```
+
+追蹤非擊殺路線時請在 walk.mjs 後加 `--trace`。動態量測 `--route` 包含移動、室內外、夜雨和感染追逐。長測 `--soak` 需 30 分鐘以上，`--companion` 包含邀請與跨門跟隨。結果在 docs/phase7，使用不同 RUN 名稱以免覆蓋。
 
 第一、二個命令在 docs/screens/review-local 以固定鏡位拍攝。效能工具依序取樣三種畫質、晴雨各 300 幀，WebGL 命令只在該分頁隱藏 WebGPU。預設 pnpm test:e2e 仍使用 Playwright 附帶的 Chromium。
 

@@ -59,16 +59,32 @@ export async function actors(scene: Scene, g: Game) {
   );
   const live = new Map<
     number,
-    { pet: ReturnType<typeof puppet>; key: number }
+    { pet: ReturnType<typeof puppet>; key: number; room: number }
   >();
   scene.onDisposeObservable.addOnce(() => {
     live.clear();
   });
+  let doorway = -1;
   return () => {
-    people.render();
+    // Reuse only actors from across the current threshold. Dormant rigs
+    // neither animate nor participate in picks, shadows or the simulation.
+    if (g.room) doorway = g.local;
+    else if (doorway >= 0 && distance(g.p, g.blocks[doorway].door) > 12)
+      doorway = -1;
+    const adjacent = g.room ? -1 : doorway;
+    people.render(adjacent);
     const near = g.near;
     for (const [id, v] of live)
       if (!near.some((a) => a.id === id)) {
+        if (
+          doorway >= 0 &&
+          v.room === adjacent &&
+          g.pets[id]?.hp > 0 &&
+          g.pets[id].room === adjacent
+        ) {
+          if (v.pet.root.isEnabled()) v.pet.root.setEnabled(false);
+          continue;
+        }
         v.pet.dispose();
         live.delete(id);
       }
@@ -93,13 +109,22 @@ export async function actors(scene: Scene, g: Game) {
             next.root.rotation.copyFrom(actor.pet.root.rotation);
           } else next.root.rotation.y = a.yaw;
           actor?.pet.dispose();
-          actor = { pet: next, key: chosen };
+          actor = { pet: next, key: chosen, room: g.local };
           live.set(a.id, actor);
         }
       }
       // The old LOD keeps moving and blending while its replacement streams in.
       if (!actor) continue;
       const { pet } = actor;
+      if (!pet.root.isEnabled() || actor.room !== g.local) {
+        pet.root.setEnabled(true);
+        actor.room = g.local;
+        pet.root.position.set(a.x, 0, a.z);
+        pet.root.rotation.y = a.yaw;
+        pet.clock.anchors.fill(null);
+        pet.clock.last = -1;
+        pet.clock.speed = a.speed;
+      }
       pet.root.metadata ??= { animalId: a.id };
       const pos = pet.root.position;
       const alpha =

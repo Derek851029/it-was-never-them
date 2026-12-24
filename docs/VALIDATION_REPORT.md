@@ -164,3 +164,13 @@ lint、typecheck、33 項 Vitest、assets:validate、build（23.92s）、19 項 
 ### 7D · 引導、地圖、筆記與操作
 
 lint、typecheck、35 項 Vitest、assets:validate、build（29.22s）、22 項 Chrome E2E、test:production 通過。先證實非法數量會扣款，再以餘額、負重和庫存的原子操作修復。[WebGPU 照片](screens/phase7-after/film.jpg)及 [WebGL 照片](screens/phase7-after/film-gl.jpg)均檢查實際像素和重開清空。觸控模擬涵蓋拖曳中轉屏、死區、拍照、地圖與重新開始。未核可實體手機、獨立新玩家和長時遊玩。
+
+### 7E · 失敗案例與重測
+
+- 三隻夥伴曾進門重疊並選到同一睡位。修正後以同編號餘數三隻、遠距跟隨、返回及暫停回歸。實走另發現結算文字相連，修正統計間距，統一以已抵達的存活個體計數。實走測試曾在 React 結算已釋放 Scene 後讀取 window.fog，已將名字比對改到切斷訊號前取值，再斷言結局反映該名字、擊退數、處理方式及舊介面清除。兩條鍵盤路線重新走完。
+- 長幀診斷曾遇到開發伺服器新增依賴時重載，以及並行分析器帶來記憶體壓力。停止額外分析頁面，將受控比較和長測分開記錄。重跑兩條 120 秒對照及限制綁定組後的 120 秒檢查。正式包在多個工作同時進行時曾有一次超市提示逾時，保留原斷言，加上按鍵計時、失敗畫面及錯誤診斷。詳見 [數據](PERFORMANCE_REPORT.md)。
+
+
+### 7E · 轉場、資源及正式包
+
+lint、typecheck、37 項 Vitest、assets:validate、build（41.03s）、24 項 Chrome E2E、test:production 通過。M2 Pro 上 [WebGPU](phase7/soak-WebGPU.json) 及 [WebGL 2](phase7/soak-WebGL.json) 各連續控制遊戲超過 30 分鐘，帶夥伴各進入 86 次、進食兩次、另重開三次，無瀏覽器錯誤。兩條鍵盤路線已重跑，見 [效能比較與限制](PERFORMANCE_REPORT.md)。未核可冷啟動停頓、群體 P99、長期 GPU 記憶體及實體手機。

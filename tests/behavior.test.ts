@@ -154,3 +154,41 @@ test("contact cannot bridge a partition, symptomatic rescue is interrupted by ac
     ),
   ).toBe(true);
 });
+
+test("followers cross doors on foot, including from offscreen, and reserve distinct beds", () => {
+  const g = new Game(77),
+    shop = g.blocks[8];
+  g.story.level = 1;
+  Object.assign(g.p, shop.door);
+  const pack = [g.pets[0], g.pets[3], g.pets[6]];
+  pack.forEach((a, i) =>
+    Object.assign(a, {
+      command: "follow",
+      room: -1,
+      x: i === 2 ? -21 : shop.x + i,
+      z: 0,
+      level: 0,
+      stage: "Healthy",
+      hp: 100,
+    }),
+  );
+  g.key("e");
+  expect(pack.map((a) => a.room)).toEqual([-1, -1, -1]);
+  advance(g, 0.3);
+  expect(pack[2].x).toBeGreaterThan(-21);
+  expect(pack[2].x).toBeLessThan(-19);
+  advance(g, 11);
+  expect(pack.every((a) => a.room === shop.id && g.freeAt(a, a.room))).toBe(
+    true,
+  );
+  const separate = () =>
+    pack.every((a) => pack.every((b) => a === b || distance(a, b) > 0.58));
+  expect(separate()).toBe(true);
+  g.key("q");
+  for (const a of pack) g.story.command(g, a, "home");
+  advance(g, 18);
+  expect(
+    pack.every((a) => a.command === "home" && a.room === 0 && g.freeAt(a, 0)),
+  ).toBe(true);
+  expect(separate()).toBe(true);
+});

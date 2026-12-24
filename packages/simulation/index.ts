@@ -54,7 +54,17 @@ export class Game {
     this.pets = pets;
     this.people = residents;
   }
-  metrics = { fps: 0, meshes: 0, frameMs: 0, aiMs: 0 };
+  metrics = {
+    fps: 0,
+    meshes: 0,
+    frameMs: 0,
+    aiMs: 0,
+    animMs: 0,
+    cityMs: 0,
+    simMs: 0,
+    nav: undefined as
+      { searches: number; ms: number; hits: number } | undefined,
+  };
   story: Story;
   director: Director;
   rain = random(23);
@@ -212,8 +222,8 @@ export class Game {
         ? 1
         : 0;
   }
-  special(a: Animal) {
-    return this.story.ally(this, a) || hunt(this, a);
+  special(a: Animal, near = this.near) {
+    return this.story.ally(this, a) || hunt(this, a, near);
   }
   afterMeal(a: Animal) {
     if (a.level) reveal(this, a);
@@ -350,13 +360,6 @@ export class Game {
         : { ...this.room!.door, yaw: this.room!.dir === 1 ? Math.PI : 0 },
       { y: 0, pitch: 0.14 },
     );
-    for (const a of this.story.getAllies(this))
-      if (a.command === "follow" && a.room === this.local) {
-        a.room = b?.id ?? -1;
-        a.x = this.p.x;
-        a.z = this.p.z + (b ? 1 : this.room!.dir * -1);
-        a.anchor = { x: a.x, z: a.z };
-      }
     this.focus = -1;
     this.director.active = undefined;
     this.photoRequest = undefined;
