@@ -1,5 +1,7 @@
 ## 持續生存擴充版 · 2026-12-25
 
+目前為階段 8。[本機整合驗收與分章實走](PERSISTENT_SURVIVAL_REPORT.md)已整理。後續依[實機及初玩紀錄](expansion/field-trial.md)核對行動裝置及內容節奏，另追蹤[原有美術限制](BLOCKERS.md)。
+
 |階段|交付及通過條件|驗證方式|
 |---|---|---|
 |0 基線|核對 Game、固定步進、四里、串流、輸入和舊版規格|現有 Vitest、Playwright、建置與資產清單|
@@ -144,3 +146,7 @@ Phase 7F · 最終回歸與發行審查。門外聲源與筆記共用事件、�
 ### 持續生存 8 · 開場畫面複核
 
 從正式包[開場畫面](expansion/title-wrapped.jpg)重現主按鈕斷行，另發現調整視窗時字級和間隔過渡導致暫時溢出。調整後[桌機](expansion/title-desktop.jpg)、[直向](expansion/title-phone.jpg)和[橫向](expansion/title-wide.jpg)均可完整顯示。首次和續玩選單各測四個尺寸，另核對六個寬度下的桌機 Chrome、觸控 Chrome 及 WebKit。接續重建正式包及最後回歸。
+
+### 持續生存 8 · 本機驗收與後續條件
+
+目前為擴充階段 8，已完成本機整合。8dcf2c8 通過 lint、型別、77 項 Vitest、45 項 Chrome Playwright、正式建置、正式包啟動與 18 個動物骨架驗證。WebGPU 和 WebGL 2 均可購物、儲存、續玩和重開。新局實走涵蓋兩個種子、三種結局，另驗證 12 條委託、7 項設施及尋親。詳見[完整報告](PERSISTENT_SURVIVAL_REPORT.md)。尚未驗收手機實機、初玩及完整探索時長。熟路主線只需 3 分 41 秒至 5 分 8 秒，跨里仍見 267.7 ms 長幀，舊版犬種和接地品質限制也保留。下一步依[試玩紀錄](expansion/field-trial.md)收集真機冷熱機和首次玩家分章樣本，再調整卡頓及故事密度。公開發行未結案。

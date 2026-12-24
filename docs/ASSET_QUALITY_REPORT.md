@@ -176,3 +176,11 @@
 九種動物的近、遠模型各有獨立眼瞼和變形權重。檢查[各品種近景和站、坐、眠、食姿勢](screens/phase7-after)，追加骨架採樣。第一輪虎斑貓在第 165 幀，坐姿尾尖低於地面 40.502 mm。尾根方向和垂下的尾尖疊加，改為上抬，保持原有四肢約束。重測同個案為 −0.259 mm。全 18 組含變異、轉向及切換模型的[連續接觸量測](phase7/contacts.json)，最低 −1.921 mm，支撐點最遠 0.001 mm，腳掌包圍盒未相交。此測量限平地取樣。短腿犬後肢與幾個立耳犬的眼周、口型仍相似。靜態站姿和軌跡不代表不規則地形已過。
 
 使用 Sound 的原創音效，包含犬貓、室外和兩類室內腳步、門扣與鉸鏈、家具、交通、風雨、蛻變與追獵。以主音量、環境、效果分流，音樂設定保留，沒有配樂。播放時視角決定聲像，距離和牆體決定衰減，室內有短延遲反射。長環境音循環交疊，音量變動平滑切換。Chrome 透過原生 AudioBufferSourceNode 驗證解碼、三條循環、腳步、暫停、重開及舊 Context 關閉。尚未以不同耳機或手機喇叭校正混音。
+
+## 持續生存擴充 · 霧港
+
+本次保留既有動物、居民、家具、貼圖及環境聲的來源與授權，沒有增加第三方下載。沿用 18 個近遠距動物骨架檔，使用既有的材質、場景元件及程序幾何製作不同用途的住宅、[營地](expansion/camp.jpg)、[據點設備](expansion/settlement.jpg)、[地下泵房](expansion/pump.jpg)。仍有房型共用、非獨立犬種原模、設備造型簡化等限制。細節層級和載入併發策略改變時，用既有換模、變形、姿勢及接地測試檢查角色連續性。
+
+旅程的[輪值表](expansion/investigation-1.jpg)、[留言抄本](expansion/investigation-2.jpg)、[巡巷圖](expansion/investigation-3.jpg)、[排水圖](expansion/investigation-4.jpg)與[燈號](expansion/lantern.jpg)使用繁中排版、互動格和向量管線，使用玩家自己的調查狀態。留言是手記中的文字抄本。畫面來自實際運行的場景。桌機視窗會捲動顯示後續內容，手機直向另驗草稿保存和逐格觸控。
+
+觸控排序調整前的[直向教學](expansion/tutorial.jpg)與[橫向教學](expansion/landscape.jpg)保留作比較。後續畫面以[現行直向](expansion/ios-light.jpg)、[現行橫向](expansion/android-light.jpg)與[室內兩隻動物](expansion/two-pets-390.jpg)為準。第五份調查另保留[桌面燈號](expansion/investigation-5.jpg)。較早階段的[渡輪](expansion/ferry.jpg)和[錄音](expansion/recording.jpg)仍是初版結算。新手記與兩種子全程時間見[整合驗收](PERSISTENT_SURVIVAL_REPORT.md)。

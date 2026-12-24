@@ -4,7 +4,7 @@
 
 ![青田里街道](docs/screens/phase7-after/day.jpg)
 
-[Phase 7 遊玩、實測與發行檢查](docs/PRODUCTION_POLISH_REPORT.md) · [第二輪 400 張實拍與動作播放](docs/PASS2.html) · [視覺改造實拍與已知限制](docs/ASSET_QUALITY_REPORT.md) · [第三方素材及署名](docs/ASSET_LICENSES.md) · [實測效能](docs/PERFORMANCE_REPORT.md)
+[持續生存擴充驗收與實走](docs/PERSISTENT_SURVIVAL_REPORT.md) · [原版 Phase 7 遊玩、實測與發行檢查](docs/PRODUCTION_POLISH_REPORT.md) · [第二輪 400 張實拍與動作播放](docs/PASS2.html) · [視覺改造實拍與已知限制](docs/ASSET_QUALITY_REPORT.md) · [第三方素材及署名](docs/ASSET_LICENSES.md) · [實測效能](docs/PERFORMANCE_REPORT.md)
 
 ## 啟動
 
@@ -21,9 +21,13 @@ pnpm dev
 
 「開始新遊戲」會展開五章長篇。進入超市後按 B 調查，手機可點情境按鈕。V 或點目標列能重讀手記。K 或暫停頁的「夥伴」可以請牠搜尋現場、沿路警戒或回住所。行動裝置預設自動畫質，設定裡能切換低耗。舊版路線仍在「原版短篇」。[完整規則含劇情提示](docs/GAMEPLAY_RULES.md)。
 
+手記裡的「街坊委託」會隨探索開放。每章有一份調查，線索齊了就從目標列或 V 打開。可先看鉛筆痕，再請手記提示一處。關掉手記會保留草稿，世界在查閱時暫停。各章的探索及查閱時間可在「旅程用時」查閱。達成長篇結局後可繼續遊戲，在發射機前重新選擇。早期決定和擊退紀錄仍然有效。
+
+建立營地、在住所安裝雙向電台後，從旅程打開「營地尋親台」。比對家人留言、門上的吊飾和動物反應。可以發出警告，也可以帶著夥伴走到海棠里停車場交接。確認讓牠留下後，會釋出隊伍名額，不能再邀請牠。
+
 ## 手機遊玩
 
-![橫向觸控介面](docs/screens/flow/landscape.jpg)
+![橫向觸控介面](docs/expansion/android-light.jpg)
 
 手機與電腦在同一個可信任的區域網路時，可以在電腦執行 `pnpm build`，再用 `pnpm exec vite preview --host 0.0.0.0`。手機瀏覽器開啟終端顯示的 **Network** 網址，測完按 Ctrl+C 關閉預覽。若使用已部署的版本，直接開啟遊戲網址即可。需要 WebGL 2 或 WebGPU。
 
@@ -48,6 +52,7 @@ pnpm dev
 |選擇狗糧、狗罐頭、零食、貓糧、貓罐頭|1 至 5|
 |餵食、撫摸、邀請、夥伴|G、H、T、K|
 |背包、地圖、筆記與圖鑑、旅程|Tab、M、J、V|
+|主線調查、街坊委託|B、N|
 |搜尋、脈衝|L、X|
 |關閉面板或暫停、解除滑鼠鎖定|Esc|
 
@@ -61,6 +66,7 @@ pnpm test
 pnpm test:e2e
 pnpm build
 pnpm test:production
+pnpm assets:validate
 ```
 
 E2E 佔用 5191，正式版測試用 5199。截圖在 test-results，重跑會清理此目錄。開發版可在網址追加 `?seed=77` 重現世界。F3 顯示實體、AI 時間、場景與測試控制。使用固定種子時重開仍會重新建立相同配置。移除參數即可恢復隨機。正式版移除偵錯入口。
@@ -103,10 +109,32 @@ TEST_CHROME=1 pnpm test:e2e
 GAME_URL=http://127.0.0.1:5185 TEST_CHROME=1 node tools/debug/walk.mjs
 ```
 
-追蹤非擊殺路線時請在 walk.mjs 後加 `--trace`。動態量測 `--route` 包含移動、室內外、夜雨和感染追逐。長測 `--soak` 需 30 分鐘以上，`--companion` 包含邀請與跨門跟隨。結果在 docs/phase7，使用不同 RUN 名稱以免覆蓋。
+追蹤非擊殺路線時請在 walk.mjs 後加 `--trace`。WebGPU 的 `--route --shaders` 另記每段單幀新增效果的峰值及呼叫 createEffect 的耗時。動態量測 `--route` 包含移動、室內外、夜雨和感染追逐。長測 `--soak` 需 30 分鐘以上，`--companion` 包含邀請與跨門跟隨。結果在 docs/phase7，使用不同 RUN 名稱以免覆蓋。
 
 第一、二個命令在 docs/screens/review-local 以固定鏡位拍攝。效能工具依序取樣三種畫質、晴雨各 300 幀，WebGL 命令只在該分頁隱藏 WebGPU。預設 pnpm test:e2e 仍使用 Playwright 附帶的 Chromium。
 
+
+### 擴充版驗收
+
+獨立啟動 `pnpm dev --port 5185`，從另一個終端執行。walk 的主線測試會從新遊戲開始，第四章儲存後重載。測試使用已知解法，用時不可直接當成初玩目標。原版短篇沿用不加 `--campaign` 的命令。
+
+```sh
+export GAME_URL=http://127.0.0.1:5185 TEST_CHROME=1
+node tools/debug/walk.mjs --campaign --trace --replay
+node tools/debug/walk.mjs --campaign --seed-42 --trace
+node tools/debug/walk.mjs --campaign --seed-42 --replay
+node tools/debug/walk.mjs --campaign --fieldwork
+node tools/debug/walk.mjs --campaign --all-cases --reunion
+RUN=stress node tools/debug/benchmark.mjs --route --shaders
+RUN=stress node tools/debug/benchmark.mjs --route --webgl
+node tools/debug/phones.mjs
+RUN=field node tools/debug/benchmark.mjs --adaptive
+RUN=field node tools/debug/benchmark.mjs --adaptive --webgl
+```
+
+`--all-cases` 只使用種子 77，結局前另做十二條委託及據點建設。加上 `--reunion` 會從海棠里 7 號護送琥珀回營地。遇到追擊導致動物受傷或發生接觸時，這條路線也可能失敗。進入第五章後，測試版瀏覽器可把原始欄位保存在 test-results。中斷時保留同一埠和測試目錄，加上 `--resume-cases` 可繼續該次探索。這時輸出另計續走秒數。不要把 test-results 的瀏覽器資料提交到版本庫。
+
+`phones.mjs` 需要安裝 Playwright WebKit 及 Chrome。它在桌面模擬手機尺寸。真機可在可信任的開發網路用 `pnpm dev --host 0.0.0.0 --port 5185`，在裝置瀏覽器開啟該開發網址並附上 `?seed=77&measure=1`，遊玩後在暫停頁點「匯出效能取樣」。此功能只在開發版啟用。WebGPU 需安全來源。取樣方式、裝置條件及已知限制見[效能報告](docs/PERFORMANCE_REPORT.md)。
 
 ### 第二輪覆核
 
