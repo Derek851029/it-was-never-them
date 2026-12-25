@@ -1,5 +1,14 @@
 # 霧港驗證紀錄
 
+## 持續生存擴充版線上試玩 · 2026-12-25
+
+[Cloudflare Workers 正式網址](https://it-was-never-them.derekfang1029.workers.dev/)於臺灣時間 12:42:07 更新。從 `phase7/production-polish` 的 `7df3633` 加上工作區原有的署名檔 UTF-8 BOM 修正建置，手動上傳完整 `dist`。版本 `a994cd52` 顯示 Ready，分配 100% 流量。
+
+- 以 HTTPS 下載 320 個路徑，首頁使用根網址。首次請求全數回傳 200，解壓後共 73,811,367 位元組，與本機逐檔比對內容和 SHA-256 均一致。
+- `catalog.json` 的 37 個 GLB 大小及雜湊全數相符，含動物 18、居民 6、物件 13。`registry.json` 的 9 組近景及遠景模型均可取得。
+- Chrome 分別使用 WebGPU、WebGL 2 啟動，實走至超市買入狗飼料，手動存檔後重載續玩，確認餘額 408、狗飼料 1 份及任務紀錄保留。重開新局餘額 420，原存檔仍在。兩次皆無主控台錯誤、頁面例外或 HTTP 錯誤回應。
+- 本次驗證範圍為部署與桌面瀏覽器操作。手機實機與初玩時長限制見[整合報告](PERSISTENT_SURVIVAL_REPORT.md)。
+
 ## 第二輪實拍與回歸 · 2026-12-23
 
 **可操作版本的工程驗證通過，視覺仍有未過項目。** 本次以 Git `27f80ac` 版本為起點，與第一輪基準分開。詳見[第二輪圖庫](PASS2.html)、[美術審查](ASSET_QUALITY_REPORT.md)、[效能結果](PERFORMANCE_REPORT.md)、[驗收矩陣](ACCEPTANCE.md)及[剩餘工作](BLOCKERS.md)。

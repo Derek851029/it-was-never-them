@@ -176,3 +176,7 @@ Phase 5 · 5 種子規則整合測試走到正常結局，含倉儲與夥伴位�
 ### 持續生存 8 · 本機驗收與後續條件
 
 目前為擴充階段 8，已完成本機整合。8dcf2c8 通過 lint、型別、77 項 Vitest、45 項 Chrome Playwright、正式建置、正式包啟動與 18 個動物骨架驗證。WebGPU 和 WebGL 2 均可購物、儲存、續玩和重開。新局實走涵蓋兩個種子、三種結局，另驗證 12 條委託、7 項設施及尋親。詳見[完整報告](PERSISTENT_SURVIVAL_REPORT.md)。尚未驗收手機實機、初玩及完整探索時長。熟路主線只需 3 分 41 秒至 5 分 8 秒，跨里仍見 267.7 ms 長幀，舊版犬種和接地品質限制也保留。下一步依[試玩紀錄](expansion/field-trial.md)收集真機冷熱機和首次玩家分章樣本，再調整卡頓及故事密度。公開發行未結案。
+
+### 2026-12-25 · 持續生存 8 線上試玩
+
+[Cloudflare 試玩站](https://it-was-never-them.derekfang1029.workers.dev/)已更新至 `a994cd52`。核對 320 個檔案及 37 個模型，Chrome 的 WebGPU、WebGL 2 均完成購物、存檔、續玩及重開。詳見[部署驗證](VALIDATION_REPORT.md)。下一步仍為手機實機與初玩者測試。
