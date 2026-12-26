@@ -2,7 +2,18 @@
 
 ## 2026-12-26 · 觸控、飲用水、交談與地圖
 
-本機工作區以 `1e391bb` 為基底。通過 `pnpm lint`、`pnpm typecheck`、`pnpm test`（24 檔 82 項）、`TEST_CHROME=1 pnpm test:e2e`（51 項，2.7 分鐘）、`pnpm assets:validate`（18 份動物骨架）、`pnpm build`（33.73 秒）及 `pnpm test:production`。正式包驗證走到超市、購物、儲存、重讀、重開及隔離開發控制。Vite 仍有第三方指令、註解與引擎分包大小警告。本次沒有更新公開站台。
+本機工作區以 `1e391bb` 為基底。通過 `pnpm lint`、`pnpm typecheck`、`pnpm test`（24 檔 82 項）、`TEST_CHROME=1 pnpm test:e2e`（51 項，2.7 分鐘）、`pnpm assets:validate`（18 份動物骨架）、`pnpm build`（33.73 秒）及 `pnpm test:production`。正式包驗證走到超市、購物、儲存、重讀、重開及隔離開發控制。Vite 仍有第三方指令、註解與引擎分包大小警告。
+
+### 公開版部署及實測
+
+[Cloudflare 試玩站](https://it-was-never-them.derekfang1029.workers.dev/)於臺灣時間 2026-12-26 23:46:55 更新。遊戲程式已推送至 `phase7/production-polish` 的 `a45aec7`，正式包沿用工作區既有的署名檔 UTF-8 BOM。手動上傳已測試的 `dist`，Cloudflare 的 Production 版本 `94761893` 顯示 Ready，流量 100%。
+
+- 從根網址和各資產路徑重新下載 320 個檔案，包含 37 個 GLB，首次請求均為 HTTP 200。共 73,816,397 位元組，逐檔比對與本機完全相符。入口為 `index-BAOmI2UV.js` 和 `index-kHc6yTHn.css`。
+- Chrome 使用 WebGPU 及 WebGL 2 各實走一次購物、存檔、續玩、重開和開發工具隔離測試，確認 32 個地圖標籤均符合各自地址，沒有主控台錯誤、頁面例外或 HTTP 錯誤回應。以引擎輸出辨認後端，WebGL 2 沿用專案效能測試的方式，只在該測試頁停用 WebGPU。
+- Chrome 模擬觸控，按住視角以第二指進超市，比對[進門後](expansion/online-touch-before-pan.jpg)及[同一指繼續轉向](expansion/online-touch-after-pan.jpg)。購買三瓶飲用水，離店後選水仍有三瓶，自己喝一瓶，走近街狗並觀察後[給水](expansion/online-touch-water.jpg)，餘一瓶。切到[直向地圖](expansion/online-touch-map.jpg)，手動存檔並重載後仍選中剩下的一瓶。
+- 另走到南港里 3 號，與[阿良交談](expansion/online-touch-spoken.jpg)，暫停自動存檔後重載，在[觀察筆記](expansion/online-touch-notes.jpg)核對同一段話、地點與第 1 天 14:14。以上線上測試均使用獨立瀏覽器環境，未連接實體手機。
+
+### 本機回歸
 
 - **視角**　Chrome 的實際多點輸入在改動前重現按住畫面跨門後轉角維持 0、遺失捕捉通知後下一次拖動無效。另在泵房出口重現空白處 (744, 289) 被交給「觀察」。修正後 [touch-look](../e2e/touch-look.spec.ts) 驗證持續轉向、取消、商店開關、上下樓和鏡頭實際水平及垂直旋轉。原本的雙指搖桿、橫直切換、動物切換與完整觸控短篇亦過。
 - **給水**　原版選水會把玩家飢餓值由 50 降至 36，物品少一瓶。改後從超市買 3 瓶，[選取](expansion/select-water.jpg)仍有 3 瓶，[給街狗喝](expansion/give-water.jpg)剩 2 瓶，口渴歸零，進食次數和首次餵食進度不變。玩家自用後剩 1 瓶，存檔續玩仍選中飲用水。
