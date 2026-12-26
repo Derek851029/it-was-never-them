@@ -1,10 +1,11 @@
 import { inTent, canEnterTent, onAir } from "./families";
+import { conversationLimit } from "./residents";
 import { refugeSchema } from "./refuge";
 import { validDraft } from "./investigations";
 import { bookSchema } from "./campaign";
 import { z } from "zod";
 import { Game, marks } from "./index";
-import { items } from "../content";
+import { items, waterId } from "../content";
 import { leadFor, leads } from "./relay";
 import { random } from "../shared";
 import { loadRoute, routeData } from "../ai/navigation";
@@ -219,7 +220,7 @@ const data = z.object({
   pack: z.object({
     bag: goods,
     cash: nat,
-    selected: nat.max(4),
+    selected: nat.max(waterId),
     durability: nat.max(6),
     charge: stat,
   }),
@@ -240,6 +241,18 @@ const data = z.object({
   ),
   photos: z.array(exposure).max(16),
   broadcast: z.array(text).max(128),
+  conversations: z
+    .array(
+      z.object({
+        speaker: room.min(0),
+        day: nat.positive(),
+        time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+        place: text,
+        text,
+      }),
+    )
+    .max(conversationLimit)
+    .default([]),
   contacts: z
     .array(z.object({ id, source: id, at: n, room, distance: n }))
     .max(512),
@@ -293,6 +306,7 @@ export function snapshot(g: Game): Snapshot {
     notes: g.notes,
     photos: g.photos,
     broadcast: g.broadcast.slice(0, 128),
+    conversations: g.conversations,
     events: g.events,
     contacts: g.contacts,
     director: g.director.state(),
@@ -350,6 +364,7 @@ export function restore(input: unknown) {
     !g.freeAt(d.p, local) ||
     people.length !== g.blocks.filter((b) => b.house).length ||
     new Set(people.map((p) => p.id)).size !== people.length ||
+    d.conversations.some((c) => !g.blocks[c.speaker].house) ||
     people.some(
       (p) =>
         !g.blocks[p.id].house || p.animals.some((i) => pets[i]?.home !== p.id),
@@ -423,6 +438,7 @@ export function restore(input: unknown) {
   )
     throw Error("手記草稿不一致");
   Object.assign(g, {
+    conversations: d.conversations,
     time,
     tick,
     velocity,

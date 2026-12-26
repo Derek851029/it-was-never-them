@@ -301,7 +301,7 @@ export function App() {
                 ) : (
                   <>
                     <div className="quick">
-                      1–5　{items[game.pack.selected][0]} ×{" "}
+                      1–6　{items[game.pack.selected][0]} ×{" "}
                       {game.pack.bag[game.pack.selected]}　Tab 背包
                       {game.resident && !game.resident.away
                         ? "　警戒 " + Math.floor(game.resident.alert)
@@ -317,7 +317,10 @@ export function App() {
       )}
       {!lost && !ready && (panel || game?.end) && (
         <aside>
-          <article key={panel}>
+          <article
+            key={panel}
+            className={panel === "地圖" ? "atlas" : undefined}
+          >
             {touch && !game?.end && (
               <button
                 className="close"
@@ -475,6 +478,8 @@ export function App() {
                 <br />
                 到超市門口點「進門」，再點「購物」。點背包選食物，靠近動物先觀察再餵食。
                 <br />
+                牠口渴時，在背包選「飲用水」，回到牠身邊點「給水」。玩家要喝水可點「自己喝」。
+                <br />
                 點「調查」取得主線線索，「委託」處理街坊的請求。點上方目標查看旅程。從暫停選單開啟筆記、夥伴和設定。
               </p>
             )}
@@ -486,7 +491,7 @@ export function App() {
                 <br />F 手電筒　Esc 暫停
                 <br />E 進入／購物／交談　Q 離開　R 觀察　Z 切換目標
                 <br />
-                1–5 選食物　G 餵食　H 撫摸
+                1–5 選食物　6 選飲用水　G 餵食或給水　H 撫摸
                 <br />J 筆記　P 拍照　M 地圖　Tab 背包
                 <br />V 旅程　T 邀請　K 夥伴　L 搜集　X 脈衝
                 <br />B 調查主線　N 街坊委託。先在超市找輪值表。

@@ -17,11 +17,15 @@ export function MapView({ g }: { g: Game }) {
   const view = useRef<HTMLDivElement>(null);
   const recenter = () => {
     const el = view.current;
-    if (el)
-      el.scrollTo(
-        (0.5 + p.x / 100) * el.scrollWidth - el.clientWidth / 2,
-        (0.5 - p.z / 100) * el.scrollHeight - el.clientHeight / 2,
-      );
+    if (!el) return;
+    el.scrollTo(
+      (0.5 + p.x / 100) * el.scrollWidth - el.clientWidth / 2,
+      (0.5 - p.z / 100) * el.scrollHeight - el.clientHeight / 2,
+    );
+    el.querySelector("b")?.scrollIntoView({
+      block: "nearest",
+      inline: "nearest",
+    });
   };
   function change(delta: number) {
     set(clamp(zoom + delta, 1, 3));
@@ -74,25 +78,21 @@ export function MapView({ g }: { g: Game }) {
             e.currentTarget.scrollBy(-e.movementX, -e.movementY);
         }}
       >
-        <div className="map" style={{ width: zoom * 100 + "%" }}>
+        <div
+          className="map"
+          style={{ width: zoom * 100 + "%", height: zoom * 100 + "%" }}
+        >
           {g.blocks.map((b) => (
             <div
               key={b.id}
               data-pin={pins.has(b.id) ? "yes" : undefined}
               className={b.visited ? "visited" : b.seen ? "seen" : ""}
-              title={
-                pins.has(b.id) || b.seen || b.visited || !b.house
-                  ? b.name
-                  : "未探查"
-              }
+              title={b.name}
               style={{ left: 50 + b.x + "%", top: 50 - b.z + "%" }}
             >
-              {b.visited ? "●" : ""}
-              {b.house
-                ? pins.has(b.id) || b.visited || b.seen
-                  ? (b.id % 8) + 1
-                  : "·"
-                : b.kind}
+              <span>{b.zone}</span>
+              <span>{b.name.slice(b.zone.length)}</span>
+              {b.visited && <i aria-label="已拜訪">●</i>}
             </div>
           ))}
           <b
@@ -107,17 +107,12 @@ export function MapView({ g }: { g: Game }) {
           </b>
         </div>
       </div>
-      <p>
-        北 ↑　▲ 所在位置　● 已拜訪　· 未探查　金框為調查地點
-        <br />
-        西北 海棠里　東北 青田里
-        <br />
-        西南 松川里　東南 南港里
-      </p>
+      <p className="map-key">▲ 位置　● 已拜訪　金框為調查地點</p>
       <div className="districts">
         {zones.map((zone, q) => (
           <span key={zone}>
-            {zone}　{g.blocks.filter((b) => b.q === q && b.visited).length}/8　
+            {zone}　{g.blocks.filter((b) => b.q === q && b.visited).length}/8
+            {"　"}
             {g.streets.danger(g, q)}
           </span>
         ))}

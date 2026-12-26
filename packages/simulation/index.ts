@@ -1,4 +1,5 @@
 import { inTent } from "./families";
+import type { Conversation } from "./residents";
 import { active, relationship } from "./team";
 import { Streets } from "./streets";
 import { Refuge } from "./refuge";
@@ -10,8 +11,8 @@ import { Point } from "../shared";
 import { clearSegment } from "../world";
 import { populate, Animal } from "../ai";
 import { Pack, stock } from "../gameplay";
-import { breeds, items } from "../content";
-import { life, interact, bond } from "./life";
+import { breeds, items, waterId } from "../content";
+import { life, interact, bond, thirsty } from "./life";
 import { random } from "../shared";
 import { generate, canWalk, Building, zones, district } from "../world";
 import { clamp, distance } from "../shared";
@@ -99,6 +100,7 @@ export class Game {
     return clearSegment(a, b, this.blocks, this.blocks[room], 0.06);
   }
   broadcast: string[] = [];
+  conversations: Conversation[] = [];
   discovered = new Set<number>();
   freeAt(p: Point, id: number) {
     return canWalk(p, this.blocks, this.blocks[id]);
@@ -229,11 +231,19 @@ export class Game {
     if (!this.pack.take(id, n)) return this.say("數量不足");
     this.say("已丟棄 " + items[id][0] + " × " + n);
   }
+  drink() {
+    if (this.panel !== "背包") return;
+    if (!this.pack.take(waterId)) return this.say("需要飲用水");
+    this.p.hunger = clamp(this.p.hunger - 14);
+    this.say("喝了一瓶飲用水");
+  }
   use(id: number) {
     if (!Number.isInteger(id) || !items[id]) return;
     const b = this.pack;
-    if (id <= 4) {
+    if (id <= waterId) {
       b.selected = id;
+      if (id === waterId)
+        return this.say("已選飲用水，靠近動物觀察後按 G 給水");
       return this.say("已選 " + items[id][0]);
     }
     if (id === 12) {
@@ -244,7 +254,7 @@ export class Game {
     if (!b.take(id)) return;
     if (id === 8) this.p.hp = clamp(this.p.hp + 45);
     else if (id === 7) b.charge = 100;
-    else this.p.hunger = clamp(this.p.hunger - (id === 5 ? 14 : 42));
+    else this.p.hunger = clamp(this.p.hunger - 42);
     this.say("使用 " + items[id][0]);
   }
   clue(a: Animal) {
@@ -266,13 +276,26 @@ export class Game {
     a.fear = clamp(a.fear - 8);
   }
   get tutor() {
-    if (this.config.hints !== 2 || this.discovered.size) return "";
+    if (this.config.hints !== 2) return "";
     const a = this.target;
+    if (a?.visits && thirsty(a))
+      return (
+        a.name +
+        " 口渴了　" +
+        (!this.pack.bag[waterId]
+          ? "需要飲用水"
+          : this.pack.selected === waterId
+            ? "G 給水"
+            : "在背包選飲用水")
+      );
+    if (this.discovered.size) return "";
     if (a && a.visits) {
       if (a.home >= 0 && this.fed.size && !a.responses)
         return "改變光線或蹲下，再觀察一次";
+      if (!this.fed.size && this.pack.selected === waterId && !a.thirst)
+        return a.name + " 已喝過水，請在背包選飼料";
       if (!this.fed.size && this.pack.bag[this.pack.selected])
-        return "已認識" + a.name + "　G 餵食";
+        return "已認識" + a.name + "　G " + this.pack.feedLabel;
     }
     if (this.room?.store && this.open && !this.pack.bag[0] && !this.fed.size)
       return "E 購物　先買一份狗飼料";
@@ -312,10 +335,12 @@ export class Game {
         ? "負傷"
         : a.fear >= 40
           ? "受驚"
-          : a.hunger >= 65
-            ? "飢餓"
-            : a.thirst >= 65
-              ? "口渴"
+          : thirsty(a)
+            ? a.hunger >= 65
+              ? "飢餓、口渴"
+              : "口渴"
+            : a.hunger >= 65
+              ? "飢餓"
               : a.energy < 30
                 ? "疲倦"
                 : "體力尚好")
@@ -357,7 +382,9 @@ export class Game {
       return (
         (this.choices.length > 1 ? "Z 切換　" : "") +
         (this.observation || a.name) +
-        "　R 觀察　G 餵食　H 撫摸" +
+        "　R 觀察　G " +
+        this.pack.feedLabel +
+        "　H 撫摸" +
         (a.trust >= 55 && !a.command ? "　T 邀請" : "") +
         (this.room ? "　Q 離開" : "")
       );
@@ -633,7 +660,7 @@ export class Game {
         : this.streets.inspect(this);
     if (key === "p") return this.photograph();
     if (key === "q") return this.travel();
-    if (/^[1-5]$/.test(key)) return this.use(Number(key) - 1);
+    if (/^[1-6]$/.test(key)) return this.use(Number(key) - 1);
     if (this.story.action(this, key)) return;
     if (key !== "e" || this.room || !this.door) interact(this, key);
     if (key === "e" && !this.room && this.door) {

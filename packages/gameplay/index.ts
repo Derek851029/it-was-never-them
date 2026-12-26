@@ -1,4 +1,4 @@
-import { items, shelves } from "../content";
+import { items, shelves, waterId } from "../content";
 import { shops } from "../world";
 export const empty = () => items.map(() => 0);
 export function stock(name: string, r: () => number) {
@@ -16,6 +16,9 @@ export class Pack {
   durability = 6;
   constructor() {
     this.bag[12] = 1;
+  }
+  get feedLabel() {
+    return this.selected === waterId ? "給水" : "餵食";
   }
   get weight() {
     return this.bag.reduce((w, n, i) => w + n * items[i][2], 0);

@@ -14,6 +14,7 @@ export const items = [
   ["共振彈", 65, 0.35],
   ["手電筒", 20, 0.3],
 ] as const;
+export const waterId = 5;
 export const shelves = [
   [0, 1, 3, 5, 6, 7, 8],
   [0, 1, 2, 3, 4, 5],

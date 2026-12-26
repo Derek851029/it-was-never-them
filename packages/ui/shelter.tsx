@@ -1,5 +1,5 @@
 import { Workshop } from "./workshop";
-import { Logbook, Ending } from "./logbook";
+import { Conversations, Logbook, Ending } from "./logbook";
 import { touch, instructions } from "./touch";
 import { Game } from "../simulation";
 import { assigned, beds, role, care } from "../simulation/team";
@@ -139,17 +139,18 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
       <>
         <h3>{g.trip.chapter ? g.trip.title : names[s.phase(g)]}　／　霧港</h3>
         {info}
+        <Conversations g={g} compact />
         {!!g.trip.chapter && <Logbook g={g} paint={paint} />}
         {touch ? (
           <p>
-            點背包選食物，蹲下靠近動物。先觀察再餵食、撫摸，信任達 55
-            後可邀請。點暫停查看夥伴與筆記。
+            點背包選食物或飲用水，蹲下靠近動物。先觀察再餵食、給水或撫摸，信任達
+            55 後可邀請。點暫停查看夥伴與筆記。
           </p>
         ) : (
           <>
             <p>Tab 背包　M 地圖　J 筆記　K 夥伴</p>
             <p>
-              1–5 選擇食物，蹲下靠近動物。R 觀察，G 餵食，H 撫摸，T 邀請。Q
+              1–5 選擇食物，6 選飲用水。R 觀察，G 餵食或給水，H 撫摸，T 邀請。Q
               離開室內。
             </p>
           </>

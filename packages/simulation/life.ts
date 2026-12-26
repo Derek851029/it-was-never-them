@@ -1,10 +1,12 @@
-import { active } from "./team";
+import { active, giveWater } from "./team";
+import { changing } from "./outbreak";
 import type { Game } from "./index";
 import { Animal, calm, approach, remember } from "../ai";
 import { distance, clamp } from "../shared";
 import { streetLife, talk } from "./residents";
 import { journey } from "./companions";
-import { behavior, breeds } from "../content";
+import { behavior, breeds, waterId } from "../content";
+export const thirsty = (a: Animal) => a.thirst >= 65 && !changing(a);
 export const bond = (a: Animal) =>
   a.trust >= 80
     ? "親密"
@@ -187,7 +189,7 @@ export function note(g: Game, a?: Animal) {
     const angle = Math.atan2(subject.x - g.p.x, subject.z - g.p.z) - g.p.yaw;
     if (Math.cos(angle) > 0.83) g.photograph(id);
   }
-  g.say("已記錄　" + clue);
+  g.say("已記錄　" + clue + (a && thirsty(a) ? "　牠口渴了" : ""));
 }
 export function interact(g: Game, key: string) {
   const a = g.target,
@@ -209,6 +211,7 @@ export function interact(g: Game, key: string) {
   if (a.stage === "Changing" || a.stage === "Transformed")
     return g.say("快逃！");
   if (!a.visits) return g.say("先按 R 觀察牠的反應");
+  if (key === "g" && g.pack.selected === waterId) return giveWater(g, a);
   if (a.until > g.time) return g.say("等牠完成動作");
   if (a.home >= 0 && !g.fed.size) return g.say("先和街坊熟悉的動物建立信任");
   if (a.home >= 0 && !a.responses && !a.trust)

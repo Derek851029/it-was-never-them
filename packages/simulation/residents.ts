@@ -2,11 +2,31 @@ import type { Game } from "./index";
 import type { Person } from "../ai";
 import { dialogue } from "../content";
 import { clamp } from "../shared";
+export type Conversation = {
+  speaker: number;
+  day: number;
+  time: string;
+  place: string;
+  text: string;
+};
+export const conversationLimit = 128;
+
 export function talk(g: Game, n: Person) {
   if (g.time < n.talkingUntil) return;
   n.relation++;
   n.alert = clamp(n.alert - 20);
   n.talkingUntil = g.time + 3.5;
+  function speak(place: string, text: string) {
+    g.conversations.unshift({
+      speaker: n.id,
+      day: g.date,
+      time: g.clock,
+      place,
+      text,
+    });
+    if (g.conversations.length > conversationLimit) g.conversations.pop();
+    g.say(text);
+  }
   if (
     g.trip.has("camp") &&
     !g.room &&
@@ -29,7 +49,7 @@ export function talk(g: Game, n: Person) {
       !g.pack.add(5)
     )
       g.story.storage[5]++;
-    return g.say(msg);
+    return speak(g.trip.address(g, "停車場").name + " 營地", msg);
   }
   const b = g.blocks[n.id],
     pet = g.pets[n.animals[0]];
@@ -47,19 +67,7 @@ export function talk(g: Game, n: Person) {
       : n.relation % 2
         ? dialogue[n.id % dialogue.length]
         : b.name + "，" + remark;
-  g.say(n.title + " · " + quote);
-  if (n.relation === 1)
-    g.broadcast.unshift(
-      g.clock +
-        "　" +
-        n.title +
-        "（" +
-        n.background +
-        "）　" +
-        b.name +
-        " · " +
-        remark,
-    );
+  speak(b.name + (g.room ? "" : " 門外"), n.title + " · " + quote);
 }
 export function streetLife(g: Game) {
   for (const n of g.people) {

@@ -7,6 +7,36 @@ import { useState } from "react";
 import { departures, transmissions } from "../content/campaign";
 import type { Game } from "../simulation";
 type Props = { g: Game; paint: () => void };
+export function Conversations({
+  g,
+  compact = false,
+}: {
+  g: Game;
+  compact?: boolean;
+}) {
+  if (!g.conversations.length)
+    return compact ? null : (
+      <p>
+        還沒有交談紀錄。靠近街坊{touch ? "點「交談」" : "按 E"}
+        ，這裡會記下對方說的話。
+      </p>
+    );
+  const entries = g.conversations.map((c, i) => (
+    <section className="conversation" key={i}>
+      <small>
+        第 {c.day} 天　{c.time}　{c.place}
+      </small>
+      <p>{c.text}</p>
+    </section>
+  ));
+  if (!compact) return entries;
+  return (
+    <details>
+      <summary>交談紀錄　{entries.length} 則</summary>
+      {entries}
+    </details>
+  );
+}
 function Requests({ g, paint }: Props) {
   const [open, set] = useState(false);
   return (

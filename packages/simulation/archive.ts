@@ -231,6 +231,9 @@ export class Archive {
     return [
       s.phase(g),
       g.trip.book.log.length,
+      g.conversations[0]?.time,
+      g.conversations[0]?.speaker,
+      g.conversations.length,
       g.trip.book.draft.join(","),
       g.refuge.state.delivery,
       g.refuge.signature,

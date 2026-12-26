@@ -218,3 +218,14 @@ M2 Pro 上 [WebGPU](phase7/soak-WebGPU.json) 及 [WebGL 2](phase7/soak-WebGL.jso
 ### 持續生存 8 · 本機驗收與後續條件
 
 目前為擴充階段 8，已完成本機整合。8dcf2c8 通過 lint、型別、77 項 Vitest、45 項 Chrome Playwright、正式建置、正式包啟動與 18 個動物骨架驗證。WebGPU 和 WebGL 2 均可購物、儲存、續玩和重開。新局實走涵蓋兩個種子、三種結局，另驗證 12 條委託、7 項設施及尋親。詳見[完整報告](PERSISTENT_SURVIVAL_REPORT.md)。尚未驗收手機實機、初玩及完整探索時長。熟路主線只需 3 分 41 秒至 5 分 8 秒，跨里仍見 267.7 ms 長幀，舊版犬種和接地品質限制也保留。下一步依[試玩紀錄](expansion/field-trial.md)收集真機冷熱機和首次玩家分章樣本，再調整卡頓及故事密度。公開發行未結案。
+
+### 2026-12-26 · 持續生存 8 互動回歸
+
+|項目|本機驗收條件|通過證據|
+|---|---|---|
+|觸控轉向|第二指進門後第一指可繼續轉向。切換泵房清空移動，空白處能拖動實際鏡頭。取消觸控、遺失捕捉通知或關閉商店後能再次轉動|Chrome 的 touch-look、touch、action-layout|
+|飲用水|選取不扣物資，觀察後只給當前動物一瓶。行動中、不渴、無庫存、超出距離或變形時不扣。保留玩家自用及夥伴照護，讀檔保留選取|interaction.test、team、interaction.spec|
+|交談紀錄|保留原文、人物、遊戲日、時間和地點。交談冷卻防重複、贈水一次，讀檔可查，新局清空|interaction.test、interaction.spec、neighbors|
+|地圖|預設倍率顯示 32 處完整名稱，保留足跡、任務切換、縮放和定位。驗證 320 × 568、390 × 844、568 × 320、812 × 375|interaction.spec、campaign、journal|
+
+行動版驗收使用本機瀏覽器模擬，實體裝置與獨立玩家試玩限制見 [BLOCKERS](BLOCKERS.md)。

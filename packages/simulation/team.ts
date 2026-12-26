@@ -1,7 +1,7 @@
 import type { Game } from "./index";
 import { remember, steer, type Animal } from "../ai";
 import { clamp, distance } from "../shared";
-import { items } from "../content";
+import { items, waterId } from "../content";
 export const active = (a: Animal) =>
   ["follow", "guard", "search"].includes(a.command);
 export const assigned = (a: Animal) =>
@@ -142,6 +142,23 @@ export function intercept(g: Game, enemy: Animal) {
   g.say(a.name + " 擋下部分攻擊，牠受傷了！");
   return 1 - reduction;
 }
+// Both callers check reach and visibility. Water is care, not a story meal.
+export function giveWater(g: Game, a: Animal) {
+  if (a.stage === "Changing" || a.stage === "Transformed")
+    return g.say("快逃！");
+  if (a.until > g.time) return g.say("等牠完成動作");
+  if (a.thirst <= 0) return g.say(a.name + " 現在不渴");
+  if (!g.pack.take(waterId)) return g.say("需要飲用水，可到超市或寵物店購買");
+  a.thirst = 0;
+  a.energy = clamp(a.energy + 22);
+  a.attachment = clamp(a.attachment + 4);
+  a.speed = 0;
+  a.goal = "Drink";
+  a.until = g.time + 2.1;
+  a.decide = a.until;
+  remember(a, "補水");
+  g.say(a.name + " 低下頭喝水了");
+}
 export function care(g: Game, a: Animal, id: number) {
   if (
     g.panel !== "夥伴" ||
@@ -152,16 +169,12 @@ export function care(g: Game, a: Animal, id: number) {
     distance(a, g.p) > 4
   )
     return g.say("靠近夥伴再照護");
+  if (id === waterId) return giveWater(g, a);
   if (id === 8 && a.hp < 100) {
     if (!g.pack.take(8)) return g.say("需要醫藥箱");
     a.hp = clamp(a.hp + 55);
     a.fear = clamp(a.fear - 25);
     remember(a, "包紮");
-  } else if (id === 5 && a.thirst > 0) {
-    if (!g.pack.take(5)) return g.say("需要飲用水");
-    a.thirst = 0;
-    a.energy = clamp(a.energy + 22);
-    remember(a, "補水");
   } else return g.say("現在不需要");
   a.attachment = clamp(a.attachment + 4);
   g.say(a.name + " 靠在你身邊。");

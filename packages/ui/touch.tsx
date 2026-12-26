@@ -1,4 +1,4 @@
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useLayoutEffect, useRef, type PointerEvent } from "react";
 import {
   Camera,
   Pause,
@@ -34,6 +34,7 @@ export function instructions(text: string) {
       "到青田里超市買飼料，再觀察和餵食街狗",
     )
     .replace("按 1 選飼料", "在背包選飼料")
+    .replace("按 G 給水", "點「給水」")
     .replace("按 L 搜集", "搜集")
     .replace("按 R 採樣", "採樣")
     .replace("按 X 釋放兩次脈衝", "點兩次脈衝")
@@ -53,8 +54,15 @@ export function instructions(text: string) {
 export function Controls({ g, paint }: { g: Game; paint: () => void }) {
   const stick = useRef<number | null>(null),
     knob = useRef<HTMLSpanElement>(null);
+  const surface = useRef<HTMLDivElement>(null);
   const look = useRef<{ id: number; x: number; y: number } | null>(null);
-  useEffect(() => {
+  // Doorways stop movement, but a finger still on the glass can keep
+  // turning from the new camera heading. The pump room shares a building ID.
+  useLayoutEffect(() => {
+    stick.current = null;
+    if (knob.current) knob.current.style.transform = "";
+  }, [g, g.local, g.trip.book.below]);
+  useLayoutEffect(() => {
     function reset() {
       g.resetInput();
       stick.current = null;
@@ -63,12 +71,42 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
     }
     window.addEventListener("blur", reset);
     window.addEventListener("resize", reset);
+    window.addEventListener("pagehide", reset);
+    document.addEventListener("visibilitychange", reset);
     return () => {
       window.removeEventListener("blur", reset);
       window.removeEventListener("resize", reset);
+      window.removeEventListener("pagehide", reset);
+      document.removeEventListener("visibilitychange", reset);
       reset();
     };
-  }, [g, g.local]);
+  }, [g]);
+  function release(e: PointerEvent<HTMLDivElement>) {
+    if (look.current?.id === e.pointerId) look.current = null;
+    if (stick.current !== e.pointerId) return;
+    stick.current = null;
+    if (knob.current) knob.current.style.transform = "";
+    Object.assign(g.stick, { x: 0, z: 0, run: false });
+  }
+  function startLook(e: PointerEvent<HTMLDivElement>) {
+    const layer = surface.current;
+    if (!layer) return;
+    // Chrome can retarget a touch in a blank gap to a nearby button.
+    // Check the actual point before a second finger can trigger an action.
+    if (e.target !== layer) {
+      if (document.elementFromPoint(e.clientX, e.clientY) !== layer) return;
+      e.stopPropagation();
+      e.preventDefault();
+    }
+    if (
+      look.current &&
+      look.current.id !== e.pointerId &&
+      layer.hasPointerCapture(look.current.id)
+    )
+      return;
+    layer.setPointerCapture(e.pointerId);
+    look.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  }
   function steer(e: PointerEvent<HTMLDivElement>) {
     if (stick.current !== e.pointerId) return;
     const r = e.currentTarget.getBoundingClientRect(),
@@ -164,14 +202,10 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
                         ? "左搖桿走向超市，滑動畫面轉向"
                         : "";
   return (
-    <>
+    <div onPointerDownCapture={startLook}>
       <div
+        ref={surface}
         className="swipe"
-        onPointerDown={(e) => {
-          if (look.current) return;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          look.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
-        }}
         onPointerMove={(e) => {
           const l = look.current;
           if (l?.id !== e.pointerId) return;
@@ -182,27 +216,29 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
           l.x = e.clientX;
           l.y = e.clientY;
         }}
-        onLostPointerCapture={(e) => {
-          if (e.pointerId === look.current?.id) look.current = null;
-        }}
+        onPointerUp={release}
+        onPointerCancel={release}
+        onLostPointerCapture={release}
       />
       <div
         className="stick"
         aria-label="移動搖桿"
         data-running={s.run && !s.low}
         onPointerDown={(e) => {
-          if (stick.current !== null) return;
+          if (
+            stick.current !== null &&
+            stick.current !== e.pointerId &&
+            e.currentTarget.hasPointerCapture(stick.current)
+          )
+            return;
           e.currentTarget.setPointerCapture(e.pointerId);
           stick.current = e.pointerId;
           steer(e);
         }}
         onPointerMove={steer}
-        onLostPointerCapture={(e) => {
-          if (e.pointerId !== stick.current) return;
-          stick.current = null;
-          knob.current!.style.transform = "";
-          Object.assign(s, { x: 0, z: 0, run: false });
-        }}
+        onPointerUp={release}
+        onPointerCancel={release}
+        onLostPointerCapture={release}
       >
         <span ref={knob} />
       </div>
@@ -240,7 +276,7 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
         {a &&
           a.stage !== "Transformed" &&
           a.stage !== "Changing" &&
-          button("g", "餵食")}
+          button("g", g.pack.feedLabel)}
         {(threat || g.pack.bag[11] > 0) && button("x", "脈衝", true)}
         {a && !threat && button("h", "撫摸")}
         {g.choices.length > 1 && button("z", "切換")}
@@ -261,6 +297,6 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
           button("l", "搜集")}
       </div>
       {hint && <div className="tip">{hint}</div>}
-    </>
+    </div>
   );
 }

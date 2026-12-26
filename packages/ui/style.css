@@ -70,26 +70,29 @@
   background: #0b1b20cd;
 }
 .map {
-  aspect-ratio: 1.12;
   position: relative;
+  container-type: size;
   background: #26393b;
 }
 .map > * {
   position: absolute;
   transform: translate(-50%, -50%);
-  font-size: 13px;
-  background: #465c5b;
-  width: 9%;
-  height: 15%;
+  font-size: clamp(9px, min(3cqw, 4.1cqh), 15px);
+  width: 9.6%;
+  height: 12%;
   display: grid;
   place-items: center;
+  place-content: center;
+  white-space: nowrap;
   line-height: 1.2;
   text-align: center;
 }
 .map b {
   background: none;
   color: #ff9842;
-  font-size: 23px;
+  font-size: 20px;
+  width: 1em;
+  height: 1em;
   pointer-events: none;
 }
 * {
@@ -306,9 +309,8 @@ main[data-touch="true"] {
   width: 42%;
   height: 30px;
 }
-[data-touch="true"] .map div {
-  width: 10%;
-  font-size: clamp(10px, 2.7vw, 13px);
+[data-touch="true"] .chart {
+  margin-inline: -12px;
 }
 .close {
   position: sticky;
@@ -326,6 +328,13 @@ main[data-touch="true"] {
   position: fixed;
   inset: 0;
   touch-action: none;
+}
+/* Empty space between wrapped action buttons belongs to the camera. */
+:is(.toolbar, .gear, .actions) {
+  pointer-events: none;
+}
+:is(.toolbar, .gear, .actions) button {
+  pointer-events: auto;
 }
 [data-touch="true"] :is(.mission, .quick, .toolbar, .gear, .actions) {
   display: flex;
@@ -570,6 +579,10 @@ button:disabled {
   opacity: 0.52;
   cursor: default;
 }
+.supplies > div {
+  display: flex;
+  gap: 8px;
+}
 .supplies button {
   background: transparent;
   width: 100%;
@@ -580,6 +593,18 @@ button:disabled {
   border-bottom: 1px solid #dec99e41;
   letter-spacing: 0.04em;
   padding-inline: 4px;
+}
+.supplies button[aria-pressed="true"] {
+  background: #253634;
+  color: #efc58c;
+}
+.supplies button.drink {
+  width: auto;
+  flex-shrink: 0;
+  border: 1px solid #739791;
+  border-radius: 5px;
+  padding-inline: 8px;
+  color: #bae4de;
 }
 .supplies button:hover,
 .supplies button:focus-visible {
@@ -594,6 +619,17 @@ button:disabled {
   border-top: 1px solid #efc58c44;
   margin: 16px 0;
   display: flow-root;
+}
+.conversation {
+  padding-block: 12px;
+  border-bottom: 1px solid #efc58c44;
+}
+.conversation small {
+  letter-spacing: 0.05em;
+  font-size: 13px;
+}
+.conversation p {
+  margin: 4px 0 0;
 }
 .entry img {
   float: right;
@@ -654,9 +690,32 @@ button:disabled {
 }
 .map div {
   background: #223939;
-  border: 1px solid #476564;
-  color: #b4c4b9;
-  border-radius: 1px;
+  outline: 1px solid #476564;
+  outline-offset: -1px;
+  color: #d0ded7;
+  border-radius: 3px;
+  gap: 0.18em;
+}
+.map div span:first-child {
+  opacity: 0.82;
+  font-size: clamp(9px, 2.9cqw, 0.9em);
+}
+.map div span:nth-child(2) {
+  font-weight: 600;
+}
+.map div i {
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: translate(25%, -45%);
+  font: 10px/1 system-ui;
+  color: #ffdf93;
+  text-shadow: 0 1px 3px #071818;
+}
+.map-key {
+  font-size: 13px;
+  color: #f2cf93;
+  margin: 8px 0;
 }
 .map .seen {
   background: #36524d;
@@ -664,7 +723,7 @@ button:disabled {
 }
 .map .visited {
   background: #695136;
-  border-color: #dcb57b;
+  outline-color: #dcb57b;
   color: #ffe7b6;
 }
 .map b {
@@ -840,7 +899,8 @@ article small {
   color: #ccddcb;
 }
 .map [data-pin] {
-  box-shadow: inset 0 0 0 2px #f1bf76;
+  outline: 2px solid #f1bf76;
+  background-color: #544837;
   color: #ffebc2;
 }
 .map b {
@@ -855,6 +915,50 @@ article small {
 }
 [data-touch="true"] .map-legend button {
   min-height: 42px;
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  [data-touch="true"] article.atlas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 166px 44px;
+    grid-template-rows: 44px auto auto auto 1fr;
+    column-gap: 12px;
+    width: min(820px, 100vw - var(--left) - var(--right));
+    padding: 10px;
+  }
+  .atlas .close {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .atlas h2 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  [data-touch="true"] .atlas .chart {
+    grid-column: 1;
+    grid-row: 1 / 6;
+    margin: 0;
+    aspect-ratio: auto;
+    height: clamp(232px, 100dvh - var(--top) - var(--bottom) - 40px, 360px);
+  }
+  .atlas :is(.tabs, .map-legend, .map-key, .districts) {
+    grid-column: 2 / -1;
+  }
+  .atlas .map-key {
+    margin: 0 0 6px;
+    font-size: 12px;
+  }
+  .atlas > button:not(.close) {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 22px;
+  }
+  .atlas .districts {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
 }
 [data-touch="true"] .mission {
   display: -webkit-box;

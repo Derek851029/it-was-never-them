@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { touch, instructions } from "./touch";
+import { Conversations } from "./logbook";
 import { Game, marks } from "../simulation";
-import { items, breeds } from "../content";
+import { items, breeds, waterId } from "../content";
 
 function Supplies({ g, paint }: { g: Game; paint: () => void }) {
   const [filter, setFilter] = useState(0),
@@ -19,7 +20,9 @@ function Supplies({ g, paint }: { g: Game; paint: () => void }) {
     .filter(
       (row) =>
         (row.available || (!buy && row.id === b.selected)) &&
-        (!filter || filter === (row.id <= 4 ? 1 : row.id <= 8 ? 2 : 3)),
+        (!filter ||
+          (filter === 1 && row.id === waterId) ||
+          filter === (row.id <= 4 ? 1 : row.id <= 8 ? 2 : 3)),
     );
   const action = (id: number, discard = false) => {
     if (discard) g.discard(id, count);
@@ -64,25 +67,46 @@ function Supplies({ g, paint }: { g: Game; paint: () => void }) {
       </div>
       <div className="supplies">
         {entries.map(({ id, name, price, weight, available }) => (
-          <button key={id} onClick={() => action(id)}>
-            <span>
-              {name} × {available}
-            </span>
-            <small>
-              {buy
-                ? "$" + price * count + " ／ " + count + " 份"
-                : (id === b.selected
-                    ? "◆ 已選"
-                    : id <= 4
-                      ? "選用"
-                      : id <= 8 || id === 12
-                        ? "使用"
-                        : "材料") +
-                  "　" +
-                  weight +
-                  " kg"}
-            </small>
-          </button>
+          <div key={id}>
+            <button
+              onClick={() => action(id)}
+              aria-pressed={
+                !buy && id <= waterId ? id === b.selected : undefined
+              }
+            >
+              <span>
+                {name} × {available}
+              </span>
+              <small>
+                {buy
+                  ? "$" + price * count + " ／ " + count + " 份"
+                  : (id === b.selected
+                      ? "◆ 已選"
+                      : id === waterId
+                        ? "選給動物"
+                        : id <= 4
+                          ? "選用"
+                          : id <= 8 || id === 12
+                            ? "使用"
+                            : "材料") +
+                    "　" +
+                    weight +
+                    " kg"}
+              </small>
+            </button>
+            {!buy && id === waterId && (
+              <button
+                className="drink"
+                disabled={!available}
+                onClick={() => {
+                  g.drink();
+                  paint();
+                }}
+              >
+                自己喝
+              </button>
+            )}
+          </div>
         ))}
         {!entries.length && <p>這一類目前沒有物品。</p>}
       </div>
@@ -118,7 +142,7 @@ function Notebook({ g, paint }: { g: Game; paint: () => void }) {
   return (
     <>
       <div className="tabs">
-        {["全部", "動物", "門牌", "回音", "照片"].map((name, i) => (
+        {["全部", "動物", "門牌", "回音", "照片", "交談"].map((name, i) => (
           <button
             key={i}
             onClick={() => setSection(i)}
@@ -128,6 +152,9 @@ function Notebook({ g, paint }: { g: Game; paint: () => void }) {
           </button>
         ))}
       </div>
+      {(section === 0 || section === 5) && (
+        <Conversations g={g} compact={section === 0} />
+      )}
       {section === 4 ? (
         <>
           <p>只留在本局的最近十六張。{touch ? "點相機" : "按 P"} 拍照。</p>
