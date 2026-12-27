@@ -2,6 +2,14 @@
 
 ## 2026-12-27 · 任務獎金、旅程、住宅與死亡重試
 
+### 公開版部署與實測
+
+已將 [c376ba0](https://github.com/Derek851029/it-was-never-them/commit/c376ba0e842e230442ef4ef7f082e01c7f6d80f9) 推送到 `phase7/production-polish`，透過 Cloudflare 控制台上傳完整 `dist`。臺灣時間 2026-12-27 20:38:33，[公開版](https://it-was-never-them.derekfang1029.workers.dev/)部署 `8303ed7f`，控制台顯示 Ready，流量 100%。
+
+- 公開站全部 320 個檔案均回傳 HTTP 200，逐位元組比對與本機相同，共 73,824,091 位元組，含 37 個 GLB。入口載入 `index-B0WfF1JU.js` 與 `index-CAwXICUV.css`。
+- 在 Chrome 分別用 WebGPU 和 WebGL2 實際走進青田里超市。購買狗飼料後剩 408 元，領取輪值表後得到 20 元。旅程顯示超市名稱，存檔重讀保有 428 元及狗飼料。重新開始後新欄位為 420 元，舊欄位仍有 428 元。確認正式版沒有開發控制，未出現主控台、頁面或 HTTP 錯誤。見[任務標題及獎金](expansion/online-mission.jpg)。
+- 在獨立的 Chrome 觸控模擬環境（390 × 844）匯入前一版 `94761893` 實際遊玩產生的存檔。408 元補至 428 元，再次存檔、重整與續玩後仍為 428 元。見[旅程中的補發紀錄及地點](expansion/online-backpay.jpg)。
+
 ### 本機驗證
 
 通過 `pnpm lint`、`pnpm typecheck`、`pnpm test`（25 檔 86 項）、`TEST_CHROME=1 pnpm test:e2e`（53 項）、三項 WebKit 回歸、`pnpm assets:validate`（18 份動物骨架）、`pnpm build`（32.92 秒）及 `pnpm test:production`。Vite 保留第三方模組指令、註解及引擎包大小警告。
