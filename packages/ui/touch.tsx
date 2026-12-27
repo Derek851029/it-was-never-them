@@ -31,7 +31,7 @@ export function instructions(text: string) {
     .replace(/WASD 移動.*/, "左搖桿移動，滑動畫面轉向")
     .replace(
       "青田里超市買狗飼料 → 找街狗按 R 觀察、G 餵食",
-      "到青田里超市買飼料，再觀察和餵食街狗",
+      "青田里超市買飼料，觀察並餵食街狗",
     )
     .replace("按 1 選飼料", "在背包選飼料")
     .replace("按 G 給水", "點「給水」")
@@ -284,17 +284,7 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
         {g.trip.field(g) &&
           button("b", g.trip.book.below ? "泵房" : "調查", true)}
         {g.streets.field(g) && button("n", "委託")}
-        {b &&
-          (!b.house ||
-            !!(
-              g.trip.chapter &&
-              g.room &&
-              g.evacuated &&
-              !g.trip.has("cache-" + b.id)
-            )) &&
-          b.kind !== "住所" &&
-          (g.discovered.size > 0 || b.kind === "公園") &&
-          button("l", "搜集")}
+        {g.story.canLoot(g) && button("l", "搜集")}
       </div>
       {hint && <div className="tip">{hint}</div>}
     </div>

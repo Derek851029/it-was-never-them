@@ -479,5 +479,6 @@ export function restore(input: unknown) {
     const r = routes[i];
     if (r) loadRoute(a, g.blocks, r);
   });
+  g.trip.migrate(g);
   return g;
 }

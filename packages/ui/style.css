@@ -354,12 +354,27 @@ main[data-touch="true"] {
   touch-action: none;
   line-height: 1.25;
 }
+/* Let the status row follow the actual height of the task description. */
+[data-touch="true"] .field-status {
+  position: fixed;
+  inset: var(--top) var(--right) auto var(--left);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: minmax(44px, auto);
+  place-items: start;
+  gap: 4px;
+  pointer-events: none;
+}
+[data-touch="true"] .field-status :is(.mission, .hud, .clock, .ink-save) {
+  position: static;
+}
 [data-touch="true"] .mission {
-  left: var(--left);
-  top: var(--top);
-  max-width: min(460px, 100vw - var(--left) - var(--right) - 102px);
-  max-height: 50px;
-  overflow: hidden;
+  grid-area: 1 / 1 / 2 / -1;
+  display: block;
+  max-width: min(460px, 100% - 151px);
+  padding: 4px 9px;
+  pointer-events: auto;
   text-wrap: balance;
   font-size: 13px;
   text-align: left;
@@ -375,17 +390,15 @@ main[data-touch="true"] {
   border-radius: 6px;
 }
 [data-touch="true"] .hud {
-  left: var(--left);
-  top: calc(var(--top) + 54px);
-  bottom: auto;
+  grid-area: 2 / 1;
 }
 [data-touch="true"] .hud svg {
   width: 14px;
   height: 19px;
 }
 [data-touch="true"] .clock {
-  right: var(--right);
-  top: calc(var(--top) + 54px);
+  grid-area: 2 / 2;
+  justify-self: end;
 }
 [data-touch="true"] .tip {
   bottom: calc(var(--bottom) + 205px);
@@ -472,9 +485,6 @@ main[data-touch="true"] {
     bottom: calc(var(--bottom) + 12px);
     max-width: calc(100vw - var(--left) - var(--right) - 345px);
   }
-  [data-touch="true"] .mission {
-    max-width: min(52vw, 460px);
-  }
   .gear {
     bottom: calc(var(--bottom) + 119px);
   }
@@ -484,9 +494,6 @@ main[data-touch="true"] {
   }
 }
 @media (max-width: 400px) {
-  [data-touch="true"] .clock {
-    top: calc(var(--top) + 84px);
-  }
   [data-touch="true"] .gear {
     gap: 3px;
   }
@@ -496,20 +503,9 @@ main[data-touch="true"] {
   [data-touch="true"] .actions {
     max-width: 116px;
   }
-  [data-touch="true"] .tip {
-    top: calc(var(--top) + 120px);
-    bottom: auto;
-  }
 }
 
 @media (max-width: 480px) and (orientation: portrait) {
-  [data-touch="true"] .clock {
-    top: calc(var(--top) + 84px);
-  }
-  [data-touch="true"] .tip {
-    top: calc(var(--top) + 120px);
-    bottom: auto;
-  }
   [data-touch="true"] .title {
     background-position: 60% center;
   }
@@ -533,6 +529,10 @@ main[data-touch="true"] {
   }
 }
 @media (max-width: 350px) {
+  [data-touch="true"] .hud {
+    flex-wrap: wrap;
+    max-width: 160px;
+  }
   [data-touch="true"] .mission {
     font-size: 12px;
     padding: 3px 6px;
@@ -730,9 +730,6 @@ button:disabled {
   text-shadow: 0 1px 4px #000;
   filter: drop-shadow(0 0 3px #ffad62);
 }
-[data-touch="true"] .mission {
-  max-width: min(460px, 100vw - var(--left) - var(--right) - 151px);
-}
 [data-touch="true"] .tabs {
   gap: 3px;
 }
@@ -907,8 +904,8 @@ article small {
   text-shadow: 0 1px 4px #071818;
 }
 [data-touch="true"] .ink-save {
-  right: var(--right);
-  top: calc(var(--top) + 88px);
+  grid-area: 3 / 1 / 4 / -1;
+  justify-self: end;
 }
 [data-touch="true"] .ink-save.failed {
   max-width: min(310px, 70vw);
@@ -960,23 +957,91 @@ article small {
     line-height: 1.4;
   }
 }
-[data-touch="true"] .mission {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  padding: 6px 9px;
+.mission strong {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: #fff3d9;
+  font-size: 1.08em;
+}
+.mission .chapter {
+  font-size: 0.82em;
+  letter-spacing: 0.12em;
+}
+.journal-key {
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: auto;
+  padding-left: 1.5em;
+  color: #c4d7cb;
+}
+.mission-detail {
+  display: block;
+  margin-top: 2px;
+}
+[data-touch="true"] .mission strong {
+  line-height: 1.2;
+}
+.payout {
+  color: #a4edbd;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.history h3,
+.history-entry header,
+.history-place {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.history h3 span,
+.history-entry small {
+  margin-left: auto;
+  font: 500 13px system-ui;
+  color: #bed0c7;
+  letter-spacing: 0.04em;
+}
+.history h3 {
+  margin-bottom: 0;
+}
+.history-entry {
+  border-top: 1px solid #b2b99e42;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.history-entry p {
+  margin: 4px 0;
+}
+.history-entry strong {
+  color: #f3cb96;
+}
+.history-place {
+  gap: 4px;
+  font-size: 14px;
+  color: #b6d6ce;
+  margin-top: 3px;
+}
+.history-place svg {
+  width: 14px;
 }
 @media (orientation: portrait) {
   [data-touch="true"] .ink-save {
-    top: calc(var(--top) + 54px);
-    max-width: 44vw;
+    grid-area: 2 / 2;
+    font-size: 11px;
+    padding-inline: 5px;
   }
   [data-touch="true"] .ink-save.failed {
-    top: calc(var(--top) + 160px);
-    max-width: 80vw;
+    grid-area: 4 / 1 / 5 / -1;
+    max-width: 90vw;
   }
   [data-touch="true"] .clock {
+    grid-area: 3 / 1 / 4 / -1;
     max-width: 90vw;
+  }
+  [data-touch="true"] .tip {
+    top: calc(var(--top) + 158px);
+    bottom: auto;
   }
   [data-touch="true"] .districts {
     grid-template-columns: 1fr;
@@ -988,7 +1053,6 @@ article small {
   }
   [data-touch="true"] .ink-save {
     font-size: 11px;
-    top: calc(var(--top) + 78px);
   }
   [data-touch="true"] .clock {
     max-width: 51vw;

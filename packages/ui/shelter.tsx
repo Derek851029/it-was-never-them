@@ -1,5 +1,6 @@
 import { Workshop } from "./workshop";
-import { Conversations, Logbook, Ending } from "./logbook";
+import { district, zones } from "../world";
+import { Conversations, Entries, Logbook, Ending } from "./logbook";
 import { touch, instructions } from "./touch";
 import { Game } from "../simulation";
 import { assigned, beds, role, care } from "../simulation/team";
@@ -140,7 +141,7 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
         <h3>{g.trip.chapter ? g.trip.title : names[s.phase(g)]}　／　霧港</h3>
         {info}
         <Conversations g={g} compact />
-        {!!g.trip.chapter && <Logbook g={g} paint={paint} />}
+        {g.trip.chapter ? <Logbook g={g} paint={paint} /> : <Entries g={g} />}
         {touch ? (
           <p>
             點背包選食物或飲用水，蹲下靠近動物。先觀察再餵食、給水或撫摸，信任達
@@ -155,6 +156,9 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
             </p>
           </>
         )}
+        <p>
+          進入住宅後{touch ? "點「搜集」" : "按 L 搜集"}，每戶都有機會找到物資。
+        </p>
         {g.discovered.size > 0 && (
           <>
             <p>
@@ -183,7 +187,10 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
           </p>
         ))}
         {g.director.history.slice(0, 6).map((e) => (
-          <p key={e.at}>耳聞　{e.text}</p>
+          <p key={e.at}>
+            耳聞 · {g.blocks[e.room]?.name ?? zones[district(e)] + "街道"}　
+            {e.text}
+          </p>
         ))}
       </>
     );

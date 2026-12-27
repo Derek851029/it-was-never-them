@@ -1,5 +1,5 @@
 import { errands, homes, omens, type Quest } from "../content/streets";
-import { clamp, distance } from "../shared";
+import { clamp, distance, random } from "../shared";
 import { district, type Building } from "../world";
 import type { Game } from "./index";
 import { items } from "../content";
@@ -136,13 +136,14 @@ export class Streets {
     }
     b.visited = true;
     const entry = q.name + " · " + (i + 1) + "　" + result;
-    if (!g.trip.record(g, key, entry)) return;
+    if (!g.trip.record(g, key, entry, b.name)) return;
     if (
       last &&
       g.trip.record(
         g,
         "side-" + q.id,
         q.name + "　結案。街坊送來了" + items[q.gift][0] + "。",
+        b.name,
       )
     ) {
       if (!g.pack.add(q.gift)) g.story.storage[q.gift]++;
@@ -196,28 +197,25 @@ export class Streets {
       }
     }
   }
+  // One draw per address and journey. Do not advance the animal or weather RNG.
   supplies(g: Game, b: Building) {
-    if (g.trip.chapter < 3 || !g.evacuated || !b.house) return false;
+    if (g.end || b !== g.room || (!b.house && b.kind !== "住所")) return;
     const id = "cache-" + b.id;
-    if (g.trip.has(id)) {
-      g.say("已搜過這間" + homes[b.plan]);
-      return true;
-    }
-    const loot = [
+    if (g.trip.has(id)) return g.say("已搜過" + b.name);
+    const roll = random(g.seed ^ Math.imul(b.id + 1, 0x9e3779b1));
+    const stock = [
       [5, 6],
       [7, 10],
       [7, 8],
       [0, 3],
-    ][b.plan][(g.seed + b.id + g.date) % 2];
-    if (!g.pack.add(loot)) {
-      g.say("背包已滿，這裡的物資先留著。");
-      return true;
-    }
-    g.trip.record(
-      g,
-      id,
-      b.name + " · " + homes[b.plan] + "　找到" + items[loot][0],
-    );
-    return true;
+    ][b.plan];
+    const label = b.house ? homes[b.plan] : "住所";
+    // Skip the correlated first draw of the linear congruential generator.
+    roll();
+    if (roll() >= 0.6)
+      return g.trip.record(g, id, label + "裡沒有可用的物資。");
+    const loot = stock[Math.floor(roll() * stock.length)];
+    if (!g.pack.add(loot)) return g.say("背包已滿，這裡的物資先留著。");
+    g.trip.record(g, id, label + "　找到" + items[loot][0]);
   }
 }

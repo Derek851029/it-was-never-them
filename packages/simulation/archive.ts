@@ -209,6 +209,11 @@ export class Archive {
   get checkpoint() {
     return this.lastSafe && restore(this.lastSafe);
   }
+  retry() {
+    const game = this.checkpoint;
+    if (game) game.p.hunger = 0;
+    return game;
+  }
   get canRetry() {
     return !!this.lastSafe;
   }

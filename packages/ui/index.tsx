@@ -10,7 +10,7 @@ import {
   Footprints,
   Wheat,
 } from "lucide-react";
-import { Recap } from "./logbook";
+import { Entries, Recap } from "./logbook";
 import { Shelter } from "./shelter";
 import { Panels } from "./panels";
 import { items } from "../content";
@@ -38,6 +38,36 @@ const labels = {
   day: "每日分鐘",
   difficulty: "難度",
 };
+function Mission({ g, open }: { g: Game; open: () => void }) {
+  if (!touch && !g.config.hints) return null;
+  const objective = g.config.hints === 2 ? g.story.objective(g) : null;
+  const content = objective ? (
+    <>
+      <strong>
+        <span className="chapter">任務</span>
+        {objective.title}
+        {!touch && (
+          <span className="journal-key">
+            {g.trip.chapter ? "第 " + g.trip.chapter + " 章 · " : ""}V 旅程
+          </span>
+        )}
+      </strong>
+      <span className="mission-detail">{instructions(objective.detail)}</span>
+    </>
+  ) : touch ? (
+    "旅程"
+  ) : (
+    "V 旅程"
+  );
+  return touch ? (
+    <button className="mission" onClick={open}>
+      {content}
+    </button>
+  ) : (
+    <div className="mission">{content}</div>
+  );
+}
+
 export function App() {
   useFrame();
   const [id] = useState(fresh),
@@ -246,55 +276,46 @@ export function App() {
                 {game.near.some((a) => a.goal === "撲擊") && (
                   <strong className="attack">快閃開</strong>
                 )}
-                {touch ? (
-                  <button className="mission" onClick={() => open("旅程")}>
-                    {game.config.hints === 2
-                      ? instructions(game.story.goal(game))
-                      : "旅程"}
-                  </button>
-                ) : (
-                  game.config.hints > 0 && (
-                    <div className="mission">
-                      <span className="chapter">
-                        {game.trip.chapter
-                          ? "第 " + game.trip.chapter + " 章 · "
-                          : ""}
-                        V　
-                      </span>
-                      {game.config.hints === 2 ? game.story.goal(game) : "旅程"}
-                    </div>
-                  )
-                )}
-                <div className="clock">
-                  {game.clock}　{game.weather}　
-                  {game.trip.book.below
-                    ? "地下泵房"
-                    : (game.room?.name ?? "霧港")}
-                  {reading && "　" + reading}
-                  {p.noise > 4 ? "　奔跑" : p.low ? "　低姿" : ""}
-                  {touch && game.resident && !game.resident.away
-                    ? "　警戒 " + Math.floor(game.resident.alert)
-                    : ""}
-                </div>
-                {archive && !panel && archive.status && (
-                  <span
-                    className={
-                      "ink-save " +
-                      (archive.status.includes("存檔完成") ? "done" : "failed")
-                    }
-                    key={archive.entry.file?.savedAt}
-                    aria-live="polite"
-                  >
-                    {archive.status.includes("存檔完成")
-                      ? "✓ 欄位 " + archive.entry.slot + " 已存檔"
-                      : archive.status}
-                  </span>
-                )}
-                <div className="hud">
-                  <Heart />
-                  {Math.ceil(p.hp)} <Footprints />
-                  {Math.ceil(p.stamina)} <Wheat />
-                  {Math.floor(p.hunger)}
+                <div className="field-status">
+                  <Mission g={game} open={() => open("旅程")} />
+                  <div className="clock">
+                    {game.clock}　{game.weather}　
+                    {game.trip.book.below
+                      ? "地下泵房"
+                      : (game.room?.name ?? "霧港")}
+                    {reading && "　" + reading}
+                    {p.noise > 4 ? "　奔跑" : p.low ? "　低姿" : ""}
+                    {touch && game.resident && !game.resident.away
+                      ? "　警戒 " + Math.floor(game.resident.alert)
+                      : ""}
+                  </div>
+                  {archive && !panel && archive.status && (
+                    <span
+                      className={
+                        "ink-save " +
+                        (archive.status.includes("存檔完成")
+                          ? "done"
+                          : "failed")
+                      }
+                      key={archive.entry.file?.savedAt}
+                      aria-live="polite"
+                    >
+                      {archive.status.includes("存檔完成")
+                        ? "✓ 欄位 " + archive.entry.slot + " 已存檔"
+                        : archive.status}
+                    </span>
+                  )}
+                  <div className="hud">
+                    <Heart />
+                    {Math.ceil(p.hp)} <Footprints />
+                    {Math.ceil(p.stamina)} <Wheat />
+                    {Math.floor(p.hunger)}
+                    {game.trip.payout.until > game.time && (
+                      <strong className="payout" aria-live="polite">
+                        獎金 +${game.trip.payout.amount}
+                      </strong>
+                    )}
+                  </div>
                 </div>
                 {touch ? (
                   !panel && <Controls g={game} paint={repaint} />
@@ -340,11 +361,12 @@ export function App() {
               />
             )}
             {game?.end === "迷失霧港" && archive?.canRetry && (
-              <button onClick={() => launch(archive.checkpoint!, archive)}>
+              <button onClick={() => launch(archive.retry()!, archive)}>
                 回到安全檢查點
               </button>
             )}
             {game?.end && !!game.trip.chapter && <Recap g={game} />}
+            {game?.end === "天亮以前" && <Entries g={game} />}
             {game?.end && game.end !== "迷失霧港" && !!game.trip.chapter && (
               <p className="saved-result">
                 {archive?.status.includes("存檔完成")

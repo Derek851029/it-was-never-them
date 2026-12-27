@@ -1,3 +1,5 @@
+import { MapPin } from "lucide-react";
+import { entryLabel } from "../simulation/journey";
 import { Families } from "./families";
 import { familyCount } from "../simulation/families";
 import { InvestigationPage } from "./investigations";
@@ -98,22 +100,46 @@ function JourneyTimes({ g }: { g: Game }) {
     </details>
   );
 }
-function Entries({ g }: { g: Game }) {
+export function Entries({ g }: { g: Game }) {
+  const { log, backPay } = g.trip.book;
+  if (!log.length) return null;
+  const total = log.reduce((sum, e) => sum + e.reward, 0);
   return (
-    <>
-      {g.trip.book.log
+    <section className="history" aria-label="旅程紀錄">
+      <h3>
+        旅程紀錄 <span>累計獎金 ${total}</span>
+      </h3>
+      {!!backPay && (
+        <p className="saved-result">含舊進度補發 ${backPay}，已入帳。</p>
+      )}
+      {log
         .slice()
         .reverse()
         .map((e) => (
-          <p key={e.id}>
-            <small>
-              {Math.floor(e.at / 60)}′
-              {String(Math.floor(e.at % 60)).padStart(2, "0")}″　
-            </small>
-            {e.text}
-          </p>
+          <section key={e.id} className="history-entry">
+            <header>
+              <strong>{entryLabel(e.id)}</strong>
+              {e.reward > 0 && <b className="payout">+${e.reward}</b>}
+              <small>
+                {e.recovered ? (
+                  "舊進度"
+                ) : (
+                  <>
+                    {!!e.chapter && "第 " + e.chapter + " 章 · "}
+                    {Math.floor(e.at / 60)}′
+                    {String(Math.floor(e.at % 60)).padStart(2, "0")}″
+                  </>
+                )}
+              </small>
+            </header>
+            <div className="history-place">
+              <MapPin size={14} aria-hidden />
+              {e.place ?? "舊紀錄 · 地點未記載"}
+            </div>
+            <p>{e.text}</p>
+          </section>
         ))}
-    </>
+    </section>
   );
 }
 export function Logbook({ g, paint }: Props) {

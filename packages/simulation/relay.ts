@@ -53,7 +53,10 @@ export class Relay {
     const i = leadFor(kind);
     if (i < 0) return false;
     const found = leads[i].places.find((k) => this.records.has(k));
-    if (!found) this.records.add(kind);
+    if (!found) {
+      this.records.add(kind);
+      g.trip.sample(g, i, leads[i].label);
+    }
     g.say((found ? "相同頻段 · " : "已錄下 · ") + this.detail(kind));
     return true;
   }
@@ -68,6 +71,7 @@ export class Relay {
     );
     if (!threat) return false;
     this.traced = true;
+    g.trip.complete(g, "evidence");
     g.say("接收器已鎖定叫聲。可以從倉庫反向消音，快撤離！");
     return true;
   }
@@ -96,6 +100,7 @@ export class Relay {
       return;
     }
     g.panel = "";
+    g.trip.complete(g, "transmit");
     g.end = "天亮以前";
   }
 }

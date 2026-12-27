@@ -44,7 +44,12 @@ export function talk(g: Game, n: Person) {
           : "有人用阿禾的聲音求救。我不敢開門。"
         : "多虧你找到那道夾層。先拿水，沿路別開著燈。");
     if (
-      g.trip.record(g, "talk-camp-" + n.id, msg) &&
+      g.trip.record(
+        g,
+        "talk-camp-" + n.id,
+        msg,
+        g.trip.address(g, "停車場").name + " 營地",
+      ) &&
       n !== g.people[0] &&
       !g.pack.add(5)
     )

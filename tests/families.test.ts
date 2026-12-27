@@ -87,10 +87,13 @@ test("walking a companion to its owner frees a place, changes the relationship a
     gift = familyGifts[g.blocks[a.home].q];
   const who = g.people.find((p) => p.id === a.home)!;
   const start = who.relation;
+  const cash = g.pack.cash;
   expect(contact(g, a)).toBe("交給家人");
   answer(g, a, "交給家人");
   answer(g, a, "交給家人");
   expect(g.story.storage[gift]).toBe(1);
+  expect(g.pack.cash).toBe(cash + 40);
+  expect(g.trip.book.log.at(-1)?.place).toBe("海棠里停車場 營地");
   expect(who.relation).toBe(start + 2);
   expect(g.story.getAllies(g)).not.toContain(a);
   expect(g.near).not.toContain(a);

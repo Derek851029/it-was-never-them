@@ -63,17 +63,28 @@ test("death cannot overwrite last safe progress", async ({ page }) => {
   await page.goto("/?seed=17");
   await page.locator("nav button").first().click();
   await page.locator(".hud").waitFor();
+  await page.evaluate(() => {
+    window.fog.g.p.hunger = 76;
+  });
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
   await page.evaluate(() => {
     const { g, refresh } = window.fog;
-    g.p.hp = 0;
+    g.p.hunger = 100;
+    g.p.hp = 0.001;
     g.step(1 / 60);
     refresh();
   });
+  await expect(page.getByText("回到安全檢查點")).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem("fog.trip.1")!).state.p.hunger,
+    ),
+  ).toBeGreaterThanOrEqual(76);
   await page.getByText("回到安全檢查點").click();
   await page.locator(".hud").waitFor();
   expect(await page.evaluate(() => window.fog.g.p.hp)).toBe(100);
+  expect(await page.evaluate(() => Math.floor(window.fog.g.p.hunger))).toBe(0);
 });
 
 test("a second tab cannot overwrite an updated slot", async ({

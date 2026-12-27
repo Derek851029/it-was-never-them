@@ -68,6 +68,7 @@ export function reveal(g: Game, a: Animal) {
     return;
   a.source = a.id;
   g.discovered.add(a.id);
+  if (!g.trip.chapter) g.trip.complete(g, "breach");
   g.trip.update(g);
   g.director.danger(g.time);
   transition(g, a, "Changing", rate.reveal);

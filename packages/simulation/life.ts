@@ -255,6 +255,7 @@ export function interact(g: Game, key: string) {
   a.goal = "Eat";
   a.until = g.time + 2.1;
   g.fed.add(a.id);
+  g.trip.complete(g, "feed");
   g.say(a.name + " 低下頭吃了起來　" + bond(a) + " " + a.trust);
   g.afterMeal(a);
 }

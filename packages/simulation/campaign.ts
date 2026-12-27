@@ -1,3 +1,11 @@
+import {
+  historicPlace,
+  locationOf,
+  milestones,
+  previousObjectives,
+  rewardFor,
+  type Milestone,
+} from "./journey";
 import { Investigation } from "./investigations";
 import { dossiers } from "../content/investigations";
 import { breeds } from "../content";
@@ -12,6 +20,7 @@ import {
 import { distance, clamp } from "../shared";
 export const bookSchema = z
   .object({
+    backPay: z.int().nonnegative().optional(),
     reading: z
       .array(z.number().min(0).max(1e10))
       .length(6)
@@ -24,7 +33,10 @@ export const bookSchema = z
           id: z.string().max(52),
           text: z.string().max(400),
           at: z.number().nonnegative(),
-          chapter: z.int().min(1).max(5),
+          chapter: z.int().min(0).max(5),
+          place: z.string().max(100).optional(),
+          reward: z.int().min(0).max(1000).default(0),
+          recovered: z.literal(true).optional(),
         }),
       )
       .max(512)
@@ -41,7 +53,8 @@ export const bookSchema = z
     "旅程紀錄不一致",
   );
 export class Campaign {
-  book = bookSchema.parse({});
+  book = bookSchema.parse({ backPay: 0 });
+  payout = { amount: 0, until: 0 };
   investigation = new Investigation();
   // Simulation pauses for field notes. Count only visible, focused frames
   // spent investigating, never the delay between a save and a later load.
@@ -103,11 +116,61 @@ export class Campaign {
       "第 " + this.chapter + " 章　" + this.title,
     );
   }
-  record(g: Game, id: string, text: string) {
-    if (!this.chapter || this.has(id) || g.end) return false;
-    this.book.log.push({ id, text, at: g.time, chapter: this.chapter });
+  private append(g: Game, id: string, text: string, place?: string) {
+    if (this.has(id) || g.end) return false;
+    const reward = rewardFor(id);
+    this.book.log.push({
+      id,
+      text,
+      at: g.time,
+      chapter: this.chapter,
+      place: place ?? locationOf(g),
+      reward,
+    });
+    if (reward) {
+      g.pack.cash += reward;
+      this.payout = {
+        amount: reward + (this.payout.until > g.time ? this.payout.amount : 0),
+        until: g.time + 3,
+      };
+    }
+    return true;
+  }
+  record(g: Game, id: string, text: string, place?: string) {
+    if (!this.chapter && !id.startsWith("cache-")) return false;
+    if (!this.append(g, id, text, place)) return false;
     g.say(text);
     return true;
+  }
+  // Preserve the action's own feedback (e.g. the escape warning).
+  complete(g: Game, id: Milestone, place?: string) {
+    this.append(g, id, milestones[id], place);
+  }
+  sample(g: Game, index: number, label: string) {
+    this.append(g, "sample-" + index, "採樣 · " + label);
+  }
+  migrate(g: Game) {
+    if (this.book.backPay !== undefined) return;
+    const recovered = previousObjectives(g).filter((e) => !this.has(e.id));
+    this.book.log.unshift(
+      ...recovered.map((e) => ({
+        ...e,
+        at: 0,
+        chapter: this.chapter,
+        recovered: true as const,
+        reward: 0,
+      })),
+    );
+    let total = 0;
+    for (const e of this.book.log) {
+      e.place ??= historicPlace(g, e.id);
+      if (!e.reward) {
+        e.reward = rewardFor(e.id);
+        total += e.reward;
+      }
+    }
+    this.book.backPay = total;
+    g.pack.cash += total;
   }
   address(g: Game, place: string) {
     if (place === "寄養戶") return g.blocks[g.pets[1].home];
@@ -339,68 +402,96 @@ export class Campaign {
       (!n ? "平穩" : this.book.receiver === 1 ? "有干擾" : n + " 道異波")
     );
   }
-  goal(g: Game) {
-    if (!this.chapter) return "";
+  objective(g: Game) {
+    if (!this.chapter) return;
     const s = g.story;
-    if (this.chapter === 1 && !g.fed.size) return "";
+    if (this.chapter === 1 && !g.fed.size) return;
     if (!g.discovered.size && !g.pack.bag[0] && g.pack.cash < 12)
-      return "到公園按 L 取飼料，背包滿時先整理";
-    if (!s.getAllies(g).length) return "餵食與撫摸街狗至信任 55，按 T 邀請";
-    if (this.chapter === 3 && !s.level) return "到海棠里住所按 E 建立據點";
+      return { title: "緊急補給", detail: "到公園按 L 取飼料，背包滿時先整理" };
+    if (!s.getAllies(g).length)
+      return {
+        title: "邀請夥伴",
+        detail: "餵食與撫摸街狗至信任 55，按 T 邀請",
+      };
+    if (this.chapter === 3 && !s.level)
+      return { title: "建立據點", detail: "到海棠里住所按 E 建立據點" };
     if (
       this.chapter >= 3 &&
       !s.sheltered(g).length &&
       !s.getAllies(g).some((a) => a.command === "returning")
     )
-      return "K 夥伴 → 返回據點，安置至少一隻";
+      return { title: "安置夥伴", detail: "K 夥伴 → 返回據點，安置至少一隻" };
     if (this.book.below)
-      return this.has("origin") ? "Q 回到地面" : "走到北牆主機按 B 讀取黑盒";
+      return {
+        title: "地下泵房",
+        detail: this.has("origin") ? "Q 回到地面" : "走到北牆主機按 B 讀取黑盒",
+      };
     const next = this.pending(g)[0];
-    if (next) return next.building.name + "　B " + next.label;
+    if (next)
+      return {
+        title: "現場調查",
+        detail: next.building.name + "　B " + next.label,
+      };
     if (this.investigation.active(g) && !this.solving)
-      return (
-        "V 旅程，" +
-        (this.investigation.solved(g) ? "決定下一步 · " : "調查 · ") +
-        dossiers[this.chapter - 1].title
-      );
-    if (this.solving) return "V 旅程，核對錄音並決定是否警告阿禾";
+      return {
+        title: "互助會調查",
+        detail:
+          "V 旅程，" +
+          (this.investigation.solved(g) ? "決定下一步 · " : "調查 · ") +
+          dossiers[this.chapter - 1].title,
+      };
+    if (this.solving)
+      return {
+        title: "聯絡阿禾",
+        detail: "V 旅程，核對錄音並決定是否警告阿禾",
+      };
     if (this.chapter === 2)
-      return (
-        this.address(g, "寄養戶").name +
-        " 的 " +
-        breeds[g.pets[1].breed] +
-        g.pets[1].name +
-        "，R 觀察 → F 開燈 → R 比對 → G 餵食"
-      );
+      return {
+        title: "重訪寄養戶",
+        detail:
+          this.address(g, "寄養戶").name +
+          " 的 " +
+          breeds[g.pets[1].breed] +
+          g.pets[1].name +
+          "，R 觀察 → F 開燈 → R 比對 → G 餵食",
+      };
     if (this.chapter === 3 && s.level >= 2)
-      return "確認夥伴安抵住所，K 查看返家進度";
+      return { title: "確認安置", detail: "確認夥伴安抵住所，K 查看返家進度" };
     if (this.chapter === 4) {
-      if (this.book.receiver < 2) return "回住所按 E 製作並校準偵測器";
-      if (!this.has("origin")) return "進入松川里廢屋，按 B 打開磁鎖";
+      if (this.book.receiver < 2)
+        return { title: "校準偵測器", detail: "回住所按 E 製作並校準偵測器" };
+      if (!this.has("origin"))
+        return {
+          title: "進入地下泵房",
+          detail: "進入松川里廢屋，按 B 打開磁鎖",
+        };
       if (!s.kills && !s.relay.traced) {
         const threat = g.near.find((a) => a.stage === "Transformed");
         if (threat) {
           const d = distance(g.p, threat);
-          return (
-            d.toFixed(1) +
-            " 公尺　" +
-            (d >= 5.6
-              ? "靠近到 5.6 公尺內錄音"
-              : !g.clear(g.p, threat)
-                ? "繞開遮蔽物"
-                : "面向異變者按 R 錄音或用 X 反擊")
-          );
+          return {
+            title: "取得異變證據",
+            detail:
+              d.toFixed(1) +
+              " 公尺　" +
+              (d >= 5.6
+                ? "靠近到 5.6 公尺內錄音"
+                : !g.clear(g.p, threat)
+                  ? "繞開遮蔽物"
+                  : "面向異變者按 R 錄音或用 X 反擊"),
+          };
         }
         const source = g.pets.find((a) => g.discovered.has(a.id) && a.hp);
         if (s.records.size === 3 && source)
-          return (
-            "回到 " +
-            (g.blocks[source.room]?.name ?? "街上") +
-            "，面向異變者按 R 錄音或用 X 反擊"
-          );
+          return {
+            title: "取得異變證據",
+            detail:
+              "回到 " +
+              (g.blocks[source.room]?.name ?? "街上") +
+              "，面向異變者按 R 錄音或用 X 反擊",
+          };
       }
     }
-    return "";
   }
   final(g: Game, choice: string) {
     const route = departures.find((d) => d.id === choice);

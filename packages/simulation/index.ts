@@ -359,10 +359,16 @@ export class Game {
       return this.room
         ? "危險！　Q 離開　X 脈衝"
         : "危險！　Shift 奔跑　X 脈衝";
-    if (this.tutor) return this.tutor;
+    const search =
+      (this.room?.house || this.local === 0) && this.story.canLoot(this)
+        ? "　L 搜集"
+        : "";
+    const tutor = this.tutor;
+    if (tutor) return tutor + search;
     const task = this.field;
-    if (task) return "B " + task + (this.room ? "　Q 離開" : "");
-    if (this.room?.kind === "住所") return "E 住所管理　K 夥伴　Q 離開";
+    if (task) return "B " + task + search + (this.room ? "　Q 離開" : "");
+    if (this.room?.kind === "住所")
+      return "E 住所管理　K 夥伴" + search + "　Q 離開";
     if (this.room?.kind === "倉庫") return "E 檢查訊號　Q 離開";
     if (this.room?.store)
       return this.open
@@ -386,9 +392,10 @@ export class Game {
         this.pack.feedLabel +
         "　H 撫摸" +
         (a.trust >= 55 && !a.command ? "　T 邀請" : "") +
+        search +
         (this.room ? "　Q 離開" : "")
       );
-    if (this.room) return "C 蹲下　R 觀察　E 交談　Q 離開";
+    if (this.room) return "C 蹲下　R 觀察　E 交談" + search + "　Q 離開";
     return this.config.hints === 2 && this.time < 14
       ? "WASD 移動　E 進門　M 地圖　J 筆記　Esc 暫停"
       : "";
@@ -635,7 +642,10 @@ export class Game {
           if (v && s[i] < 8) s[i]++;
         }),
       );
-    if (p.hp <= 0) this.end = "迷失霧港";
+    if (p.hp <= 0) {
+      p.hunger = 0;
+      this.end = "迷失霧港";
+    }
   }
   key(key: string) {
     if (key === "escape") this.panel = this.panel ? "" : "暫停";

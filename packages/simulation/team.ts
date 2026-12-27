@@ -109,6 +109,7 @@ export function investigate(g: Game, a: Animal) {
     g,
     "trail" + a.id,
     a.name + " 走進暗處，回來時嘴裡叼著一個布袋。我第一次明白牠也在照顧我。",
+    site.name,
   );
   g.say(a.name + " 在" + site.name + "找到 " + items[item][0] + " × " + count);
 }

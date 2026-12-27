@@ -38,7 +38,9 @@ function trip(seed: number, warn: boolean) {
     g.key("v");
     const loaded = g.trip.investigation;
     expect(loaded.cells(g)).toEqual(plan.solution);
+    const cash = g.pack.cash;
     loaded.check(g);
+    expect(g.pack.cash).toBe(cash + 40);
     expect(loaded.solved(g)).toBe(true);
     if (ch === 2) return;
     loaded.choose(g, warn ? 0 : 1);
@@ -118,6 +120,9 @@ function trip(seed: number, warn: boolean) {
   g.p.z = 3;
   g.key("b");
   g.key("q");
+  expect(g.trip.book.log.find((e) => e.id === "origin")?.place).toBe(
+    "松川里廢屋 · 地下泵房",
+  );
   expect(g.room?.kind).toBe("廢屋");
   expect(g.trip.book.below).toBe(false);
   visit("寄養戶");
@@ -181,7 +186,9 @@ test("an ending is recorded before teardown and the playable warehouse choice ca
     expect(g.end).toBe("");
     final = snapshot(g);
   };
+  const before = g.pack.cash;
   g.trip.final(g, "stay");
+  expect(g.pack.cash).toBe(before + 40);
   expect(final).toBeDefined();
   const loaded = restore(final);
   expect(loaded.end).toBe("");

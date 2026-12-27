@@ -59,7 +59,12 @@ try {
   assert.match(await page.locator("article").innerText(), /408/);
   await key("Escape");
   await key("b");
+  assert.match(await page.locator(".hud").innerText(), /獎金 \+\$20/);
   await key("v");
+  assert.match(
+    await page.locator(".history-entry").first().innerText(),
+    /青田里超市/,
+  );
   assert.match(await page.locator("article").innerText(), /林蔭路餵食班/);
   await key("v");
   await key("q");
@@ -78,7 +83,7 @@ try {
   assert.match(await page.locator("article").innerText(), /林蔭路餵食班/);
   await key("v");
   await key("Tab");
-  assert.match(await page.locator("article").innerText(), /408/);
+  assert.match(await page.locator("article").innerText(), /428/);
   assert.match(await page.locator("article").innerText(), /狗飼料\s*×\s*1/);
   await page.getByText("重新開始").click();
   await page.locator(".hud").waitFor();
@@ -101,7 +106,7 @@ try {
           JSON.parse(localStorage.getItem("fog.trip." + n)).state.pack.cash,
       ),
     ),
-    [408, 420],
+    [428, 420],
   );
   assert.deepEqual(
     await page.evaluate(() =>

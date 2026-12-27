@@ -65,39 +65,69 @@ export class Story {
     return g.discovered.size ? 2 : g.fed.size ? 1 : 0;
   }
   goal(g: Game) {
-    const goal = g.trip.goal(g);
+    return this.objective(g).detail;
+  }
+  objective(g: Game) {
+    const goal = g.trip.objective(g);
     if (goal) return goal;
     const crew = this.getAllies(g);
     if (!g.discovered.size && g.pack.cash < 12 && !g.pack.bag[0])
-      return "公園按 L 領取飼料。背包已滿可丟棄物品";
+      return {
+        title: "緊急補給",
+        detail: "公園按 L 領取飼料。背包已滿可丟棄物品",
+      };
     if (!g.fed.size)
-      return g.pack.bag[0]
-        ? "靠近街狗按 R 觀察，再按 1 選飼料、G 餵食"
-        : "青田里超市買狗飼料 → 找街狗按 R 觀察、G 餵食";
+      return {
+        title: "第一次餵食",
+        detail: g.pack.bag[0]
+          ? "靠近街狗按 R 觀察，再按 1 選飼料、G 餵食"
+          : "青田里超市買狗飼料 → 找街狗按 R 觀察、G 餵食",
+      };
     if (!g.discovered.size)
-      return "海棠里傳來回音。觀察後改變光線或腳步，再比對反應";
-    if (!crew.length) return "找超市旁的狗。餵食與撫摸至信任 55，按 T 邀請";
-    if (!this.level) return "到海棠里住所按 E，將住所改建成據點";
+      return {
+        title: "追查回音",
+        detail: "海棠里傳來回音。觀察後改變光線或腳步，再比對反應",
+      };
+    if (!crew.length)
+      return {
+        title: "邀請夥伴",
+        detail: "找超市旁的狗。餵食與撫摸至信任 55，按 T 邀請",
+      };
+    if (!this.level)
+      return {
+        title: "建立據點",
+        detail: "到海棠里住所按 E，將住所改建成據點",
+      };
     if (
       !this.sheltered(g).length &&
       !crew.some((a) => a.command === "returning")
     )
-      return "K 夥伴 → 返回據點，讓牠留在安全區";
-    if (this.level < 2) return "到五金行按 L 搜集工具和鋁材，回住所升級接收器";
+      return { title: "安置夥伴", detail: "K 夥伴 → 返回據點，讓牠留在安全區" };
+    if (this.level < 2)
+      return {
+        title: "升級接收器",
+        detail: "到五金行按 L 搜集工具和鋁材，回住所升級接收器",
+      };
     const next = this.relay.missing;
     if (next)
-      return (
-        next.label +
-        " · " +
-        next.places.join(" 或 ") +
-        " 按 R 採樣　" +
-        this.records.size +
-        " / 3"
-      );
+      return {
+        title: "比對訊號",
+        detail:
+          next.label +
+          " · " +
+          next.places.join(" 或 ") +
+          " 按 R 採樣　" +
+          this.records.size +
+          " / 3",
+      };
     if (!this.kills && !this.relay.traced)
-      return "面向已變形的生物，按 R 錄音或用 X 脈衝反擊";
-    if (!this.sheltered(g).length) return "夥伴正在返家。K 查看位置";
-    return "前往南港里倉庫按 E 切斷訊號";
+      return {
+        title: "取得異變證據",
+        detail: "面向已變形的生物，按 R 錄音或用 X 脈衝反擊",
+      };
+    if (!this.sheltered(g).length)
+      return { title: "確認安置", detail: "夥伴正在返家。K 查看位置" };
+    return { title: "切斷訊號", detail: "前往南港里倉庫按 E 切斷訊號" };
   }
   command(g: Game, a: Animal, order: string) {
     if (!a.command || changing(a)) return;
@@ -129,11 +159,21 @@ export class Story {
   ally(g: Game, a: Animal) {
     return companion(g, a);
   }
+  canLoot(g: Game) {
+    const b = g.room ?? g.door;
+    if (!b) return false;
+    if (b.house || b.kind === "住所")
+      return !!g.room && !g.trip.has("cache-" + b.id);
+    return !!g.discovered.size || b.kind === "公園";
+  }
   loot(g: Game) {
     const b = g.room ?? g.door;
-    if (g.room && g.streets.supplies(g, g.room)) return;
-    if (!b || b.house || b.kind === "住所")
-      return g.say("在店面、公園或工業區搜尋");
+    if (!b) return g.say("進入住宅，或在店面、公園和工業區搜尋");
+    if (b.house || b.kind === "住所") {
+      if (!g.room) return g.say("先進屋再搜集物資");
+      return g.streets.supplies(g, b);
+    }
+    if (!this.canLoot(g)) return g.say("店家營業中，請到店內購買");
     const firstAid = !g.discovered.size;
     const key = firstAid ? -1 : b.id;
     const ready = this.collected.get(key) ?? 0;
@@ -195,6 +235,7 @@ export class Story {
       if (!g.discovered.size || !this.getAllies(g).length)
         return g.say("先調查異常，帶一位夥伴回來");
       this.level = 1;
+      g.trip.complete(g, "base");
       this.builtAt = g.time;
       return g.say("床鋪和物資櫃已清理完畢");
     }
@@ -230,6 +271,7 @@ export class Story {
       return g.say("需要可用的工具箱和一份鋁材");
     if (action === "升級" && this.level === 1) {
       this.level++;
+      g.trip.complete(g, "upgrade");
       g.say("接收器已啟動。三組回音都能從不同地點比對，按 V 查看");
     } else if (action === "製作") {
       const original = b.bag[11];
@@ -269,7 +311,10 @@ export class Story {
       at: g.time,
       stage: a.hp ? "Stun" : "Neutralized",
     });
-    if (!a.hp) this.kills++;
+    if (!a.hp) {
+      this.kills++;
+      g.trip.complete(g, "evidence");
+    }
     g.say(a.hp ? "擊暈成功，趁現在再攻擊！" : "波形消失了");
   }
   action(g: Game, key: string) {
@@ -290,6 +335,7 @@ export class Story {
         }
         a.command = "follow";
         remember(a, "加入");
+        g.trip.complete(g, "recruit");
         g.trip.update(g);
         g.say(a.name + " 願意跟隨你　K 管理");
       }
@@ -300,8 +346,7 @@ export class Story {
       return true;
     }
     if (key === "l") {
-      if (g.discovered.size || b?.kind === "公園") this.loot(g);
-      else g.say("店家營業中，請到店內購買");
+      this.loot(g);
       return true;
     }
     if (key === "r") {

@@ -121,6 +121,7 @@ export function answer(
           "　家人送到物資櫃的謝禮是" +
           items[gift][0] +
           "。",
+        g.trip.address(g, "停車場").name + " 營地",
       )
     )
       return;

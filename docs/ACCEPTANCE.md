@@ -229,3 +229,13 @@ M2 Pro 上 [WebGPU](phase7/soak-WebGPU.json) 及 [WebGL 2](phase7/soak-WebGL.jso
 |地圖|預設倍率顯示 32 處完整名稱，保留足跡、任務切換、縮放和定位。驗證 320 × 568、390 × 844、568 × 320、812 × 375|interaction.spec、campaign、journal|
 
 行動版驗收使用本機瀏覽器模擬，實體裝置與獨立玩家試玩限制見 [BLOCKERS](BLOCKERS.md)。
+
+### 2026-12-27 · 持續生存 8 任務與探索
+
+|項目|本機通過條件|證據|
+|---|---|---|
+|任務標題|左上方顯示當前任務，餵食後換成邀請。手機可按任務進旅程，四種尺寸沒有截字或遮擋工具列|journey.spec、touch-look|
+|獎金與補發|一般任務 20 元，章節解謎、街坊委託、尋親結案及結局 40 元。重複操作、解題失敗、讀檔和匯出再匯入不重領。一般進度及安全點各自計算|journey.test、campaign、streets、families、journey.spec、production|
+|旅程紀錄|現場地點、任務類型、時間及金額可核對。區別廢屋和地下泵房。舊紀錄只回填可確認的地址|journey.test、campaign、journey.spec|
+|住宅|長短篇開局即可在屋內用 L 或點搜集，種子與門牌決定結果。滿包不消耗，空屋、已領及舊紀錄均不得重抽|journey.test、streets、journey.spec|
+|死亡|遭襲、飢餓死亡和安全點重試均歸零玩家飢餓。保留原存檔及正常讀檔飢餓|archive、saves.spec、journey.test|

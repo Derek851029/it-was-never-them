@@ -39,7 +39,10 @@ test("every address and prerequisite chain can resolve on seeded layouts, reward
           g.photograph();
           g.savePhoto(g.photoRequest!, "data:image/jpeg;base64,AAAA");
         }
+        const cash = g.pack.cash;
         g.streets.inspect(g, q.id);
+        expect(g.pack.cash).toBe(cash + (t.last ? 40 : 0));
+        expect(g.trip.book.log.at(-1)?.place).toBe(t.b.name);
         expect(g.trip.has(t.key)).toBe(true);
       }
       expect(g.streets.complete(g, q)).toBe(true);

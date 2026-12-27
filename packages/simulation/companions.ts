@@ -55,6 +55,7 @@ export function journey(g: Game, a: Animal) {
     a.command = "home";
     a.goal = "Sleep";
     remember(a, "平安到家");
+    g.trip.complete(g, "shelter", g.blocks[0].name);
     g.broadcast.unshift(g.clock + "　" + a.name + " 回到住所了。");
     g.say(g.broadcast[0]);
   } else {

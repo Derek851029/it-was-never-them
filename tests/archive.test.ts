@@ -64,6 +64,7 @@ test("checkpoint is distinct from a dangerous save across reloads and death", ()
   g.travel(g.blocks[8]);
   g.key("e");
   g.purchase(0);
+  g.p.hunger = 72;
   g.key("escape");
   expect(a.save(g, "manual")).toBe(true);
   const m = g.pets[1];
@@ -77,7 +78,10 @@ test("checkpoint is distinct from a dangerous save across reloads and death", ()
   expect(loaded.pets[1].stage).toBe("Changing");
   run(loaded, 30);
   expect(loaded.end).toBe("迷失霧港");
+  expect(loaded.p.hunger).toBe(0);
   expect(b.save(loaded)).toBe(false);
+  expect(b.retry()!.p.hunger).toBe(0);
+  expect(b.checkpoint!.p.hunger).toBe(72);
   const safe = b.checkpoint!;
   expect(safe.local).toBe(8);
   expect(safe.pack.cash).toBe(408);
