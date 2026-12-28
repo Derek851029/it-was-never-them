@@ -102,8 +102,16 @@ test("pulse explains its purpose and spends a round only on a clear, ready shot"
   expect(g.pack.bag[11]).toBe(2);
   const m = g.pets[1];
   g.travel(g.blocks[m.room]);
-  Object.assign(m, { stage: "Transformed", x: 0, z: -1.5 });
+  Object.assign(m, { stage: "Changing", next: g.time + 0.2, x: 0, z: -1.5 });
+  expect(g.hint).toContain("變形中");
+  g.key("x");
+  expect(g.prompt).toContain("等牠成形");
+  expect(g.notice).toBe(m.next);
+  expect(g.pack.bag[11]).toBe(2);
+  m.stage = "Transformed";
+  expect(g.hint).toContain("脈衝擊暈 × 2");
   g.p.yaw = Math.PI;
+  expect(g.hint).not.toContain("脈衝擊暈");
   g.key("x");
   expect(g.prompt).toContain("6 公尺");
   expect(g.pack.bag[11]).toBe(2);

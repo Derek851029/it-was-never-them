@@ -6,6 +6,7 @@ import {
   Map as MapIcon,
   Flashlight,
 } from "lucide-react";
+import { changing } from "../simulation/outbreak";
 import { leadFor } from "../simulation/relay";
 import { items } from "../content";
 import { clamp } from "../shared";
@@ -157,9 +158,7 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
   const a = g.target,
     b = g.room ?? g.door,
     s = g.stick,
-    threat = g.near.some(
-      (p) => p.stage === "Transformed" || p.stage === "Changing",
-    );
+    threat = g.near.some(changing);
   const interact = g.room
     ? b?.store
       ? "購物"

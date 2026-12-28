@@ -6,7 +6,7 @@ import { Refuge } from "./refuge";
 import { Campaign } from "./campaign";
 import { Director } from "./director";
 import { Story } from "./story";
-import { hunt, spread, anomaly, rate, reveal } from "./outbreak";
+import { hunt, spread, anomaly, rate, reveal, changing } from "./outbreak";
 import { Point } from "../shared";
 import { clearSegment } from "../world";
 import { populate, Animal } from "../ai";
@@ -361,11 +361,7 @@ export class Game {
   }
   get hint() {
     const a = this.target;
-    if (
-      this.near.some(
-        (b) => b.stage === "Transformed" && distance(b, this.p) < 6,
-      )
-    )
+    if (this.near.some((b) => changing(b) && distance(b, this.p) < 6))
       return (
         (this.room ? "危險！Q 離開" : "危險！Shift 奔跑") +
         "　" +
@@ -392,8 +388,6 @@ export class Game {
       return "E 拜訪 " + this.door.name + "　L 搜集";
     if (this.door && !this.room)
       return "E " + this.door.name + " " + this.door.sign + "　R 場勘";
-    if (a && (a.stage === "Changing" || a.stage === "Transformed"))
-      return "危險！　Q 離開　Shift 奔跑";
     if (!this.room && this.neighbor) return "E 和街坊聊聊";
 
     if (a)

@@ -119,9 +119,23 @@ test.describe("touch sprint and pulse", () => {
       const { g, refresh } = window.fog;
       const a = g.pets[1];
       g.travel(g.blocks[a.room]);
-      Object.assign(a, { x: 0, z: -1.3, stage: "Transformed", yaw: Math.PI });
+      g.fed.add(0);
+      g.afterMeal(a);
+      Object.assign(a, { x: 0, z: -1.3, yaw: Math.PI });
+      g.notice = 0;
       refresh();
     });
+    await expect(page.locator(".tip")).toContainText("變形中");
+    await pulse.tap();
+    await expect(page.locator(".tip")).toContainText("等牠成形");
+    await expect(page.locator(".pulse-wave")).toHaveCount(0);
+    expect(await page.evaluate(() => window.fog.g.pack.bag[11])).toBe(2);
+    await expect(page.locator(".tip")).toContainText("脈衝擊暈 × 2", {
+      timeout: 10000,
+    });
+    expect(await page.evaluate(() => window.fog.g.pets[1].stage)).toBe(
+      "Transformed",
+    );
     await pulse.tap();
     await expect(page.locator(".pulse-wave")).toBeVisible();
     await expect(page.locator(".tip")).toContainText("共振彈 × 1");

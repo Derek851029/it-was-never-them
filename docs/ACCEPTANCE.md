@@ -246,7 +246,7 @@ M2 Pro 上 [WebGPU](phase7/soak-WebGPU.json) 及 [WebGL 2](phase7/soak-WebGL.jso
 |---|---|---|
 |重試|通過。一般續玩保留傷勢，遭襲及餓死後回安全點為生命 100、飢餓 0，保留原存檔|archive.test、saves.spec、正式包匯入|
 |食物圖示|通過。三明治旁顯示飢餓值，生命和體力順序不變|feedback.spec、正式包 HUD|
-|脈衝與跑步|通過。無目標和冷卻不扣彈，命中可見波紋、暈眩及餘彈，第二發可擊退。搖桿到邊緣可進入奔跑|story.test、feedback.spec、正式包反擊|
+|脈衝與跑步|通過。未完成變形、無目標和冷卻不扣彈。鍵鼠與觸控均依有效目標顯示擊暈提示。命中可見波紋、暈眩及餘彈，第二發可擊退。搖桿到邊緣可進入奔跑|story.test、feedback.spec、正式包反擊|
 |敲門|通過。驗到兩組敲擊、犬吠、門板轉動和兩次額外一敲。離開後不會繼續觸發|feedback.spec、campaign.test|
 |怪物|通過。變形者沿用原個體，完成後高度倍率至少 1.54，有肩刺和環齒。正常動物保持原外觀|disguise.spec、outbreak.spec、九品種同場檢查|
 |故事|通過。五章留言、回敲與沉默、旅程重讀、三條結局及原有解鎖條件|campaign.test 九組種子、feedback.spec|

@@ -284,9 +284,31 @@ export class Story {
     b.take(10);
     b.durability--;
   }
+  // A warning during the transformation is useful, but the fire prompt
+  // must use the same stage, range, direction and sight checks as a shot.
+  private aim(g: Game) {
+    const visible = g.near
+      .filter(
+        (a) =>
+          changing(a) &&
+          distance(a, g.p) < 6 &&
+          g.clear(a, g.p) &&
+          Math.cos(Math.atan2(a.x - g.p.x, a.z - g.p.z) - g.p.yaw) > 0.56,
+      )
+      .sort((a, b) => distance(a, g.p) - distance(b, g.p));
+    const candidates = visible.filter((a) => a.stage === "Transformed");
+    const target =
+      candidates.find((m) => m.id === this.pulseTarget && m.stun > g.time) ??
+      candidates[0];
+    return { target, forming: visible.find((a) => a.stage === "Changing") };
+  }
   weaponHint(g: Game) {
+    if (this.cool > g.time) return "脈衝冷卻中";
+    const { target, forming } = this.aim(g);
+    if (!target && forming) return "變形中，先拉開距離";
     const count = g.pack.bag[11];
-    return count ? "X 脈衝擊暈 × " + count : "脈衝無彈藥";
+    if (!count) return "脈衝無彈藥";
+    return target ? "X 脈衝擊暈 × " + count : "脈衝需面向 6 公尺內的怪物";
   }
   pulse(g: Game) {
     if (this.cool > g.time) {
@@ -294,19 +316,17 @@ export class Story {
       g.notice = this.cool;
       return;
     }
-    const candidates = g.near
-      .filter(
-        (a) =>
-          a.stage === "Transformed" &&
-          distance(a, g.p) < 6 &&
-          g.clear(a, g.p) &&
-          Math.cos(Math.atan2(a.x - g.p.x, a.z - g.p.z) - g.p.yaw) > 0.56,
-      )
-      .sort((a, b) => distance(a, g.p) - distance(b, g.p));
-    const a =
-      candidates.find((m) => m.id === this.pulseTarget && m.stun > g.time) ??
-      candidates[0];
-    if (!a) return g.say("脈衝可擊暈怪物，面向 6 公尺內的變形目標");
+    const { target: a, forming } = this.aim(g);
+    if (!a) {
+      if (forming) {
+        g.say("變形中，等牠成形再發脈衝");
+        g.notice = Math.min(g.time + 1, forming.next);
+      } else {
+        g.say("脈衝可擊暈怪物，面向 6 公尺內的變形目標");
+        if (g.near.some(changing)) g.notice = g.time + 0.65;
+      }
+      return;
+    }
     if (!g.pack.take(11)) return g.say("缺少共振彈，去工廠搜集或回據點製作");
     a.hp = clamp(a.hp - (g.p.lamp ? 72 : 55));
     a.stun = g.time + 2.4;
