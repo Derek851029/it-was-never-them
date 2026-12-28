@@ -284,7 +284,16 @@ export class Story {
     b.take(10);
     b.durability--;
   }
+  weaponHint(g: Game) {
+    const count = g.pack.bag[11];
+    return count ? "X 脈衝擊暈 × " + count : "脈衝無彈藥";
+  }
   pulse(g: Game) {
+    if (this.cool > g.time) {
+      g.say("脈衝冷卻中");
+      g.notice = this.cool;
+      return;
+    }
     const candidates = g.near
       .filter(
         (a) =>
@@ -297,9 +306,8 @@ export class Story {
     const a =
       candidates.find((m) => m.id === this.pulseTarget && m.stun > g.time) ??
       candidates[0];
-    if (!a || this.cool > g.time)
-      return g.say("面向六公尺內的威脅，等待脈衝冷卻");
-    if (!g.pack.take(11)) return g.say("缺少共振彈");
+    if (!a) return g.say("脈衝可擊暈怪物，面向 6 公尺內的變形目標");
+    if (!g.pack.take(11)) return g.say("缺少共振彈，去工廠搜集或回據點製作");
     a.hp = clamp(a.hp - (g.p.lamp ? 72 : 55));
     a.stun = g.time + 2.4;
     a.hit = 0;
@@ -315,7 +323,17 @@ export class Story {
       this.kills++;
       g.trip.complete(g, "evidence");
     }
-    g.say(a.hp ? "擊暈成功，趁現在再攻擊！" : "波形消失了");
+    const rounds = g.pack.bag[11];
+    g.say(
+      (a.hp
+        ? rounds
+          ? "擊暈 2.4 秒，再發脈衝可擊退"
+          : "擊暈 2.4 秒，快跑！"
+        : "已擊退怪物") +
+        "　共振彈 × " +
+        rounds,
+    );
+    if (a.hp) g.notice = a.stun;
   }
   action(g: Game, key: string) {
     const b = g.room ?? g.door;

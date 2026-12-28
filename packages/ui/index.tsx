@@ -8,7 +8,7 @@ import {
   BookOpen,
   Heart,
   Footprints,
-  Wheat,
+  Sandwich,
 } from "lucide-react";
 import { Entries, Recap } from "./logbook";
 import { Shelter } from "./shelter";
@@ -156,7 +156,7 @@ export function App() {
       set("存檔管理");
     }
   }
-  const finished = !!game?.end;
+  const finished = !!game?.end && !game.falling;
   useEffect(() => {
     if (!game || finished || lost) return;
     const c = new AbortController();
@@ -262,6 +262,8 @@ export function App() {
                 <button onClick={home}>返回主選單</button>
               </article>
             </aside>
+          ) : game.falling ? (
+            <div className="last-bite" aria-label="怪物撲擊" />
           ) : ready ? (
             <aside>
               {ready}
@@ -272,6 +274,9 @@ export function App() {
             !finished && (
               <>
                 {game.wound > game.time && <div className="damage" />}
+                {game.story.cool > game.time && (
+                  <div key={game.story.cool} className="pulse-wave" />
+                )}
                 <div className="dot" />
                 {game.near.some((a) => a.goal === "撲擊") && (
                   <strong className="attack">快閃開</strong>
@@ -306,9 +311,9 @@ export function App() {
                     </span>
                   )}
                   <div className="hud">
-                    <Heart />
-                    {Math.ceil(p.hp)} <Footprints />
-                    {Math.ceil(p.stamina)} <Wheat />
+                    <Heart aria-label="生命值" />
+                    {Math.ceil(p.hp)} <Footprints aria-label="體力" />
+                    {Math.ceil(p.stamina)} <Sandwich aria-label="飢餓值" />
                     {Math.floor(p.hunger)}
                     {game.trip.payout.until > game.time && (
                       <strong className="payout" aria-live="polite">
@@ -336,7 +341,7 @@ export function App() {
           )}
         </>
       )}
-      {!lost && !ready && (panel || game?.end) && (
+      {!lost && !ready && (panel || finished) && (
         <aside>
           <article
             key={panel}
@@ -517,6 +522,13 @@ export function App() {
                 <br />J 筆記　P 拍照　M 地圖　Tab 背包
                 <br />V 旅程　T 邀請　K 夥伴　L 搜集　X 脈衝
                 <br />B 調查主線　N 街坊委託。先在超市找輪值表。
+              </p>
+            )}
+            {panel === "操作" && (
+              <p>
+                面向 6 公尺內的變形怪物，{touch ? "點「脈衝」" : "按 X"}
+                消耗一發共振彈，擊暈 2.4 秒。冷卻 0.55
+                秒後再命中一次可擊退。共振彈可到工廠搜集或在據點製作。
               </p>
             )}
             {game && archive && panel === "暫停" && (

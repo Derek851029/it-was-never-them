@@ -5,12 +5,35 @@ import { zones } from "../world";
 export function Workshop({ g, paint }: { g: Game; paint: () => void }) {
   const r = g.refuge,
     crisis = r.state.crisis;
+  const reply = r.reply(g);
   const doIt = (f: () => void) => () => {
     f();
     paint();
   };
   return (
     <section>
+      {g.trip.has("alarm-拍門") && (
+        <section className="door-story">
+          <h3>門外的暗號</h3>
+          {reply ? (
+            <p>{reply.text}</p>
+          ) : (
+            <>
+              <p>
+                門縫下那隻爪子敲了兩下，停了一拍，又敲一下。跟阿禾寫在項圈上的一模一樣。門閂還扣著。
+              </p>
+              <div className="goods">
+                <button onClick={doIt(() => r.answer(g, true))}>
+                  多敲一下試探牠
+                </button>
+                <button onClick={doIt(() => r.answer(g, false))}>
+                  屏住呼吸，等牠走
+                </button>
+              </div>
+            </>
+          )}
+        </section>
+      )}
       {crisis && (
         <>
           <h3>危機 · {crisis}</h3>

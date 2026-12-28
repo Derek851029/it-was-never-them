@@ -38,6 +38,7 @@ export function instructions(text: string) {
     .replace("按 L 搜集", "搜集")
     .replace("按 R 採樣", "採樣")
     .replace("按 X 釋放兩次脈衝", "點兩次脈衝")
+    .replace("按 E 整修", "點「管理」整修")
     .replace("再按 R 仔細看看牠的反應", "再點觀察，仔細看看牠的反應")
     .replace("按 E，", "點「管理」，")
     .replace("按 E 切斷", "點「訊號」切斷")
@@ -125,7 +126,7 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
     Object.assign(g.stick, {
       x: x * strength,
       z: z * strength,
-      run: len >= radius * 1.1,
+      run: len >= radius * 0.98,
     });
   }
   function act(k: string) {
@@ -179,7 +180,7 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
       : g.director.active && !threat
         ? g.director.active.text
         : threat
-          ? "危險！推到底奔跑"
+          ? "搖桿推到底奔跑　" + instructions(g.story.weaponHint(g))
           : g.field && g.config.hints === 2
             ? g.field
             : g.tutor
@@ -223,7 +224,7 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
       <div
         className="stick"
         aria-label="移動搖桿"
-        data-running={s.run && !s.low}
+        data-running={g.p.noise > 4}
         onPointerDown={(e) => {
           if (
             stick.current !== null &&

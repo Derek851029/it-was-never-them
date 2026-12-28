@@ -93,3 +93,32 @@ test("second pulse stays on the stunned target when a faster monster overtakes i
   expect(rival.hp).toBe(100);
   expect(g.story.kills).toBe(1);
 });
+
+test("pulse explains its purpose and spends a round only on a clear, ready shot", () => {
+  const g = new Game(77);
+  g.pack.bag[11] = 2;
+  g.key("x");
+  expect(g.prompt).toContain("擊暈");
+  expect(g.pack.bag[11]).toBe(2);
+  const m = g.pets[1];
+  g.travel(g.blocks[m.room]);
+  Object.assign(m, { stage: "Transformed", x: 0, z: -1.5 });
+  g.p.yaw = Math.PI;
+  g.key("x");
+  expect(g.prompt).toContain("6 公尺");
+  expect(g.pack.bag[11]).toBe(2);
+  g.p.yaw = 0;
+  g.key("x");
+  expect(g.prompt).toContain("擊暈");
+  expect(m.stun).toBeCloseTo(g.time + 2.4);
+  expect(g.pack.bag[11]).toBe(1);
+  g.key("x");
+  expect(g.prompt).toContain("冷卻");
+  expect(g.pack.bag[11]).toBe(1);
+  for (let i = 0; i < 35; i++) g.step(1 / 60);
+  expect(g.prompt).not.toContain("冷卻");
+  g.key("x");
+  expect(m.hp).toBe(0);
+  expect(g.pack.bag[11]).toBe(0);
+  expect(g.prompt).toContain("擊退");
+});

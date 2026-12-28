@@ -49,6 +49,11 @@ export class Game {
   notice = 0;
   doorCall?: { room: number; at: number; cat: boolean };
   nextDoorCall = 0;
+  // A sound and its visible impacts share simulation time, never save data.
+  knocking?: { at: number; pattern: "dog" | "echo" | "reply" };
+  knock(pattern: NonNullable<Game["knocking"]>["pattern"] = "dog") {
+    if (this.room) this.knocking = { at: this.time + 0.46, pattern };
+  }
   constructor(
     public seed: number,
     public config = { ...defaults },
@@ -88,6 +93,11 @@ export class Game {
   director: Director;
   rain = random(23);
   wound = 0;
+  // Presentation only. A lethal hit immediately closes gameplay and saving.
+  fatalBite?: { id: number; progress: number };
+  get falling() {
+    return !!this.fatalBite && this.fatalBite.progress < 1;
+  }
   events: { at: number; id: number; source: number; stage: string }[] = [];
   contacts: {
     id: number;
@@ -356,9 +366,11 @@ export class Game {
         (b) => b.stage === "Transformed" && distance(b, this.p) < 6,
       )
     )
-      return this.room
-        ? "危險！　Q 離開　X 脈衝"
-        : "危險！　Shift 奔跑　X 脈衝";
+      return (
+        (this.room ? "危險！Q 離開" : "危險！Shift 奔跑") +
+        "　" +
+        this.story.weaponHint(this)
+      );
     const search =
       (this.room?.house || this.local === 0) && this.story.canLoot(this)
         ? "　L 搜集"
@@ -463,6 +475,7 @@ export class Game {
     this.focus = -1;
     this.director.active = undefined;
     this.doorCall = undefined;
+    this.knocking = undefined;
     this.photoRequest = undefined;
     this.room = b;
     if (b) b.visited = true;
@@ -526,6 +539,8 @@ export class Game {
   step(dt: number) {
     if (this.panel || this.end) return;
     this.time += dt;
+    if (this.knocking && this.time - this.knocking.at > 4)
+      this.knocking = undefined;
     this.tick++;
     if (!this.room) {
       this.zones.add(district(this.p));
@@ -645,11 +660,12 @@ export class Game {
     if (p.hp <= 0) {
       p.hunger = 0;
       this.end = "迷失霧港";
+      this.resetInput();
     }
   }
   key(key: string) {
-    if (key === "escape") this.panel = this.panel ? "" : "暫停";
     if (this.end) return;
+    if (key === "escape") this.panel = this.panel ? "" : "暫停";
     if (key === "v" || key === "k")
       this.panel = this.panel ? "" : key === "v" ? "旅程" : "夥伴";
     if (key === "tab" || key === "j")

@@ -1,3 +1,4 @@
+import { doorCues } from "./knocks";
 import type { Game } from "../simulation";
 import { distance, type Point } from "../shared";
 import { clips } from "../content/foley.json";
@@ -39,6 +40,7 @@ function mixer(ctx: AudioContext, g: Game, buffer: AudioBuffer) {
     pos: Point = g.p,
     behindWall = false,
     after = 0,
+    duration?: number,
   ) {
     if (active.size > 19) return;
     const src = ctx.createBufferSource(),
@@ -66,7 +68,7 @@ function mixer(ctx: AudioContext, g: Game, buffer: AudioBuffer) {
       vol.disconnect();
       pan.disconnect();
     };
-    src.start(ctx.currentTime + after, at, len);
+    src.start(ctx.currentTime + after, at, duration ?? len);
   }
   const states = new Map<number, string>();
   let step = 0,
@@ -77,7 +79,15 @@ function mixer(ctx: AudioContext, g: Game, buffer: AudioBuffer) {
     lastDoorCall = -1,
     threat = 0;
   let previous = "";
+  let bitePlayed = false;
+  let knocks: Game["knocking"];
+  let cueIndex = 0;
   function update() {
+    if (g.fatalBite) {
+      if (!bitePlayed) play("hunt", 0.84);
+      bitePlayed = true;
+      return;
+    }
     const key = [
       g.local,
       g.weather,
@@ -118,6 +128,22 @@ function mixer(ctx: AudioContext, g: Game, buffer: AudioBuffer) {
       if (g.room) play("hinge", 0.21, g.p, false, 0.15);
       room = g.local;
       states.clear();
+    }
+    if (knocks !== g.knocking) {
+      knocks = g.knocking;
+      cueIndex = 0;
+    }
+    if (knocks) {
+      const elapsed = g.time - knocks.at;
+      const cues = doorCues[knocks.pattern];
+      while (cueIndex < cues.length && elapsed >= cues[cueIndex][0]) {
+        const [at, cue] = cues[cueIndex++];
+        if (elapsed - at > 0.35) continue;
+        const door = { x: 0, z: -5.61 };
+        if (cue === "bark2") play(cue, 0.72, door, true);
+        else
+          play("knock", 0.96, door, false, 0, cue === "tap" ? 0.33 : undefined);
+      }
     }
     const near = g.near,
       e = g.director.active;
@@ -238,7 +264,7 @@ export function audio(g: Game, signal: AbortSignal) {
     sound: ReturnType<typeof mixer> | undefined,
     desired = false;
   const audible = () =>
-    !g.end && !g.panel && !document.hidden && !signal.aborted;
+    (!g.end || g.falling) && !g.panel && !document.hidden && !signal.aborted;
   // A hidden or stalled renderer cannot be responsible for silencing audio.
   // Serialize browser promises so a late resume cannot win over a newer pause.
   let pending = false;

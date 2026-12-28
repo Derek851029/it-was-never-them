@@ -211,7 +211,7 @@ export class Archive {
   }
   retry() {
     const game = this.checkpoint;
-    if (game) game.p.hunger = 0;
+    if (game) Object.assign(game.p, { hp: 100, hunger: 0 });
     return game;
   }
   get canRetry() {

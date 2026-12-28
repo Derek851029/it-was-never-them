@@ -1,4 +1,5 @@
 import { worldMaterial } from "./materials";
+import { crest, maw } from "./monster";
 import { stance } from "./stance";
 import { mixer, playback } from "./mixer";
 import {
@@ -58,6 +59,8 @@ export function puppet(
     mesh.receiveShadows = true;
     mesh.layerMask |= 0x10000000;
   }
+  let grow: ReturnType<typeof crest> | undefined;
+  let bite: ReturnType<typeof maw> | undefined;
   const shadow = MeshBuilder.CreateDisc("contact", { radius: 0.37 }, scene);
   shadow.parent = root;
   shadow.rotation.x = Math.PI / 2;
@@ -113,6 +116,9 @@ export function puppet(
       attack = 0,
       ill = 0,
     ) {
+      const growth = change * change * (3 - 2 * change);
+      if (growth && !grow && bones.thorax) grow = crest(bones.thorax, height);
+      grow?.(growth);
       const dt = t - clock.last;
       const mobile = travel < 0.98 && dt > 0 && dt <= 0.17;
       const pivot = Math.abs(turn) * height * 0.42;
@@ -136,7 +142,7 @@ export function puppet(
       animation.sample(
         clip,
         t,
-        actual / (height * root.scaling.x * (fast ? stride.run : stride.walk)),
+        actual / (height * root.scaling.z * (fast ? stride.run : stride.walk)),
         odd === 2,
       );
       const twist = change * change;
@@ -156,6 +162,8 @@ export function puppet(
           ? 0
           : Math.max(0, 1 - Math.abs((phase % (3.1 + tint)) - 0.144) / 0.115);
       const lunge = attack ? Math.sin(Math.PI * attack) ** 2 : 0;
+      if (growth && !bite && bones.head) bite = maw(bones.head, height);
+      bite?.(change, growth, lunge);
       const track =
         state === "搜索"
           ? 0.44 * Math.sin(t * 3)
@@ -180,18 +188,18 @@ export function puppet(
         odd === 1
           ? -0.65
           : -0.44 * change + dip + 0.045 * ill * Math.sin(t * 14),
-        track + look * 0.4 + twist * Math.sin(t * 4) * 0.48,
-        odd === 1 ? 1.42 : twist * 1.17,
+        track + look * 0.4 + twist * Math.sin(t * 4) * (attack ? 0.06 : 0.23),
+        odd === 1 ? 1.42 : twist * (0.36 + 0.14 * Math.sin(t * 4)),
       );
       offset(
         "neck",
-        state === "撲擊" ? -0.5 + 0.91 * lunge : -0.23 * change + dip * 0.5,
+        state === "撲擊" ? -0.21 + 0.46 * lunge : -0.13 * change + dip * 0.5,
         0,
         -0.42 * twist,
       );
       offset(
         "mouth",
-        change * (0.41 + 0.27 * lunge) +
+        change * (0.28 + 0.22 * lunge) +
           (fast && !cat ? 0.09 + 0.04 * breath : 0),
         0,
         0,
@@ -252,13 +260,17 @@ export function puppet(
           m.morphTargetManager.getTarget(1).influence = blink;
         if (m.material instanceof PBRMaterial) {
           const iris = m.material.emissiveTexture || m.name === "iris";
-          const glow = odd === 3 ? 1.2 : twist * 1.7;
+          const glow = odd === 3 ? 1.2 : twist * 3.2;
           m.material.emissiveColor.set(
             iris ? glow : 0,
             iris ? glow * 0.32 : 0,
             iris ? glow * 0.09 : 0,
           );
-          m.material.albedoColor.setAll(tint);
+          m.material.albedoColor.set(
+            tint * (1 - 0.68 * growth),
+            tint * (1 - 0.89 * growth),
+            tint * (1 - 0.82 * growth),
+          );
         }
       }
       root.position.y = ground;

@@ -64,6 +64,7 @@ test("death cannot overwrite last safe progress", async ({ page }) => {
   await page.locator("nav button").first().click();
   await page.locator(".hud").waitFor();
   await page.evaluate(() => {
+    window.fog.g.p.hp = 17;
     window.fog.g.p.hunger = 76;
   });
   await page.keyboard.press("Escape");
@@ -81,6 +82,12 @@ test("death cannot overwrite last safe progress", async ({ page }) => {
       () => JSON.parse(localStorage.getItem("fog.trip.1")!).state.p.hunger,
     ),
   ).toBeGreaterThanOrEqual(76);
+  await expect(page.locator(".last-bite")).toHaveCount(0);
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem("fog.trip.1")!).state.p.hp,
+    ),
+  ).toBe(17);
   await page.getByText("回到安全檢查點").click();
   await page.locator(".hud").waitFor();
   expect(await page.evaluate(() => window.fog.g.p.hp)).toBe(100);

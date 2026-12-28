@@ -147,6 +147,7 @@ export function Logbook({ g, paint }: Props) {
     [channel, set] = useState(-1);
   return (
     <>
+      <p className="chapter-note">{trip.chapterNote(g)}</p>
       {trip.pending(g).map((t) => (
         <p key={t.id}>
           ◇　{t.building.name}　{t.label}
@@ -232,6 +233,7 @@ export function Recap({ g }: { g: Game }) {
       {last && (
         <>
           <p>{last.text}</p>
+          <p>{g.trip.lastMessage(g, last.id)}</p>
           {family.reunited > 0 && (
             <p>
               營地帳篷裡，{family.reunited} 隻動物和家人一起

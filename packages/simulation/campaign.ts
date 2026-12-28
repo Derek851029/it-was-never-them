@@ -107,13 +107,40 @@ export class Campaign {
       g.notice = 0;
     }
   }
+  chapterNote(g: Game) {
+    const name = g.pets[1].name;
+    switch (this.chapter) {
+      case 1:
+        return (
+          "阿禾的留言　「今晚能替我餵一次嗎？" +
+          name +
+          "還在寄養戶那裡。下了夜班我就去接牠。」這是她三天前留的。"
+        );
+      case 2:
+        return "小時候阿禾總把鑰匙忘在屋裡。兩下快，一下慢。就算從睡夢中驚醒，我也認得她的敲門聲。";
+      case 3:
+        return this.book.decision === "warn"
+          ? "我警告阿禾別回去。十分鐘後，外線又響了。同一個聲音問我，為什麼還不來開門。"
+          : "我拔了外線，把插頭放在桌上。聽筒裡有人輕輕說了聲謝謝。";
+      case 4:
+        return this.has("door-reply-tap")
+          ? "我在門上多敲的那一下，也出現在泵房的波形裡。錄音日期是昨天。"
+          : "泵房鑰匙的齒縫裡卡著幾根毛。摸到牠們時，我想起 " +
+              name +
+              " 第一次躲進我雨衣裡的樣子。";
+      case 5:
+        return "按下發話鍵前，我把名冊翻到最後。阿禾替每個人留了一格，讓回來的人自己簽名。";
+      default:
+        return "";
+    }
+  }
   private advance(g: Game) {
     this.book.draft = [];
     this.book.chapter++;
     this.record(
       g,
       "chapter" + this.chapter,
-      "第 " + this.chapter + " 章　" + this.title,
+      "第 " + this.chapter + " 章　" + this.title + "　" + this.chapterNote(g),
     );
   }
   private append(g: Game, id: string, text: string, place?: string) {
@@ -195,7 +222,7 @@ export class Campaign {
           raw +
           "　" +
           g.pets[1].name +
-          " 在客廳睡覺。"
+          " 伸出前爪，在門上照樣敲了三下。"
         );
       case "tape":
         return (
@@ -250,8 +277,8 @@ export class Campaign {
       g,
       "choice",
       warn
-        ? "我警告阿禾別回去。她要我看看寄養的孩子。"
-        : "我鎖了外線，取下備用電源。通訊錄上只剩寄養戶的地址。",
+        ? "我警告阿禾別回去。「你還記得牠以前怎麼等門嗎？」她停了一會兒。「牠會等我敲完，才用鼻子推門。」"
+        : "我鎖了外線，取下備用電源。聽筒裡的阿禾只來得及說「別敲第三下」。",
     );
   }
   update(g: Game) {
@@ -320,6 +347,7 @@ export class Campaign {
         n.relation++;
         n.alert = 0;
         n.talkingUntil = g.time + 6;
+        g.knock();
       }
       if (task.id === "ferry") {
         const n = g.people.find((n) => n.id === task.building.id)!;
@@ -493,6 +521,36 @@ export class Campaign {
       }
     }
   }
+  lastMessage(g: Game, choice: string) {
+    const name = g.story.sheltered(g)[0]?.name ?? "夥伴";
+    const heard = this.has("alarm-拍門");
+    const answered = this.has("door-reply-tap");
+    const waited = this.has("door-reply-wait");
+    if (choice === "leave")
+      return answered
+        ? "我多敲的第四下，從船艙下面傳了上來。" + name + "死死咬住我的袖口。"
+        : "我摸了摸口袋裡的項圈。" +
+            name +
+            "把鼻尖塞進我的掌心。船笛響起時，我終於鬆開了手。";
+    if (choice === "reply")
+      return (
+        (answered
+          ? "電纜送回了我敲的第四下。阿禾聽完，握住了我的手。"
+          : "阿禾在我身邊敲了兩下桌面。這回她沒敲第三下。") +
+        name +
+        "等了一會兒，自己把頭擱到她膝上。"
+      );
+    if (answered)
+      return "我數到三，手已經搭上門閂。第四下響了。那是我在住所教給牠的。";
+    return (
+      (waited
+        ? "我和上次一樣，靜靜等著。"
+        : heard
+          ? "我隔著門等了很久。"
+          : "") +
+      "門底下塞進一張輪值表。明天那一格空著。我拿起筆，這次親手簽了名。"
+    );
+  }
   final(g: Game, choice: string) {
     const route = departures.find((d) => d.id === choice);
     if (
@@ -509,7 +567,11 @@ export class Campaign {
     this.record(
       g,
       "ending-" + route.id,
-      "結局 · " + route.name + "　" + route.text,
+      "結局 · " +
+        route.name +
+        "　" +
+        route.text +
+        this.lastMessage(g, route.id),
     );
     // Keep a living, playable point at the transmitter. This hook never runs on death.
     g.onCheckpoint?.();

@@ -256,9 +256,10 @@ export function hunt(g: Game, a: Animal, near = g.near) {
   }
   if (a.hit) {
     if (t >= a.hit) {
-      if (d < 1.85 && clear && t >= g.wound) {
+      if (d < 1.85 && clear && t >= g.wound && g.p.hp > 0) {
         const damage = intercept(g, a);
         g.p.hp = clamp(g.p.hp - Math.round(42 * g.config.difficulty * damage));
+        if (g.p.hp === 0) g.fatalBite = { id: a.id, progress: 0 };
         if (damage === 1) g.say("受到撕咬　快離開！");
         g.wound = t + 0.6;
       }
@@ -291,6 +292,7 @@ export function hunt(g: Game, a: Animal, near = g.near) {
     a.search = t + 3;
   }
   if (clear && d < 1.35) {
+    a.yaw = Math.atan2(g.p.x - a.x, g.p.z - a.z);
     a.goal = "撲擊";
     a.hit = t + 0.66;
     return true;
@@ -307,7 +309,8 @@ export function hunt(g: Game, a: Animal, near = g.near) {
     approach(
       a,
       a.search > t ? a.last : a.anchor,
-      a.speed * 0.1,
+      // Stop short of the camera rather than overshooting the bite radius.
+      seen ? Math.min(a.speed * 0.1, d - 1.34) : a.speed * 0.1,
       g.blocks,
       g.room,
     ),

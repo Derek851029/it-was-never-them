@@ -1,3 +1,4 @@
+import { doorAngle } from "./knocks";
 import { worldMaterial } from "./materials";
 import { homes } from "../content/streets";
 import { library, type Library } from "./library";
@@ -426,8 +427,22 @@ function construct(
           box(side * 5.83, 1.88, z + t, 0.065, 1.68, 0.063, ink);
       }
     }
-    box(0, 1.22, -5.78, 1.6, 2.46, 0.2, wood);
-    box(0.54, 1, -5.61, 0.12, 0.12, 0.13, white);
+    if (b.kind === "住所" || b.house) {
+      // Separate the leaf from the frozen architecture, pivot at the hinge.
+      for (const x of [-0.85, 0.85]) box(x, 1.25, -5.75, 0.1, 2.5, 0.24, ink);
+      box(0, 2.48, -5.75, 1.8, 0.09, 0.24, ink);
+      box(0.8, 1.22, 0, 1.6, 2.46, 0.2, wood, "front door");
+      for (const y of [0.62, 1.8]) {
+        box(0.8, y, 0.104, 1.28, 0.93, 0.026, "#653b28", "front door");
+        box(0.8, y, 0.121, 1.19, 0.84, 0.024, "#81513a", "front door");
+      }
+      box(1.43, 1.1, 0.151, 0.12, 0.34, 0.06, ink, "front door");
+      box(1.35, 1.16, 0.21, 0.26, 0.053, 0.074, white, "front door");
+      box(0.8, 1.65, 0.14, 0.051, 0.051, 0.02, ink, "front door");
+    } else {
+      box(0, 1.22, -5.78, 1.6, 2.46, 0.2, wood);
+      box(0.54, 1, -5.61, 0.12, 0.12, 0.13, white);
+    }
     sign(b.store ? b.kind : b.name, 0, 2.75, 5.75, 3, 0.7, ink);
     if (b.store)
       for (const side of [-1, 1]) {
@@ -1617,7 +1632,7 @@ function construct(
     m.parent = base;
     m.receiveShadows = true;
     m.isPickable = false;
-    m.material = surface(scene, key);
+    m.material = surface(scene, key === "front door" ? "cube" : key);
     if (inside && m.material instanceof PBRMaterial) m.layerMask |= 0x10000000;
     const array = new Float32Array(list.length * 16);
     list.forEach((v, i) => v.copyToArray(array, i * 16));
@@ -1628,7 +1643,8 @@ function construct(
       4,
       true,
     );
-    m.freezeWorldMatrix();
+    if (key === "front door") m.position.set(-0.8, 0, -5.78);
+    else m.freezeWorldMatrix();
   }
   mount();
   return base;
@@ -1646,7 +1662,14 @@ export async function city(scene: Scene, g: Game) {
         : []),
     ].map((key) => assets.request("/" + key + ".glb")),
   );
-  let indoor: { key: string; block: Building; node: TransformNode } | undefined;
+  let indoor:
+    | {
+        key: string;
+        block: Building;
+        node: TransformNode;
+        door?: TransformNode;
+      }
+    | undefined;
   let prior = "",
     lastX = -100,
     lastZ = -100;
@@ -1666,6 +1689,7 @@ export async function city(scene: Scene, g: Game) {
       g.refuge.signature +
       "/" +
       camp;
+    if (indoor?.door) indoor.door.rotation.y = doorAngle(g);
     if (g.room && prior === state) return;
     if (
       prior === state &&
@@ -1709,6 +1733,9 @@ export async function city(scene: Scene, g: Game) {
             g.refuge.signature,
           ),
         };
+        indoor.door = indoor.node
+          .getChildMeshes()
+          .find((m) => m.name === "front door");
       }
       indoor.node.setEnabled(true);
       g.loaded = 1;

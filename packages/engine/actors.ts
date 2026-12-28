@@ -154,12 +154,28 @@ export async function actors(scene: Scene, g: Game) {
           Math.cos(a.yaw - pet.root.rotation.y),
         ) *
         (1 - Math.exp(-scene.getEngine().getDeltaTime() / 90));
-      pet.root.scaling.setAll(a.scale);
+      const change = g.change(a);
+      const growth = change * change * (3 - 2 * change);
+      const height = registry[a.breed].near.bounds[1] || 0.7;
+      // Keep the muzzle close to the authored reach during the wind-up.
+      const size = a.scale * (1 + growth * Math.max(0.54, 1.04 / height - 1));
+      pet.root.scaling.set(
+        size,
+        size,
+        a.scale * (1 + growth * Math.max(0.03, 0.6 / height - 1)),
+      );
+      const bite = g.fatalBite?.id === a.id ? g.fatalBite.progress : undefined;
+      if (bite !== undefined) {
+        const facing = Math.atan2(g.p.x - a.x, g.p.z - a.z);
+        const leap = Math.sin(Math.min(1, bite / 0.83) * Math.PI) ** 4;
+        pos.x = a.x + Math.sin(facing) * leap * 0.36;
+        pos.z = a.z + Math.cos(facing) * leap * 0.36;
+        pet.root.rotation.y = facing + 0.14;
+      }
       // Reduce pose sampling cost at distance. Keep interpolating the root.
       actor.travelled += Math.hypot(pos.x - oldX, pos.z - oldZ);
       actor.turn += pet.root.rotation.y - oldYaw;
-      const far =
-        g.detail < 1 && distance(a, g.p) > 8 && !a.hit && !g.change(a);
+      const far = g.detail < 1 && distance(a, g.p) > 8 && !a.hit && !change;
       if (
         far &&
         pet.clock.last >= 0 &&
@@ -168,13 +184,13 @@ export async function actors(scene: Scene, g: Game) {
       )
         continue;
       pet.pose(
-        g.time,
-        a.goal,
+        g.time + (bite ?? 0),
+        bite !== undefined ? "撲擊" : a.goal,
         a.speed,
         a.goal === "Look" || a.goal === "Interact"
           ? Math.sin(Math.atan2(g.p.x - a.x, g.p.z - a.z) - a.yaw)
           : Math.sin(g.time) * 0.3,
-        g.change(a),
+        change,
         g.clue(a) ? a.level || 2 : 0,
         a.tint,
         groundHeight(pos.x, pos.z, g.room),
@@ -182,7 +198,11 @@ export async function actors(scene: Scene, g: Game) {
         actor.travelled,
         actor.turn,
         a.intent === "嗅聞" && a.goal === "Look",
-        a.hit ? Math.max(0, 1 - (a.hit - g.time) / 0.66) : 0,
+        bite !== undefined
+          ? Math.min(1, bite / 0.83)
+          : a.hit
+            ? Math.max(0, 1 - (a.hit - g.time) / 0.66)
+            : 0,
         a.stage === "Symptomatic" ? 1 : a.stage === "Incubating" ? 0.26 : 0,
       );
       actor.travelled = actor.turn = 0;

@@ -64,6 +64,7 @@ test("checkpoint is distinct from a dangerous save across reloads and death", ()
   g.travel(g.blocks[8]);
   g.key("e");
   g.purchase(0);
+  g.p.hp = 27;
   g.p.hunger = 72;
   g.key("escape");
   expect(a.save(g, "manual")).toBe(true);
@@ -80,7 +81,11 @@ test("checkpoint is distinct from a dangerous save across reloads and death", ()
   expect(loaded.end).toBe("迷失霧港");
   expect(loaded.p.hunger).toBe(0);
   expect(b.save(loaded)).toBe(false);
-  expect(b.retry()!.p.hunger).toBe(0);
+  expect(loaded.fatalBite?.id).toBe(m.id);
+  expect(b.retry()!.p).toMatchObject({ hp: 100, hunger: 0 });
+  expect(b.retry()!.fatalBite).toBeUndefined();
+  expect(b.checkpoint!.p.hp).toBe(27);
+  expect(restore(b.entry.file!.state).p.hp).toBe(27);
   expect(b.checkpoint!.p.hunger).toBe(72);
   const safe = b.checkpoint!;
   expect(safe.local).toBe(8);

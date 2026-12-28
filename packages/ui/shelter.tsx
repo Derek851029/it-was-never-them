@@ -18,6 +18,7 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
     <>
       <p>{instructions(s.goal(g))}</p>
       {g.message &&
+        !(g.panel === "住所" && g.refuge.reply(g)?.text === g.message) &&
         !(g.panel === "旅程" && g.trip.book.log.at(-1)?.text === g.message) && (
           <p>{instructions(g.message)}</p>
         )}
@@ -163,7 +164,7 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
           <>
             <p>
               {touch ? "搜集　脈衝" : "L 搜集　X 脈衝"}　共振彈 ×{" "}
-              {g.pack.bag[11]}
+              {g.pack.bag[11]}。面向 6 公尺內的怪物，第一發擊暈，第二發擊退。
             </p>
             {Array.from(g.discovered).map((id) => (
               <p key={id}>
@@ -206,6 +207,7 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
               據點 Lv.{g.refuge.grade(g)}　安置 {s.sheltered(g).length}{" "}
               隻　工具耐久 {g.pack.durability} / 6
             </p>
+            <Workshop g={g} paint={paint} />
             <div className="goods">
               {["休息", "製作", "維修", "升級"].map((v, i) =>
                 i === 3 && s.level === 2 ? null : (
@@ -235,7 +237,6 @@ export function Shelter({ g, paint }: { g: Game; paint: () => void }) {
                 )}
               </section>
             )}
-            <Workshop g={g} paint={paint} />
             <h3>物資櫃</h3>
             <div className="goods">
               {items.map(([name], i) =>

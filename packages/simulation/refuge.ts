@@ -100,6 +100,11 @@ export class Refuge {
       : "拍門";
     if (!event || this.state.incidents.includes(event)) return;
     this.state.incidents.push(event);
+    if (event === "拍門") {
+      // On this arrival the player has just turned back to latch the door.
+      g.p.yaw = Math.PI;
+      g.knock("echo");
+    }
     const held = this.has(event === "拍門" ? "wall" : "lamp");
     if (!held) {
       this.state.crisis = event;
@@ -114,10 +119,28 @@ export class Refuge {
       g,
       "alarm-" + event,
       (event === "拍門"
-        ? "外面有人學著我敲門的節奏。"
+        ? "門縫下露出狗爪。兩下快，一下慢。牠學會了我的敲門聲。"
         : "走廊的燈一盞盞熄了。") +
         (held ? "加裝的設備撐住了。" : "住所發生" + event + "，按 E 整修。"),
     );
+  }
+  reply(g: Game) {
+    return g.trip.book.log.find(
+      (e) => e.id === "door-reply-tap" || e.id === "door-reply-wait",
+    );
+  }
+  answer(g: Game, tap: boolean) {
+    if (!this.atBase(g) || !g.trip.has("alarm-拍門") || this.reply(g)) return;
+    const companion = g.story.sheltered(g)[0];
+    const text = tap
+      ? "我故意多敲了一下。門外的爪子也多敲了一下。走廊盡頭，又有一扇門跟著敲。"
+      : (companion
+          ? companion.name + "把鼻尖貼在我手心。"
+          : "我把手收回袖子裡。") +
+        "我沒出聲。門外那隻狗等不到回答，低聲喊出了我的名字。";
+    g.trip.record(g, tap ? "door-reply-tap" : "door-reply-wait", text);
+    if (tap) g.knock("reply");
+    else g.knocking = undefined;
   }
   resolve(g: Game) {
     if (!this.atBase(g) || !this.state.crisis) return;

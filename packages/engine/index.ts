@@ -32,6 +32,7 @@ import { audio } from "./sound";
 import { city } from "./city";
 import { library } from "./library";
 import { actors } from "./actors";
+import { biteSeconds, fall } from "./fall";
 // Shader includes are expensive to rebuild when the last visible mesh
 // using a variant streams out. Babylon keeps compiled effects per engine
 // and force-releases them on dispose. Only the policy switch is static.
@@ -93,7 +94,10 @@ export async function start(
     if (document.pointerLockElement === canvas) document.exitPointerLock();
   };
   engine.onContextLostObservable.addOnce(() => {
-    if (!signal.aborted && !g.end) {
+    if (g.fatalBite && g.falling) {
+      g.fatalBite.progress = 1;
+      refresh();
+    } else if (!signal.aborted && !g.end) {
       g.resetInput();
       g.onCheckpoint?.();
       onLost();
@@ -229,6 +233,7 @@ export async function start(
     canvas.addEventListener(
       "click",
       () => {
+        if (g.end) return;
         lock();
         const hit = scene.pickWithRay(
           camera.getForwardRay(3.6),
@@ -314,22 +319,31 @@ export async function start(
     window.addEventListener("resize", () => engine.resize(), { signal });
     let debt = 0,
       last = -1;
+    let sprint = 0;
     const viewfinder = document.createElement("canvas");
     engine.runRenderLoop(() => {
       sounds();
       if (g.panel && !document.hidden && document.hasFocus())
         g.trip.read(g, engine.getDeltaTime() / 1000);
-      if (g.panel || g.end || document.hidden) {
+      if (g.panel || (g.end && !g.falling) || document.hidden) {
         if (import.meta.env.DEV) meter?.interrupt();
         g.resetInput();
         if (document.pointerLockElement === canvas) document.exitPointerLock();
         return;
       }
       const simStart = import.meta.env.DEV ? performance.now() : 0;
-      debt += Math.min(0.15, engine.getDeltaTime() / 1000);
-      while (debt >= 1 / 60) {
-        g.step(1 / 60);
-        debt -= 1 / 60;
+      const dt = Math.min(0.15, engine.getDeltaTime() / 1000);
+      if (g.fatalBite) {
+        g.fatalBite.progress = Math.min(
+          1,
+          g.fatalBite.progress + dt / biteSeconds,
+        );
+      } else {
+        debt += dt;
+        while (debt >= 1 / 60 && !g.end) {
+          g.step(1 / 60);
+          debt -= 1 / 60;
+        }
       }
       if (import.meta.env.DEV) g.metrics.simMs = performance.now() - simStart;
       camera.position.set(
@@ -348,6 +362,14 @@ export async function start(
           180 /
           Math.min(1, Math.sqrt(engine.getAspectRatio(camera))),
       );
+      sprint += (Number(p.noise > 4) - sprint) * (1 - Math.exp(-dt * 9));
+      if (g.config.bob) camera.fov += 0.12 * sprint * g.config.shake;
+      if (g.fatalBite) {
+        fall(camera, g);
+        canvas.style.opacity = String(
+          clamp((1 - g.fatalBite.progress) / 0.36, 0, 1),
+        );
+      }
       lamp.setEnabled(p.lamp);
       lamp.intensity = p.lamp ? 18 : 0;
       local.setEnabled(!!g.room);
@@ -461,7 +483,7 @@ export async function start(
       if (
         g.time - last > (g.detail < 0.7 ? 0.16 : 0.1) ||
         g.time < last ||
-        g.end
+        (g.end && (!g.falling || g.fatalBite?.progress === 0))
       ) {
         g.metrics.fps = Math.round(engine.getFps());
         g.metrics.frameMs = +engine.getDeltaTime().toFixed(2);

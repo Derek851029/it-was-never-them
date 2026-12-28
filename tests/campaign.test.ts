@@ -66,6 +66,8 @@ function trip(seed: number, warn: boolean) {
   g.story.command(g, g.pets[0], "wait");
   field("公園");
   field("寄養戶");
+  expect(g.knocking?.pattern).toBe("dog");
+  expect(g.trip.text(g, "bell")).toContain(g.pets[1].name);
   expect(g.trip.chapter).toBe(1);
   solve(1);
   expect(g.trip.chapter).toBe(2);
@@ -93,6 +95,14 @@ function trip(seed: number, warn: boolean) {
   visit("五金行");
   g.key("l");
   visit("住所");
+  expect(g.knocking?.pattern).toBe("echo");
+  g.key("e");
+  g.refuge.answer(g, warn);
+  g.refuge.answer(g, !warn);
+  expect(g.refuge.reply(g)?.id).toBe(
+    warn ? "door-reply-tap" : "door-reply-wait",
+  );
+  g.key("escape");
   g.story.base(g, "升級");
   run(26);
   expect(g.trip.chapter).toBe(4);
@@ -152,6 +162,14 @@ test("seeded campaign visits all chapters, restores inside the vault and protect
       clone.story.relay.cut(clone);
       clone.trip.final(clone, ending.id);
       expect(clone.end).toBe(!warn && ending.id === "reply" ? "" : ending.name);
+      if (clone.end) {
+        const text = clone.trip.book.log.find(
+          (e) => e.id === "ending-" + ending.id,
+        )?.text;
+        expect(text).toContain(clone.trip.lastMessage(clone, ending.id));
+        if (warn) expect(text).toContain("第四下");
+        else expect(text).not.toContain("第四下");
+      }
     }
   }
 });

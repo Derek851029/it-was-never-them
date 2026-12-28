@@ -31,3 +31,4 @@ import "@babylonjs/core/Animations/animatable";
 import "@babylonjs/core/Materials/standardMaterial";
 export { HDRCubeTexture } from "@babylonjs/core/Materials/Textures/hdrCubeTexture";
 export { Mesh } from "@babylonjs/core/Meshes/mesh";
+export { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData";

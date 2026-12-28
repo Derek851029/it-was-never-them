@@ -184,3 +184,7 @@
 旅程的[輪值表](expansion/investigation-1.jpg)、[留言抄本](expansion/investigation-2.jpg)、[巡巷圖](expansion/investigation-3.jpg)、[排水圖](expansion/investigation-4.jpg)與[燈號](expansion/lantern.jpg)使用繁中排版、互動格和向量管線，使用玩家自己的調查狀態。留言是手記中的文字抄本。畫面來自實際運行的場景。桌機視窗會捲動顯示後續內容，手機直向另驗草稿保存和逐格觸控。
 
 觸控排序調整前的[直向教學](expansion/tutorial.jpg)與[橫向教學](expansion/landscape.jpg)保留作比較。後續畫面以[現行直向](expansion/ios-light.jpg)、[現行橫向](expansion/android-light.jpg)與[室內兩隻動物](expansion/two-pets-390.jpg)為準。第五份調查另保留[桌面燈號](expansion/investigation-5.jpg)。較早階段的[渡輪](expansion/ferry.jpg)和[錄音](expansion/recording.jpg)仍是初版結算。新手記與兩種子全程時間見[整合驗收](PERSISTENT_SURVIVAL_REPORT.md)。
+
+### 2026-12-28 · 異變外觀
+
+在九種動物上同時觸發變形，檢查近景正面、輪廓與骨架動作。肩部雙列尖刺、口部環形尖齒使用專案內生成的頂點，跟隨原骨架變換。場內九個口部網格隨個體移除，額外網格和角質材質計數都回到零。這次未改動原犬貓的外部模型和授權。原品種細節、足部接地和實機效能限制持續追蹤。

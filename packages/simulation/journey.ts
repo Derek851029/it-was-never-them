@@ -95,6 +95,8 @@ export function entryLabel(id: string) {
   if (id.startsWith("build-")) return "據點設施";
   if (id.startsWith("chapter")) return "章節開始";
   if (id.startsWith("ending-")) return "旅程結局";
+  if (id === "alarm-拍門") return "門外的暗號";
+  if (id.startsWith("door-reply-")) return "第四下";
   if (id === "origin") return "讀取黑盒";
   if (id === "stairs") return "開啟磁鎖";
   if (id === "sensor") return "製作偵測器";
