@@ -2,6 +2,19 @@
 
 ## 2026-12-28 · 敲門暗號、變形與滿血重試
 
+### 公開站最終複驗
+
+已將 [7594ecb](https://github.com/Derek851029/it-was-never-them/commit/7594ecb5c4ec0a5d54ac051c6706505de2b26166) 推送到 `phase7/production-polish`，以 Cloudflare 控制台上傳完整 `dist`，沿用本機原有的 UTF-8 署名檔。臺灣時間 2026-12-28 23:53，[試玩站](https://it-was-never-them.derekfang1029.workers.dev/)版本 `fdde36eb` 顯示 Ready 並接收全部流量。
+
+- 剛切換時仍收到舊首頁，七個新模組暫時回傳 404。23:53:35 再驗首頁已載入 `index-Ds1oQhrI.js`。重新從頭下載 320 個檔案，包含 37 份 GLB，共 73,834,278 位元組。這輪全部首次回應成功，逐一與本機相同。
+- 公開站以全新 Chrome 工作階段進城、購物、調查[輪值表及阿禾的留言](expansion/knock-journal.jpg)、手動存檔、重讀及重開。續玩保留 428 元、一份飼料及調查紀錄，新局 420 元。
+- 分別在 WebGPU 和 WebGL 2 以測試檔驗證敲門回應、[致命撲擊](expansion/online-attack.jpg)、迷失霧港、[滿血重試](expansion/online-revive.jpg)及連擊。另在 390 × 844 觸控瀏覽器檢查[保持沉默](expansion/online-quiet.jpg)、[提前按脈衝](expansion/online-forming.jpg)和[命中後剩一發](expansion/online-phone-pulse.jpg)。第二發擊退成功。直向螢幕另實測[撲擊](expansion/online-mobile-attack.jpg)和點按[回到安全檢查點](expansion/online-mobile-revive.jpg)，生命恢復為 100。最終瀏覽器測試未見主控台錯誤、頁面例外或 HTTP 錯誤。
+- 修正版通過 lint、typecheck、87 項 Vitest、55 項 Chrome Playwright、4 項 WebKit、18 份骨架、build 和正式包測試。WebGPU 街道和雨天 P95 為 18.5 和 18.4 毫秒。
+
+### 五章從新局實走
+
+在開發版種子 77 以一般操作從超市開始，沿用 `tools/debug/walk.mjs --campaign --replay` 路線，另在住所選擇[多敲一下](expansion/campaign-knock.jpg)。解開五次調查、安置奶茶、帶回黑盒並以脈衝擊退一隻怪物。完成[渡輪](expansion/knock-ferry.jpg)，重讀後再選[留守](expansion/knock-stay.jpg)。兩個結局均承接第四下敲門聲，再次重載仍有兩筆收錄。這是已知路線的操作回歸，初玩者節奏仍待實測。
+
 ### 部署後修正脈衝提示
 
 首次推送 [1c36b93](https://github.com/Derek851029/it-was-never-them/commit/1c36b9378fc399f39b420c81532a4142059282da)，Cloudflare 版本 `1ea3edb5`。首次開局有一個著色器模組回傳 404，重新下載為 200，320 個檔案與本機一致。獨立開局重測購物、任務、存檔及重開通過。桌面瀏覽器通過敲門、致命襲擊、重試及脈衝操作。
