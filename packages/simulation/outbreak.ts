@@ -2,6 +2,7 @@ import { intercept } from "./team";
 import { Animal, approach, remember, face } from "../ai";
 import { distance, clamp } from "../shared";
 import type { Game } from "./index";
+import type { Building } from "../world";
 import type { Stage } from "../ai";
 export const changing = (a: Animal) =>
   a.stage === "Changing" || a.stage === "Transformed";
@@ -101,10 +102,12 @@ export function spread(g: Game) {
     Object.assign(a, house.door, {
       room: -1,
       anchor: { ...house.door },
+      leaveAt: 0,
       hit: 0,
       search: 0,
       goal: "搜索",
     });
+    leaveDoor(g, a, house);
     streetCount++;
     g.broadcast.unshift(
       g.clock + "　" + house.zone + " 有居民通報街上傳來異響。",
@@ -226,6 +229,58 @@ function giveSpace(g: Game, a: Animal, near: Animal[]) {
     }
   }
 }
+// Keep the infection origin (anchor) intact. A hunter that lost its prey at
+// a threshold must see it again before footfalls can redirect it.
+const entry = { x: 0, z: -4 };
+export function leaveDoor(g: Game, a: Animal, door: Building) {
+  a.hit = 0;
+  if (a.leaveAt) return;
+  const street = a.room === -1;
+  if (
+    distance(a, street ? door.door : entry) > (street ? 8 : 3.2) &&
+    a.search <= g.time
+  )
+    return;
+  a.search = 0;
+  a.leaveAt = g.time + 3;
+  a.speed = 0;
+  a.goal = "搜索";
+  const side = a.id % 2 ? 1 : -1;
+  if (street) {
+    // The middle of the cross street stays clear of both rows of doors.
+    const offset = side * (8 + (a.id % 3));
+    a.destination = {
+      x: door.x + (Math.abs(door.x + offset) < 46 ? offset : -offset),
+      z: door.door.z - door.dir * 4.35,
+    };
+  } else a.destination = { x: side * 0.5, z: 1.35 };
+}
+
+function withdraw(g: Game, a: Animal) {
+  a.speed = 0;
+  if (g.time < a.stun) {
+    a.goal = "Hurt";
+    return;
+  }
+  if (g.time < a.leaveAt) {
+    a.goal = "搜索";
+    return;
+  }
+  a.goal = "撤退";
+  if (distance(a, a.destination) < 0.2) return;
+  a.speed = 1.8;
+  face(a, approach(a, a.destination, 0.18, g.blocks, g.blocks[a.room]), 0.7);
+}
+
+// Also handles a save made before hunters could leave an unloaded doorway.
+export function hiddenHunter(g: Game, a: Animal) {
+  if (!a.leaveAt) {
+    const door = a.room < 0 ? g.room : g.blocks[a.room];
+    if (door) leaveDoor(g, a, door);
+  }
+  if (a.leaveAt) withdraw(g, a);
+}
+
 export function hunt(g: Game, a: Animal, near = g.near) {
   const t = g.time,
     transformed = a.stage === "Transformed";
@@ -273,11 +328,25 @@ export function hunt(g: Game, a: Animal, near = g.near) {
   const facing = Math.cos(Math.atan2(g.p.x - a.x, g.p.z - a.z) - a.yaw);
   const seen =
     clear &&
+    (!a.leaveAt || facing > -0.12) &&
     (d < 2.8 || ((facing > -0.12 || g.p.lamp) && d < range * g.p.visibility));
   const heard =
     g.p.noise > 1.8 &&
     d < g.p.noise * (clear ? 2.4 : 1.1) * (g.weather === "雨" ? 0.74 : 1);
+  if (!seen && !a.leaveAt) {
+    const door = g.room
+      ? distance(a, entry) <= 3.2
+        ? g.room
+        : undefined
+      : g.blocks.find((b) => !b.out && distance(a, b.door) < 2.65);
+    if (door) leaveDoor(g, a, door);
+  }
+  if (!seen && a.leaveAt) {
+    withdraw(g, a);
+    return true;
+  }
   if (seen) {
+    a.leaveAt = 0;
     a.last = { x: g.p.x, z: g.p.z };
     a.search = t + 5;
   } else if (heard && a.listen <= t) {

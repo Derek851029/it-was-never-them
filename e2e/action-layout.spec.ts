@@ -55,5 +55,53 @@ for (const viewport of [
       });
       expect(errors).toEqual([]);
     });
+    test("a nearby pet cannot move pulse between the two shots", async ({
+      page,
+    }) => {
+      await page.goto("/?seed=77");
+      await page.getByText("原版短篇").tap();
+      await page.locator(".hud").waitFor();
+      await page.evaluate(() => {
+        const { g, refresh } = window.fog;
+        g.travel(g.blocks[g.pets[1].room]);
+        Object.assign(g.pets[1], {
+          stage: "Transformed",
+          x: 0.5,
+          z: 1.35,
+          yaw: 0,
+          leaveAt: 1,
+          destination: { x: 0.5, z: 1.35 },
+        });
+        Object.assign(g.pets[2], { x: 1, z: 0, until: g.time + 15 });
+        g.pack.bag[11] = 2;
+        refresh();
+      });
+      const pulse = page.getByRole("button", { name: "脈衝", exact: true });
+      const box = (await pulse.boundingBox())!;
+      const tap = () =>
+        page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      await tap();
+      await expect(page.locator(".tip")).toContainText("擊暈 2.4 秒");
+      await page.evaluate(() => {
+        const { g, refresh } = window.fog;
+        Object.assign(g.pets[2], { x: 1, z: -1.6 });
+        refresh();
+      });
+      await expect(
+        page.getByRole("button", { name: "餵食", exact: true }),
+      ).toBeVisible();
+      await page.waitForFunction(
+        () => window.fog.g.time >= window.fog.g.story.cool,
+      );
+      const after = await pulse.boundingBox();
+      await tap();
+      expect(
+        await page.evaluate(() => [
+          window.fog.g.story.kills,
+          window.fog.g.pack.bag[11],
+        ]),
+      ).toEqual([1, 0]);
+      expect(after).toEqual(box);
+    });
   });
 }

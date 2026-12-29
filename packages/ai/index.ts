@@ -31,6 +31,7 @@ export function populate(blocks: Building[], r: () => number) {
     stun: 0,
     listen: 0,
     search: 0,
+    leaveAt: 0,
     last: { x: 0, z: 0 },
     oddSeen: false,
     stimulus: "",

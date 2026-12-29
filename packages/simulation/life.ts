@@ -1,5 +1,5 @@
 import { active, giveWater } from "./team";
-import { changing } from "./outbreak";
+import { changing, hiddenHunter } from "./outbreak";
 import type { Game } from "./index";
 import { Animal, calm, approach, remember } from "../ai";
 import { distance, clamp } from "../shared";
@@ -62,6 +62,8 @@ export function life(g: Game) {
   // a threshold off-screen gets its next steering step on the next tick.
   const near = g.near;
   for (const a of g.pets) {
+    if (a.hp > 0 && a.stage === "Transformed" && !near.includes(a))
+      hiddenHunter(g, a);
     if (a.command === "search" && a.room !== g.local) {
       a.command = "follow";
       a.scout = -1;
@@ -201,8 +203,11 @@ export function interact(g: Game, key: string) {
   if (key === "r") return note(g, !g.room && g.door?.house ? undefined : a);
   if (key === "e" && g.room) {
     if (g.room.store) {
-      if (g.open) g.panel = "商店";
-      else g.say("鐵門深鎖，找找剩下的物資");
+      if (g.open) {
+        g.message = "";
+        g.notice = 0;
+        g.panel = "商店";
+      } else g.say(g.shopStatus);
     } else if (n && !n.away && distance(n, p) < 3) {
       talk(g, n);
     } else g.say("R 觀察周圍　Q 回到街道");

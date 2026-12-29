@@ -1,3 +1,4 @@
+import { ease } from "./fall";
 import { worldMaterial } from "./materials";
 import { crest, maw } from "./monster";
 import { stance } from "./stance";
@@ -115,10 +116,14 @@ export function puppet(
       sniff = false,
       attack = 0,
       ill = 0,
+      collapse?: number,
     ) {
       const growth = change * change * (3 - 2 * change);
       if (growth && !grow && bones.thorax) grow = crest(bones.thorax, height);
-      grow?.(growth);
+      const dying = collapse !== undefined;
+      const down = dying ? ease((collapse - 0.14) / 0.52) : 0;
+      const fade = dying ? ease((collapse - 0.76) / 0.24) : 0;
+      grow?.(growth * (1 - down * 0.83));
       const dt = t - clock.last;
       const mobile = travel < 0.98 && dt > 0 && dt <= 0.17;
       const pivot = Math.abs(turn) * height * 0.42;
@@ -140,7 +145,7 @@ export function puppet(
               ? "Bark"
               : state;
       animation.sample(
-        clip,
+        dying ? "Hurt" : clip,
         t,
         actual / (height * root.scaling.z * (fast ? stride.run : stride.walk)),
         odd === 2,
@@ -163,7 +168,7 @@ export function puppet(
           : Math.max(0, 1 - Math.abs((phase % (3.1 + tint)) - 0.144) / 0.115);
       const lunge = attack ? Math.sin(Math.PI * attack) ** 2 : 0;
       if (growth && !bite && bones.head) bite = maw(bones.head, height);
-      bite?.(change, growth, lunge);
+      bite?.(change, growth, lunge, down);
       const track =
         state === "搜索"
           ? 0.44 * Math.sin(t * 3)
@@ -253,6 +258,26 @@ export function puppet(
         1,
         1,
       );
+      if (dying && bones.thorax) {
+        // Buckle at the knees, roll around the rib cage and settle on one
+        // shoulder. The contact disc stays level under the articulated rig.
+        const kick = Math.sin(Math.PI * Math.min(1, collapse / 0.32));
+        const fold = ease((collapse - 0.08) / 0.36);
+        const chest = bones.thorax;
+        chest.position.y +=
+          (0.23 * height - chest.position.y) * down + 0.08 * height * kick;
+        offset("body", -0.24 * kick, 0, 1.49 * down);
+        offset("head", -0.45 * kick + 0.6 * down, -0.22 * fold, -0.26 * down);
+        offset("neck", 0.32 * fold, 0, 0);
+        for (let i = 0; i < 4; i++) {
+          const bend = i < 2 ? 1 : -1;
+          offset("upper" + i, -0.79 * bend * fold, 0, 0.12 * fold);
+          offset("lower" + i, 1.48 * bend * fold, 0, 0);
+        }
+        mat.alpha = 0.64 * (1 - fade);
+        if (fade)
+          for (const mesh of root.getChildMeshes()) mesh.visibility = 1 - fade;
+      }
       for (const m of meshes) {
         if (m.morphTargetManager)
           m.morphTargetManager.getTarget(0).influence = change;
@@ -260,7 +285,7 @@ export function puppet(
           m.morphTargetManager.getTarget(1).influence = blink;
         if (m.material instanceof PBRMaterial) {
           const iris = m.material.emissiveTexture || m.name === "iris";
-          const glow = odd === 3 ? 1.2 : twist * 3.2;
+          const glow = odd === 3 ? 1.2 : twist * 3.2 * (1 - down);
           m.material.emissiveColor.set(
             iris ? glow : 0,
             iris ? glow * 0.32 : 0,
@@ -274,7 +299,7 @@ export function puppet(
         }
       }
       root.position.y = ground;
-      plant(surface, root, odd === 3);
+      if (!dying) plant(surface, root, odd === 3);
       shadow.position.y = 0.012;
     },
   };

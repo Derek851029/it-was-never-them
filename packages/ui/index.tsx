@@ -6,6 +6,7 @@ import {
   PawPrint,
   Settings2,
   BookOpen,
+  Clock3,
   Heart,
   Footprints,
   Sandwich,
@@ -284,7 +285,11 @@ export function App() {
                 <div className="field-status">
                   <Mission g={game} open={() => open("旅程")} />
                   <div className="clock">
-                    {game.clock}　{game.weather}　
+                    <time aria-label="遊戲時間" dateTime={game.clock}>
+                      <Clock3 aria-hidden="true" />第 {game.date} 天{" "}
+                      <b>{game.clock}</b>
+                    </time>
+                    {game.weather}　
                     {game.trip.book.below
                       ? "地下泵房"
                       : (game.room?.name ?? "霧港")}
@@ -293,6 +298,9 @@ export function App() {
                     {touch && game.resident && !game.resident.away
                       ? "　警戒 " + Math.floor(game.resident.alert)
                       : ""}
+                    {game.room?.store && (
+                      <span className="store-timer">{game.shopStatus}</span>
+                    )}
                   </div>
                   {archive && !panel && archive.status && (
                     <span
@@ -477,7 +485,9 @@ export function App() {
                         }
                         value={config[key]}
                         onChange={(e) => {
-                          config[key] = +e.target.value;
+                          if (game && k === "day")
+                            game.setDayLength(+e.target.value);
+                          else config[key] = +e.target.value;
                           repaint();
                         }}
                       />

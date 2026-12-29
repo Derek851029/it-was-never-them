@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { touch, instructions } from "./touch";
 import { Conversations } from "./logbook";
+import { catalog } from "../gameplay";
 import { Game, marks } from "../simulation";
 import { items, breeds, waterId } from "../content";
 
@@ -8,7 +9,8 @@ function Supplies({ g, paint }: { g: Game; paint: () => void }) {
   const [filter, setFilter] = useState(0),
     [count, setCount] = useState(1);
   const buy = g.panel === "商店",
-    b = g.pack;
+    b = g.pack,
+    offered = catalog(g.room?.kind ?? "");
   const entries = items
     .map(([name, price, weight], id) => ({
       name,
@@ -19,7 +21,9 @@ function Supplies({ g, paint }: { g: Game; paint: () => void }) {
     }))
     .filter(
       (row) =>
-        (row.available || (!buy && row.id === b.selected)) &&
+        (buy
+          ? offered.includes(row.id)
+          : row.available || row.id === b.selected) &&
         (!filter ||
           (filter === 1 && row.id === waterId) ||
           filter === (row.id <= 4 ? 1 : row.id <= 8 ? 2 : 3)),
@@ -32,6 +36,14 @@ function Supplies({ g, paint }: { g: Game; paint: () => void }) {
   };
   return (
     <>
+      {buy && (
+        <div className="delivery">
+          <strong>
+            {g.room?.name}　{g.clock}
+          </strong>
+          <span>{g.delivery}</span>
+        </div>
+      )}
       <p className="balance">
         $ {b.cash}　負重 {b.weight.toFixed(1)} / 14 kg　電量{" "}
         {Math.floor(b.charge)}%
@@ -69,13 +81,15 @@ function Supplies({ g, paint }: { g: Game; paint: () => void }) {
         {entries.map(({ id, name, price, weight, available }) => (
           <div key={id}>
             <button
+              disabled={buy && !available}
               onClick={() => action(id)}
               aria-pressed={
                 !buy && id <= waterId ? id === b.selected : undefined
               }
             >
               <span>
-                {name} × {available}
+                {name}
+                {buy && !available ? " · 售罄" : " × " + available}
               </span>
               <small>
                 {buy
@@ -122,7 +136,9 @@ function Supplies({ g, paint }: { g: Game; paint: () => void }) {
             ))}
         </details>
       )}
-      <p role="status">{instructions(g.message)}</p>
+      <p className={buy ? "receipt" : undefined} role="status">
+        {instructions(g.message)}
+      </p>
       {buy && (
         <p>
           {touch ? "關閉後點「離開」回到戶外。" : "Esc 關閉商店，Q 回到戶外。"}

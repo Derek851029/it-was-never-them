@@ -143,6 +143,25 @@ test.describe("touch sprint and pulse", () => {
       () => window.fog.g.story.cool <= window.fog.g.time,
     );
     await page.screenshot({ path: "test-results/phone-hit.jpg" });
+    const monster = () =>
+      page.evaluate(() => {
+        const { g } = window.fog;
+        const scene = Reflect.get(window.fog, "scene");
+        const crest = scene.getMeshByName("split crest");
+        let rig = crest;
+        while (rig && rig.name !== "animal") rig = rig.parent;
+        return (
+          rig && {
+            scale: rig.scaling.y / g.pets[1].scale,
+            tilt: Math.abs(crest.parent.rotationQuaternion.z),
+            id: rig.metadata.animalId,
+            elapsed:
+              g.time -
+              (g.events.find((e) => e.stage === "Neutralized")?.at ?? g.time),
+          }
+        );
+      });
+    expect((await monster()).scale).toBeGreaterThan(1.72);
     await pulse.tap();
     await expect(page.locator(".tip")).toContainText("擊退怪物");
     expect(
@@ -151,5 +170,48 @@ test.describe("touch sprint and pulse", () => {
         window.fog.g.pack.bag[11],
       ]),
     ).toEqual([1, 0]);
+    await page.waitForFunction(() => {
+      const g = window.fog.g;
+      return (
+        g.time - g.events.find((e) => e.stage === "Neutralized")!.at >= 0.86
+      );
+    });
+    const down = await monster();
+    expect(down?.id).toBe(1);
+    expect(down?.tilt).toBeGreaterThan(0.45);
+    expect(down?.elapsed).toBeLessThan(1.55);
+    await page.screenshot({ path: "test-results/phone-collapse.jpg" });
+    await expect.poll(monster).toBeFalsy();
+    const elapsed = await page.evaluate(() => {
+      const g = window.fog.g;
+      return g.time - g.events.find((e) => e.stage === "Neutralized")!.at;
+    });
+    expect(elapsed).toBeGreaterThanOrEqual(1.55);
+    expect(elapsed).toBeLessThan(2.5);
+  });
+  test("a phone shows the fatal attack before game over and clears it on retry", async ({
+    page,
+  }) => {
+    await page.goto("/?seed=77");
+    await page.getByText("原版短篇").tap();
+    await page.locator(".hud").waitFor();
+    await page.evaluate(() => {
+      const { g, refresh } = window.fog;
+      const m = g.pets[1];
+      g.travel(g.blocks[m.room]);
+      Object.assign(m, { stage: "Transformed", x: 0, z: -2.5, yaw: Math.PI });
+      g.p.hp = 1;
+      refresh();
+    });
+    await expect(page.locator(".last-bite")).toBeVisible({ timeout: 10000 });
+    await expect(page.locator("h2")).toHaveCount(0);
+    await page.waitForFunction(
+      () => (window.fog.g.fatalBite?.progress ?? 0) > 0.33,
+    );
+    await page.screenshot({ path: "test-results/phone-last-bite.jpg" });
+    await expect(page.locator("h2")).toHaveText("迷失霧港");
+    await page.getByText("回到安全檢查點").tap();
+    await expect(page.locator(".hud")).toBeVisible({ timeout: 30000 });
+    await expect(page.locator("canvas")).toHaveCSS("opacity", "1");
   });
 });

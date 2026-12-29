@@ -3,7 +3,25 @@ import type { Game } from "../simulation";
 import { clamp, distance } from "../shared";
 
 export const biteSeconds = 1.55;
-const ease = (x: number) => {
+export const collapseSeconds = 1.55;
+
+// Reuse the saved kill event as the animation clock. Defeated animals
+// never re-enter targeting, infection, combat or the threat detector.
+export function collapses(g: Game, visible = new Map<number, number>()) {
+  visible.clear();
+  for (let i = g.events.length - 1; i >= 0; i--) {
+    const e = g.events[i],
+      elapsed = g.time - e.at;
+    if (elapsed >= collapseSeconds) break;
+    if (elapsed < 0 || e.stage !== "Neutralized") continue;
+    const a = g.pets[e.id];
+    if (a?.room === g.local && !a.hp && a.stage === "Transformed")
+      visible.set(a.id, elapsed / collapseSeconds);
+  }
+  return visible;
+}
+
+export const ease = (x: number) => {
   const t = clamp(x, 0, 1);
   return t * t * (3 - 2 * t);
 };

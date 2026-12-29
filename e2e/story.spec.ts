@@ -152,10 +152,22 @@ for (const mobile of [false, true])
       });
       await visit("現場");
       await key("x");
+      expect(
+        await page.evaluate(() => [
+          window.fog.g.pets[1].hp,
+          window.fog.g.pack.bag[11],
+        ]),
+      ).toEqual([45, 1]);
       await page.evaluate(() => {
         for (let i = 0; i < 45; i++) window.fog.g.step(1 / 60);
       });
       await key("x");
+      expect(
+        await page.evaluate(() => [
+          window.fog.g.story.kills,
+          window.fog.g.pack.bag[11],
+        ]),
+      ).toEqual([1, 0]);
       await visit("倉庫");
       await key("e");
       await expect(page.locator("h2")).toHaveText("發射機");

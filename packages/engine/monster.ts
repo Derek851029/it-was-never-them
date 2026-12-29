@@ -126,16 +126,16 @@ export function maw(head: TransformNode, height: number) {
     }
   }
   const mesh = attach(head, "echo maw", positions, colors, indices);
-  return (change: number, growth: number, lunge: number) => {
+  return (change: number, growth: number, lunge: number, down: number) => {
     const open = Math.max(0, (growth - 0.34) / 0.66);
     mesh.position.set(
       0.074 * change * height,
       (0.31 * change - 0.25) * height,
-      (0.41 + 0.32 * change) * height,
+      (0.41 + 0.32 * change - 0.23 * down) * height,
     );
     mesh.scaling.set(
       height * open,
-      height * open * (0.83 + lunge * 0.26),
+      height * open * (0.83 + lunge * 0.26 - 0.68 * down),
       height * open,
     );
     mesh.setEnabled(open > 0);

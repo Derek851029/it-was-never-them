@@ -1,6 +1,7 @@
 import { allows } from "./team";
 import { Relay } from "./relay";
 import type { Game } from "./index";
+import type { Building } from "../world";
 import { companion, berth } from "./companions";
 import { Animal, remember } from "../ai";
 import { clamp, distance } from "../shared";
@@ -164,7 +165,31 @@ export class Story {
     if (!b) return false;
     if (b.house || b.kind === "住所")
       return !!g.room && !g.trip.has("cache-" + b.id);
+    // Scrap for the first receiver is a quest pickup, separate from sales.
+    if (b.store)
+      return (
+        g.evacuated ||
+        (b.kind === "五金行" && !!g.discovered.size && this.level === 1)
+      );
     return !!g.discovered.size || b.kind === "公園";
+  }
+  lootWindow(g: Game, b: Building) {
+    const firstAid = !g.discovered.size && !g.evacuated;
+    const key = firstAid ? -1 : b.id;
+    const ready = this.collected.get(key) ?? 0;
+    const stranded = firstAid && !g.pack.bag[0] && g.pack.cash < 12;
+    const lostTools =
+      b.kind === "五金行" &&
+      !firstAid &&
+      this.level === 1 &&
+      ((!g.pack.bag[9] && !this.storage[9]) ||
+        (!g.pack.bag[10] && !this.storage[10]));
+    // Old saves treated a looted convenience store as permanently empty.
+    const wait =
+      (b.store && ready === Infinity) || stranded || lostTools
+        ? 0
+        : Math.max(0, Math.ceil(ready - g.time - 1e-7));
+    return { key, firstAid, wait };
   }
   loot(g: Game) {
     const b = g.room ?? g.door;
@@ -173,36 +198,32 @@ export class Story {
       if (!g.room) return g.say("先進屋再搜集物資");
       return g.streets.supplies(g, b);
     }
-    if (!this.canLoot(g)) return g.say("店家營業中，請到店內購買");
-    const firstAid = !g.discovered.size;
-    const key = firstAid ? -1 : b.id;
-    const ready = this.collected.get(key) ?? 0;
-    if (ready === Infinity)
+    if (!this.canLoot(g))
+      return g.say(
+        !b.store
+          ? "這裡暫時沒有可搜集的物資"
+          : g.room && !g.open
+            ? g.shopStatus
+            : "居民尚未撤離，請在營業時間購買",
+      );
+    const { key, firstAid, wait } = this.lootWindow(g, b);
+    if (wait === Infinity)
       return g.say("這裡已搜過。五金行拆料，超市與公園有救急物資");
-    const stranded = firstAid && !g.pack.bag[0] && g.pack.cash < 12;
-    const lostTools =
-      b.kind === "五金行" &&
-      !firstAid &&
-      this.level === 1 &&
-      ((!g.pack.bag[9] && !this.storage[9]) ||
-        (!g.pack.bag[10] && !this.storage[10]));
-    if (ready > g.time && !stranded && !lostTools)
-      return g.say("暫時沒有新物資　" + Math.ceil(ready - g.time) + " 秒");
+    if (wait) return g.say("暫時沒有新物資　" + wait + " 秒");
     const goods = firstAid
       ? [0, 0, 3]
       : b.kind === "五金行"
         ? [9, 10, 10, 7]
-        : b.kind === "超市" || b.kind === "寵物店" || b.kind === "公園"
+        : b.store || b.kind === "公園"
           ? [0, 0, 0, 3, 6, 5]
           : b.kind === "工廠"
             ? [10, 8, 11, 11]
             : b.kind === "廢屋"
               ? [10, 8, 6]
               : [10, 6, 5];
-    const repeat = ready > 0;
+    const repeat = this.collected.has(key);
     // Public feeding stations and salvage keep a stranded run recoverable.
-    const supply =
-      firstAid || ["公園", "超市", "寵物店", "五金行"].includes(b.kind);
+    const supply = firstAid || b.store || b.kind === "公園";
     const stock =
       repeat && b.kind === "五金行"
         ? [...(!g.pack.bag[9] && !this.storage[9] ? [9] : []), 10, 7]
@@ -340,6 +361,9 @@ export class Story {
       stage: a.hp ? "Stun" : "Neutralized",
     });
     if (!a.hp) {
+      a.speed = 0;
+      a.leaveAt = a.search = 0;
+      a.goal = "倒地";
       this.kills++;
       g.trip.complete(g, "evidence");
     }

@@ -67,6 +67,7 @@ const pet = point.extend({
   stun: n,
   listen: n,
   search: n,
+  leaveAt: n.nonnegative().default(0),
   last: point,
   oddSeen: yes,
   stimulus: text,
@@ -193,6 +194,7 @@ const data = z.object({
   rain: uint,
   room,
   time: n.nonnegative(),
+  minuteOffset: n.default(0),
   tick: nat,
   velocity: n,
   weather: z.enum(["晴", "陰", "雨", "霧"]),
@@ -282,6 +284,7 @@ export function snapshot(g: Game): Snapshot {
     rain: g.rain.state(),
     room: g.local,
     time: g.time,
+    minuteOffset: g.minuteOffset,
     tick: g.tick,
     velocity: g.velocity,
     weather: g.weather,
@@ -439,6 +442,7 @@ export function restore(input: unknown) {
     throw Error("手記草稿不一致");
   Object.assign(g, {
     conversations: d.conversations,
+    minuteOffset: d.minuteOffset,
     time,
     tick,
     velocity,

@@ -1,3 +1,5 @@
+import { touch } from "../shared/device";
+import { collapses, ease } from "./fall";
 import { groundHeight } from "./ground";
 import { library } from "./library";
 import { Scene } from "./babylon";
@@ -68,6 +70,7 @@ export async function actors(scene: Scene, g: Game) {
   scene.onDisposeObservable.addOnce(() => {
     live.clear();
   });
+  const dying = new Map<number, number>();
   let doorway = -1;
   return () => {
     // Reuse only actors from across the current threshold. Dormant rigs
@@ -78,6 +81,9 @@ export async function actors(scene: Scene, g: Game) {
     const adjacent = g.room ? -1 : doorway;
     people.render(adjacent);
     const near = g.near;
+    collapses(g, dying);
+    for (const id of dying.keys()) near.push(g.pets[id]);
+    const phone = touch && Math.min(innerWidth, innerHeight) <= 600;
     for (const [id, v] of live)
       if (!near.some((a) => a.id === id)) {
         if (
@@ -159,18 +165,30 @@ export async function actors(scene: Scene, g: Game) {
       const height = registry[a.breed].near.bounds[1] || 0.7;
       // Keep the muzzle close to the authored reach during the wind-up.
       const size = a.scale * (1 + growth * Math.max(0.54, 1.04 / height - 1));
+      const boost = phone ? growth : 0;
       pet.root.scaling.set(
-        size,
-        size,
+        size * (1 + boost * 0.16),
+        size * (1 + boost * 0.12),
         a.scale * (1 + growth * Math.max(0.03, 0.6 / height - 1)),
       );
+      const collapse = dying.get(a.id);
+      if (collapse !== undefined) {
+        // Recoil backwards, but never slide through a wall.
+        const back = 0.44 * ease(collapse / 0.31);
+        const x = a.x - Math.sin(a.yaw) * back,
+          z = a.z - Math.cos(a.yaw) * back;
+        if (g.walkable(x, z) && g.clear(a, { x, z })) {
+          pos.x = x;
+          pos.z = z;
+        }
+      }
       const bite = g.fatalBite?.id === a.id ? g.fatalBite.progress : undefined;
       if (bite !== undefined) {
         const facing = Math.atan2(g.p.x - a.x, g.p.z - a.z);
         const leap = Math.sin(Math.min(1, bite / 0.83) * Math.PI) ** 4;
         pos.x = a.x + Math.sin(facing) * leap * 0.36;
         pos.z = a.z + Math.cos(facing) * leap * 0.36;
-        pet.root.rotation.y = facing + 0.14;
+        pet.root.rotation.y = facing + (phone ? 0.24 : 0.14);
       }
       // Reduce pose sampling cost at distance. Keep interpolating the root.
       actor.travelled += Math.hypot(pos.x - oldX, pos.z - oldZ);
@@ -204,6 +222,7 @@ export async function actors(scene: Scene, g: Game) {
             ? Math.max(0, 1 - (a.hit - g.time) / 0.66)
             : 0,
         a.stage === "Symptomatic" ? 1 : a.stage === "Incubating" ? 0.26 : 0,
+        collapse,
       );
       actor.travelled = actor.turn = 0;
     }

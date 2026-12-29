@@ -1,3 +1,5 @@
+import { snapshot, restore } from "../packages/simulation/snapshot";
+import { collapses, collapseSeconds } from "../packages/engine/fall";
 import { test, expect } from "vitest";
 import { Game } from "../packages/simulation";
 test("complete loop without seed-specific inventory or quest flags", () => {
@@ -129,4 +131,32 @@ test("pulse explains its purpose and spends a round only on a clear, ready shot"
   expect(m.hp).toBe(0);
   expect(g.pack.bag[11]).toBe(0);
   expect(g.prompt).toContain("擊退");
+});
+
+test("a defeated hunter collapses once without being able to bite, spread or take another shot", () => {
+  const g = new Game(77),
+    a = g.pets[1];
+  g.travel(g.blocks[a.room]);
+  g.discovered.add(1);
+  g.pack.bag[11] = 2;
+  Object.assign(a, { x: 0, z: -2.8, hp: 45, hit: 0.1, stage: "Transformed" });
+  g.key("x");
+  expect(g.near).not.toContain(a);
+  expect(collapses(g).get(a.id)).toBe(0);
+  expect(a.hit).toBe(0);
+  expect(g.story.kills).toBe(1);
+  for (let i = 0; i < 45; i++) g.step(1 / 60);
+  const s = restore(snapshot(g));
+  expect(collapses(s).get(a.id)).toBeCloseTo(0.75 / collapseSeconds);
+  s.key("x");
+  expect(s.pack.bag[11]).toBe(1);
+  expect(s.story.kills).toBe(1);
+  s.panel = "暫停";
+  s.step(2);
+  expect(collapses(s)).toEqual(collapses(g));
+  s.panel = "";
+  for (let i = 0; i < 60; i++) s.step(1 / 60);
+  expect(collapses(s).size).toBe(0);
+  expect(s.p.hp).toBe(100);
+  expect(s.contacts.some((e) => e.source === a.id)).toBe(false);
 });

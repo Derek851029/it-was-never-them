@@ -6,11 +6,19 @@ import { Refuge } from "./refuge";
 import { Campaign } from "./campaign";
 import { Director } from "./director";
 import { Story } from "./story";
-import { hunt, spread, anomaly, rate, reveal, changing } from "./outbreak";
+import {
+  hunt,
+  leaveDoor,
+  spread,
+  anomaly,
+  rate,
+  reveal,
+  changing,
+} from "./outbreak";
 import { Point } from "../shared";
 import { clearSegment } from "../world";
 import { populate, Animal } from "../ai";
-import { Pack, stock } from "../gameplay";
+import { Pack, stock, catalog, deliveryLabel, restock } from "../gameplay";
 import { breeds, items, waterId } from "../content";
 import { life, interact, bond, thirsty } from "./life";
 import { random } from "../shared";
@@ -225,6 +233,21 @@ export class Game {
   get goods() {
     return this.shops[this.local] ?? [];
   }
+  get delivery() {
+    return this.evacuated ? "" : deliveryLabel(this.minute);
+  }
+  get shopStatus() {
+    if (!this.room?.store) return "";
+    if (this.evacuated) {
+      const { wait } = this.story.lootWindow(this, this.room);
+      return (
+        "居民已撤離 · " + (wait ? "再過 " + wait + " 秒可搜集" : "可搜集物資")
+      );
+    }
+    return this.open
+      ? this.delivery
+      : "營業時間 07:00–22:00 · " + this.delivery;
+  }
   get open() {
     return (
       this.room?.store &&
@@ -233,8 +256,12 @@ export class Game {
     );
   }
   purchase(id: number, n = 1) {
-    if (this.open && this.panel === "商店")
-      this.say(this.pack.buy(this.goods, id, n));
+    if (!this.room?.store) return this.say("請先進入商店");
+    if (!this.open) return this.say(this.shopStatus);
+    if (this.panel !== "商店") return this.say("請先開啟購物介面");
+    if (!catalog(this.room.kind).includes(id))
+      return this.say("本店未販售此商品");
+    this.say(this.pack.buy(this.goods, id, n));
   }
   discard(id: number, n = 1) {
     if (this.panel !== "背包" || id === 12) return;
@@ -406,8 +433,21 @@ export class Game {
       ? "WASD 移動　E 進門　M 地圖　J 筆記　Esc 暫停"
       : "";
   }
+  minuteOffset = 0;
+  private get worldMinutes() {
+    return 14 * 60 + this.minuteOffset + (this.time * 24) / this.config.day;
+  }
+  private get minute() {
+    // Fixed 1/60 steps accumulate a tiny floating-point error at boundaries.
+    return Math.floor(this.worldMinutes + 1e-7);
+  }
+  setDayLength(day: number) {
+    const now = this.worldMinutes;
+    this.config.day = day;
+    this.minuteOffset += now - this.worldMinutes;
+  }
   get date() {
-    return 1 + Math.floor((14 + (this.time * 0.4) / this.config.day) / 24);
+    return 1 + Math.floor(this.minute / 1440);
   }
   get safe() {
     return (
@@ -427,13 +467,13 @@ export class Game {
     );
   }
   get hour() {
-    return (14 + (this.time * 0.4) / this.config.day) % 24;
+    return ((this.worldMinutes + 1e-7) % 1440) / 60;
   }
   get clock() {
     return (
-      String(Math.floor(this.hour)).padStart(2, "0") +
+      String(Math.floor(this.minute / 60) % 24).padStart(2, "0") +
       ":" +
-      String(Math.floor(this.hour * 60) % 60).padStart(2, "0")
+      String(this.minute % 60).padStart(2, "0")
     );
   }
   get door() {
@@ -458,7 +498,10 @@ export class Game {
       this.trip.book.below = false;
       if (!b) b = this.room;
     }
-    for (const a of this.near) if (a.stage === "Transformed") a.hit = 0;
+    const exit = this.room ?? b;
+    if (exit)
+      for (const a of this.near)
+        if (a.stage === "Transformed") leaveDoor(this, a, exit);
     Object.assign(
       this.p,
       b
@@ -532,7 +575,10 @@ export class Game {
   }
   step(dt: number) {
     if (this.panel || this.end) return;
+    const minute = this.minute;
     this.time += dt;
+    if (!this.evacuated && minute !== this.minute)
+      restock(this.seed, this.blocks, this.shops, minute, this.minute);
     if (this.knocking && this.time - this.knocking.at > 4)
       this.knocking = undefined;
     this.tick++;
@@ -642,15 +688,6 @@ export class Game {
         if (a.command && a.hunger === 100 && !a.immune)
           a.hp = clamp(a.hp - 1, 1);
       }
-    if (
-      !this.evacuated &&
-      this.tick % Math.round((this.config.day * 60 * 60) / 4) === 0
-    )
-      this.shops.forEach((s, j) =>
-        stock(this.blocks[j].kind, this.r).forEach((v, i) => {
-          if (v && s[i] < 8) s[i]++;
-        }),
-      );
     if (p.hp <= 0) {
       p.hunger = 0;
       this.end = "迷失霧港";

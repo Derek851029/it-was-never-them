@@ -63,3 +63,81 @@ test("a second hunter finishing its lunge during wound feedback cannot hit twice
   for (let i = 0; i < 170; i++) g.step(1 / 60);
   expect(g.end).toBe("迷失霧港");
 });
+
+test("entering a shop interrupts the bite and hunters walk off while hidden, even after a save", () => {
+  const g = new Game(77);
+  const door = g.blocks[8].door;
+  Object.assign(g.p, door);
+  const m = g.pets[3];
+  Object.assign(m, {
+    room: -1,
+    stage: "Transformed",
+    x: door.x,
+    z: door.z - 1,
+    anchor: { ...door },
+  });
+  hunt(g, m);
+  expect(m.hit).toBeGreaterThan(0);
+  g.key("e");
+  expect(m.hit).toBe(0);
+  for (let i = 0; i < 120; i++) g.step(1 / 60);
+  expect(distance(m, door)).toBeCloseTo(1);
+  const s = restore(snapshot(g));
+  const a = s.pets[3];
+  for (let i = 0; i < 540; i++) {
+    s.step(1 / 60);
+    expect(s.freeAt(a, -1)).toBe(true);
+  }
+  expect(distance(a, door)).toBeGreaterThan(8);
+  expect(s.p.hp).toBe(100);
+  s.key("q");
+  s.p.noise = 6;
+  hunt(s, a);
+  expect(a.goal).toBe("撤退");
+  expect(a.search).toBe(0);
+  a.yaw = Math.atan2(s.p.x - a.x, s.p.z - a.z);
+  hunt(s, a);
+  expect(a.goal).toBe("追獵");
+});
+
+test("an indoor hunter clears the entry while the player is on the street", () => {
+  const g = new Game(77);
+  const a = g.pets[1],
+    b = g.blocks[a.room];
+  g.travel(b);
+  const entry = { x: g.p.x, z: g.p.z };
+  Object.assign(a, { stage: "Transformed", x: 0, z: -3, anchor: { ...entry } });
+  hunt(g, a);
+  g.key("q");
+  for (let i = 0; i < 480; i++) g.step(1 / 60);
+  expect(distance(a, entry)).toBeGreaterThan(5);
+  expect(g.freeAt(a, b.id)).toBe(true);
+  g.key("e");
+  hunt(g, a);
+  expect(a.hit).toBe(0);
+  expect(a.goal).toBe("撤退");
+});
+
+test("a retreating hunter needs a line of sight in front, even if the player sprints with a lamp", () => {
+  const g = new Game(77),
+    a = g.pets[3],
+    b = g.blocks[8];
+  Object.assign(g.p, b.door);
+  Object.assign(a, {
+    room: -1,
+    stage: "Transformed",
+    x: b.x,
+    z: b.door.z - 1,
+    yaw: 0,
+  });
+  g.key("e");
+  for (let i = 0; i < 600; i++) g.step(1 / 60);
+  g.key("q");
+  Object.assign(g.p, { lamp: true, noise: 6, visibility: 1.45 });
+  hunt(g, a);
+  expect(a.goal).toBe("撤退");
+  expect(a.search).toBe(0);
+  a.yaw = Math.atan2(g.p.x - a.x, g.p.z - a.z);
+  hunt(g, a);
+  expect(a.goal).toBe("追獵");
+});
