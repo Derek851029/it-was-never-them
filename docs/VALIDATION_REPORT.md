@@ -2,6 +2,14 @@
 
 ## 2026-12-30 · 出入口、遊戲時間、手機擊退與商店
 
+### 公開站複驗
+
+[遊戲版本 0d35aed](https://github.com/Derek851029/it-was-never-them/commit/0d35aed6fbab4cbd085a7bf94d0a2f681afaf963) 已推送至 `phase7/production-polish`。以瀏覽器上傳完整正式包，沿用本機的 UTF-8 署名檔。Cloudflare 於臺灣時間 2026-12-30 00:11:32 部署 `ab27dd43` 到[正式站](https://it-was-never-them.derekfang1029.workers.dev/)，Ready 且接收 100% 流量。
+
+- 兩次逐檔比對均相符。第一次下載後的瀏覽器測試曾在切換初期遇到 `index-93XEOAHR.css` 與 `index-BIEL4wy_.js` 回傳 404。兩者隨後均能正常讀取。00:13:56 再次下載完 320 份檔案，含 37 份 GLB，共 73,840,026 位元組。所有檔案與正式包逐位元組一致。重新開啟的觸控 Chrome 實玩無 HTTP 錯誤、主控台錯誤或頁面例外。
+- 正式站從舊版測試檔恢復[超市售罄與餘額](expansion/supply-store.jpg)，再存讀一次仍相符。用衍生測試檔跨過[便利店 06:00](expansion/supply-sunrise.jpg)和[超市 18:00](expansion/supply-refilled.jpg)兩個時刻。超市補回 5 份飼料，購買後剩 4 份。另驗[撤離後搜集再讀檔](expansion/supply-evacuated.jpg)時無交易且無法重複搜集。
+- 從[門外一道異波](expansion/supply-outside.jpg)等到平穩，[出門未受攻擊](expansion/supply-door.jpg)。用 390 × 844 觸控瀏覽器連發，第二發後依序可見[後仰](expansion/supply-motion250.jpg)、[側倒](expansion/supply-motion700.jpg)、[落地](expansion/supply-motion1050.jpg)，約 1.7 秒時[已淡出](expansion/supply-motion1690.jpg)。另驗[主角死亡演出](expansion/supply-fatal.jpg)，從畫面提示到結算量到 1.39 秒，重試生命為 100。
+
 ### 本機回歸
 
 - 最終通過 lint、型別、96 項 Vitest、60 項 Chrome Playwright、6 項 WebKit 觸控測試、18 份動物骨架驗證、正式建置及正式包操作。WebGPU 街道及雨天 P95 分別為 19.5 和 20.3 毫秒。建置仍有第三方註解與引擎分包大小警告。
