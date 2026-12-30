@@ -1,3 +1,4 @@
+import { ExportJourney } from "./export";
 import { profiles, downloadProfile } from "../shared/field-meter";
 import { lazy, Suspense } from "react";
 import { useState, useRef, useEffect } from "react";
@@ -19,7 +20,7 @@ import { MapView } from "./map";
 import { Game, defaults } from "../simulation";
 import { Archive, type Entry } from "../simulation/archive";
 import { restore } from "../simulation/snapshot";
-import { Saves, download, list, useSaving } from "./saves";
+import { Saves, list, useSaving } from "./saves";
 import { fresh } from "../shared";
 import "./style.css";
 import { touch, instructions, Controls } from "./touch";
@@ -557,9 +558,7 @@ export function App() {
                   >
                     手動存檔
                   </button>
-                  <button onClick={() => download(archive, game)}>
-                    匯出旅程
-                  </button>
+                  <ExportJourney archive={archive} game={game} />
                   {import.meta.env.DEV && profiles.has(game) && (
                     <button onClick={() => downloadProfile(game)}>
                       匯出效能取樣

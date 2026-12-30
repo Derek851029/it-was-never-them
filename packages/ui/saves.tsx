@@ -1,3 +1,4 @@
+import { ExportJourney } from "./export";
 import { useEffect, useState } from "react";
 import type { Game } from "../simulation";
 import { restore } from "../simulation/snapshot";
@@ -37,20 +38,6 @@ export function preview(entry: Entry) {
       timeStyle: "short",
     })
   );
-}
-export function download(archive: Archive, g?: Game) {
-  try {
-    const a = document.createElement("a");
-    const url = URL.createObjectURL(
-      new Blob([archive.export(g)], { type: "application/json" }),
-    );
-    a.href = url;
-    a.download = "霧港-" + archive.entry.slot + "-" + Date.now() + ".json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-  } catch (err) {
-    window.alert(explain(err));
-  }
 }
 export function useSaving(
   game: Game | undefined,
@@ -135,7 +122,10 @@ export function Saves({ entries, update, begin, resume }: Props) {
                 新旅程
               </button>
               {(e.file || e.previous) && (
-                <button onClick={() => download(a)}>匯出</button>
+                <ExportJourney
+                  key={e.file?.savedAt ?? e.previous?.savedAt}
+                  archive={a}
+                />
               )}
               {e.previous && (
                 <button

@@ -1344,3 +1344,20 @@ article small {
 .door-story h3 {
   margin: 0;
 }
+.export-options {
+  flex: 1 0 100%;
+  min-width: 0;
+  line-height: 1.6;
+}
+.export-options a {
+  color: #ffdf98;
+  padding: 10px 6px;
+}
+.export-options textarea {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: auto;
+}
