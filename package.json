@@ -1,10 +1,12 @@
 {
   "name": "it-was-never-them",
   "private": true,
+  "packageManager": "pnpm@10.27.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:cloudflare": "pnpm lint && pnpm typecheck && pnpm test && pnpm assets:validate && pnpm build",
     "lint": "eslint apps packages tests e2e tools",
     "typecheck": "tsc --noEmit",
     "test": "vitest run tests/",

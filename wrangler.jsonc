@@ -1,0 +1,8 @@
+{
+  "name": "it-was-never-them",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist"
+  }
+}

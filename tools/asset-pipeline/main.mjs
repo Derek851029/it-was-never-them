@@ -165,6 +165,11 @@ const stages = {
     );
   },
   async validate() {
+    assert.match(
+      fs.readFileSync(out + "credits.txt", "utf8"),
+      /^\uFEFFIt Was Never Them • 3D assets \/ 素材署名/,
+      "credits.txt must identify UTF-8 when served without a charset",
+    );
     checkFoley();
     await validatePeople();
     await validateProps();

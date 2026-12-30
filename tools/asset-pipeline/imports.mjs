@@ -55,7 +55,11 @@ export async function imports() {
     "Bookshelf based on Chocolate Beech Bookshelf (FREE) by Brandon Westlake, https://sketchfab.com/3d-models/chocolate-beech-bookshelf-free-77f811c4953d4d9295c85ce8aa3fee7a (CC BY 4.0).",
     "Cat Food Bag • jku.itch.io • original plastic texture by Julio Sillet 3D Art (https://juliovii.itch.io/plasticpk01, CC BY). Original textures replaced.",
   );
-  fs.writeFileSync("assets/processed/credits.txt", credits.join("\n") + "\n");
+  // Cloudflare serves plain text without a charset. Mark it UTF-8 for direct visits.
+  fs.writeFileSync(
+    "assets/processed/credits.txt",
+    "\uFEFF" + credits.join("\n") + "\n",
+  );
 }
 // Semantic bindings are per asset. An artist may reorder joints or split
 // the mesh by material without requiring changes to the runtime.
