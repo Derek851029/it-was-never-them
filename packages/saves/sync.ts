@@ -27,14 +27,16 @@ type Mark = {
   base: string | null;
   pending?: "save" | "delete";
   flight?: string | null;
+  // A previous release kept copies on disk even after successful sync.
+  verifyCopy?: boolean;
 };
-const markKey = (slot: Slot) => "fog.sync." + slot;
+export const markKey = (slot: Slot) => "fog.sync." + slot;
 export const needsAccount = (db: Store) =>
   slots.some(
     (slot) =>
       db.getItem(keyOf(slot)) !== null || db.getItem(markKey(slot)) !== null,
   );
-function readMark(db: Store, slot: Slot): Mark {
+export function readMark(db: Store, slot: Slot): Mark {
   const value = db.getItem(markKey(slot));
   return value ? JSON.parse(value) : { base: null };
 }
@@ -43,8 +45,8 @@ function setMark(db: Store, slot: Slot, mark: Mark) {
   else db.setItem(markKey(slot), JSON.stringify(mark));
 }
 
-// Called synchronously, even on pagehide. A pending delete must survive a
-// reload when the network is unavailable or the last upload is still running.
+// The browser keeps the payload in memory. Only outstanding deletions need
+// a durable marker across reloads.
 export function queueChange(db: Store, entry: Entry) {
   setMark(db, entry.slot, {
     ...readMark(db, entry.slot),
@@ -63,7 +65,7 @@ export class SlotConflict extends Error {
 }
 export type Resolution = { conflict: SlotConflict; keep: "local" | "cloud" };
 
-async function syncSlot(
+export async function syncSlot(
   db: Store,
   remote: Remote,
   slot: Slot,
@@ -82,7 +84,7 @@ async function syncSlot(
     if (db.getItem(markKey(slot)) !== before) throw Error("同步時本機已有變更");
     if (
       !choice &&
-      !mark.base &&
+      (!mark.base || mark.verifyCopy) &&
       !entry.empty &&
       (entry.raw !== pair.payload || entry.backup !== pair.backup)
     )
@@ -113,9 +115,11 @@ async function syncSlot(
   if (mark.flight === revision) mark.base = revision;
 
   if (!mark.pending) {
+    if (mark.verifyCopy && mark.base && !revision) throw conflict();
     if (
       revision &&
-      (revision !== mark.base ||
+      (mark.verifyCopy ||
+        revision !== mark.base ||
         !entry.file ||
         (entry.backup !== null && !entry.previous))
     )
@@ -151,6 +155,11 @@ async function syncSlot(
   const flight = next?.revision ?? null;
   setMark(db, slot, { owner, base: revision, flight, pending: mark.pending });
   await remote.write(slot, revision, next);
+  if (next) {
+    const confirmed = await remote.load(slot, next.revision);
+    if (confirmed.payload !== next.payload || confirmed.backup !== next.backup)
+      throw Error("雲端讀回與原檔不符");
+  }
 
   const latest = readMark(db, slot);
   if (latest.flight !== flight) return;
@@ -170,6 +179,7 @@ export async function synchronize(
   db: Store,
   remote: Remote,
   choice?: Resolution,
+  confirmed?: (slot: Slot) => void,
 ) {
   const versions = await remote.versions();
   const errors: unknown[] = [];
@@ -182,6 +192,7 @@ export async function synchronize(
         versions.get(slot) ?? null,
         choice?.conflict.entry.slot === slot ? choice : undefined,
       );
+      confirmed?.(slot);
     } catch (error) {
       errors.push(error);
     }

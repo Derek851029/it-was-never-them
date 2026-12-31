@@ -50,8 +50,8 @@ test("purchase, pause, reload, export, transfer and backup", async ({
   await expect(rows.first()).toContainText("損毀");
   await rows.first().getByText("復原備份").click();
   await expect(rows.first()).toContainText("繼續");
-  page.once("dialog", (d) => d.dismiss());
   await rows.first().getByText("新旅程").click();
+  await page.getByRole("dialog").getByText("取消").click();
   await expect(rows.first()).toContainText("繼續");
   await rows.first().getByText("刪除").click();
   await rows.first().getByText("取消").click();

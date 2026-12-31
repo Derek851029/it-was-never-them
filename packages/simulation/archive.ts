@@ -123,6 +123,7 @@ export class Archive {
   private lastSafe?: Snapshot;
   private milestone = "";
   private next = 0;
+  private newJourney = false;
   status = "";
   constructor(
     public entry: Entry,
@@ -241,6 +242,44 @@ export class Archive {
   }
   get canRetry() {
     return !!this.lastSafe;
+  }
+  // Checkpoints in a manual-only session are for retry, never persistence.
+  remember(g: Game, fresh = false) {
+    if (fresh) {
+      this.newJourney = true;
+      this.lastSafe = undefined;
+    }
+    if (g.safe && !g.end) this.lastSafe = snapshot(g);
+  }
+  unsaved(g: Game) {
+    if (g.end === "迷失霧港") return false;
+    const prior = this.entry.file;
+    if (this.newJourney || !prior || g.tick !== prior.state.tick) return true;
+    try {
+      return (
+        encode({ ...this.capture(g), savedAt: prior.savedAt }) !==
+        this.entry.raw
+      );
+    } catch {
+      return true;
+    }
+  }
+  prepare(g: Game) {
+    if (g.end === "迷失霧港" || (!g.safe && !g.end))
+      throw Error("附近不安全，暫時無法手動存檔");
+    const file = this.capture(g);
+    restore(file.state);
+    const replace = this.newJourney;
+    return (draft: Archive) => draft.write(file, replace);
+  }
+  accepted(entry: Entry) {
+    this.entry = entry;
+    this.newJourney = false;
+    if (entry.file)
+      this.lastSafe =
+        entry.file.checkpoint ??
+        (restore(entry.file.state).safe ? entry.file.state : undefined);
+    this.status = "手動存檔完成 · 雲端欄位 " + entry.slot;
   }
   private capture(g: Game): FileData {
     const state = snapshot(g);

@@ -1,3 +1,5 @@
+import type { Prompt } from "./confirm";
+import type { Edit } from "../saves/library";
 import { ExportJourney } from "./export";
 import { CloudControls, type Cloud } from "./cloud";
 import { useEffect, useState } from "react";
@@ -44,10 +46,21 @@ export function useSaving(
   game: Game | undefined,
   archive: Archive | undefined,
   paint: () => void,
+  manual: boolean,
 ) {
   const finished = !!game?.end;
   useEffect(() => {
     if (!game || !archive || finished) return;
+    if (manual) {
+      game.onCheckpoint = () => {
+        archive.remember(game);
+        if (archive.status.includes("存檔完成") && archive.unsaved(game))
+          archive.status = "";
+      };
+      return () => {
+        game.onCheckpoint = undefined;
+      };
+    }
     const save = () => {
       archive.save(game);
       paint();
@@ -79,33 +92,44 @@ export function useSaving(
       window.removeEventListener("pagehide", save);
       window.removeEventListener("storage", sync);
     };
-  }, [game, archive, finished, paint]);
+  }, [game, archive, finished, paint, manual]);
 }
 type Props = {
+  ask: (prompt: Prompt) => void;
   cloud: Cloud;
   entries: Entry[];
   update: () => void;
   begin: (entry: Entry) => void;
   resume: (entry: Entry) => void;
 };
-export function Saves({ cloud, entries, update, begin, resume }: Props) {
+export function Saves({ ask, cloud, entries, update, begin, resume }: Props) {
   const [status, tell] = useState("");
   const [deleting, confirmDelete] = useState<Entry>();
-  const guard = (fn: () => void, message = "已更新本機存檔") => {
+  const guard = async (entry: Entry, edit: Edit, action: string) => {
     try {
-      fn();
-      tell(message);
+      if (cloud) {
+        tell("");
+        await cloud.change(entry, edit);
+        tell(
+          !navigator.onLine
+            ? "已排程刪除，連線後會完成"
+            : action + "欄位 " + entry.slot + " 的雲端存檔",
+        );
+      } else {
+        edit(new Archive(entry));
+        tell(action + "欄位 " + entry.slot + " 的本機存檔");
+      }
     } catch (err) {
       tell(explain(err));
     }
-    update();
+    if (!cloud) update();
   };
   return (
     <>
       {cloud ? (
         <>
           <p>
-            旅程與備份會同步到雲端。匿名身分只保留在此瀏覽器，換裝置或清除網站資料前請先匯出{" "}
+            舊存檔上傳並驗證後會釋放本機空間。遊玩時請在暫停頁手動存檔，離開不會自動儲存。換裝置或清除網站資料前請先匯出
             JSON。
           </p>
           <CloudControls cloud={cloud} />
@@ -115,16 +139,25 @@ export function Saves({ cloud, entries, update, begin, resume }: Props) {
       )}
       <div role="status">{status}</div>
       {entries.map((e) => {
-        const a = new Archive(e, undefined, cloud?.committed),
+        const a = new Archive(e, cloud?.library.store),
           label = "欄位 " + e.slot;
         const confirming =
           deleting?.slot === e.slot &&
           deleting.raw === e.raw &&
           deleting.backup === e.backup &&
           !e.blocked;
-        const replace = () =>
-          e.empty ||
-          window.confirm("覆蓋" + label + "和備份？原旅程將無法復原。");
+        const replace = (proceed: () => void, newGame = false) => {
+          if (e.empty) proceed();
+          else
+            ask({
+              question:
+                cloud && newGame
+                  ? "下次手動存檔時會取代" + label + " 的雲端旅程與備份。"
+                  : "確定覆蓋" + label + " 的旅程與備份？",
+              action: newGame ? "確認新旅程" : "確認匯入",
+              proceed,
+            });
+        };
         return (
           <section className="save-row" key={e.slot} aria-label={label}>
             <h3>{label}</h3>
@@ -144,12 +177,10 @@ export function Saves({ cloud, entries, update, begin, resume }: Props) {
                 </button>
                 <button
                   className="danger"
+                  disabled={cloud?.busy}
                   onClick={() => {
                     confirmDelete(undefined);
-                    guard(
-                      () => a.remove(),
-                      "已刪除" + label + " 的本機存檔與備份",
-                    );
+                    void guard(e, (draft) => draft.remove(), "已刪除");
                   }}
                 >
                   確認刪除
@@ -160,9 +191,9 @@ export function Saves({ cloud, entries, update, begin, resume }: Props) {
                 {e.file && <button onClick={() => resume(e)}>繼續</button>}
                 <button
                   onClick={() => {
-                    if (replace()) begin(e);
+                    replace(() => begin(e), true);
                   }}
-                  disabled={e.blocked}
+                  disabled={e.blocked || cloud?.busy}
                 >
                   新旅程
                 </button>
@@ -174,9 +205,17 @@ export function Saves({ cloud, entries, update, begin, resume }: Props) {
                 )}
                 {e.previous && (
                   <button
+                    disabled={cloud?.busy}
                     onClick={() => {
-                      if (!e.file || confirm("以備份替換目前進度？"))
-                        guard(() => a.recover());
+                      const proceed = () =>
+                        void guard(e, (draft) => draft.recover(), "已復原");
+                      if (!e.file) proceed();
+                      else
+                        ask({
+                          question: "以備份替換目前進度？",
+                          action: "確認復原",
+                          proceed,
+                        });
                     }}
                   >
                     復原備份
@@ -184,6 +223,7 @@ export function Saves({ cloud, entries, update, begin, resume }: Props) {
                 )}
                 {!e.empty && !e.blocked && (
                   <button
+                    disabled={cloud?.busy}
                     onClick={() => {
                       tell("");
                       confirmDelete(e);
@@ -196,7 +236,7 @@ export function Saves({ cloud, entries, update, begin, resume }: Props) {
                   匯入
                   <input
                     type="file"
-                    disabled={e.blocked}
+                    disabled={e.blocked || cloud?.busy}
                     accept="application/json,.json"
                     onChange={async (event) => {
                       const input = event.currentTarget,
@@ -206,7 +246,14 @@ export function Saves({ cloud, entries, update, begin, resume }: Props) {
                       if (file.size > maxFile * 3) return tell("檔案過大");
                       try {
                         const raw = await file.text();
-                        if (replace()) guard(() => a.import(raw));
+                        replace(
+                          () =>
+                            void guard(
+                              e,
+                              (draft) => draft.import(raw),
+                              "已匯入",
+                            ),
+                        );
                       } catch (err) {
                         tell(explain(err));
                       }

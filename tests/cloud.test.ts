@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { CloudLibrary } from "../packages/saves/library";
 import { Game } from "../packages/simulation";
 import {
   Archive,
@@ -195,7 +196,9 @@ test("download rejected when a local write arrives during the fetch", async () =
   await sync();
   db.removeItem(keyOf(1));
   const row = rows.get(1)!;
+  const read = remote.load;
   remote.load = async () => {
+    remote.load = read; // Only the original download races the local edit.
     open().save(new Game(12));
     return row;
   };
@@ -217,4 +220,156 @@ test("failed local removal cannot be reported or queued as a cloud deletion", as
   await sync();
   expect(rows.size).toBe(1);
   expect(open().entry.raw).toBe(a.entry.raw);
+});
+
+test("a full device keeps both legacy copies until the remote readback matches, even after a failed attempt", async () => {
+  const { db, remote, rows, open } = fixture();
+  const old = open();
+  const g = new Game(16);
+  old.save(g);
+  g.key("f");
+  old.save(g);
+  const { raw, backup } = old.entry;
+  db.setItem = () => {
+    throw new DOMException("full", "QuotaExceededError");
+  };
+  const shelf = new CloudLibrary(db);
+  const load = remote.load;
+  remote.load = async (slot, revision) => ({
+    ...(await load(slot, revision)),
+    backup: null,
+  });
+  await expect(shelf.refresh(remote)).rejects.toThrow("讀回");
+  expect(open().entry.raw).toBe(raw);
+  expect(open().entry.backup).toBe(backup);
+  remote.load = load;
+  await shelf.refresh(remote);
+  expect(open().entry.empty).toBe(true);
+  expect(shelf.released).toEqual(raw!.length + backup!.length);
+  expect(rows.get(1)).toMatchObject({ payload: raw, backup });
+  const reload = new CloudLibrary(db);
+  await reload.refresh(remote);
+  expect(reload.list()[0].raw).toBe(raw);
+  expect(reload.list()[0].backup).toBe(backup);
+  expect(open().entry.empty).toBe(true);
+});
+
+test("an existing sync mark cannot cause an unverified legacy file to be discarded", async () => {
+  const { db, remote, open, sync } = fixture();
+  const a = open();
+  a.save(new Game(5));
+  await sync();
+  const changed = new Archive(
+    readSlot(1, () => db),
+    () => db,
+  );
+  changed.save(new Game(74));
+  const shelf = new CloudLibrary(db);
+  await expect(shelf.refresh(remote)).rejects.toBeInstanceOf(SlotConflict);
+  expect(open().entry.raw).toBe(changed.entry.raw);
+  expect(open().entry.backup).toBe(changed.entry.backup);
+});
+
+test("manual snapshots capture at tap, protect old worlds until success and leave no saved payload on disk", async () => {
+  const { db, remote, rows, open } = fixture();
+  const shelf = new CloudLibrary(db);
+  const a = new Archive(shelf.list()[0], shelf.store);
+  const g = new Game(7);
+  a.remember(g, true);
+  expect(a.canRetry).toBe(true);
+  expect(a.unsaved(g)).toBe(true);
+  const frozen = a.prepare(g);
+  g.key("f");
+  expect(rows.size).toBe(0);
+  a.accepted(await shelf.change(a.entry, frozen, remote));
+  expect(a.entry.file!.state.p.lamp).toBe(false);
+  expect(a.unsaved(g)).toBe(true);
+  a.accepted(await shelf.change(a.entry, a.prepare(g), remote));
+  expect(a.entry.previous!.state.p.lamp).toBe(false);
+  expect(a.unsaved(g)).toBe(false);
+  const newer = new Game(8);
+  a.remember(newer, true);
+  await expect(shelf.change(a.entry, a.prepare(newer), null)).rejects.toThrow(
+    "離線",
+  );
+  expect(shelf.list()[0].file!.state.seed).toBe(7);
+  a.accepted(await shelf.change(a.entry, a.prepare(newer), remote));
+  expect(a.entry.backup).toBeNull();
+  expect(rows.get(1)?.backup).toBeNull();
+  expect(open().entry.empty).toBe(true);
+});
+
+test("manual save protects a newer server revision, and death cannot overwrite a safe checkpoint", async () => {
+  const { db, remote, rows } = fixture();
+  const shelf = new CloudLibrary(db);
+  const a = new Archive(shelf.list()[0], shelf.store);
+  const g = new Game(66);
+  a.remember(g, true);
+  a.accepted(await shelf.change(a.entry, a.prepare(g), remote));
+  const row = rows.get(1)!;
+  rows.set(1, { ...row, revision: "another-tab" });
+  g.key("f");
+  await expect(
+    shelf.change(a.entry, a.prepare(g), remote),
+  ).rejects.toBeInstanceOf(SlotConflict);
+  expect(rows.get(1)?.payload).toBe(row.payload);
+  g.end = "迷失霧港";
+  expect(() => a.prepare(g)).toThrow();
+  expect(a.retry()?.p.lamp).toBe(false);
+});
+
+test("a deleted cloud revision is never recreated automatically by a legacy cache", async () => {
+  const { open, rows, db, remote, sync } = fixture();
+  const old = open();
+  old.save(new Game(49));
+  await sync();
+  rows.clear();
+  const library = new CloudLibrary(db);
+  const conflict = await library.refresh(remote).catch((e) => e);
+  expect(conflict).toBeInstanceOf(SlotConflict);
+  expect(rows.size).toBe(0);
+  expect(open().entry.raw).toBe(old.entry.raw);
+  await library.refresh(remote, { conflict, keep: "cloud" });
+  expect(library.hasLocal).toBe(false);
+  expect(library.released).toBe(0);
+  expect(open().entry.empty).toBe(true);
+  expect(rows.size).toBe(0);
+});
+
+test("already synced copies are verified and removed without rewriting the remote version", async () => {
+  const { open, rows, db, remote, sync } = fixture();
+  const old = open();
+  old.save(new Game(53));
+  await sync();
+  const snapshot = rows.get(1);
+  const library = new CloudLibrary(db);
+  let reads = 0;
+  const load = remote.load;
+  remote.load = async (...params) => {
+    reads++;
+    return load(...params);
+  };
+  await library.refresh(remote);
+  expect(reads).toBe(1);
+  expect(rows.get(1)).toBe(snapshot);
+  expect(open().entry.empty).toBe(true);
+  expect(library.list()[0].raw).toBe(snapshot?.payload);
+});
+
+test("another tab's change during verification blocks both local cleanup and offline removal", async () => {
+  const { open, db, remote } = fixture();
+  open().save(new Game(8));
+  const library = new CloudLibrary(db);
+  const read = remote.load;
+  remote.load = async (...args) => {
+    open().save(new Game(9));
+    return read(...args);
+  };
+  await expect(library.refresh(remote)).rejects.toThrow("另一分頁");
+  await expect(
+    library.change(library.list()[0], (a) => a.remove(), null),
+  ).rejects.toThrow("另一分頁");
+  expect(open().entry.file?.state.seed).toBe(9);
+  expect(open().entry.previous?.state.seed).toBe(8);
+  expect(library.released).toBe(0);
 });

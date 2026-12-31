@@ -27,8 +27,28 @@ try {
   const key = (s) => page.keyboard.press(s);
   await page.goto("http://127.0.0.1:5199/?seed=77&measure=1");
   const cloud = (await page.locator("footer").innerText()).includes("雲端");
-  const waitForSync = () =>
-    page.getByRole("status").filter({ hasText: "雲端已同步" }).waitFor();
+  const cloudFiles = [];
+  page.on("request", (r) => {
+    if (
+      r.url().includes("/rest/v1/game_saves") &&
+      ["POST", "PATCH"].includes(r.method())
+    ) {
+      const body = r.postDataJSON();
+      cloudFiles.push(JSON.parse(body.payload));
+    }
+  });
+  async function save() {
+    await page
+      .getByRole("button", {
+        name: cloud ? "手動存檔至雲端" : "手動存檔",
+        exact: true,
+      })
+      .click();
+    await page
+      .getByRole("status")
+      .filter({ hasText: cloud ? "手動存檔完成 · 雲端欄位" : "手動存檔完成" })
+      .waitFor();
+  }
   await page.locator("nav button").first().click();
   await page.locator(".hud").waitFor();
   assert.equal(await page.evaluate(() => Reflect.has(window, "fog")), false);
@@ -76,9 +96,8 @@ try {
   await page.keyboard.press("Escape");
   await key("Escape");
   assert.equal(await page.getByText("匯出效能取樣").count(), 0);
-  await page.getByText("手動存檔", { exact: true }).click();
-  assert.match(await page.locator("article").innerText(), /手動存檔完成/);
-  if (cloud) await waitForSync();
+  assert.equal(cloudFiles.length, 0);
+  await save();
   await page.reload();
   await page.getByText("繼續遊戲").click();
   await page.locator(".hud").waitFor();
@@ -90,56 +109,57 @@ try {
   assert.match(await page.locator("article").innerText(), /428/);
   assert.match(await page.locator("article").innerText(), /狗飼料\s*×\s*1/);
   await page.getByText("重新開始").click();
+  if (cloud) await page.getByText("不存檔重新開始").click();
   await page.locator(".hud").waitFor();
   await key("Tab");
   assert.match(await page.locator("article").innerText(), /420/);
   if (cloud) {
     await key("Escape");
     await key("Escape");
-    await waitForSync();
+    assert.equal(cloudFiles.length, 1);
+    await save();
   }
   assert.equal(await page.evaluate(() => sessionStorage.length), 0);
-  assert.deepEqual(
-    await page.evaluate(() =>
-      Object.keys(localStorage)
-        .filter((k) => !/^fog\.trip\.[123](\.backup)?$/.test(k))
-        .map((k) => k.replace(/^sb-[\w-]+-auth-token$/, "auth"))
-        .sort(),
-    ),
-    cloud ? ["auth", "fog.sync.1", "fog.sync.2"] : [],
+  const disk = await page.evaluate(() =>
+    Object.keys(localStorage)
+      .map((k) => k.replace(/^sb-[\w-]+-auth-token$/, "auth"))
+      .sort(),
   );
   assert.deepEqual(
-    await page.evaluate(() =>
-      [1, 2].map(
-        (n) =>
-          JSON.parse(localStorage.getItem("fog.trip." + n)).state.pack.cash,
-      ),
-    ),
+    cloud ? disk : disk.filter((k) => !/^fog\.trip\.[123](\.backup)?$/.test(k)),
+    cloud ? ["auth"] : [],
+  );
+  const files = cloud
+    ? cloudFiles
+    : await page.evaluate(() =>
+        [1, 2].map((i) => JSON.parse(localStorage.getItem("fog.trip." + i))),
+      );
+  assert.deepEqual(
+    files.map((f) => f.state.pack.cash),
     [428, 420],
   );
   assert.deepEqual(
-    await page.evaluate(() =>
-      [1, 2].map((i) =>
-        JSON.parse(localStorage.getItem("fog.trip." + i)).state.book.log.some(
-          (e) => e.id === "list",
-        ),
-      ),
-    ),
+    files.map((f) => f.state.book.log.some((e) => e.id === "list")),
     [true, false],
   );
   if (cloud) {
     await page.getByText("返回主選單").click();
     await page.getByText("存檔管理").click();
-    for (const row of (await page.locator(".save-row").all()).slice(0, 2)) {
+    for (const [i, row] of (await page.locator(".save-row").all())
+      .slice(0, 2)
+      .entries()) {
       await row.getByText("刪除").click();
       await row.getByText("確認刪除").click();
       await page
         .locator(".cloud-save")
-        .filter({ hasText: "雲端已同步" })
+        .filter({ hasText: i === 0 ? "雲端已同步" : "手動存檔至雲端" })
         .waitFor();
     }
     await page.reload();
-    await page.locator("footer").filter({ hasText: "雲端已同步" }).waitFor();
+    await page
+      .locator("footer")
+      .filter({ hasText: "手動存檔至雲端" })
+      .waitFor();
     assert.equal(await page.getByText("繼續遊戲").count(), 0);
   }
   assert.deepEqual(errors, []);

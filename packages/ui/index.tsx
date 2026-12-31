@@ -18,10 +18,11 @@ import { Panels } from "./panels";
 import { items } from "../content";
 import { MapView } from "./map";
 import { Game, defaults } from "../simulation";
-import { Archive, type Entry } from "../simulation/archive";
+import { Archive, explain, type Entry } from "../simulation/archive";
 import { restore } from "../simulation/snapshot";
 import { Saves, list, useSaving } from "./saves";
-import { useCloud } from "./cloud";
+import { Confirm, type Prompt } from "./confirm";
+import { configured, useCloud } from "./cloud";
 import { fresh } from "../shared";
 import "./style.css";
 import { touch, instructions, Controls } from "./touch";
@@ -75,7 +76,17 @@ export function App() {
   useFrame();
   const [id] = useState(fresh),
     [settings] = useState(() => ({ ...defaults, quality: touch ? 0 : 1 })),
-    [entries, changeEntries] = useState(list),
+    [localEntries, changeEntries] = useState(() => {
+      if (configured) {
+        try {
+          localStorage.getItem("fog.trip.1");
+          return [];
+        } catch {
+          return list();
+        }
+      }
+      return list();
+    }),
     [archive, bind] = useState<Archive>(),
     [game, play] = useState<Game>(),
     [menu, set] = useState(""),
@@ -83,50 +94,103 @@ export function App() {
     [lost, contextLost] = useState(false),
     canvas = useRef<HTMLCanvasElement>(null);
   const config = game?.config ?? settings;
+  const [prompt, ask] = useState<Prompt>();
+  const active = useRef<Game | undefined>(undefined);
+  const cloud = useCloud(!!localEntries[0]?.blocked);
+  const entries = cloud?.entries ?? localEntries;
   const update = useCallback(() => changeEntries(list()), []);
-  const cloud = useCloud(update, entries[0].blocked);
   useEffect(() => {
-    if (game) return;
+    if (game || cloud) return;
     const sync = (event: StorageEvent) => {
       if (!event.key || event.key.startsWith("fog.trip.")) update();
     };
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
-  }, [game, update]);
-  useSaving(game, archive, repaint);
+  }, [game, cloud, update]);
+  useSaving(game, archive, repaint, !!cloud);
   const latest = entries
     .filter((e) => e.file)
     .sort((a, b) => b.file!.savedAt - a.file!.savedAt)[0];
   function launch(g: Game, a: Archive) {
+    active.current = g;
     load("正在前往霧港…");
     set("");
     contextLost(false);
     bind(a);
     play(g);
   }
-  function home() {
-    if (
-      game &&
-      !game.end &&
-      archive &&
-      !archive.save(game) &&
-      !confirm(archive.status + " 仍要離開？")
-    )
+  const canSave = !!game && (game.end ? game.end !== "迷失霧港" : game.safe);
+  async function manualSave(after?: () => void) {
+    if (!game || !archive || !canSave || cloud?.busy) return;
+    if (!cloud) {
+      archive.save(game, "manual");
+      repaint();
       return;
-    Object.assign(settings, config);
-    contextLost(false);
-    play(undefined);
-    bind(undefined);
-    set("");
-    load("");
-    update();
+    }
+    archive.status = "正在儲存到雲端…";
+    repaint();
+    try {
+      const panel = game.panel;
+      const entry = await cloud.change(archive.entry, archive.prepare(game));
+      if (active.current !== game) return;
+      archive.accepted(entry);
+      if (panel === game.panel) after?.();
+    } catch (error) {
+      if (active.current !== game) return;
+      archive.status = explain(error);
+      if (after)
+        ask({
+          question: archive.status + "。仍要離開並捨棄未儲存進度？",
+          action: "不存檔離開",
+          proceed: after,
+        });
+    }
+    repaint();
+  }
+  function leave(proceed: () => void, restart = false) {
+    if (game && archive && (cloud || (!lost && !ready))) {
+      const action = restart ? "重新開始" : "返回主選單";
+      if (cloud && archive.unsaved(game)) {
+        ask({
+          question:
+            "還有進度未存到雲端。" +
+            (canSave
+              ? "離開前要存檔嗎？"
+              : "附近不安全，離開會失去未儲存的進度。"),
+          action: "不存檔" + action,
+          proceed,
+          save:
+            canSave && !cloud.busy ? () => void manualSave(proceed) : undefined,
+        });
+        return;
+      }
+      if (!cloud && !game.end && !archive.save(game)) {
+        ask({
+          question: archive.status + "。仍要離開？",
+          action: "不存檔" + action,
+          proceed,
+        });
+        return;
+      }
+    }
+    proceed();
+  }
+  function home() {
+    leave(() => {
+      Object.assign(settings, config);
+      contextLost(false);
+      active.current = undefined;
+      play(undefined);
+      bind(undefined);
+      set("");
+      load("");
+      if (!cloud) update();
+      else if (!cloud.busy) void cloud.request();
+    });
   }
   function resume(e: Entry) {
     if (e.file)
-      launch(
-        restore(e.file.state),
-        new Archive(e, undefined, cloud?.committed),
-      );
+      launch(restore(e.file.state), new Archive(e, cloud?.library.store));
   }
   const classic = useRef(false);
   function createGame(e: Entry) {
@@ -136,10 +200,11 @@ export function App() {
     const g = new Game(seed === null ? fresh() : Number(seed) >>> 0, {
         ...config,
       }),
-      a = new Archive(e, undefined, cloud?.committed);
+      a = new Archive(e, cloud?.library.store);
     if (!classic.current) g.trip.begin(g);
-    if (!a.save(g, "new") && !e.empty && !e.blocked) {
-      alert(a.status);
+    if (cloud) a.remember(g, true);
+    else if (!a.save(g, "new") && !e.empty && !e.blocked) {
+      ask({ question: a.status, action: "重讀欄位", proceed: update });
       update();
       return;
     }
@@ -147,23 +212,27 @@ export function App() {
   }
   function begin(short = game?.trip.chapter === 0) {
     classic.current = short;
-    const all = list(),
+    // Saving before a restart can fill the very slot that was empty
+    // when the player tapped Restart. Pick a slot only after that choice.
+    if (cloud && game) leave(startNext, true);
+    else startNext();
+  }
+  function startNext() {
+    const all = cloud ? cloud.library.list() : list(),
       empty = all.find((e) => e.empty || e.blocked);
     if (empty) {
-      if (
-        game &&
-        !game.end &&
-        archive &&
-        !archive.save(game) &&
-        !confirm(archive.status + " 仍要重新開始？")
-      )
-        return;
-      createGame(empty);
+      if (cloud) createGame(empty);
+      else leave(() => createGame(empty), true);
     } else if (game && archive) {
-      if (confirm("三個欄位已滿。覆蓋目前欄位與備份，重新開始？"))
-        createGame(archive.entry);
+      ask({
+        question: cloud
+          ? "三個欄位已滿。重新開始後，下次手動存檔會取代目前欄位與備份。"
+          : "三個欄位已滿。覆蓋目前欄位與備份，重新開始？",
+        action: "確認重新開始",
+        proceed: () => createGame(archive.entry),
+      });
     } else {
-      update();
+      if (!cloud) update();
       set("存檔管理");
     }
   }
@@ -204,8 +273,9 @@ export function App() {
       data-touch={touch}
       className={finished ? "conclusion" : game?.evacuated ? "crisis" : ""}
     >
+      {prompt && <Confirm prompt={prompt} close={() => ask(undefined)} />}
       {!game ? (
-        <section className="title">
+        <section className="title" inert={!!panel}>
           <div className="brand">
             <PawPrint size={18} /> 霧 港　／　第一人稱探索
           </div>
@@ -213,23 +283,25 @@ export function App() {
           <small>IT WAS NEVER THEM</small>
           <nav>
             {latest && (
-              <button onClick={() => resume(latest)}>
+              <button disabled={cloud?.initial} onClick={() => resume(latest)}>
                 繼續遊戲 <span>欄位 {latest.slot}</span>
               </button>
             )}
-            <button onClick={() => begin(false)}>
+            <button disabled={cloud?.initial} onClick={() => begin(false)}>
               開始新遊戲 <span>五章旅程　⟶</span>
             </button>
             <button
               onClick={() => {
                 classic.current = false;
-                update();
+                if (!cloud) update();
                 set("存檔管理");
               }}
             >
               存檔管理
             </button>
-            <button onClick={() => begin(true)}>原版短篇</button>
+            <button disabled={cloud?.initial} onClick={() => begin(true)}>
+              原版短篇
+            </button>
             <button onClick={() => set("設定")}>
               <Settings2 />
               遊戲設定
@@ -365,7 +437,16 @@ export function App() {
             key={panel}
             className={panel === "地圖" ? "atlas" : undefined}
           >
-            {touch && !game?.end && (
+            {touch && panel === "設定" && (
+              <div className="settings-nav tabs">
+                <button onClick={home}>返回主選單</button>
+                {game && <button onClick={() => open("暫停")}>回到暫停</button>}
+                <button aria-label="關閉" onClick={() => open()}>
+                  ×
+                </button>
+              </div>
+            )}
+            {touch && panel !== "設定" && !game?.end && (
               <button
                 className="close"
                 aria-label="關閉"
@@ -377,6 +458,7 @@ export function App() {
             <h2>{game?.end || panel}</h2>
             {panel === "存檔管理" && (
               <Saves
+                ask={ask}
                 cloud={cloud}
                 entries={entries}
                 update={update}
@@ -395,7 +477,7 @@ export function App() {
               <p className="saved-result">
                 {archive?.status.includes("存檔完成")
                   ? "已收進手記。繼續遊戲可從發射機前再做選擇。"
-                  : archive?.status}
+                  : archive?.status || (cloud && "請手動存檔以保留結局。")}
               </p>
             )}
             {game?.end === "天亮以前" && <p>{game.story.epilogue(game)}</p>}
@@ -552,32 +634,41 @@ export function App() {
                 秒後再命中一次可擊退。共振彈可到工廠搜集或在據點製作。
               </p>
             )}
-            {game && archive && panel === "暫停" && (
-              <>
-                <p role="status">
-                  {archive.status || "欄位 " + archive.entry.slot}　
-                  {cloud && <span> · {cloud.label}　</span>}
-                  {!game.safe && "脫離危險並落地後可手動儲存"}
-                </p>
-                <div className="tabs">
-                  <button
-                    disabled={!game.safe}
-                    onClick={() => {
-                      archive.save(game, "manual");
-                      repaint();
-                    }}
-                  >
-                    手動存檔
-                  </button>
-                  <ExportJourney archive={archive} game={game} />
-                  {import.meta.env.DEV && profiles.has(game) && (
-                    <button onClick={() => downloadProfile(game)}>
-                      匯出效能取樣
-                    </button>
-                  )}
-                </div>
-              </>
+            {panel === "操作" && cloud && (
+              <p>
+                進度只在手動存檔時上傳。到安全處後，從暫停選單選「手動存檔至雲端」，看到「手動存檔完成」後再關閉網頁。
+              </p>
             )}
+            {game &&
+              archive &&
+              (panel === "暫停" || (cloud && game.end && canSave)) && (
+                <>
+                  <p role="status">
+                    {archive.status ||
+                      (cloud ? "僅手動儲存到雲端 · 欄位 " : "欄位 ") +
+                        archive.entry.slot}
+                    　
+                    {cloud && !archive.status && cloud.busy && (
+                      <span>{cloud.label}　</span>
+                    )}
+                    {!canSave && "脫離危險並落地後可手動儲存"}
+                  </p>
+                  <div className="tabs">
+                    <button
+                      disabled={!canSave || cloud?.busy}
+                      onClick={() => void manualSave()}
+                    >
+                      {cloud ? "手動存檔至雲端" : "手動存檔"}
+                    </button>
+                    <ExportJourney archive={archive} game={game} />
+                    {import.meta.env.DEV && profiles.has(game) && (
+                      <button onClick={() => downloadProfile(game)}>
+                        匯出效能取樣
+                      </button>
+                    )}
+                  </div>
+                </>
+              )}
             {panel === "暫停" && (
               <div className="goods">
                 {["旅程", "觀察筆記", "夥伴", "操作", "設定"].map((v) => (
@@ -595,7 +686,9 @@ export function App() {
             {game && (
               <>
                 <button onClick={() => begin()}>重新開始</button>
-                <button onClick={home}>返回主選單</button>
+                {!(touch && panel === "設定") && (
+                  <button onClick={home}>返回主選單</button>
+                )}
               </>
             )}
           </article>
