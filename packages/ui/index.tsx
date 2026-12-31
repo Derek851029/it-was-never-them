@@ -1,7 +1,7 @@
 import { ExportJourney } from "./export";
 import { profiles, downloadProfile } from "../shared/field-meter";
 import { lazy, Suspense } from "react";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { create } from "zustand";
 import {
   PawPrint,
@@ -21,6 +21,7 @@ import { Game, defaults } from "../simulation";
 import { Archive, type Entry } from "../simulation/archive";
 import { restore } from "../simulation/snapshot";
 import { Saves, list, useSaving } from "./saves";
+import { useCloud } from "./cloud";
 import { fresh } from "../shared";
 import "./style.css";
 import { touch, instructions, Controls } from "./touch";
@@ -82,12 +83,16 @@ export function App() {
     [lost, contextLost] = useState(false),
     canvas = useRef<HTMLCanvasElement>(null);
   const config = game?.config ?? settings;
-  const update = () => changeEntries(list());
+  const update = useCallback(() => changeEntries(list()), []);
+  const cloud = useCloud(update, entries[0].blocked);
   useEffect(() => {
     if (game) return;
-    window.addEventListener("storage", update);
-    return () => window.removeEventListener("storage", update);
-  }, [game]);
+    const sync = (event: StorageEvent) => {
+      if (!event.key || event.key.startsWith("fog.trip.")) update();
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, [game, update]);
   useSaving(game, archive, repaint);
   const latest = entries
     .filter((e) => e.file)
@@ -117,7 +122,11 @@ export function App() {
     update();
   }
   function resume(e: Entry) {
-    if (e.file) launch(restore(e.file.state), new Archive(e));
+    if (e.file)
+      launch(
+        restore(e.file.state),
+        new Archive(e, undefined, cloud?.committed),
+      );
   }
   const classic = useRef(false);
   function createGame(e: Entry) {
@@ -127,7 +136,7 @@ export function App() {
     const g = new Game(seed === null ? fresh() : Number(seed) >>> 0, {
         ...config,
       }),
-      a = new Archive(e);
+      a = new Archive(e, undefined, cloud?.committed);
     if (!classic.current) g.trip.begin(g);
     if (!a.save(g, "new") && !e.empty && !e.blocked) {
       alert(a.status);
@@ -233,7 +242,7 @@ export function App() {
           <footer>
             {entries[0].blocked
               ? "瀏覽器禁止儲存 · 可匯出旅程"
-              : "自動存檔 · 僅此瀏覽器"}
+              : (cloud?.label ?? "自動存檔 · 僅此瀏覽器")}
             　
             <a
               href="/credits.txt"
@@ -368,6 +377,7 @@ export function App() {
             <h2>{game?.end || panel}</h2>
             {panel === "存檔管理" && (
               <Saves
+                cloud={cloud}
                 entries={entries}
                 update={update}
                 begin={createGame}
@@ -546,6 +556,7 @@ export function App() {
               <>
                 <p role="status">
                   {archive.status || "欄位 " + archive.entry.slot}　
+                  {cloud && <span> · {cloud.label}　</span>}
                   {!game.safe && "脫離危險並落地後可手動儲存"}
                 </p>
                 <div className="tabs">

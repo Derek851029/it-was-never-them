@@ -262,3 +262,12 @@ M2 Pro 上 [WebGPU](phase7/soak-WebGPU.json) 及 [WebGL 2](phase7/soak-WebGL.jso
 |撤離|通過。停止交易和補貨，四類店面各自計時，180 秒後可再次搜集。急需拆料與倒數提示一致|shops.test、deliveries.spec|
 |觸控與死亡|通過瀏覽器驗證。手機怪物變大。擊退後 1.55 秒倒地淡出，不再攻擊、傳染或消耗玩家下一發。致命撲擊後顯示重試，重開清除事件|story.test、feedback.spec、正式包雙發脈衝|
 |連發穩定性|通過。怪物被擊暈時另一隻動物走近，原位第二次點按仍然命中。橫向與直向均檢查實際落點和餘彈，通關檢查逐發驗證|action-layout.spec、story.spec|
+
+### 2026-12-31 · Supabase 旅程與刪除
+
+|項目|結果|證據|
+|---|---|---|
+|建立、讀取、匯入、備份與復原|通過。主檔、備份及安全點重載一致，既有旅程自動移轉|cloud.test、integration/cloud.spec、正式包連線實測|
+|取消與刪除|通過。禁用原生確認視窗、僅剩損壞備份、其他分頁更新、離線後重載及重用欄位均經測試|delete.spec、saves.spec、cloud.test、integration/cloud.spec|
+|資料隔離|通過。另一位匿名玩家無法讀寫或刪除，資料庫拒絕第四欄，版本不符的更新及刪除失敗|本機 Supabase API 與 Postgres 整合測試|
+|整體回歸|104 項 Vitest、62 項 Chrome E2E、2 項 Supabase 整合測試、三種瀏覽器的觸控刪除、資產、靜態檢查、正式建置及正式包操作通過|[實測紀錄](VALIDATION_REPORT.md)|

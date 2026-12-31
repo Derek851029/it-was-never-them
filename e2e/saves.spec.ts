@@ -53,8 +53,18 @@ test("purchase, pause, reload, export, transfer and backup", async ({
   page.once("dialog", (d) => d.dismiss());
   await rows.first().getByText("新旅程").click();
   await expect(rows.first()).toContainText("繼續");
-  page.once("dialog", (d) => d.accept());
   await rows.first().getByText("刪除").click();
+  await rows.first().getByText("取消").click();
+  await expect(rows.first()).toContainText("繼續");
+  await rows.first().getByText("刪除").click();
+  await rows.first().getByText("確認刪除").click();
+  await expect(rows.first()).toContainText("尚無");
+  await expect(rows.nth(1)).toContainText("繼續");
+  await page.reload();
+  await expect(page.getByRole("button", { name: /繼續遊戲/ })).toContainText(
+    "欄位 2",
+  );
+  await click("存檔管理");
   await expect(rows.first()).toContainText("尚無");
   await expect(rows.nth(1)).toContainText("繼續");
   expect(errors).toEqual([]);

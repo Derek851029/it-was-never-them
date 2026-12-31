@@ -26,6 +26,9 @@ try {
   });
   const key = (s) => page.keyboard.press(s);
   await page.goto("http://127.0.0.1:5199/?seed=77&measure=1");
+  const cloud = (await page.locator("footer").innerText()).includes("雲端");
+  const waitForSync = () =>
+    page.getByRole("status").filter({ hasText: "雲端已同步" }).waitFor();
   await page.locator("nav button").first().click();
   await page.locator(".hud").waitFor();
   assert.equal(await page.evaluate(() => Reflect.has(window, "fog")), false);
@@ -75,6 +78,7 @@ try {
   assert.equal(await page.getByText("匯出效能取樣").count(), 0);
   await page.getByText("手動存檔", { exact: true }).click();
   assert.match(await page.locator("article").innerText(), /手動存檔完成/);
+  if (cloud) await waitForSync();
   await page.reload();
   await page.getByText("繼續遊戲").click();
   await page.locator(".hud").waitFor();
@@ -89,15 +93,20 @@ try {
   await page.locator(".hud").waitFor();
   await key("Tab");
   assert.match(await page.locator("article").innerText(), /420/);
-  assert.equal(
-    await page.evaluate(
-      () =>
-        sessionStorage.length +
-        Object.keys(localStorage).filter(
-          (k) => !/^fog\.trip\.[123](\.backup)?$/.test(k),
-        ).length,
+  if (cloud) {
+    await key("Escape");
+    await key("Escape");
+    await waitForSync();
+  }
+  assert.equal(await page.evaluate(() => sessionStorage.length), 0);
+  assert.deepEqual(
+    await page.evaluate(() =>
+      Object.keys(localStorage)
+        .filter((k) => !/^fog\.trip\.[123](\.backup)?$/.test(k))
+        .map((k) => k.replace(/^sb-[\w-]+-auth-token$/, "auth"))
+        .sort(),
     ),
-    0,
+    cloud ? ["auth", "fog.sync.1", "fog.sync.2"] : [],
   );
   assert.deepEqual(
     await page.evaluate(() =>
@@ -118,6 +127,21 @@ try {
     ),
     [true, false],
   );
+  if (cloud) {
+    await page.getByText("返回主選單").click();
+    await page.getByText("存檔管理").click();
+    for (const row of (await page.locator(".save-row").all()).slice(0, 2)) {
+      await row.getByText("刪除").click();
+      await row.getByText("確認刪除").click();
+      await page
+        .locator(".cloud-save")
+        .filter({ hasText: "雲端已同步" })
+        .waitFor();
+    }
+    await page.reload();
+    await page.locator("footer").filter({ hasText: "雲端已同步" }).waitFor();
+    assert.equal(await page.getByText("繼續遊戲").count(), 0);
+  }
   assert.deepEqual(errors, []);
   console.log("Production controls, store, reset and debug isolation OK");
 } finally {

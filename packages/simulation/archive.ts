@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Game } from "./index";
 import { snapshot, restore, type Snapshot } from "./snapshot";
 
-type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+export type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 export const slots = [1, 2, 3] as const;
 export type Slot = (typeof slots)[number];
 export const keyOf = (slot: Slot) => "fog.trip." + slot;
@@ -127,6 +127,7 @@ export class Archive {
   constructor(
     public entry: Entry,
     private storage: () => Store = () => localStorage,
+    private committed?: (entry: Entry) => void,
   ) {
     this.key = keyOf(entry.slot);
     const f = entry.file;
@@ -156,8 +157,31 @@ export class Archive {
     const db = this.check();
     db.removeItem(this.key + ".backup");
     db.removeItem(this.key);
-    this.entry = readSlot(this.entry.slot, this.storage);
+    const after = readSlot(this.entry.slot, this.storage);
+    if (!after.empty) throw Error("刪除未完成，請重新檢查此欄位。");
+    this.entry = after;
     this.lastSafe = undefined;
+    this.committed?.(after);
+  }
+  // Cloud downloads are already a pair. Import would discard the previous
+  // generation and change savedAt, which also changes the Continue target.
+  restorePair(raw: string, backup: string | null) {
+    const file = decode(raw);
+    const previous = backup === null ? undefined : decode(backup);
+    const db = this.check();
+    const key = this.key + ".backup";
+    const setBackup = (value: string | null) =>
+      value === null ? db.removeItem(key) : db.setItem(key, value);
+    setBackup(backup);
+    try {
+      db.setItem(this.key, raw);
+    } catch (error) {
+      setBackup(this.entry.backup);
+      throw error;
+    }
+    this.entry = { ...this.entry, raw, backup, file, previous, empty: false };
+    this.lastSafe =
+      file.checkpoint ?? (restore(file.state).safe ? file.state : undefined);
   }
   private write(file: FileData, replace = false, auto = false) {
     const prior = this.entry;
@@ -192,6 +216,7 @@ export class Archive {
       db.removeItem(this.key + ".backup");
       this.entry = { ...this.entry, backup: null, previous: undefined };
     }
+    this.committed?.(this.entry);
   }
   import(raw: string) {
     const file = decode(raw);

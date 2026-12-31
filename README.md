@@ -1,6 +1,6 @@
 # 牠不是牠 · It Was Never Them
 
-在霧港找一隻願意跟你回家的動物。先去青田里買飼料，留意門前的風鈴和屋裡的聲音。用三個本機存檔保留不同旅程，重新整理後從主選單繼續。單機繁中網頁遊戲，支援桌面鍵鼠及手機橫直向觸控。
+在霧港找一隻願意跟你回家的動物。先去青田里買飼料，留意門前的風鈴和屋裡的聲音。三個欄位各自保留不同旅程，重新整理後從主選單繼續。正式站會自動同步到 Supabase。單機繁中網頁遊戲，支援桌面鍵鼠及手機橫直向觸控。
 
 ![青田里街道](docs/screens/phase7-after/day.jpg)
 
@@ -16,6 +16,25 @@ pnpm dev
 ```
 
 打開終端列出的網址，通常是 http://127.0.0.1:5173/ 。需要 WebGPU 或 WebGL 2。已附處理後的資源，平時不需要重建模型。無需帳號、資料庫或金鑰。正式版用 `pnpm build` 產生 dist，再用 `pnpm exec vite preview` 本機預覽。部署時從網站根目錄提供 dist，保留 .wasm、.glb 和所有動態模組，勿直接開啟 file URL。
+
+## 存檔與雲端同步
+
+第一次存檔或載入舊版有效旅程時，遊戲會自動建立匿名身分。每次先存到本機，再同步主檔、檢查點與上一份備份。暫停頁和「存檔管理」會顯示同步結果。保有同一個瀏覽器身分時，重載可從雲端補回遺失的本機旅程。**換裝置、結束無痕模式或清除網站資料前請先匯出 JSON**，匿名身分無法靠姓名或電子郵件找回。
+
+在「存檔管理」選擇欄位，按「刪除」後再按「確認刪除」，會移除該欄的本機與雲端旅程及備份。離線時先刪除本機資料，連線恢復或下次開啟時重試。看到「雲端未同步」可按「重新同步」。如有版本衝突，先匯出要保留的本機旅程，再選擇採用哪一版。雲端完成前請保留網站資料。
+
+### 開發與部署
+
+不設定環境變數即可使用本機存檔。測試 Supabase 時需有 Docker 和 Supabase CLI，在本專案執行以下命令。測試及本機專用啟動指令會固定使用本機 API 的 56421 埠。
+
+```sh
+supabase start
+supabase migration up --local
+pnpm test:supabase
+pnpm dev:supabase
+```
+
+一般 `pnpm dev` 可用 `.env.development.local` 設定 `VITE_SUPABASE_URL` 與 `VITE_SUPABASE_PUBLISHABLE_KEY`，範本見 [.env.example](.env.example)。正式建置從 GitHub `production` 環境取同名變數。資料庫需先套用 [game_saves 遷移](supabase/migrations/20261231000100_game_saves.sql)，在 Supabase Auth 啟用匿名登入。資料庫密碼與管理金鑰不得寫入 Vite 變數。部署由 `main` 的 [GitHub Actions](.github/workflows/deploy.yml) 執行。
 
 ## 選擇旅程
 

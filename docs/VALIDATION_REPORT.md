@@ -354,3 +354,11 @@ lint、typecheck、38 項 Vitest、assets:validate、build（25.12s）、25 項 
 ### 持續生存 8 · 本機驗收與後續條件
 
 目前為擴充階段 8，已完成本機整合。8dcf2c8 通過 lint、型別、77 項 Vitest、45 項 Chrome Playwright、正式建置、正式包啟動與 18 個動物骨架驗證。WebGPU 和 WebGL 2 均可購物、儲存、續玩和重開。新局實走涵蓋兩個種子、三種結局，另驗證 12 條委託、7 項設施及尋親。詳見[完整報告](PERSISTENT_SURVIVAL_REPORT.md)。尚未驗收手機實機、初玩及完整探索時長。熟路主線只需 3 分 41 秒至 5 分 8 秒，跨里仍見 267.7 ms 長幀，舊版犬種和接地品質限制也保留。下一步依[試玩紀錄](expansion/field-trial.md)收集真機冷熱機和首次玩家分章樣本，再調整卡頓及故事密度。公開發行未結案。
+
+### 2026-12-31 · 雲端旅程與刪除
+
+- Chromium 和 WebKit 原生確認可用時會刪除，禁止確認視窗時無聲中止。改為遊戲內確認後，Chromium、WebKit、Firefox 均通過 390 × 844 觸控刪除、取消、分頁變更及重載。首輪測試 Firefox 尚未安裝，安裝後重跑三者全過。
+- 首輪 pagehide 測試因開發伺服器於修改檔案時重載而中斷，獨立重跑與完整回歸皆通過。pnpm lint、pnpm typecheck、pnpm test（27 檔 104 項）、TEST_CHROME=1 pnpm test:e2e（62 項，3.4 分）、pnpm assets:validate（18 份骨架）和 pnpm build 均成功。
+- 本機 Supabase 啟用 Auth、REST、Postgres。開發設定改用遠端時，測試因本機檢查而拒絕啟動。改為從專案 CLI 取得本機 API 和 publishable key。pnpm test:supabase 兩項通過，涵蓋隔離、版本、三欄上限、主備份、匯入、復原與離線刪除後重載。
+- 正式資料庫原本沒有 public 資料表。預覽只有 20261231000100_game_saves.sql，套用後本機與遠端版本一致。Auth 差異僅推送 enable_anonymous_sign_ins，確認設定已開。GitHub production 的兩項 VITE 變數已核對。
+- 無雲端設定與有正式設定的產物均完成 pnpm test:production，進店、購物、任務、重讀、新局隔離及正式版偵錯隔離通過。另用 Chrome 全新工作階段連線正式 Supabase。刪去本機兩份副本後，36,080 與 35,874 字元的主檔和備份逐字還原。取消後仍可續玩，確認刪除回傳 200，重載三欄皆空。建置 JS 含公開網址和 publishable key，未包含資料庫密碼或管理金鑰。既有 Rollup 註解與大型模組警告仍在。
