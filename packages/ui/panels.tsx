@@ -34,6 +34,13 @@ function Supplies({ g, paint }: { g: Game; paint: () => void }) {
     else g.use(id);
     paint();
   };
+  function usage(id: number) {
+    if (id === 12) return g.p.lamp ? "關燈" : "開燈";
+    if (id === b.selected) return "◆ 已選";
+    if (id === waterId) return "選給動物";
+    if (id <= 4) return "選用";
+    return id <= 8 ? "使用" : "材料";
+  }
   return (
     <>
       {buy && (
@@ -45,8 +52,7 @@ function Supplies({ g, paint }: { g: Game; paint: () => void }) {
         </div>
       )}
       <p className="balance">
-        $ {b.cash}　負重 {b.weight.toFixed(1)} / 14 kg　電量{" "}
-        {Math.floor(b.charge)}%
+        $ {b.cash}　負重 {b.weight.toFixed(1)} / 14 kg　電量 {b.chargePercent}%
       </p>
       <div className="tabs">
         {["全部", "動物", "補給", "工具"].map((s, i) => (
@@ -84,7 +90,13 @@ function Supplies({ g, paint }: { g: Game; paint: () => void }) {
               disabled={buy && !available}
               onClick={() => action(id)}
               aria-pressed={
-                !buy && id <= waterId ? id === b.selected : undefined
+                buy
+                  ? undefined
+                  : id === 12
+                    ? g.p.lamp
+                    : id <= waterId
+                      ? id === b.selected
+                      : undefined
               }
             >
               <span>
@@ -94,18 +106,7 @@ function Supplies({ g, paint }: { g: Game; paint: () => void }) {
               <small>
                 {buy
                   ? "$" + price * count + " ／ " + count + " 份"
-                  : (id === b.selected
-                      ? "◆ 已選"
-                      : id === waterId
-                        ? "選給動物"
-                        : id <= 4
-                          ? "選用"
-                          : id <= 8 || id === 12
-                            ? "使用"
-                            : "材料") +
-                    "　" +
-                    weight +
-                    " kg"}
+                  : usage(id) + "　" + weight + " kg"}
               </small>
             </button>
             {!buy && id === waterId && (

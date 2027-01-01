@@ -468,6 +468,7 @@ export function restore(input: unknown) {
     discovered: new Set(discovered),
   });
   Object.assign(g.pack, pack);
+  g.syncLampAndVisibility();
   if (g.pack.weight > 14.000001 || pack.bag.filter(Boolean).length > 11)
     throw Error("負重異常");
   blocks.forEach((v, i) =>

@@ -137,20 +137,21 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
     else g.key(k);
     paint();
   }
+  function actionProps(k: string) {
+    return {
+      onPointerDown(e: PointerEvent<HTMLButtonElement>) {
+        // Secondary fingers do not generate click events while steering.
+        if (!e.isPrimary) {
+          e.preventDefault();
+          act(k);
+        }
+      },
+      onClick: () => act(k),
+    };
+  }
   function button(k: string, label: string, primary = false) {
     return (
-      <button
-        key={k}
-        className={primary ? "primary" : ""}
-        onPointerDown={(e) => {
-          // Secondary fingers do not generate click events while steering.
-          if (!e.isPrimary) {
-            e.preventDefault();
-            act(k);
-          }
-        }}
-        onClick={() => act(k)}
-      >
+      <button key={k} className={primary ? "primary" : ""} {...actionProps(k)}>
         {label}
       </button>
     );
@@ -255,11 +256,14 @@ export function Controls({ g, paint }: { g: Game; paint: () => void }) {
       </div>
       <div className="gear">
         <button
+          className="flashlight"
           aria-label="手電筒"
           aria-pressed={g.p.lamp}
-          onClick={() => act("f")}
+          aria-description={`電量 ${g.pack.chargePercent}%`}
+          {...actionProps("f")}
         >
           <Flashlight />
+          {g.pack.chargePercent}%
         </button>
         {button("c", s.low ? "站起" : "蹲下", s.low)}
         {button(" ", "跳躍")}

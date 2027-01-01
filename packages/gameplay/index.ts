@@ -70,6 +70,10 @@ export class Pack {
   constructor() {
     this.bag[12] = 1;
   }
+  get chargePercent() {
+    // Reserve 0% for an exhausted lamp.
+    return Math.ceil(this.charge);
+  }
   get feedLabel() {
     return this.selected === waterId ? "給水" : "餵食";
   }

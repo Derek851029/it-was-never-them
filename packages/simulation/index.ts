@@ -274,6 +274,20 @@ export class Game {
     this.p.hunger = clamp(this.p.hunger - 14);
     this.say("喝了一瓶飲用水");
   }
+  syncLampAndVisibility() {
+    const { p, pack } = this;
+    if (p.lamp && !pack.charge) {
+      p.lamp = false;
+      this.say(
+        pack.bag[7]
+          ? "手電筒沒電了，請在背包使用電池"
+          : this.evacuated
+            ? "手電筒沒電了，到五金行搜集電池"
+            : "手電筒沒電了，可到超市或五金行買電池",
+      );
+    }
+    p.visibility = (p.low ? 0.32 : 1) + (p.lamp ? 0.45 : 0);
+  }
   use(id: number) {
     if (!Number.isInteger(id) || !items[id]) return;
     const b = this.pack;
@@ -285,7 +299,7 @@ export class Game {
     }
     if (id === 12) {
       this.p.lamp = !this.p.lamp;
-      return;
+      return this.syncLampAndVisibility();
     }
     if (id > 8) return this.say("保留在背包，供特殊場合使用");
     if (!b.take(id)) return;
@@ -616,7 +630,6 @@ export class Game {
     p.hunger = clamp(p.hunger + dt * 0.063);
     if (p.hunger >= 100) p.hp -= dt * 0.6;
     p.noise = speed * Math.min(len, 1);
-    p.visibility = (p.low ? 0.32 : 1) + (p.lamp ? 0.45 : 0);
     if ((k(" ") || this.stick.jump) && p.y === 0) this.velocity = 4;
     this.stick.jump = false;
     this.velocity -= dt * 10;
@@ -629,10 +642,8 @@ export class Game {
       p.x += (x * c + z * s) * move;
     if (this.walkable(p.x, p.z + (z * c - x * s) * move))
       p.z += (z * c - x * s) * move;
-    if (p.lamp) {
-      this.pack.charge = Math.max(0, this.pack.charge - dt * 0.28);
-      if (!this.pack.charge) p.lamp = false;
-    }
+    if (p.lamp) this.pack.charge = Math.max(0, this.pack.charge - dt * 0.28);
+    this.syncLampAndVisibility();
     if (this.tick % 60 === 0) spread(this);
     if (this.tick % 6 === 0) {
       const before = performance.now();
@@ -716,6 +727,7 @@ export class Game {
         ? this.trip.inspect(this)
         : this.streets.inspect(this);
     if (key === "p") return this.photograph();
+    if (key === "f") return this.use(12);
     if (key === "q") return this.travel();
     if (/^[1-6]$/.test(key)) return this.use(Number(key) - 1);
     if (this.story.action(this, key)) return;
@@ -724,6 +736,5 @@ export class Game {
       if (!this.door.out) this.travel(this.door);
       else this.door.visited = true;
     }
-    if (key === "f") this.p.lamp = !this.p.lamp;
   }
 }

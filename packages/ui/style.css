@@ -438,6 +438,19 @@ main[data-touch="true"] {
   bottom: calc(var(--bottom) + 132px);
   left: var(--left);
 }
+[data-touch="true"] .gear button.flashlight {
+  flex-direction: column;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  gap: 1px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.flashlight svg {
+  height: 19px;
+}
 .actions {
   right: var(--right);
   bottom: calc(var(--bottom) + 52px);

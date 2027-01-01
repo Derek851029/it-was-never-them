@@ -280,3 +280,10 @@ M2 Pro 上 [WebGPU](phase7/soak-WebGPU.json) 及 [WebGL 2](phase7/soak-WebGL.jso
 |手動存檔|新局、暫停、離頁、放棄進度均沒有送出新存檔。手動儲存後驗證備份、重載、匯入、復原及刪除。先存檔再重開使用下一空欄|cloud.spec、test:production|
 |手機操作|設定上方可回主選單或暫停。返回時可取消、放棄或存檔。離線存檔失敗可以留在遊戲。四種尺寸的選單及主要控制項均可點到|buttons.spec、cloud.spec、[驗證紀錄](VALIDATION_REPORT.md)|
 |回歸|111 項 Vitest、62 項 Chrome E2E、Chrome 與 WebKit 各 5 項 Supabase 整合測試、三瀏覽器觸控刪除、資產、靜態檢查與兩種正式建置通過|桌機觸控模擬，實機長測仍保留|
+
+### 2027-01-01 · 手機手電筒
+
+|驗收項目|已驗證結果|證據|
+|---|---|---|
+|觸控開關|直向移動中用第二指開燈，橫向轉動視角時關燈。放開後狀態維持，單指可再開燈。按鈕、遊戲狀態及 3D 聚光燈一致|Chrome 觸控模擬，e2e/flashlight.spec.ts|
+|沒電與恢復|耗盡時立即熄燈、移除額外可見度，提示補電方式。讀檔、F 和背包都無法讓零電量的手電筒短暫亮起。手動使用一顆電池後可再開燈|tests/flashlight.test.ts、Chrome 和 WebKit 的電池回歸|
